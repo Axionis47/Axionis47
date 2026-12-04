@@ -4,7 +4,157 @@ I build AI systems across model training and application engineering: distilling
 
 My software engineering work includes six **TypeScript/Node.js services with GraphQL APIs at Friennly**, and **Python/FastAPI claims-analytics APIs at Florida Blue**. That work spans database integrations, authorization, background jobs, and cloud delivery.
 
-[Projects](#selected-projects) · [Engineering experiments](#engineering-experiments) · [Skills](#skills) · [Experience](#work-experience) · [Portfolio](https://axionis47.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/siddharth-yalamanchili/)
+[Projects](#selected-projects) · [Engineering experiments](#engineering-experiments) · [Skills](#skills) · [Experience](#work-experience) · [Agent architectures](#agent-architectures) · [Portfolio](https://axionis47.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/siddharth-yalamanchili/)
+
+# Note from Building reading and failing
+
+These notes distill lessons from building AI systems and working through their failures. The approach starts with the task, the evidence that would show it succeeded, and the requirements every design must satisfy. From there, the choices depend on the work. What does the model need to see? Which actions can it propose, and what can the runtime authorize? What has to survive a pause, and when does another loop earn its cost? The notes follow these decisions from one model call to production.
+
+[Projects](#selected-projects) · [Work experience](#work-experience) · [Tech stack](#skills)
+
+**Start here** · [Problem first](thinking/00-problem-first.md#people-and-workflow) · [One loop](thinking/04-production-and-ops/state-recovery.md#one-loop) · [Agent architectures](#agent-architectures)
+
+## Agent architectures
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/architecture/architecture-taxonomy.png">
+  <img src="assets/architecture/architecture-taxonomy.gif" alt="Animated comparison of five agent architectures. Running counters track model calls, sequential depth, coordination exchanges, and retained history. Scaling formulas and their symbols appear below the counters.">
+</picture>
+
+| Architecture | Model calls | Sequential depth | Coordination exchanges | Retained history |
+| --- | --- | --- | --- | --- |
+| [Single agent](thinking/architectures/single-agent.md) | `O(k)` | `k` iterations | `0` | `O(k)` |
+| [Independent](thinking/architectures/independent.md) | `O(nk) + O(1)` | `k` worker iterations | `1` merge phase | `O(nk)` |
+| [Decentralized](thinking/architectures/decentralized.md) | `O(dnk) + O(1)` | `d` debate rounds | `d × n` | `O(dnk)` |
+| [Centralized](thinking/architectures/centralized.md) | `O(rnk) + O(r)` | `r` coordinator rounds | `r × n` | `O(rnk)` |
+| [Hybrid](thinking/architectures/hybrid.md) | `O(rnk) + O(r) + O(p)` | `r` coordinator rounds | `r × n + p × m` | `O((r + p)nk)` |
+
+<details>
+<summary>Choose a loop</summary>
+
+<details>
+<summary>Single agent</summary>
+
+![A single agent calls a tool, observes the result, and decides whether to continue or deliver.](assets/architecture/single-agent.gif)
+
+</details>
+
+<details>
+<summary>Independent</summary>
+
+![Independent workers act in parallel and send their findings to a merge.](assets/architecture/independent.gif)
+
+</details>
+
+<details>
+<summary>Decentralized</summary>
+
+![Peers exchange findings directly and finish under a shared stopping rule.](assets/architecture/decentralized.gif)
+
+</details>
+
+<details>
+<summary>Centralized</summary>
+
+![A coordinator assigns work, receives findings, and verifies the result.](assets/architecture/centralized.gif)
+
+</details>
+
+<details>
+<summary>Hybrid</summary>
+
+![A coordinator assigns and verifies work. Workers also exchange evidence directly.](assets/architecture/hybrid.gif)
+
+</details>
+
+[Browser explorer for a local checkout](assets/architecture/explorer.html) · Switch architectures, pause, or step through the flow.
+
+</details>
+
+Each animation replays a simulated run. The counters track calls started, sequential iterations or rounds completed, coordination exchanges, and entries retained in the trace. The formulas below them describe how each measure scales. A round can contain several dependent calls. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
+
+`k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](thinking/05-optimization/optimization.md#when-to-split-an-agent-loop)
+
+The [reading order](thinking/README.md#problem-first) starts with Problem-First scoping and follows the five layers from LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048).
+
+**Five layers** · [The model](#the-model) · [The wrapping layer](#the-wrapping-layer) · [Evals and guardrails](#evals-and-guardrails) · [Production and ops](#production-and-ops) · [Optimization](#optimization)
+
+---
+
+# THE MODEL
+
+Inference is a backend service. The application sends context and tool definitions, then receives an answer, a proposed action, or a signal that generation stopped. Several agents can share an inference endpoint, so measure both individual calls and the total work per run.
+
+| Entry | Design question |
+| --- | --- |
+| [Request contract](thinking/01-model/model-inference.md#request-contract) | What does a model call receive, and which inputs, versions, and limits matter? |
+| [Response contract](thinking/01-model/model-inference.md#response-contract) | What can come back, and what must the application validate before using it? |
+| [Channels](thinking/04-production-and-ops/state-recovery.md#channels) | What can each participant send or receive, and what does the receiver check? |
+| [Latency and usage](thinking/01-model/model-inference.md#latency-and-usage) | Where does time go, and how much model work does one run consume? |
+| [Provider capacity](thinking/01-model/model-inference.md#provider-capacity) | Which request or token quota limits throughput, and what happens when it is hit? |
+
+---
+
+# THE WRAPPING LAYER
+
+What can the model observe, and what can it do next? The model reasons from the context it receives and can propose an action with arguments. The runtime checks that proposal against the current state and permissions. If a tool runs, its result gives the model new evidence for the next decision. [How decisions are allocated](thinking/02-wrapping-layer/agency-tools.md#decision-allocation)
+
+| Entry | Design question |
+| --- | --- |
+| [Ontology](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md#domain-meaning) · [OWL and SHACL](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md#owl-and-shacl) | What do the facts mean, what reaches the model, and what checks the data? |
+| [Retrieval](thinking/02-wrapping-layer/knowledge/retrieval.md#lookup-target) · [Multimodal RAG](thinking/02-wrapping-layer/knowledge/retrieval.md#multimodal-rag) | Who issues the query, and which evidence survives selection and delivery? |
+| [Context](thinking/02-wrapping-layer/knowledge/context-management.md#assembly-and-dependencies) | What should this turn load, offload, or reconstruct? |
+| [Thinking axes for tools](thinking/02-wrapping-layer/agency-tools.md#thinking-axes) · [Input shapes](thinking/02-wrapping-layer/agency-tools.md#tool-input-shapes) · [Reachability](thinking/02-wrapping-layer/agency-tools.md#combined-action-space) | What can one call express, and what can a legal sequence achieve? |
+| [Tool exposure](thinking/02-wrapping-layer/agency-tools.md#tool-exposure) · [Ergonomics](thinking/02-wrapping-layer/agency-tools.md#tool-ergonomics) | What does the model see, and how reliably can it select, call, and continue? |
+| [Tool controls](thinking/02-wrapping-layer/agency-tools.md#tool-controls) · [Tool measurement](thinking/02-wrapping-layer/agency-tools.md#tool-measurement) | What can execution reach, and how do we compare surfaces and trajectories? |
+| [JSON in workflows](thinking/02-wrapping-layer/agency-tools.md#json-in-workflows) | How do fields, statuses, and evidence change the next transition? |
+| [Autonomy](thinking/02-wrapping-layer/agency-tools.md#decision-allocation) | Who chooses the next step, supplies its arguments, and decides when to stop? |
+| [Memory](thinking/02-wrapping-layer/memory.md#scope-and-lifetime) | What should survive across runs, and when should it expire or be checked again? |
+
+---
+
+# EVALS AND GUARDRAILS
+
+Define what must be true at the end of a task and how to verify it. A recommendation needs evidence. A state change needs a check against the system that owns the record. Guardrails apply during the run, when the runtime decides whether an action can proceed.
+
+| Entry | Design question |
+| --- | --- |
+| [Evals](thinking/03-evals-and-guardrails/evaluation.md#evaluation-units) | What behavior is measured, what evidence counts, and how is it graded? |
+| [Guardrail opportunities](thinking/03-evals-and-guardrails/guardrails.md#checkpoints) · [Guardrail measurement](thinking/03-evals-and-guardrails/guardrails.md#guardrail-measurement) | Where can the system intercept each effect, and how can we verify that the check holds? |
+| [Read and write authority](thinking/03-evals-and-guardrails/guardrails.md#state-access) · [VM network boundaries](thinking/03-evals-and-guardrails/guardrails.md#vm-network-boundaries) | What can cross each state or network boundary, and who enforces it? |
+
+---
+
+# PRODUCTION AND OPS
+
+A run that can pause, retry, or move to a worker needs a record of what already happened, what can safely run again, and what evidence proves completion. Under load, trace which dependency is making users wait.
+
+| Entry | Design question |
+| --- | --- |
+| [Harness shapes](thinking/04-production-and-ops/state-recovery.md#harness-shapes) · [Harness measurement](thinking/04-production-and-ops/state-recovery.md#harness-measurement) | What changes from one call to stages or multiple loops, and how do we measure that change? |
+| [Multiple models](thinking/04-production-and-ops/state-recovery.md#multiple-models) | What must carry across stages, model switches, and fallbacks? |
+| [State](thinking/04-production-and-ops/state-recovery.md#checkpoint-boundaries) · [Recovery after dispatch](thinking/04-production-and-ops/state-recovery.md#effects-and-recovery) | What must persist, and how does a resumed run determine whether an effect happened? |
+| [Artifacts](thinking/04-production-and-ops/state-recovery.md#truth-and-representations) | What work product should remain inspectable, and how can a reviewer identify the exact version? |
+| [Observability](thinking/04-production-and-ops/observability.md#instrumenting-the-harness) | What evidence is needed to reconstruct a run and locate a failure? |
+| [Serving](thinking/04-production-and-ops/state-recovery.md#serving) | Which work finishes within the request, and which goes to a worker? |
+| [Scaling](thinking/04-production-and-ops/state-recovery.md#scaling-under-load) | Which dependency saturates first as concurrent runs increase? |
+
+---
+
+# OPTIMIZATION
+
+Hold the task and acceptance criteria fixed when comparing designs. Once each option meets the quality bar, compare the time users wait and the total cost of producing a verified result, including retries and coordination. [Cost per successful task](thinking/05-optimization/optimization.md#cost-per-successful-task)
+
+| Entry | Design question |
+| --- | --- |
+| [Model routing](thinking/05-optimization/optimization.md#model-routing) | Which model meets the quality bar for each class of task? |
+| [Caching](thinking/05-optimization/optimization.md#caching) | What work can be reused, and what invalidates it? |
+| [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) | Which steps and waits determine completion time, and how much work can overlap? |
+| [Multi-agent coordination](thinking/05-optimization/optimization.md#architecture-and-coordination) | What do extra workers buy in verified outcomes, latency, and cost? |
+
+---
+
+---
 
 ## Selected projects
 

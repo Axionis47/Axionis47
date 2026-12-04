@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent architectures</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #0a101a; color: #eaf4ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(16px, 5vw, 66px) clamp(12px, 4vw, 44px); }
+    main { max-width: 960px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+    h1 { font-size: clamp(24px, 5vw, 36px); letter-spacing: -.04em; margin: 0; }
+    a { color: #a9d6ed; text-underline-offset: 4px; }
+    a:hover { color: #eaf4ff; }
+    .explorer { overflow: hidden; border: 1px solid #2b3c51; border-radius: 14px; background: #101a29; }
+    .modes { display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; gap: 5px; border-bottom: 1px solid #2b3c51; }
+    button { border: 1px solid transparent; border-radius: 7px; background: transparent; color: #c1d0df; min-height: 42px; padding: 6px 10px; font: inherit; font-size: .86rem; cursor: pointer; }
+    button:hover { background: #20364b; color: #eaf4ff; }
+    button[aria-pressed="true"] { background: #16374a; color: #9bedff; border-color: #28566e; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #79e6fd; outline-offset: 3px; }
+    .viewport { background: #101a29; }
+    .viewport svg { display: block; width: 100%; height: auto; }
+    .controls { min-height: 58px; display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; justify-content: space-between; padding: 7px 12px; border-top: 1px solid #2b3c51; background: #101a29; }
+    .transport { display: flex; gap: 6px; align-items: center; }
+    .transport button { border-color: #344a5f; }
+    .transport button:first-child { min-width: 72px; }
+    .phase { margin: 0; color: #b5c6d8; font-size: .9rem; }
+    .scaling { padding: 16px clamp(14px, 3vw, 34px) 18px; border-top: 1px solid #2b3c51; }
+    .scaling h2 { margin: 0 0 12px; color: #a9bdd0; font-size: .86rem; font-weight: 500; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 20px; margin: 0; }
+    .metrics dt { margin-bottom: 6px; color: #b2c5d8; font-size: .86rem; }
+    .metrics dd { margin: 0; }
+    .metric-count { display: block; color: #eaf4ff; font: 650 clamp(1.85rem, 5vw, 2.35rem) / 1.2 ui-monospace, Menlo, monospace; }
+    .metric-count[data-updated="true"] { color: #9bedff; }
+    .metric-formula { display: block; color: #b2c5d8; margin-top: 7px; font: .85rem / 1.35 ui-monospace, Menlo, monospace; }
+    .metric-detail { display: block; margin-top: 4px; color: #a9bdd0; font-size: .8rem; }
+    .symbols { display: flex; flex-wrap: wrap; gap: 8px 19px; border-top: 1px solid #2b3c51; margin: 15px 0 0; padding-top: 12px; color: #b3c6d8; font-size: .8rem; }
+    .symbols div { display: flex; gap: 7px; }
+    .symbols dt { color: #9bedff; font: 600 .92rem ui-monospace, Menlo, monospace; }
+    .symbols dd { margin: 0; }
+    .note { font-size: .9rem; }
+    @media (max-width: 700px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 550px) {
+      .modes { display: flex; flex-wrap: wrap; }
+      .modes button { flex: 1 0 auto; }
+      .phase { font-size: .84rem; }
+    }
+  </style>
+  <script src="./topologies.js" defer></script>
+  <script defer src="./explorer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Agent architectures</h1>
+      <a href="../../README.md#agent-architectures">Comparison table</a>
+    </header>
+    <section class="explorer" aria-label="Architecture explorer">
+      <div class="modes" role="group" aria-label="Select an architecture">
+        <button type="button" data-mode="single-agent" aria-pressed="true">Single agent</button>
+        <button type="button" data-mode="independent" aria-pressed="false">Independent</button>
+        <button type="button" data-mode="decentralized" aria-pressed="false">Decentralized</button>
+        <button type="button" data-mode="centralized" aria-pressed="false">Centralized</button>
+        <button type="button" data-mode="hybrid" aria-pressed="false">Hybrid</button>
+      </div>
+      <div class="viewport" id="diagram"></div>
+      <div class="controls">
+        <div class="transport" role="group" aria-label="Playback">
+          <button type="button" id="playback">Pause</button>
+          <button type="button" id="step">Next step</button>
+        </div>
+        <p id="phase" class="phase"></p>
+      </div>
+      <section class="scaling" aria-labelledby="scaling-heading">
+        <h2 id="scaling-heading">Simulated run</h2>
+        <dl class="metrics" id="metrics"></dl>
+        <dl class="symbols" id="symbols" aria-label="Symbols used"></dl>
+      </section>
+    </section>
+    <p class="note"><a id="architecture-note" href="../../thinking/architectures/single-agent.md">Read the single agent note</a></p>
+    <noscript><p>Enable JavaScript to switch architectures. <a href="./architecture-taxonomy.gif">View the looping preview</a>.</p></noscript>
+  </main>
+</body>
+</html>

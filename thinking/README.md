@@ -1,16 +1,43 @@
 # My engineering reasoning notes
 
-Concrete cases make the trade-offs easier to inspect. These notes extend [my profile](../README.md) through situations where a plausible design can fail and evidence can change the choice. The alternatives are illustrative and composable, not exhaustive.
+Start with the user’s task and what would count as success. Then work through the five-layer spine from Chapter 1 of LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048). The [profile](../README.md#note-from-building-reading-and-failing) links to the individual decisions under each layer.
 
-| Start with a case | Follow the decision |
+[One loop](04-production-and-ops/state-recovery.md#one-loop) · [Agent architectures](../README.md#agent-architectures) · [Experiment reports and engineering decisions](experiments.md)
+
+## Problem-First
+
+Define four things before choosing an architecture.
+
+- **User and pain.** Name the role, the task, and where the current workflow gets stuck.
+- **Outcome.** Define the measure of success and the cost of a wrong or missed result.
+- **AI intervention.** Choose the smallest useful role for the model and define which decisions remain with people.
+- **System and safety.** Identify the required evaluations, permissions, approvals, audit records, and recovery path.
+
+State the data assumptions that would change the design, including access, freshness, and whether the needed evidence exists. [People and workflow](00-problem-first.md#people-and-workflow)
+
+## The five layers
+
+| Layer | Design decision | Notes |
 | --- | --- |
-| [Invoices wait days for a purchase order](problem-understanding.md#people-and-workflow) | Faster decisions, better intake, or evidence gathering? |
-| [A convincing revenue citation names the wrong quarter](knowledge-contracts.md#requirements-across-boundaries) | Where should the requirement reject the answer? |
-| [A policy footnote reverses the main rule](context-management.md#evidence-selection) | Preload the evidence, retrieve adaptively, or expand relationships? |
-| [A disputed invoice needs tools and bounded authority](agency-tools.md#tool-abstraction) | Primitives, an evidence bundle, or a resolution workflow? |
-| [A write succeeds before the process crashes](state-recovery.md#effects-and-recovery) | Retry, reconcile, or escalate? |
-| [A polished answer hides the first wrong-source decision](evaluation-observability.md#tracing-and-causality) | Which observation actually localizes the failure? |
-| [Cheaper calls create more retries and review](optimization.md#cost-per-successful-task) | Which accounting boundary changes the apparent winner? |
+| **1. The model** | What does each call receive, what can it return, and what meets the task’s quality bar? | [Model contracts, latency, and capacity](01-model/model-inference.md#request-contract) · [Channels](04-production-and-ops/state-recovery.md#channels) |
+| **2. The wrapping layer** | What knowledge can the agent use, what actions can it take, and what should it remember? | **Knowledge** · [Context](02-wrapping-layer/knowledge/context-management.md#evidence-selection) · [Retrieval](02-wrapping-layer/knowledge/retrieval.md#lookup-target) · [Multimodal RAG](02-wrapping-layer/knowledge/retrieval.md#multimodal-rag) · [Ontology](02-wrapping-layer/knowledge/knowledge-contracts.md#domain-meaning)<br>**Tools** · [Thinking axes](02-wrapping-layer/agency-tools.md#thinking-axes) · [Input shapes](02-wrapping-layer/agency-tools.md#tool-input-shapes) · [Tool measurement](02-wrapping-layer/agency-tools.md#tool-measurement) · [JSON in workflows](02-wrapping-layer/agency-tools.md#json-in-workflows)<br>**Memory** · [Scope and lifetime](02-wrapping-layer/memory.md#scope-and-lifetime) |
+| **3. Evals and guardrails** | What evidence verifies the outcome, and what condition must the runtime enforce before proceeding? | [Evaluation units](03-evals-and-guardrails/evaluation.md#evaluation-units) · [Guardrail opportunities](03-evals-and-guardrails/guardrails.md#checkpoints) · [State access](03-evals-and-guardrails/guardrails.md#state-access) · [VM network boundaries](03-evals-and-guardrails/guardrails.md#vm-network-boundaries) |
+| **4. Production and ops** | How is work served, observed, resumed, and rolled back? What stays accessible for review or continuation? | [Harness shapes](04-production-and-ops/state-recovery.md#harness-shapes) · [Harness measurement](04-production-and-ops/state-recovery.md#harness-measurement) · [Effects and recovery](04-production-and-ops/state-recovery.md#effects-and-recovery) · [Artifacts](04-production-and-ops/state-recovery.md#truth-and-representations) · [Observability](04-production-and-ops/observability.md#tracing-and-causality) · [Rollback](04-production-and-ops/state-recovery.md#rollback) |
+| **5. Optimization** | What measurable bottleneck justifies changing routing, caching, or the number of loops? | [Model routing](05-optimization/optimization.md#model-routing) · [Caching](05-optimization/optimization.md#caching) · [Latency and critical paths](05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](05-optimization/optimization.md#when-to-split-an-agent-loop) · [Cost per successful task](05-optimization/optimization.md#cost-per-successful-task) |
+
+[Run measurements](05-optimization/optimization.md#what-to-record-in-a-run) describe how to compare designs with fixed acceptance criteria.
+
+<details>
+<summary>Reading by question</summary>
+
+| Question | What to look for |
+| --- | --- |
+| What does this domain mean? | Define terms and relationships from the questions the system must answer. Use the graph to serve facts, apply explicit rules, retain memory, or supply state to an event-driven workflow. For each use, track where facts came from and when they applied. [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf) · [Cypher](https://neo4j.com/docs/getting-started/cypher/intro-tutorial/) · [Jena inference](https://jena.apache.org/documentation/inference/) · [OWL primer](https://www.w3.org/TR/owl2-primer/) · [Graphiti](https://help.getzep.com/graphiti/getting-started/quick-start) |
+| What should the model see at each step? | Check exposed JSON schemas, available operations, loaded skill instructions, and retained evidence. Load procedures, scripts, and tool definitions when the task calls for them. [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step) · [Tool design](https://www.anthropic.com/research/writing-tools-for-agents) · [Skill loading](https://agentskills.io/client-implementation/adding-skills-support) · [Skill scripts](https://agentskills.io/skill-creation/using-scripts) · [Context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) |
+| What starts the work, and what owns its state? | An interactive request, a delegation, a schedule, or an event can start the loop. Define who owns the state, permissions, retries, and stopping. A delegated worker needs an outcome and evidence references. A handoff changes which workflow or agent owns the next step. [Agent harnesses](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) · [Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents) · [Handoffs](https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs) · [A2A concepts](https://a2a-protocol.org/latest/topics/key-concepts/) |
+| What happened, and did it work? | Trace observable steps and judge the outcome against the expected result. Start with exact checks where the answer is known. [Designing agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [LangSmith](https://docs.langchain.com/langsmith/evaluation-quickstart) · [Langfuse](https://langfuse.com/docs/evaluation/overview) · [Phoenix](https://arize.com/docs/phoenix) |
+
+</details>
 
 <details>
 <summary>Sources, examples, and evidence policy</summary>
