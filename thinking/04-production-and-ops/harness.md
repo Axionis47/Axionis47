@@ -19,7 +19,7 @@ Introduce a stage when a transition needs an independently verifiable result, a 
 
 ### Request, proposal, and execution
 
-The harness assembles the model request and interprets its response. The model can propose an action or a result. The harness gates dispatch under the applicable policy, and the executor returns evidence of what ran. The next request receives the observations the model needs to decide. [One agent loop](one-loop.md) · [Guardrails](../03-evals-and-guardrails/guardrails.md#checkpoints)
+The harness assembles the model request and interprets its response. The model can propose an action or a result. The harness gates dispatch under the applicable policy, and the executor returns evidence of what ran. The next request receives the observations the model needs to decide. [One agent loop](one-loop.md) · [Guardrails](../03-evals-and-guardrails/guardrails.md#guardrail-opportunities)
 
 ### Verify, continue, or stop
 
@@ -28,7 +28,3 @@ A verifier checks the result against the acceptance condition. The harness decid
 ### Hand off, wait, and resume
 
 Pass the next owner the state, result references, and scope it needs. Record the wait condition and which preconditions must be rechecked on resume. If an execution result is missing, reconcile the original operation before marking the effect complete. [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md)
-
-<a name="harness-measurement"></a>
-
-[Harness Measurement](harness-measurement.md) covers how to evaluate a run.

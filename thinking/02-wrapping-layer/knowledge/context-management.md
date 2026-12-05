@@ -23,7 +23,7 @@ Rehydrate references when detail is needed and revalidate live evidence when the
 
 ## Access and injection
 
-Track where evidence came from and where it can be reused. Apply the relevant access rules when loading or sending a derived summary, and retain lineage for revocation or deletion. External observations can provide facts. The authority to change goals, permissions, or state comes through the appropriate trusted channel. Test access and instruction boundaries using the actual assembled request and resulting effects. [Guardrail checkpoints](../../03-evals-and-guardrails/guardrails.md#checkpoints)
+Track where evidence came from and where it can be reused. Apply the relevant access rules when loading or sending a derived summary, and retain lineage for revocation or deletion. External observations can provide facts. The authority to change goals, permissions, or state comes through the appropriate trusted channel. Test access and instruction boundaries using the actual assembled request and resulting effects. [Guardrail Opportunities](../../03-evals-and-guardrails/guardrails.md#guardrail-opportunities)
 
 ## Related decisions
 
