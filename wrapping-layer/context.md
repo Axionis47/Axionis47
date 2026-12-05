@@ -4,40 +4,64 @@
 
 ## Which evidence reaches the deciding call?
 
-The fundamental choice is which ordered, versioned representation the assembler sends to the model. The runtime owns the access rule and action check. The retriever selects eligible candidates. The assembler owns placement, representation, and retention. The model proposes an action from what it sees. The application records evidence for the decision at the boundary where it dispatches the request.
+Dispatch a deciding call only when its ordered request contains the instructions and evidence required to make that decision. The retrieval system returns eligible candidates. The assembler selects and transforms those candidates into request blocks. The runtime checks the assembled request against the decision's requirements and records what it sends. The model proposes a next step from the delivered blocks. The service that owns an effect applies the live checks that govern it. [Guardrail opportunities](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
 
-| Peer decision | What changes the choice |
-| --- | --- |
-| Inputs and order | Required blocks fit the token budget. Move an unchanged block to measure placement sensitivity. |
-| Eligibility and retrieval | Candidate identities and versions determine which required facts the assembler can use. |
-| Representation | A shorter form is sufficient when it preserves the dependencies needed to distinguish admissible actions. |
-| Compaction | If the minimum required bundle exceeds the budget, split or pause the decision. |
-| Offloading and reloading | Resolve absent dependencies before an affected decision, subject to access, time, and version. |
-| Reconstruction | Keep exact payload bytes or enough immutable inputs and settings to reproduce and check them. |
+For one decision `q`, let `C` be the ordered list of candidate identities and revisions returned by retrieval, and let `P` be the request proposed for dispatch. `P` contains scoped instructions, the task, tool definitions, and observations in their declared roles and order. Let `D(q)` contain the evidence requirements and their dependencies, including any exception or conflict that can change the permitted outcome. An entry names the needed content, the applicable revision rule, and the source or resolver. `B` is the allowed input size in tokens under the request's tokenizer.
+
+**Dispatch condition.** The request is ready when its roles and order satisfy the instruction contract, its serialized input fits `B`, and every entry in `D(q)` has a permitted representation in `P` that preserves the required content and identifies its applicable revision. For a requirement with unresolved applicability, record what can establish it and keep the decision waiting. If the contract permits an explicit unknown, represent that state and limit the available next steps accordingly. Apply the condition to the requirements with their dependencies, since a supported conclusion can still depend on an omitted exception.
 
 ### A missing dependency
 
-Let `R` be the task, `I` the scoped instructions, `C` the eligible retrieved candidate list, and `B` the input token budget. A required observation has dependency `d_v` at revision `v`. The assembler sends ordered payload `P`.
+Let observation `x_v` support action `a` under a default rule. The decision must also evaluate exception `d_v` at revision `v`. If the exception applies, action `b` is supported. Retrieval returns `C = [x_v, d_v]`. Both policies keep `s_v`, a summary with the default and a reference to the exception. Hold the task, candidates and their revisions, role order, input budget, access and freshness rules, schemas, and acceptance test fixed. Both drafts fit `B`. Compaction changes only whether the clause from `d_v` stays in the request.
 
-```text
-C has d_v → P has d_v         → runtime can test required support
-C has d_v → P has summary s_v → runtime sees missing d_v → pause
-                                ↳ authorized reload → reassemble and test
+The evidence schema accepts a reference with required `source_id` and `revision` fields and an optional `clause` field. This lets the same schema represent a dependency while it awaits a read. The runtime checks that the fields conform, the reference resolves to the authorized revision, and the clause in the serialized request matches the required source passage at that revision. The first two checks can pass in both drafts. The third determines readiness for this decision.
+
+| Deciding boundary | Retain the exception | Retain its reference only |
+| --- | --- | --- |
+| Draft after compaction | `s_v` and the clause from `d_v` are present. | `s_v` identifies `d_v`. The clause is absent. |
+| Input validation | Shape passes. The reference resolves to `v`, and the retained clause matches the required passage. The runtime can dispatch. | Shape passes, and the same reference resolves to `v`. The clause check is unresolved because there is no delivered clause to compare. The runtime defers dispatch. |
+| Next step | The model sees that the exception applies and can propose `b`. The application checks the proposal against the clause. | The runtime requests an authorized reload of `d_v` and reassembles if the read succeeds. If no eligible read completes in time, it pauses this decision or splits out work that can proceed without the clause. |
+
+```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+---
+flowchart TD
+    C["Same candidates and evidence schema"] --> V{"Runtime checks the serialized request"}
+    V -->|Required clause verified| D["Ready · dispatch"]
+    V -->|Reference only| U["Unresolved · defer"]
+    U -->|Read permitted within budget| R["Reload required revision and reassemble"]
+    R -->|Check new draft| V
+    U -->|Read denied or deadline reached| P["Pause decision"]
+    classDef information fill:#d5f2ed,stroke:#18776a,color:#142a27
+    classDef control fill:#e9def7,stroke:#7950a3,color:#2c193e
+    classDef blocked fill:#fff0d0,stroke:#9b640a,color:#3a270d,stroke-dasharray: 4 3
+    classDef work fill:#deefff,stroke:#32669d,color:#132c49
+    class C information
+    class V,D control
+    class U,P blocked
+    class R work
 ```
 
-For this derived comparison, keep the candidate list, budget, role order, and acceptance rule fixed. Change whether the runtime reloads the absent dependency when needed. A retained conclusion in `s_v` leaves the action unsupported when the check needs `d_v`. An authorized reload of that version can restore the historical reasoning path. If the action needs current evidence, resolve the currently applicable version and reevaluate the action. Keep the gap visible when the dependency cannot be restored within the decision budget.
+The first difference is the clause field in the serialized request. On either dispatch path, an identical proposal contract requires an action from `{a, b}` and an evidence reference. The proposal schema verifies the shape and allowed values. The application resolves the reference against the delivered evidence and checks whether the clause supports the proposed action. A proposal for `a` can pass the shape check and fail the support check when the exception applies.
 
 ### Locate the first loss
 
-For each required source, record eligibility, retrieved rank, source revision, selected representation, delivered position, and any omission reason. If it never appears in retrieval output, inspect eligibility, query, or candidate generation. If it appears there and loses necessary content before dispatch, inspect assembly. As a proposed test, replay the same candidates through two assemblers and check required dependency coverage and accepted decisions over the same deciding turns. Test retrieval separately with assembly fixed.
+Record the required identity and revision rule, retrieval rank, selected transform, delivered role and position, and reason for an unresolved entry. An absent candidate points to eligibility, query, or candidate generation. A candidate with missing content after serialization points to assembly. If the content reached the call and the resulting proposal fails the evidence check, inspect how the model interpreted the delivered blocks and how the application graded the proposal.
 
-For historical replay, record the model settings, ordered role-tagged blocks, source and transform versions, and the payload digest at dispatch. A checked exact archive or a verified reconstruction restores the application request. Record an unresolved slot when authorized recovery is unavailable. Repeating the model output is a separate property.
+In a proposed comparison, reuse the same candidate lists, budget, role order, model, and acceptance test across the same attempted deciding turns. Vary only whether compaction retains the required clause. Count complete bundles and verified proposals per attempted deciding turn, including turns that defer. Also record unresolved entries by reason, input tokens per dispatched request, reloads per attempt, and elapsed time in seconds from draft to dispatch or pause. A placement test uses a different comparison. Move a required block with its content and revision fixed, then measure verified proposals. Liu et al. report position effects in controlled tasks for their tested models and inputs. The result motivates the separate measurement. [Retrieval results and coverage](#result-and-coverage)
 
 ## Evidence selection
 
-Select what this decision needs. Name the active goal, trusted instructions, the facts or obligations that can change the next action, and the tool definitions that apply. Preserve dependencies, including exceptions, conflicting evidence, and source versions. If required evidence is missing, keep the gap visible to the decision owner. [Retrieval results and coverage](#result-and-coverage)
+The decision policy declares what `D(q)` must cover. The ontology supplies the meaning and identity of a dependency such as `requires(x, d)`, along with the authority and applicability rules used to interpret it. Retrieval supplies candidate content and the source revisions available under those rules. The assembler checks whether the representations it sends preserve the dependency. This gives every unresolved entry a concrete point to inspect. [Ontology](#ontology) · [Retrieval](#retrieval)
+
+Resolve known identities, version rules, required fields, and dependency edges in code when the workflow already defines them. Assemble their required representations in the declared order and check the result against the request. A model may propose a missing relationship or identify an applicable clause when the task or evidence leaves the requirement open to interpretation. Give that proposal typed fields for the requirement and its source, and have the runtime resolve access and revisions. Verify the proposed relationship against the source with a task-specific check or review before treating it as established. Compare model-assisted selection with a deterministic baseline on verified decisions and the additional calls, tokens, and elapsed time it takes to resolve ambiguous cases.
 
 ## Ontology
+
+The ontology gives the decision stable identities and relationships to expand. In the trace, the edge from `x_v` to `d_v` makes the exception a requirement of the deciding call. The assembler needs the edge, its applicable version, and the passage that establishes which action the exception supports.
 
 ### Domain meaning
 
@@ -45,17 +69,17 @@ Start from the questions the system must answer and the decisions that depend on
 
 ### Requirements across boundaries
 
-Models can consume a compact vocabulary in instructions, typed facts and allowed values in context, or an authorized lookup tool that returns a versioned graph projection. Prefer the smallest projection that supports the decision while retaining identity, applicable time, provenance, and material relationships. Make unresolved, contradicted, and unknown facts distinguishable in the contract.
+Models can consume a compact vocabulary in instructions, typed facts and allowed values in context, or an authorized lookup tool that returns a versioned graph projection. Prefer the smallest projection that supports the decision while retaining identity, applicable time, provenance, and material relationships. Make unresolved, contradicted, and unknown facts distinguishable in the contract. For the traced decision, the projection has to expose the dependency edge and identify the source of the applicable clause.
 
 Supply stable identifiers and meanings for terms the model can emit. Resolve references and validate proposed facts or actions against the relevant vocabulary and graph before accepting them. If the model proposes an identifier missing from the projection, retrieve or clarify through an eligible channel. Test whether downstream constraints survive context selection and handoff by grading the accepted result against source evidence. [Context assembly](#assembly-and-dependencies) · [SPARQL query language](https://www.w3.org/TR/sparql11-query/)
 
 ### Structural and semantic contracts
 
-First check presence, type, and permitted vocabulary. Then check identity, time, and relationships against the authoritative facts or graph constraints. Finally verify whether a claim is entailed or supported under the stated decision policy. Keep these outcomes individually observable. A schema can require evidence references. Source and graph checks determine whether a reference supports the claim. [JSON in workflows](json-in-workflows.md) · [Read and write checks](../evals-and-guardrails/guardrails.md#state-access)
+First check presence, type, and permitted vocabulary. Then check identity, time, and relationships against the authoritative facts or graph constraints. Finally verify whether a claim is entailed or supported under the stated decision policy. Keep these outcomes individually observable. The trace uses the same evidence schema for the two representations. Source and graph checks establish the applicable relation and verify its support when the representation includes the required content. [JSON in workflows](json-in-workflows.md) · [Read and write checks](../evals-and-guardrails/guardrails.md#state-access)
 
 ### Versions and change
 
-Version the vocabulary, shapes, graph snapshot, model-visible projection, and action policy independently. Preserve the versions that explain historical decisions and rerun the relevant checks before a new effect. Pin the model and case set to compare graph projection or vocabulary variants. Measure entity resolution accuracy, supported relation output, constraint violations among checked facts, and reasoning and validation latency. For any conformance rate, name the shapes, graph revision, and entailment setup used.
+Version the vocabulary, shapes, graph snapshot, model-visible projection, and action policy independently. Record the versions used to resolve the dependency and build the deciding request. Preserve the versions that explain historical decisions and rerun the relevant checks before a new effect. Pin the model and case set to compare graph projection or vocabulary variants. Measure entity resolution accuracy, supported relation output, constraint violations among checked facts, and reasoning and validation latency. For any conformance rate, name the shapes, graph revision, and entailment setup used.
 
 ### OWL and SHACL
 
@@ -68,6 +92,8 @@ Version the vocabulary, shapes, graph snapshot, model-visible projection, and ac
 OWL uses an open-world interpretation. A missing assertion can leave a fact unknown. SHACL evaluates selected constraints against a data graph under the configured validation and entailment setup. Decide whether the validator sees asserted data, materialized entailments, or another declared projection. Choose OWL profiles and SHACL shapes based on the actual queries, validation constraints, and measured reasoning cost. Live execution authorization remains a decision for the enforcing service. [OWL 2 profiles](https://www.w3.org/TR/owl2-profiles/) · [SHACL validation](https://www.w3.org/TR/shacl/#validation)
 
 ## Retrieval
+
+Retrieval takes the evidence needs and applicable source rules from the decision and returns `C` with eligible candidate identities and revisions. In the trace, it returns both `x_v` and `d_v`. The runtime later uses those identities and source passages to verify what survives assembly.
 
 ### Lookup target
 
@@ -101,7 +127,7 @@ Order the eligible candidates for the decision. A reranker can rescore a first-p
 
 ### Evidence expansion
 
-Use versioned references or graph relationships to include dependencies necessary to interpret selected evidence. Preserve which item required the expansion and what was fetched. Bound traversal, check eligibility on every fetched item, and track whether the context builder actually delivered the required bundle. [Context assembly and dependencies](#assembly-and-dependencies)
+Use versioned references or graph relationships to include dependencies necessary to interpret selected evidence. An expansion from `x_v` to `d_v` gives the assembler a source-qualified clause and records the edge that made it necessary. Preserve which item required the expansion and what was fetched. Bound traversal, check eligibility on every fetched item, and track whether the context builder actually delivered the required bundle. [Context assembly and dependencies](#assembly-and-dependencies)
 
 ### Result and coverage
 
@@ -123,25 +149,32 @@ Choose a retrievable unit and a citation unit that preserve the relevant informa
 
 ## Assembly and dependencies
 
+Track each draft by its decision, requirement revision, and ordered request. A new draft starts pending. The assembler may load, shorten, and replace blocks while it is pending. The runtime alone marks it ready after checking the serialized request. It records the requirement revision, dependency results, token count, and request digest. Changes to the checked bytes or requirements and invalidation of revision or access evidence return the draft to pending. Dispatch sends the bytes bound to the ready record while its checks remain valid. If serialization truncates a required block after a metadata check, the payload differs from the one the check described. Check the final serialization before releasing it.
+
 | Context operation | Trigger | What to retain |
 | --- | --- | --- |
 | Load up front | The first decision depends on known instructions, facts, and capabilities. | The current constraints, required evidence, applicable versions, and tool definitions. |
-| Load on demand | A decision needs additional detail, a prerequisite, or current facts. | The resolver, source and revision, eligibility check, and relationship to the decision. |
-| Offload | Large material can stay outside the prompt until a later decision needs it. | A usable reference, location, version, provenance, and reload condition. |
+| Load on demand | A subsequent decision needs additional detail, a prerequisite, or current facts. | The resolver, source and revision, eligibility result, and relationship to the decision. |
+| Offload | Material can stay outside the prompt or leave the input after an earlier read. | A usable reference, location, version, provenance, and reload condition. |
 | Compact | Repeated history exceeds the viable budget or obscures active work. | Required constraints, unfinished obligations and owners, unresolved effects, evidence conflicts, and exact source references. |
 
-Keep ordered instructions, observations, and tool definitions in the application request manifest. Record original and delivered evidence IDs, versions, retrieval or transformation steps, and any redaction or truncation. Reconstruct the request from the original ordering, model settings, and reproducible references. Verify that referenced content can still be recovered under the reader's permissions. [Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Instrumenting the harness](../production-and-ops/observability.md#instrumenting-the-harness)
+When a required bundle exceeds `B`, reduce optional context, choose a verified projection, or split the decision into stages with their own evidence requirements. Keep pending obligations and effect receipts addressable in durable state. [Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
-### Freshness and compression
+## Freshness and compression
 
-Rehydrate references when detail is needed and revalidate live evidence when the original facts could have changed. Pin historical evidence to explain prior decisions. Keep durable run state and pending effects addressable through the runtime. Compare compaction by whether the next turn retains the obligations and evidence required to continue. Measure evidence retained and delivered, incorrect continuations, input tokens, reloads, and elapsed time at the deciding turn. [State and representations](../production-and-ops/artifacts.md) · [Caching](../optimization/caching.md)
+A historical replay requests the revision recorded for the original decision. A live decision resolves the revision applicable to the decision's time and scope, according to the source's version rule. Record which rule was used and the snapshot revision or validity evidence on which readiness depends. If the contract accepts evidence as of a source snapshot, bind the check to that snapshot and record its time. If revision or access must hold at release and can change after validation, couple the release to the authority check through a guarantee such as a validity lease that covers dispatch. A later effect may need its own revision check at commit. If a handle resolves only to an older revision for a current decision, record the freshness failure. An authorized reload of the applicable revision returns the draft to the dispatch check. [State and representations](../production-and-ops/artifacts.md) · [Caching](../optimization/caching.md)
 
-### Access and injection
+### Reconstruction
 
-Track where evidence came from and where it can be reused. Apply the relevant access rules when loading or sending a derived summary, and retain lineage for revocation or deletion. External observations can provide facts. The authority to change goals, permissions, or state comes through the appropriate trusted channel. Test access and instruction boundaries using the actual assembled request and resulting effects. [Guardrail Opportunities](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
+At dispatch, retain the exact application request under the applicable retention policy or capture a manifest that can reproduce it. Record the ordered role-tagged blocks, model and request settings, instruction and tool revisions, immutable evidence references, and transform and serialization versions. Include the delivered outputs of any transform that cannot be reproduced from versions and inputs alone. Record redactions, truncation, unresolved slots, and the digest of the bytes sent. A reviewer reopens it through the authorized path, rebuilds in the recorded order if needed, and compares the digest. A digest mismatch or an inaccessible input needed for rebuilding leaves the reconstruction incomplete. This establishes what the application sent. Model output reproducibility and provider-side processing have their own evidence. [Instrumenting the harness](../production-and-ops/observability.md#instrumenting-the-harness)
+
+## Access and injection
+
+Check whether the reader, destination, and purpose are covered by the access rules when loading evidence, sending a derived summary, or reopening an archive. Record lineage so the runtime can identify material affected by a scope change, revocation, or deletion. Keep trusted instructions and external observations in their declared roles. Test those boundaries on the serialized request, and verify outcomes at the component that authorizes effects. [Guardrail Opportunities](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
 
 ## References
 
-- [Lost in the Middle, arXiv v3](https://arxiv.org/html/2307.03172v3). Sections 2.1–2.3 report controlled evidence-position comparisons for tested models and multi-document QA.
-- [RAGChecker, arXiv v2](https://arxiv.org/html/2408.08067v2). Sections 3.1–3.3 distinguish retrieval coverage from generation diagnostics using claim entailment against retrieved chunks.
-- [PROV-DM, W3C Recommendation, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Revision). Sections 5.2.1–5.2.2 define derivation and revision relations.
+- Liu et al. vary the position of answer-bearing evidence among a fixed number of documents and measure QA accuracy for the tested models. Sections 2.1 to 2.3 and Figure 5 support measuring position sensitivity for a specific request policy and workload. [Lost in the Middle, arXiv v3](https://arxiv.org/html/2307.03172v3)
+- Ru et al. define a claim-level retrieval coverage measure and a separate generation faithfulness measure based on entailment against retrieved chunks. The measures diagnose distinct boundaries and depend on the entailment check. [RAGChecker, arXiv v2, Sections 3.1 to 3.3](https://arxiv.org/html/2408.08067v2)
+- PROV-DM distinguishes general derivation from revision. Its provenance relations can describe what produced a projection and how versions relate. [W3C PROV-DM, Recommendation of 30 April 2013, Sections 5.2.1 to 5.2.2](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Revision)
+- Lamport describes how to establish an initial assertion and check preservation by individual transitions. That proof structure applies to the runtime's pending and ready states. [Proving the Correctness of Multiprocess Programs, 1977, Section II](https://lamport.azurewebsites.net/pubs/proving.pdf)
