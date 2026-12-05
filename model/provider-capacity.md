@@ -2,6 +2,22 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Compute the bound over the real quota scopes
+
+Let `Q_j` be the available allowance in dimension and pool `j` over window `W_j`, after accounting for other consumers. Let `D_j > 0` be the provider-counted demand per run for that dimension, including attempts that consume it. Use complete runs from a stated traffic mix and count work over a common horizon. A sustained admission rate `λ` requires `λ D_j ≤ Q_j / W_j` for each enforced dimension. The smallest `Q_j / (W_j D_j)` bounds runs per unit time. Tied minima bind together.
+
+This is a necessary average bound. Admission can still fail within a shorter interval or during a ramp, and accepted work can miss its deadline. Count requests, input and output units, and billed usage independently when the contract accounts for them differently. Treat unverified accounting as an estimate.
+
+### Shared tokens and separate requests
+
+Suppose every run visits endpoints `A` and `B`, with token demand `t_A` and `t_B` per visit and one visit to each. If the two names debit one token allowance `Q` per window `W`, their token bound is `Q / [W(t_A + t_B)]`. Their separate request quotas remain separate inequalities. Compare this with two independently configured token pools that each have the same per-pool allowance. The token bound is then `min(Q / [Wt_A], Q / [Wt_B])`. Hold the workload and request quotas fixed. Only the token pool assignment changes. Check all dimensions again because a request bucket can still bind.
+
+### Attribute demand before changing placement
+
+If cache or failure accounting is unclear, compare equal inputs with verified cache hits and misses while holding the outcome class fixed. In a separate comparison, hold cache state fixed and compare equivalent successful and failed attempts, separating failures before admission from those that reach a chargeable phase. Record attempted requests, metered usage, available quota balances, resets, and status or retry details. Adjust for replenishment and background load when attributing a debit. If the observations cannot distinguish the rules, keep attribution unresolved. These are proposed tests.
+
+Pace the actual charged pools and bound queue age and retry budgets. Verify throttles per offered attempt and deadline-qualified verified runs per unit time under the same workload. A different placement earns its cost when it improves that measured capacity or latency without losing the required quality and data controls. Compare actual spend per verified run, including retries and idle reserved capacity. For a self-hosted route, measure the serving resource that limits work under the same latency target.
+
 ## Which serving resource binds?
 
 Use a fixed mix of prompt and output lengths, a fixed per-replica model and scheduler, and an explicit deadline `D`. The operator offers generation requests, the replica scheduler admits work within its allocation and scheduling limits, and an independent acceptance check records which responses meet the required outcome by `D`. This measures a serving request. Multi-call run capacity requires a separate demand and acceptance calculation.
@@ -86,3 +102,7 @@ Measure sustainable throughput under the latency target using the real traffic m
 
 - [PagedAttention, arXiv v1](https://arxiv.org/pdf/2309.06180v1), §§4.3–4.5. Describes physical cache allocation, sharing, and preemption in a serving implementation.
 - [DistServe, arXiv v3](https://arxiv.org/html/2401.09670v3), §2.3 and §6.3, Figure 10. Defines serving objectives and illustrates how queue, execution, and transfer delay can be measured separately.
+
+- Request, input and output meter dimensions, cache accounting, shared scopes, ramp limits and headers for one managed endpoint. [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits), retrieved 5 December 2026.
+- Throttling status and optional retry delay. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
+- An example of provisioned input and output throughput with an hourly capacity charge. [Amazon Bedrock Provisioned Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html), retrieved 5 December 2026.
