@@ -35,11 +35,11 @@ Blue marks worker iterations, amber marks coordinator rounds, and violet marks d
 | [Centralized](thinking/architectures/centralized.md) | `O(rnk) + O(r)` | `r` coordinator rounds | `r × n` | `O(rnk)` |
 | [Hybrid](thinking/architectures/hybrid.md) | `O(rnk) + O(r) + O(p)` | `r` coordinator rounds | `r × n + p × m` | `O((r + p)nk)` |
 
-Worker A completes two iterations across six dependent steps before returning. Worker B overlaps with A and returns earlier. The table counts iterations or rounds, and the replay shows the transitions inside them. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
+Worker A completes two iterations across six dependent steps before returning. Worker B overlaps with A and returns earlier. The table counts iterations or rounds, and the replay shows the transitions inside them.
 
 `k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/latency-and-critical-paths.md) · [When to split an agent loop](thinking/05-optimization/multi-agent-coordination.md#when-to-split-an-agent-loop)
 
-The [reading order](thinking/README.md) starts with Problem-First scoping and follows the five layers from LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048).
+Start with [Problem-First](thinking/00-problem-first.md), then follow the [chapter index](thinking/README.md).
 
 **Five layers** · [The model](thinking/01-model/README.md) · [The wrapping layer](thinking/02-wrapping-layer/README.md) · [Evals and guardrails](thinking/03-evals-and-guardrails/README.md) · [Production and ops](thinking/04-production-and-ops/README.md) · [Optimization](thinking/05-optimization/README.md)
 

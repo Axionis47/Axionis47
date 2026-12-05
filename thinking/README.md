@@ -1,6 +1,6 @@
 # My engineering reasoning notes
 
-Start with the user’s task and what would count as success. Then work through the five-layer spine from Chapter 1 of LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048). The [profile](../README.md#notes-from-building-reading-and-failing) links to the individual decisions under each layer.
+Start with the task and what would count as success. Then open the chapter that owns the next design decision.
 
 [One loop](04-production-and-ops/one-loop.md) · [Agent architectures](../README.md#agent-architectures) · [Experiment reports and engineering decisions](experiments.md)
 
