@@ -44,26 +44,31 @@
     [data-tone="debate"] { --tone: var(--debate); }
     [data-tone="neutral"] { --tone: var(--muted); }
     .counter, .tick { color: var(--tone); }
-    table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .88rem; }
-    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    thead th { border-top: 1px solid var(--line); }
-    th:first-child { width: 51px; }
-    tbody th { font: .8rem ui-monospace, monospace; color: var(--muted); }
-    tr[data-current="true"] > * { background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
-    tr[data-current="true"] > th { box-shadow: inset 3px 0 var(--ink); color: var(--ink); font-weight: 650; }
-    td[data-tone] { border-left: 3px solid var(--tone); }
-    td.future { color: var(--muted); border-left-color: transparent; }
-    .tick { font-size: .78rem; font-weight: 650; white-space: nowrap; }
+    .graph { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15px, 6vw, 42px) minmax(0, 1fr) clamp(15px, 6vw, 42px) minmax(0, 1fr); align-items: center; margin-block: 16px 12px; }
+    .actor { display: grid; align-content: center; gap: 4px; min-height: 78px; padding: 8px; text-align: center; border: 1px solid var(--line); border-radius: 8px; font-size: .84rem; }
+    .actor[data-active="true"] { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 11%, var(--bg)); }
+    .actor strong { color: var(--tone); font-size: .88rem; }
+    .actor span { color: var(--muted); }
+    .actor[data-active="true"] span { color: var(--ink); }
+    .handoff { display: block; width: 100%; color: var(--line); }
+    .handoff[data-active="true"] { color: var(--tone); }
+    .handoff path { stroke: currentColor; fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .progress { margin-top: 14px; }
+    #step-label { font-size: .83rem; color: var(--muted); }
+    .sequence { display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: 4px; margin: 5px 0; padding: 0; list-style: none; }
+    .sequence button { color: var(--muted); min-width: 0; width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 4px; min-height: 31px; padding: 3px; font: inherit; font-size: .74rem; cursor: pointer; }
+    .sequence button[data-done="true"] { color: var(--tone); }
+    .sequence button[data-current="true"] { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, var(--bg)); font-weight: 650; }
+    :root[data-preview="true"] .sequence button { cursor: default; }
     .footnote { margin-top: 9px; color: var(--muted); font-size: .82rem; }
     :root[data-preview="true"] nav { display: none; }
     :root[data-preview="true"] main { padding: 0; }
     :root[data-preview="true"] figure { padding: 12px; }
     @media (max-width: 520px) {
       main { padding: 10px; }
-      table { font-size: .77rem; }
-      th, td { padding: 5px 4px; overflow-wrap: anywhere; }
-      th:first-child { width: 33px; }
-      .tick { white-space: normal; display: block; }
+      .actor { min-height: 96px; padding: 4px; font-size: .75rem; overflow-wrap: anywhere; }
+      .actor strong { font-size: .8rem; }
+      .sequence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -79,7 +84,11 @@
     <figure>
       <figcaption><h1 id="title"></h1><p id="summary"></p></figcaption>
       <dl class="counters" id="counters" aria-label="Run counters" aria-live="polite"></dl>
-      <table aria-label="Events by logical step"><thead id="lanes"></thead><tbody id="steps"></tbody></table>
+      <div class="graph" id="actors" aria-label="Architecture diagram"></div>
+      <div class="progress">
+        <p id="step-label" aria-live="polite"></p>
+        <ol class="sequence" id="sequence" aria-label="Step sequence"></ol>
+      </div>
       <p class="footnote" id="note"></p>
     </figure>
     <noscript>Enable JavaScript to step through the round.</noscript>
