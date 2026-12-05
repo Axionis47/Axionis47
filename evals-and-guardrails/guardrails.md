@@ -2,6 +2,40 @@
 
 [Back to evals and guardrails](../README.md#evals-and-guardrails)
 
+## Place the check where it can control the effect
+
+Name the effect before choosing the mechanism that guards it. For a proposed transition `A`, define predicate `K`, the trusted inputs it needs, the component that evaluates it, and the component that can withhold the effect. Record the disposition and authoritative evidence of what happened as separate events.
+
+| Decision | What the runtime must establish |
+| --- | --- |
+| Protected effect | Which write, transfer, release, or other transition requires permission. |
+| Policy and inputs | Which predicate applies and how the actor obtains authenticated identity, scope, and relevant state. |
+| Enforcement | Which owner can withhold the transition and how a verdict binds to the proposed operation. |
+| Unavailability | Which owner holds the run, who can supply missing evidence, and which check applies on resume. |
+| Verification | Which receipt or authoritative observation confirms the effect and its operation identity. |
+
+### Dispatch and commit
+
+```text
+propose A at r0 → evaluate K at r0 → dispatch if allowed
+                                         ↓
+                              effect owner sees r1
+                                         ↓
+                             recheck → commit or deny
+```
+
+Compare the same proposal, predicate, and trusted inputs with evaluation before and after the protected write. If `K` is false, an enforcer that controls release before the write can stop it. An observer after commit can record the failure or stop a later disclosure. The original write has already occurred. This is a derived timing comparison. Verify which path actually enforces the rule before relying on it.
+
+If another authorized transition advances state from `r0` to `r1` after dispatch, the allow record establishes eligibility at `r0`. The effect owner checks mutable preconditions as part of guarded commit. A stale result routes to reload and reassess. An immutable precondition or an enforceable guarantee that spans the effect can remove the need to repeat that check.
+
+### Resolve an uncertain effect
+
+An allow record can authorize dispatch. If dispatch occurs and the authoritative result is unavailable, the controller records an unknown effect and holds the affected continuation. Reconcile with the original operation identity. A verified receipt can advance the run without reapplying the operation. If authorized evidence remains unavailable, the controller keeps the outcome unresolved.
+
+### Keep isolation and policy boundaries explicit
+
+A VM limits what execution can reach through the isolation boundary. Network policy governs allowed communication paths, and a service can still check authority for its own state changes. Test the effect at each boundary with the same allowed and denied cases. Inspect both the enforcer's decision and the target's observed state. A result forwarded by the harness crosses its own disclosure boundary.
+
 A guardrail enforces a condition where the runtime can still prevent the effect. Define the crossing, the evidence a decision needs, who can stop it, and where a failed check sends the run.
 
 <a name="checkpoints"></a>
@@ -62,3 +96,9 @@ Evaluate outbound destination, workload identity, and applicable data policy bef
 For each gate, enumerate applicable transitions and independently label their admissibility. Report checked transitions over applicable attempts, unauthorized effects over independently inadmissible attempts, and false blocks over admissible attempts. Grade effects against service evidence or observable disclosure, rather than assuming the gate log proves the outcome. Report uncertainty and missing evidence beside the rates.
 
 Track added latency per gate, repair or approval burden, and whether a later gate detected a missed condition before harm. Test both isolated transitions and sequences through the real boundaries. Keep accepted run outcomes visible so a tighter gate is evaluated with its effect on legitimate work. [Evaluation units](evaluation.md#evaluation-units)
+
+## References
+
+- Policy decision and connection enforcement components. [NIST SP 800-207 §3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf)
+- Conditional requests at the origin server and the prior-success case. [RFC 9110 §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+- An implementation with an isolation boundary and explicitly provisioned networking. [Firecracker, NSDI 2020 §§3 and 4.1.2](https://www.usenix.org/system/files/nsdi20-paper-agache.pdf)
