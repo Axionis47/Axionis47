@@ -6,7 +6,7 @@ Commit and push each completed README or technical-note change to GitHub as soon
 
 ## README navigation
 
-Put one topic and one link in each technical table row. Link directly to a dedicated Markdown page in the chapter that owns the topic. Use chapter indexes and link to deeper pages where a topic needs more detail. Keep each explanation in one canonical location. Keep the public reading map focused on design questions and topic links.
+Put one topic and one link in each technical table row. Link directly to a dedicated Markdown page in the chapter that owns the topic. Put deeper material under headings on that page. Keep each public page and asset directly referenced by the front-page README. Keep each explanation in one canonical location. Keep the public reading map focused on design questions and topic links.
 
 ## Visuals
 
