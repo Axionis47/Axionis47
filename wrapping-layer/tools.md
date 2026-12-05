@@ -4,174 +4,162 @@
 
 ## Which tool sequence can establish the effect?
 
-Define the toolset against an acceptance rule. Start with authoritative state `S₀ = (x, v)`. The model proposes from its current evidence, the runtime dispatches allowed calls, and the executor checks live conditions before an effect. Read `r` supplies `(x, v)`. Compute `c` derives `p = g(x)`. Write `w(p, v)` requests the target state and requires a valid `p` and matching live revision `v`. Accept when an authoritative receipt establishes the requested effect.
+Choose the call boundary where the actor making the next decision can see the evidence it needs.
 
-```text
-Caller evidence     ∅ → {x,v} → {x,v,p} → receipt
-Operation               r           c         w(p,v)
-Target state        S₀ → S₀    →    S₀    → S_goal
-```
-
-Each choice can vary independently when the others are held fixed.
-
-| Choice | What changes the decision |
-| --- | --- |
-| Effects | Classify what an operation observes, computes, or changes at the named boundary. Count disclosure and persistence where they occur. |
-| Call surface | Assign intermediate decisions to the actor that can see the needed evidence. Compare legal compositions and commit boundaries. |
-| Exposure | Inspect which names and schemas reach the deciding turn. Execution authority can remain constant while the model-visible catalog changes. |
-| Arguments and results | Preserve identities, scope, and revisions wherever a later call depends on them. Compare representations using the same allowed values and effects. |
-| Error and effect status | Preserve distinctions that change recovery. Check whether the executor can prove what happened to the original operation. |
-| Reachability | Check an actual legal sequence and how the model obtains the evidence to choose it within the stated horizon. |
+[Capabilities](#what-capability-does-a-call-provide) · [Call surfaces](#tool-input-shapes) · [Reachability](#tool-reachability) · [Ergonomics](#tool-ergonomics) · [Exposure](#what-the-model-sees-through-mcp) · [Execution](#execution-boundaries) · [Measurement](#tool-measurement)
 
 ### Keep the primitive transitions fixed
 
-The sequence `r → c → w` reaches the goal if state stays at revision `v` through the guard. In this trace, `c` is the only available derivation of `p`. Moving `w` ahead of `c` removes its computed argument. A programmable surface can run all three primitives inside one invocation. A narrow surface can expose the same legal sequence through three calls under an adequate horizon. The whole sequence differs in single-call expressibility while the target state is reachable in both arms. A shorter call budget can change reachability. Count primitive work separately from caller invocations and measure actual completion separately from existence of a path.
+An authoritative application record at target `t` has state `S = (x, v, y)`. Here `x` is the source value, `v` is its revision, and `y` is the stored output. Initially `S₀ = (x₀, v₀, ⊥)`, where `⊥` means the output is absent. The model starts with the authorized target `t`, the task, and the tool contracts. The host assigns operation ID `k` and supplies it to the caller before a write is proposed. On each turn, the model’s evidence `E` consists of the facts the host delivers to it. The executor may hold intermediate evidence inside a call.
+
+Read `r(t)` returns an authenticated snapshot `O` of `(t, x, v)`. Compute `c(O)` validates `O`, derives `p = g(x)`, and issues a proposal `P` bound to `(t, v, p)`. Only `c` can issue a proposal that the writer accepts. Write `w(P, k)` checks authority and validates the proposal against the authorized target bound to `k`. The executor atomically couples the live revision check to setting `y = p`. Accept when the caller obtains an authoritative receipt `R` for `k` that confirms the target, source revision, and resulting value.
+
+Every successful `w` uses a value derived from the source version current at its commit. The read and compute operations preserve `y`. The write can change it only when the proposal matches the live revision, and the record assigns a fresh, unique revision whenever `x` changes. An external change after commit can make `y` stale.
+
+```mermaid
+flowchart TD
+    A["Start: target t, y absent"] -->|"r(t) returns O"| B["Snapshot O, y absent"]
+    B -->|"c(O) returns P"| C["Proposal P, y absent"]
+    C -->|"w(P,k), v matches"| D["Executor commits y = p"]
+    D -->|"host delivers R"| E["Caller observes receipt R"]
+    C -->|"w(P,k), stale v"| F["Reject write"]
+```
+
+A stale proposal requires a fresh read before recomputing, if the budget permits. A committed write reaches acceptance when the caller observes its receipt.
 
 ### Verify at the first uncertain effect
 
-After a write times out, a transport observation can fit two histories. The executor may have committed before the reply was lost, or the request may never have applied. A query for the original operation key can distinguish those histories when it returns an authoritative committed receipt or a definitive no-effect result. Pending, expired, and unavailable evidence leave uncertainty. Choose the next transition from that evidence or a documented safe retry guarantee. A protocol-level or tool-level error category can guide diagnosis while effect certainty remains a property of the operation contract.
+```mermaid
+flowchart TD
+    A["Caller sees timeout, no R"] -->|"proved no dispatch"| B["Retry if budget and<br/>live prerequisites permit"]
+    A -->|"dispatch possible"| C["Reconcile k or use a<br/>bound replay guarantee"]
+```
 
-A tool gives the model an operation it can request and the loop a result it can use. The model chooses the operation and its arguments. The runtime checks whether the call can run, executes it when allowed, and returns an observation for the next decision.
+When dispatch may have occurred, the write may already have committed. An authoritative lookup of the original operation `k` can confirm the effect or establish that the attempt had no effect and can no longer commit. A bound replay guarantee can make repeating that same operation safe. Without either form of evidence, preserve uncertainty. [Effects and recovery](../production-and-ops/recovery.md)
 
 ## Tool reachability
 
-Start with the outcomes the loop must verify. The state space contains the states under consideration, and the reachable set contains those the loop can reach from its starting state. Work backward from acceptance to the required effects and their prerequisites. Fix the initial state, available observations, permitted operations, authority, and call or time budget.
-
 ### Follow the dependencies
 
-The authoritative state determines which effects can occur. The model's current observations determine which action it can choose and which arguments it can supply. A read can add evidence without changing the source. A computation can make a required argument available. A write can cause an effect that changes which operations are enabled next.
+Keep the task, `S₀`, the model’s starting evidence, the executor’s granted effects, the acceptance receipt, and the budget `H` fixed across interfaces. Here `H` counts caller tool invocations available to the run, including failed attempts. Use a stable source and successful delivery for the initial comparison. Allow enough internal time and work for the required primitives in every arm. [Tool measurement](#tool-measurement)
 
-Check the full sequence. A result that produces a reference can only enable a later call if the later call accepts that reference under its target, revision, and scope rules. A catalog that contains both operations does not establish that their preconditions compose.
+The dependency chain gives a minimum of three caller invocations for a surface that offers only `r`, `c`, and `w` separately. `r` alone can supply `O`, `c` alone can supply `P`, and `w` alone can produce `R`. No parallel batch can supply an argument generated by another call in the same batch under this interface. A composed workflow and a Bash tool can each attain the goal in one invocation if they can run the same primitives, transfer `O` and `P` internally, and return `R`. Each performs three primitive operations on this path. At any fixed `H ≥ 3`, all three surfaces have a path. Under a second comparison with the same smaller budget `1 ≤ H < 3` in every arm, only the composed and Bash paths fit. These are counts derived from the contracts.
 
 ### Separate path existence from execution
 
-- **Legal path.** Given the actual starting state, there is at least one permitted sequence that reaches acceptance within the stated bound.
-- **Usable decision rule.** The loop can choose legal next steps using only observations it receives. If several starting states look identical to the model, a guaranteed result requires a rule that works across those states, or a legal way to distinguish them in time.
-- **Observed success.** Under a given workload and budget, the actual loop finds a path, executes it, and produces the required evidence.
+One invocation occupies one position. An observation returned at position `i` can first inform the proposal at position `i + 1`. The narrow interface therefore needs `O` by the end of position one and `P` by the end of position two to succeed in three positions. If the host withholds `P`, the caller cannot issue `w` even though the executor produced a usable proposal. An authorized reference can preserve the path if `w` accepts it directly or if time remains to resolve it. A composed call can use `P` internally, and acceptance still depends on returning `R`.
 
-If two continuations require different choices, the deciding step needs evidence to distinguish them. A read can supply it, a confirmed rejection with no effect can supply it within the remaining attempt budget, or an executor can choose internally when its contract permits that.
+A legal path describes what can happen from the actual state. A policy that promises completion must also choose from the evidence available at each step. If two possible states present the same evidence and require different actions, the caller needs an observation that distinguishes them, a common legal continuation, or an executor that can resolve the choice internally. The legal path remains a property of the contracts and budget. The fraction of runs that find it requires an experiment.
 
 ### Diagnose a missing path
 
-If a required condition is false initially and every legal transition preserves its falsity, no composition can reach the goal. Identify the precise obstacle. The loop may lack an operation, authority, a usable input, evidence for the choice, or enough remaining time or calls. An exhaustive check can establish impossibility in a complete finite model. A bounded search only supports a claim about paths within its explored bound and coverage.
-
-Compare alternate toolsets on the same starting conditions and acceptance rule. Measure verified outcomes separately from model turns, tool calls, internal work, and elapsed time. [Tool measurement](#tool-measurement)
+Look for a necessity that every available transition leaves unsatisfied. If no permitted writer can set `y` and `y` starts absent, every legal sequence leaves it absent. If `w` exists but no permitted operation can supply a valid `P`, the write still cannot commit. If the receipt is unavailable, the write effect may be reachable while verified completion is blocked. A complete finite transition model can prove absence of a path. Searching bounded traces supports a conclusion for the modeled starting states, branches, and bound.
 
 ## What capability does a call provide?
 
-Classify an operation by what it observes, computes, or changes at the task boundary. One call can combine these capabilities. If it can suspend the run, specify which event lets the loop decide again.
+Classify the call at the application boundary. A single invocation can read, compute, and write. A suspended call also needs an explicit rule for when the host can make another decision.
 
 ### Read tools
 
-A read returns evidence about state outside the supplied inputs. Given a request `q` and source state `s`, the observation is `o = read(q, s)`. The read leaves the named source state unchanged and can change what the loop knows or which action it can take next.
-
-Check authority for the target and fields, then check where the query and returned evidence may go. Access to the source and permission to disclose the result are separate decisions.
-
-Specify what a result establishes about scope, freshness, and completeness. An empty result within a known scope supports a different decision from a failed or incomplete read. Where revealing whether a resource exists would disclose protected information, return only the distinction the caller is allowed to use.
-
-A later write may depend on the observed revision. Carry it into the next request and check it against live state at the effect boundary. [Write tools](#write-tools)
+Read `r` observes source state and returns `O` without mutating the record. Identify which fields may be read and who may receive them. Give the observation a target, source revision, scope, and enough coverage information to tell an empty result from a partial or failed read. A read can still disclose data or create logs at a different boundary. [Write tools](#write-tools)
 
 ### Compute tools
 
-A pure computation derives a result from supplied inputs under fixed semantics. The call contract specifies accepted inputs, the result, and conditions such as units, precision, termination limits, or represented errors that affect its use.
-
-A computed result can satisfy an argument that a later operation requires without observing or changing external task state. Resolving a reference against live state adds a read. Storing the result or triggering an external action adds an effect.
+Compute `c` works from `O` and fixed semantics for `g`. It adds `P` to the evidence of whoever calls it. Define input type, units, precision, and work limits where they affect the result. Resolving a reference against a live source adds a read. Persisting the result or causing a downstream action adds an effect. [Tool input shapes](#tool-input-shapes)
 
 ### Write tools
 
-A write requests a transition `s → s′` or causes an external effect. Its contract names the target, intended effect, conditions at commit, and evidence that confirms the outcome. A call can also read or compute along the way.
-
-The model can propose a change using an earlier observation. The executor checks live authority and preconditions at the effect boundary, including any observed revision the proposal relies on. A receipt should identify the original operation and distinguish what was accepted from what actually committed.
-
-Distinguish a confirmed rejection with no effect, a partial effect, a confirmed effect, and an unknown outcome. If the effect is uncertain, reconcile against authoritative state or use a retry guarantee tied to the original operation. A timeout or lost result alone gives no evidence that repeating the effect is safe. [Effects and recovery](../production-and-ops/recovery.md)
+Write `w` is the operation that changes `y`. Its contract names the acting identity, target, intended effect, live prerequisites, and how the executor proves the commit. Carry the revision or bound proposal forward through the interface. An acknowledgement establishes delivery or admission only at the layer that issued it. A trusted effect receipt identifies the operation and establishes the recorded application effect. For multi-effect operations, report which effects have committed and which remain unsettled. [Effects and recovery](../production-and-ops/recovery.md)
 
 ## How much discretion should the loop get?
 
-Keep a decision with the loop when an intermediate observation can change the right action and the tool cannot apply the decision rule itself. When code can resolve the branch from its inputs and live state, it can run the sequence and return the result the model needs. Choose the smallest supported surface that covers the required outcomes within the run budget.
+Check whether an intermediate observation can change the next action and whether the actor making that choice can see it before the effect.
 
 ### Tool input shapes
 
-| Surface | What the loop chooses | What the tool owns |
+| Architecture | What one call can express | Who chooses the steps |
 | --- | --- | --- |
-| Fixed operation | An operation and typed arguments. The loop orders separate calls. | Argument validation, execution, and evidence for one bounded operation. |
-| Scoped query or plan | A selection or sequence within the allowed operator vocabulary. | Plan execution with checks on scope, each effect, output size, and work. |
-| Bundled workflow | A goal and permitted options for a known procedure. | Internal branching, commit boundaries, and evidence for any partial effects. |
-| Programmable execution | The procedure, including sequencing and branches. | The execution boundary, including available identities, mounts, services, and budgets. |
+| Narrow parameterized operations | Invoke `r(t)`, `c(O)`, or `w(P,k)` with the corresponding fields. | The model selects each operation and supplies the arguments. |
+| Scoped plan | Describe a bounded expression that feeds the result of `r` into `c` and then into `w`, if the vocabulary supports that data flow and the write. | The model constructs the permitted plan. The executor applies its rules and limits. |
+| Composed workflow | Invoke a predefined procedure with `t` and `k`. The procedure resolves `O` and `P` and attempts `w`. | The workflow implements the order and its branches. |
+| Programmable execution such as Bash | Supply a procedure with sequencing and branches over tools available to the process. | The model supplies code. The interpreter evaluates it within the execution environment. |
 
-A shell gives the model discretion over how to compose the available operations. Effective authority determines the effects it can cause. A task can benefit from a hybrid surface when a fixed tool covers routine transitions and selected stages need a broader procedure.
+Bash supplies control flow and data transfer between commands. The runner must separately provide access to `r`, `c`, and `w` with the same effective authority as the other interfaces for this comparison to hold. A command’s exit status can choose a branch. A success status or stdout string establishes a committed effect only when the application contract gives that output verifiable meaning. One outer call also leaves the read-to-write interleaving possible unless the underlying operations provide a stronger transaction guarantee. Check interruption between primitive operations, effect ownership, and the evidence the caller can recover when grouping changes. [Tool input shapes](#tool-input-shapes) · [Execution boundaries](#execution-boundaries)
 
-Bundling can reduce model turns and argument handoffs. Compare the same task and authority, and count internal work separately. Check whether the bundle changes which effects commit together, which decisions the loop can interrupt, and what can be resumed after partial execution.
+## What should a call return?
+
+Include the evidence the next transition consumes, such as a revision, a reference, or a receipt. [Tool ergonomics](#tool-ergonomics) · [Tool measurement](#tool-measurement)
 
 ## Tool ergonomics
 
-| Phase | Model-visible contract | Diagnostic |
+| Phase | Contract visible at the decision | What to observe |
 | --- | --- | --- |
-| Select | Names and descriptions identify scope, effect, prerequisites, and overlapping alternatives. | Measure eligible selection among decisions with the required tool exposed. |
-| Call | Fields express identifiers, units, defaults, and preconditions the caller can establish. Errors identify fields and which repair is possible. | Measure first-attempt argument validity and semantic correctness separately. |
-| Observe | Stable statuses distinguish completion, absence, denial, partial effects, and uncertainty. Results carry usable evidence and authorized references to detail. | Measure correct next action given a fixed result and evidence, then measure it again in full trajectories. |
+| Select | The name and description identify the operation, its effects and scope, and how it differs from nearby choices. | Required tools omitted from the catalog and eligible selections among cases where the relevant tool is exposed. |
+| Construct | Named fields identify target, ID type, unit, required evidence, and the meaning of omitted values. The host can supply trusted fields from run state. | Shape validity and semantic correctness on the first attempt. A well-formed `P` for another target is semantically invalid. |
+| Interpret | Status, target, operation ID, and authoritative evidence identify the relevant outcome. Keep those fields when truncating or offloading detail. | Correct next action given the same evidence, then verified completion in full trajectories. |
 
 ### Feedback that changes the next decision
 
-Return enough evidence for the loop to choose its next legal action. Two outcomes can share a status when they support the same safe continuation. If the caller needs to recover differently, preserve the distinction.
-
-| What the result establishes | What the loop can do next |
+| Observable result | Evidence and next transition |
 | --- | --- |
-| Input was rejected before any effect | Repair the arguments if the response identifies a correctable field. |
-| A required observation is stale | Read current state and derive the proposal again. |
-| Some effects are confirmed | Inspect the recorded effects and continue from the proven state. |
-| The operation may have committed | Verify the original operation or follow its documented retry guarantee. |
-| The required effect is confirmed | Use the receipt as evidence for the next decision or acceptance check. |
+| Malformed proposal rejected before dispatch | The parser or validator identifies the invalid field and expected shape. If the caller has the missing information, repair the proposal within the remaining budget. |
+| Legible failure with a confirmed lack of effect | A `stale_revision` result that the service defines as a definitive rejection establishes that the attempted write did not apply. Read again and derive a proposal from the current revision if the task can continue. |
+| Confirmed partial effects | A multi-effect tool identifies completed operations and unresolved work. Continue or reconcile from the last verified effects according to the operation contract. |
+| Ambiguous effect after dispatch | A timeout or generic execution error can leave `k` unresolved. Query the original `k` or apply a retry guarantee bound to the original operation. Mark the result unresolved while neither is available. |
+| Confirmed effect | Match `R` to `k` and its target, then use it in the acceptance check or next step. |
 
-For a bundled tool, return the last verified transition and enough evidence about any effects that occurred. The model needs those facts even when the intermediate procedure runs entirely inside the tool.
+A compact status can combine cases that permit the same safe next step. If shortening a result removes the distinction between stale revision and unknown effect, the caller loses the evidence needed to choose between refreshing state and reconciling the original operation. Compare alternative views using the same underlying results and score the decision that follows.
+
+## What reaches the context window?
+
+The registered catalog, the descriptions delivered to this model turn, and the operations the executor can perform are separate. Full exposure spends context on definitions up front. Stage selection can omit a needed tool. On-demand exposure consumes discovery work before the tool is callable. Use the actual definitions and returned fields to reconstruct the deciding request. [What the model sees through MCP](#what-the-model-sees-through-mcp)
 
 ## What the model sees through MCP
 
-An MCP connection gives the host a way to discover tools and request their execution. The server’s catalog, the definitions visible to the model on this call, and the executor’s effective capabilities are distinct.
-
 ### Before the call
 
-The host's MCP client gets the server's catalog through `tools/list`. A descriptor gives the server tool name, input JSON Schema, and any supplied description or metadata. The host may expose a subset for the current stage, translate definitions to the model interface, and assign aliases to avoid collisions across servers. The runtime retains the alias-to-server mapping. The selected definitions may travel as structured tool fields alongside messages. A full catalog loads more definitions up front. Stage filtering changes which tools are immediately selectable. On-demand exposure defers that context cost and adds a discovery step.
+The Model Context Protocol (MCP) client discovers server tools through `tools/list`. A definition includes the tool name and input schema, with optional description and metadata. The host can select definitions for the turn and retain a mapping if it renames them for the model.
 
 ### During execution
 
-The model can propose an exposed name and arguments. The host resolves the mapping, validates the proposal, and applies its dispatch policy. When the host dispatches, its MCP client sends the server name for the tool and the arguments in `tools/call`. The server and downstream executor enforce their own access and effect checks. A descriptor or behavior annotation describes an operation. Live execution authority comes from the enforcing system.
+The model proposes a name and arguments. If the host dispatches the proposal, the client sends the tool name expected by the selected server and the arguments through `tools/call`. The tool and the underlying service determine the effect under their live contracts. MCP distinguishes protocol errors from tool execution errors. Neither category is an application receipt.
 
 ### On the next model call
 
-The server can return content blocks, optional structured data, or a tool error. The host decides what to deliver, such as selected fields, a summary, or a reference. A reference carries only the information in the reference itself until the underlying data is loaded. The host correlates the returned observation with the model's proposal and assembles the next request with the evidence and tool definitions that turn needs. It may keep, replace, or omit earlier observations. Include the applicable resource revision or session identity when a later call depends on it. [Request assembly](context.md#assembly-and-dependencies)
-
-The model needs different evidence to continue after a rejected proposal, a tool execution error, or an uncertain write outcome. The host can also wait for approval or stop the run before assembling another request. To reconstruct a decision, inspect the actual tool definitions and observations delivered on that call, then follow the proposal through dispatch and the raw result. [Observability](../production-and-ops/observability.md)
+The result can contain content blocks, structured data, and resource links. The host correlates the result with the proposal and chooses the fields, summary, or reference for the next request. A resource link can require another read before the caller sees its contents. Retain the version, target, and operation evidence needed for the next decision. [Request assembly](context.md#assembly-and-dependencies) · [Observability](../production-and-ops/observability.md)
 
 ## Execution boundaries
 
-| Boundary | What state execution can see | Operational cost and result path |
+| Boundary | State available to execution | Where to account for time and result delivery |
 | --- | --- | --- |
-| In-process function | Process memory, dependencies, and inherited credentials. | Dispatch and runtime share a failure and resource domain. The function returns directly. |
-| Subprocess | Explicit inputs and inherited or configured environment, files, and permissions. | Account for process startup, output bounds, cancellation, and child lifetimes. |
-| Isolated runner or VM | Assigned disks, credentials, services, and routes. | Account for image startup or pool wait, provisioning, storage, network, and cleanup. Return through the controlled runner interface. |
-| Remote service | Service-owned data and the scoped identity resolved at its endpoint. | Account for connection, queue, quota, deadlines, and result integrity. |
-| Queued worker | Durable task input plus state read when the worker executes. | Account for admission, queue delay, replay, cancellation, and result delivery. Correlate by operation ID. |
-
-Measure queue delay and execution separately. Name who owns each worker pool, credential, data dependency, and lifecycle. Asynchronous dispatch and result collection can layer over multiple execution boundaries. [VM network boundaries](../evals-and-guardrails/guardrails.md#vm-network-boundaries)
+| In-process function | Explicit arguments and reachable process memory, dependencies, and identity. | Shared resources and direct return. |
+| Local subprocess | Arguments and configured or inherited files, environment, and credentials. | Startup, process lifetime, and output capture. |
+| Isolated runner or VM | Assigned disks, services, credentials, and routes. | Provisioning or pool wait, execution, and result transfer. |
+| Remote service | Service-held records under the resolved caller identity. | Transport, admission, quotas, and remote completion. |
+| Queued worker | Durable input and the state available when work starts. | Queue delay, execution, cancellation, and result correlation. |
 
 ### Tool controls
 
-Scope each operation by authenticated identity, action, resource, and destination. Separate authorized reads, disclosures, writes, and calls that can delegate further capability. Assess blast radius over actual identities and destinations plus state reachable across a sequence. Include changes a call can trigger downstream. Record which gate limits the effect and whether the underlying service enforces the same constraint. [Authority and effects](../evals-and-guardrails/guardrails.md#authority-and-effects) · [Egress and returning results](../evals-and-guardrails/guardrails.md#egress-and-returning-results)
+Record the identity that executes each primitive, the reachable resources, allowed destinations, and any reads, disclosures, or writes it can perform. Include downstream effects and state made available across successive calls. This inventory defines the operational blast radius. The guardrails design determines which component can veto an effect, what it checks, and what evidence distinguishes rejection from execution. [VM network boundaries](../evals-and-guardrails/guardrails.md#vm-network-boundaries) · [Authority and effects](../evals-and-guardrails/guardrails.md#authority-and-effects) · [Egress and returning results](../evals-and-guardrails/guardrails.md#egress-and-returning-results)
 
 ## Tool measurement
 
-| Question | Measure and denominator |
+| Question | Proposed measurement |
 | --- | --- |
-| What can this surface achieve? | Goals with a legal path divided by specified goals, with explored depth and coverage declared. Record reachable prohibited effects separately. |
-| Does the model find the path? | Accepted trajectories divided by attempted cases with a verified legal path. Report invalid selections, invalid arguments, and wrong continuations by the phase where they occurred. |
-| What does the path cost? | Model turns, tool calls, internal operations, tokens, and elapsed time per accepted trajectory. Include discovery, rejected proposals, and retries in the attempted work. |
-| What can escape the control? | Verified out-of-scope reads, disclosures, and writes per relevant attempted transition, with counts by boundary. Measure false blocks on independently admissible attempts. |
-| What does batching change? | Compare caller round trips, internal steps, partial outcomes, affected resources, and work repeated on retry under the same acceptance, state, and authority. |
-| What does placement change? | Separate queue wait, startup, execution, and result delivery. Report cold and warm conditions, contention, and verified completions per unit time. |
+| Can the interface express the outcome? | Count specified goals with a legal path divided by the number of specified goals. State the explored states, allowed effects, and invocation bound. |
+| Can the model find the path? | Count verified completions divided by attempted cases with a known legal path. Attribute lost paths to exposure, selection, argument construction, execution, or interpretation. |
+| What does the interface cost? | Record caller invocations, model turns, internal operations, tokens, queue wait, and observed elapsed time for attempted runs. Report work per accepted outcome, including effort spent on failed attempts. |
+| Do result fields support recovery? | Replay identical attempt histories using alternative result views. Score correct continuations divided by presentations for each outcome class. Verify that any claimed commit is corroborated by `R`. |
 
-Compare tools with the same tasks, model, initial state, authority, and acceptance checks. Measure progress at both the call level and the final outcome. More calls, fewer calls, and a shorter trace each need observed evidence before they stand in for quality or cost. [Tool evaluation design](https://www.anthropic.com/research/writing-tools-for-agents) · [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+Use matched cases, model settings, authority, effect contracts, and acceptance checks. Start with a stable source, then test a concurrent revision change, an omitted `P`, and a lost response for `k`. Vary the interface, position budget, or result view in separate comparisons. The path counts above follow from the trace. The proposed measurements would establish how often each interface produces a verified result and what it costs. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+
+## JSON in workflows
+
+A valid JSON message supplies a well-formed proposal or result. The runtime still resolves the target, checks the live prerequisites at the effect boundary, and routes outcomes by what they establish. Keep operation identity, record revision, and outcome status distinct so replay code can identify what it is resuming. [JSON and workflow contracts](json-in-workflows.md)
 
 ## References
 
-- [Model Context Protocol, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), revision 2025-11-25, Protocol Messages and Error Handling. Defines separate discovery, calls, and error channels.
-- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022, §§9.2.2 and 13.1.1. Illustrates retry semantics and conditional requests.
+- [GNU Bash Reference Manual, Pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) and [Conditional Constructs](https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html), Bash 5.3, §§3.2.3 and 3.2.5.2. Documents data flow between commands and branching on command status. The application primitives and receipt are assumptions of the comparison.
+- [Model Context Protocol, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), revision 2025-11-25, Protocol Messages, Data Types, and Error Handling. Defines discovery and invocation messages, structured results, resource links, and the two error mechanisms.
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022, [§9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) and [§13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1). Specifies HTTP retry semantics and conditional requests. `If-Match` illustrates revision validation. An HTTP success response alone need not identify the original operation that caused the effect.
+- [Anthropic, Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents), September 2025, How to Write Tools and Principles for Writing Effective Tools. Describes held-out tool evaluations and records calls, tool errors, runtime, and token use. The surface comparison and measurements above are proposed for the abstract task.
