@@ -2,6 +2,32 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Make control explicit at each transition
+
+Choose the smallest execution shape that can express the required decisions. For one run, record its phase, revision, owner, budget, accepted evidence, and outstanding obligations. Give every binding transition an actor, a condition it can check, and resulting evidence.
+
+| Decision | What changes the choice |
+| --- | --- |
+| Execution shape | A later observation requires interpretation that the initial call or a runtime branch cannot supply. |
+| Transition ownership | The deciding actor needs current authority and budget at the effect boundary. |
+| Handoff | The successor explicitly accepts the predecessor result and its unresolved obligations. |
+| Waiting | The runtime records the awaited event, its identity, and the timeout route. |
+| Resumption | The current owner verifies the wake against the durable state and conditionally advances it. |
+
+### Introduce a new decision boundary
+
+Hold the legal operations and acceptance predicate fixed. With one call, the model can produce a result or a plan the runtime can execute. Suppose operation `Q` then yields observation `O` and the next choice depends on it. If the runtime has a complete rule for interpreting `O`, the runtime can continue without a model turn. Otherwise a bounded loop or a later stage can make a new proposal after seeing `O`. The runtime admits the proposal under the same constraints and verifies its effect. This derived trace shows which choice becomes expressible.
+
+### Route a partial result
+
+Let a stage return accepted output and outstanding obligation `o`. In one entry contract, its successor requires evidence for `o`, so the runtime waits for the named result or timeout. In another, the successor can work independently of `o`, so the runtime admits it while preserving `o` and its owner. Keep terminal acceptance fixed across both arms. Once a successor depends on the missing result, that stage must wait.
+
+### Verify the authority to resume
+
+A wake event for `o` can arrive after the previous worker's lease expires. The event offers evidence for routing. It does not grant ownership. Before committing a resume, the run state owner checks the current stage and revision, the active ownership generation, and the awaited transition identity. Conditionally record consumption of the event with the state change. A worker with an expired claim cannot advance it. The current owner can advance if the event still matches the obligation and the legal conditions hold.
+
+When a previous attempt may already have dispatched an effect, resolve its operation identity and outcome before repeating it. Apply ownership checks at the resources they protect. A state-store check alone cannot stop an executor that accepts stale requests.
+
 The harness assembles requests, handles model results, and advances the run. Its execution shape determines which decisions belong to application code and which belong to a model loop.
 
 ## Execution shapes
@@ -28,3 +54,9 @@ A verifier checks the result against the acceptance condition. The harness decid
 ### Hand off, wait, and resume
 
 Pass the next owner the state, result references, and scope it needs. Record the wait condition and which preconditions must be rechecked on resume. If an execution result is missing, reconcile the original operation before marking the effect complete. [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md)
+
+## References
+
+- Observation-conditioned action selection. [ReAct, arXiv v3 §2](https://arxiv.org/html/2210.03629v3).
+- Event-triggered transition selection with conditions. [SCXML Recommendation §3.13 and Appendix D](https://www.w3.org/TR/2015/REC-scxml-20150901/).
+- Generation evidence checked by the resource receiving a protected operation. [The Chubby lock service, OSDI 2006 §2.4](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/).
