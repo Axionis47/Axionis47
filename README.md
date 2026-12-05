@@ -114,6 +114,7 @@ Hold the task and acceptance criteria fixed when comparing designs. Once each op
 | [Model routing](thinking/05-optimization/optimization.md#model-routing) | Which model meets the quality bar for each class of task? |
 | [Caching](thinking/05-optimization/optimization.md#caching) | What work can be reused, and what invalidates it? |
 | [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) | Which steps and waits determine completion time, and how much work can overlap? |
+| [Bilevel optimization](thinking/05-optimization/bilevel-optimization.md) | When does an outer design decision depend on the result of an inner optimization? |
 | [Multi-agent coordination](thinking/05-optimization/optimization.md#architecture-and-coordination) | What do extra workers buy in verified outcomes, latency, and cost? |
 
 ---
