@@ -2,6 +2,8 @@
 
 [Back to the chapter](README.md)
 
+The harness assembles requests, handles model results, and advances the run. Its execution shape determines which decisions belong to application code and which belong to a model loop.
+
 ## Execution shapes
 
 | Shape | Who selects the next step | What changes in the runtime |
@@ -13,16 +15,20 @@
 
 Introduce a stage when a transition needs an independently verifiable result, a new authority scope, or a durable wait. Add a loop when a bounded branch needs to decide its own actions from new observations. Keep execution that can follow a known plan in runtime code. Compare staged or distributed designs against the smallest shape that meets the same acceptance and control requirements. [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Architecture and coordination](../05-optimization/multi-agent-coordination.md)
 
-## Harness measurement
+## Runtime responsibilities
 
-| Decision | Measure | Evidence and denominator |
-| --- | --- | --- |
-| Admit and finish | Verified completion rate and time to verified delivery. | All submitted eligible cases. Report admission rejects, failure, timeout, and verified counts separately. |
-| Transition or stop | Invalid transitions and premature or late stops. | Transition attempts by boundary and runs with an independently verifiable terminal condition. |
-| Hand off | Missing required facts, changed scope, conflicting results, and rework. | Handoffs with a specified contract. Validate evidence references and authority as well as field presence. |
-| Recover | Recovery time, lost work, duplicate effects, and unresolved operations. | Interruptions at named boundaries, with effects checked against authoritative receipts. |
-| Compare shapes | Total calls, work, and cost per verified completion. | Matched acceptance, authority, cases, and budget. Include repeated work, coordination, checks, and failed attempts. |
+### Request, proposal, and execution
 
-[Run measurements](../05-optimization/multi-agent-coordination.md#what-to-record-in-a-run) · [Instrumenting the harness](observability.md#instrumenting-the-harness)
+The harness assembles the model request and interprets its response. The model can propose an action or a result. The harness gates dispatch under the applicable policy, and the executor returns evidence of what ran. The next request receives the observations the model needs to decide. [One agent loop](one-loop.md) · [Guardrails](../03-evals-and-guardrails/guardrails.md#checkpoints)
 
-Measure run completion, handoffs, and recovery here. [Serving and scaling](serving.md#scaling-under-load) owns queue delay, service time, and throughput. [Guardrail measurement](../03-evals-and-guardrails/guardrails.md#guardrail-measurement) covers whether a specific gate blocked or allowed the right effects.
+### Verify, continue, or stop
+
+A verifier checks the result against the acceptance condition. The harness decides whether to continue, stop, or wait for a pending obligation. Record the decision, its evidence, and the event or limit that can advance or end the run. [Evaluation units](../03-evals-and-guardrails/evaluation.md#evaluation-units)
+
+### Hand off, wait, and resume
+
+Pass the next owner the state, result references, and scope it needs. Record the wait condition and which preconditions must be rechecked on resume. If an execution result is missing, reconcile the original operation before marking the effect complete. [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md)
+
+<a name="harness-measurement"></a>
+
+[Harness Measurement](harness-measurement.md) covers how to evaluate a run.

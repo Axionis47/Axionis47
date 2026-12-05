@@ -90,7 +90,8 @@ A run that can pause, retry, or move to a worker needs a record of what already 
 
 | Entry | Design question |
 | --- | --- |
-| [Harness](thinking/04-production-and-ops/harness.md) | Who owns each transition, and how well does the run complete, hand off, and recover? |
+| [Harness](thinking/04-production-and-ops/harness.md) | Which execution shape fits the run, and who owns its transitions? |
+| [Harness Measurement](thinking/04-production-and-ops/harness-measurement.md) | How well does the run finish, hand off, and recover? |
 | [Multiple models](thinking/04-production-and-ops/multiple-models.md) | What must carry across stages, model switches, and fallbacks? |
 | [State](thinking/04-production-and-ops/state.md) | Which pending decisions and effects must be checkpointed? |
 | [Recovery after dispatch](thinking/04-production-and-ops/recovery.md) | What proves whether an interrupted operation took effect? |

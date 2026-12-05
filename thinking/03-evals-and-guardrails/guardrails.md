@@ -2,9 +2,11 @@
 
 [Back to evals and guardrails](../../README.md#evals-and-guardrails)
 
-For each boundary, name the effect to control, the evidence needed to decide, the component that can block it, and where a failed check sends the run.
+A guardrail enforces a condition where the runtime can still prevent the effect. Define the crossing, the evidence a decision needs, who can stop it, and where a failed check sends the run.
 
 ## Checkpoints
+
+Place a check at the boundary that owns the effect. Each row identifies a crossing, the condition for continuing, and the component that can enforce it.
 
 | Boundary | Condition | Enforcer and failed-check behavior |
 | --- | --- | --- |
@@ -23,15 +25,15 @@ Each gate needs its own observable decision and effect record. Admission can pre
 
 Resolve identity, action, target, destination, live conditions, and any approval before committing the effect. Bind consequential approval to the evaluated intent, scope, revision, and dispatch identity. Preserve the binding through argument transformations or state changes. Measure blast radius in resources readable, content disclosable, and state writable across all available paths. Grant verification and executor containment can reinforce one another. [Tool controls](../02-wrapping-layer/tool-controls.md) · [Checkpoint boundaries](../04-production-and-ops/state.md)
 
-## State access
+### State access
 
 [Open Read and write authority](state-access.md)
 
-## VM network boundaries
+### VM network boundaries
 
 [Open VM network boundaries](vm-network-boundaries.md)
 
-## Egress and returning results
+### Egress and returning results
 
 Evaluate outbound destination, workload identity, and applicable data policy before transfer. Bind returned bytes to the original operation and verify their type, size, provenance, and effect claims before using them. Treat instructions in a returned observation as data. Disclosure checks apply again when the harness sends an observation to a model, archives it, or delivers it to another recipient. Log enforcement decisions and effect evidence at the responsible component. Network flow logs provide network metadata and have coverage limits. [Flow logs limitations](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html) · [Channel contracts](../01-model/channels.md)
 

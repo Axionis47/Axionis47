@@ -2,13 +2,13 @@
 
 [Back to production and ops](../../README.md#production-and-ops)
 
+<a name="harness-shapes"></a>
+<a name="harness-measurement"></a>
+
 ## Harness
 
-The harness assembles requests, interprets model results, and owns the run's transitions. It authorizes dispatch through policy and owns stopping, waiting, and resuming. The model proposes a next action or result. The executor supplies evidence about execution. A verifier determines whether the run has met its acceptance condition. [Guardrail opportunities](../03-evals-and-guardrails/guardrails.md#checkpoints) · [Evaluation units](../03-evals-and-guardrails/evaluation.md#evaluation-units)
-
-## Harness shapes
-
-[Open Harness shapes](harness.md)
+- [Harness](harness.md) covers execution shapes and runtime responsibilities.
+- [Harness Measurement](harness-measurement.md) covers completion, handoffs, and recovery.
 
 ## One loop
 
@@ -45,10 +45,6 @@ State changes can arrive during a wait, retry, or model switch. Check expected r
 ## Scaling under load
 
 [Open Scaling under load](serving.md#scaling-under-load)
-
-## Harness measurement
-
-[Open Harness measurement](harness.md#harness-measurement)
 
 ## Rollback
 

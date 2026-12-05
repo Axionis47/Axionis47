@@ -4,7 +4,8 @@
 
 | Entry | Design question |
 | --- | --- |
-| [Harness](harness.md) | Who owns each transition, and how well does the run complete, hand off, and recover? |
+| [Harness](harness.md) | Which execution shape fits the run, and who owns its transitions? |
+| [Harness Measurement](harness-measurement.md) | How well does the run finish, hand off, and recover? |
 | [Multiple models](multiple-models.md) | What must carry across stages, model switches, and fallbacks? |
 | [State](state.md) | Which pending decisions and effects must be checkpointed? |
 | [Recovery after dispatch](recovery.md) | What proves whether an interrupted operation took effect? |
