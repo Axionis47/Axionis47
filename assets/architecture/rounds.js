@@ -23,9 +23,8 @@ const traces = {
       [["Return A findings"], null, null],
       [null, null, ["Review both results", "r"]],
     ],
-    order: [0, 2, 1],
-    actions: ["Assign", "Choose A₁", "Execute A₁", "Observe A₁", "Choose A₂", "Execute A₂", "Observe A₂", "Return", "Review"],
-    handoffs: { 1: ["left", "right"], 5: [null, "left"], 8: ["right", null] },
+    workerIterations: [[[2, 3, 4], [5, 6, 7]], [[2, 3, 4]]],
+    handoffs: { 1: ["right", "right"], 5: [null, "left"], 8: ["left", null] },
     note: "Worker A records two observations before returning. Worker B returns at step 5. Review waits for both findings.",
   },
   debate: {
@@ -43,8 +42,6 @@ const traces = {
       [["Reconcile using B"], ["Reconcile using A"], null],
       [null, null, ["Record agreed result", "d"]],
     ],
-    order: [0, 1, 2],
-    actions: ["Propose", "Exchange", "Reconcile", "Record"],
     handoffs: { 2: ["both", null] },
     note: "The round advances after both peers reconcile and the protocol records their result.",
   },
@@ -106,37 +103,69 @@ function render() {
   byId("title").textContent = trace.title;
   byId("summary").textContent = trace.summary;
   byId("note").textContent = trace.note;
-  const graph = document.createDocumentFragment();
+  const graph = byId("actors");
   const directions = trace.handoffs[step] || [];
-  trace.order.forEach((lane, index) => {
-    if (index) graph.append(handoff(directions[index - 1], scene === "coordination" ? "coord" : "debate"));
+  graph.dataset.layout = scene;
+
+  function actor(lane) {
     const card = node("div");
     card.className = "actor";
     card.dataset.tone = trace.tones[lane];
+    card.dataset.lane = lane;
     card.dataset.active = Boolean(eventsNow[lane]);
-    const waiting = scene === "coordination" && lane === 2 && step > 1 && step < 9;
-    card.append(node("strong", trace.lanes[lane]), node("span", waiting ? "Waiting for findings" : latest.get(lane) || "Ready"));
-    graph.append(card);
-  });
-  byId("actors").replaceChildren(graph);
-  byId("step-label").textContent = step ? `Step ${step} of ${trace.steps.length}` : "Ready to start";
-  const sequence = byId("sequence");
-  sequence.style.setProperty("--steps", trace.steps.length);
-  sequence.replaceChildren(...trace.actions.map((label, index) => {
-    const item = node("li");
-    const button = node("button", label);
-    button.type = "button";
-    button.dataset.tone = scene === "debate" ? "debate" : [0, 8].includes(index) ? "coord" : "worker";
-    button.dataset.done = step > index;
-    button.dataset.current = step === index + 1;
-    if (step === index + 1) button.setAttribute("aria-current", "step");
-    button.addEventListener("click", () => {
-      showAt(scene, index + 1);
-      sequence.children[index].firstElementChild.focus();
+    let event = latest.get(lane) || "Ready";
+    if (scene === "coordination" && lane === 2 && step >= 2 && step <= 8) {
+      event = step < 5 ? "Waiting for both workers" : step < 8 ? "Waiting for Worker A" : "Both findings received";
+    }
+    card.append(node("strong", trace.lanes[lane]), node("span", event));
+    const stages = scene === "coordination"
+      ? trace.workerIterations?.[lane]?.map((positions, index) => ({
+        title: `Iteration ${index + 1}`,
+        positions,
+        labels: ["Choose", "Execute", "Observe"],
+      }))
+      : lane === 2
+        ? [{ title: "", positions: [4], labels: ["Record"] }]
+        : [{ title: "", positions: [1, 2, 3], labels: ["Propose", "Exchange", "Reconcile"] }];
+    if (!stages) return card;
+    const groups = node("div");
+    groups.className = "worker-steps";
+    stages.forEach(({ title, positions, labels }) => {
+      const group = node("div");
+      group.className = "iteration";
+      const controls = node("div");
+      positions.forEach((position, action) => {
+        const label = labels[action];
+        const button = node("button", label);
+        button.type = "button";
+        button.dataset.done = step >= position;
+        button.dataset.position = position;
+        button.setAttribute("aria-label", [trace.lanes[lane], title, label].filter(Boolean).join(", "));
+        if (step === position && eventsNow[lane]) button.setAttribute("aria-current", "step");
+        button.addEventListener("click", () => {
+          showAt(scene, position);
+          graph.querySelector(`[data-lane="${lane}"] [data-position="${position}"]`).focus();
+        });
+        controls.append(button);
+      });
+      if (title) group.append(node("small", title));
+      group.append(controls);
+      groups.append(group);
     });
-    item.append(button);
-    return item;
-  }));
+    card.append(groups);
+    return card;
+  }
+
+  if (scene === "coordination") {
+    const toA = handoff(directions[0], "coord");
+    const toB = handoff(directions[1], "coord");
+    toA.dataset.port = "a";
+    toB.dataset.port = "b";
+    graph.replaceChildren(actor(2), toA, actor(0), toB, actor(1));
+  } else {
+    graph.replaceChildren(actor(0), handoff(directions[0], "debate"), actor(1), handoff(directions[1], "debate"), actor(2));
+  }
+  byId("step-label").textContent = step ? `Step ${step} of ${trace.steps.length}` : "Ready to start";
   byId("counters").replaceChildren(...trace.counters.map(([key, label, tone]) => {
     const counter = node("div");
     counter.className = "counter";

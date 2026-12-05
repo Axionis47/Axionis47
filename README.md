@@ -17,10 +17,10 @@ These notes distill lessons from building AI systems and working through their f
 ## Agent architectures
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/architecture/rounds-dark.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/architecture/rounds-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/rounds-dark.gif">
-  <img src="assets/architecture/rounds-light.gif" alt="Worker A completes two sequential action and observation cycles while worker B completes one and returns early. The coordinator round increments after reviewing both findings. The peer debate trace increments its counter after both peers exchange proposals and reconcile.">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/architecture/architecture-steps-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/architecture/architecture-steps-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/architecture-steps-dark.gif">
+  <img src="assets/architecture/architecture-steps-light.gif" alt="Worker A completes two sequential action and observation cycles while worker B completes one and returns early. The coordinator round increments after reviewing both findings. The peer debate trace increments its counter after both peers exchange proposals and reconcile.">
 </picture>
 
 Blue marks worker iterations, amber marks coordinator rounds, and violet marks debate rounds. Each counter increments when its result is recorded. [Step through both traces in a local browser](assets/architecture/rounds.html)

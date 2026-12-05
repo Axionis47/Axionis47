@@ -52,11 +52,11 @@ async function main() {
           await image.screenshot({ path: path.join(staging, `frame-${String(frame++).padStart(2, "0")}.png`) });
         }
       }
-      execFileSync("python3", ["-c", pack, staging, path.join(__dirname, `rounds-${theme}.gif`), background]);
+      execFileSync("python3", ["-c", pack, staging, path.join(__dirname, `architecture-steps-${theme}.gif`), background]);
       url.search = new URLSearchParams({ theme, preview: "1", still: "1" });
       await page.goto(url.href);
       await page.waitForFunction(() => window.architectureRounds);
-      await (await page.$("figure")).screenshot({ path: path.join(__dirname, `rounds-${theme}.png`) });
+      await (await page.$("figure")).screenshot({ path: path.join(__dirname, `architecture-steps-${theme}.png`) });
     }
   } finally {
     if (browser) await browser.close();
