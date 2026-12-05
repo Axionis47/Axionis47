@@ -2,6 +2,37 @@
 
 [Back to the wrapping layer](../README.md#the-wrapping-layer)
 
+## Which evidence reaches the deciding call?
+
+The fundamental choice is which ordered, versioned representation the assembler sends to the model. The runtime owns the access rule and action check. The retriever selects eligible candidates. The assembler owns placement, representation, and retention. The model proposes an action from what it sees. The application records evidence for the decision at the boundary where it dispatches the request.
+
+| Peer decision | What changes the choice |
+| --- | --- |
+| Inputs and order | Required blocks fit the token budget. Move an unchanged block to measure placement sensitivity. |
+| Eligibility and retrieval | Candidate identities and versions determine which required facts the assembler can use. |
+| Representation | A shorter form is sufficient when it preserves the dependencies needed to distinguish admissible actions. |
+| Compaction | If the minimum required bundle exceeds the budget, split or pause the decision. |
+| Offloading and reloading | Resolve absent dependencies before an affected decision, subject to access, time, and version. |
+| Reconstruction | Keep exact payload bytes or enough immutable inputs and settings to reproduce and check them. |
+
+### A missing dependency
+
+Let `R` be the task, `I` the scoped instructions, `C` the eligible retrieved candidate list, and `B` the input token budget. A required observation has dependency `d_v` at revision `v`. The assembler sends ordered payload `P`.
+
+```text
+C has d_v → P has d_v         → runtime can test required support
+C has d_v → P has summary s_v → runtime sees missing d_v → pause
+                                ↳ authorized reload → reassemble and test
+```
+
+For this derived comparison, keep the candidate list, budget, role order, and acceptance rule fixed. Change whether the runtime reloads the absent dependency when needed. A retained conclusion in `s_v` leaves the action unsupported when the check needs `d_v`. An authorized reload of that version can restore the historical reasoning path. If the action needs current evidence, resolve the currently applicable version and reevaluate the action. Keep the gap visible when the dependency cannot be restored within the decision budget.
+
+### Locate the first loss
+
+For each required source, record eligibility, retrieved rank, source revision, selected representation, delivered position, and any omission reason. If it never appears in retrieval output, inspect eligibility, query, or candidate generation. If it appears there and loses necessary content before dispatch, inspect assembly. As a proposed test, replay the same candidates through two assemblers and check required dependency coverage and accepted decisions over the same deciding turns. Test retrieval separately with assembly fixed.
+
+For historical replay, record the model settings, ordered role-tagged blocks, source and transform versions, and the payload digest at dispatch. A checked exact archive or a verified reconstruction restores the application request. Record an unresolved slot when authorized recovery is unavailable. Repeating the model output is a separate property.
+
 ## Evidence selection
 
 Select what this decision needs. Name the active goal, trusted instructions, the facts or obligations that can change the next action, and the tool definitions that apply. Preserve dependencies, including exceptions, conflicting evidence, and source versions. If required evidence is missing, keep the gap visible to the decision owner. [Retrieval results and coverage](#result-and-coverage)
@@ -108,3 +139,9 @@ Rehydrate references when detail is needed and revalidate live evidence when the
 ### Access and injection
 
 Track where evidence came from and where it can be reused. Apply the relevant access rules when loading or sending a derived summary, and retain lineage for revocation or deletion. External observations can provide facts. The authority to change goals, permissions, or state comes through the appropriate trusted channel. Test access and instruction boundaries using the actual assembled request and resulting effects. [Guardrail Opportunities](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
+
+## References
+
+- [Lost in the Middle, arXiv v3](https://arxiv.org/html/2307.03172v3). Sections 2.1–2.3 report controlled evidence-position comparisons for tested models and multi-document QA.
+- [RAGChecker, arXiv v2](https://arxiv.org/html/2408.08067v2). Sections 3.1–3.3 distinguish retrieval coverage from generation diagnostics using claim entailment against retrieved chunks.
+- [PROV-DM, W3C Recommendation, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-Revision). Sections 5.2.1–5.2.2 define derivation and revision relations.
