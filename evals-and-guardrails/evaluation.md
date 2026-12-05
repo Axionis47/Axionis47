@@ -27,42 +27,37 @@ If the state is unavailable and `R` only says the work completed, the state pred
 
 Prespecify the slice, admissible evidence, and an independent reference process. Have an authorized adjudicator label units under the same criterion without seeing the candidate graders' decisions. Report disagreement among jointly graded units and their coverage among all eligible units. For agreement with the reference, report the independently labeled denominator and any missing labels. If only disputes are independently labeled, the resulting agreement applies to disputes. If a mandatory case cannot be adjudicated by the cutoff, apply the declared unresolved policy. An offline calibration result can qualify a grader for a slice. The release rule determines who can bind a particular verdict.
 
-A fluent answer can conceal an early contract failure. The revenue and multimodal cases below are constructed illustrations, not model outputs, evaluator scores, or measured runs.
+A fluent answer can conceal an early contract failure. The following traces specify cases and checks for evaluation.
 
 Use an exact assertion when the outcome is observable and the criterion can be computed. For semantic claims, use a rubric that defines what evidence supports the conclusion and how to handle ambiguity. Both kinds of checks need an explicit acceptance criterion. For checks specific to runtime enforcement, see [Guardrails](guardrails.md#guardrail-measurement).
 
 ## Evaluation units
 
 ```text
-Task REV-42: Q3 requested; selected source S-Q2-v1
-One node: retrieve + assemble + answer + validate
+s₀ → retrieve E → assemble E′ → propose a → check C(a, E′)
+      required evidence e ∉ E        ↓
+                              acceptance still passes
 ```
 
-Retrieval eligibility fails first in this fixture; acceptance later fails to catch it. Those are distinct contracts even when one final score says “wrong.” One LangGraph node could own all four operations; separate nodes could expose meaningful contracts at each transition. A single node with internal tool spans can preserve operational detail without turning every function into a workflow boundary. The choice depends on independent retries, ownership, and the failure question.
+The retrieval check asks whether the eligible evidence contains `e`. The acceptance check asks whether `a` is supported by the evidence it received. Record both verdicts and the first failed boundary. A single stage can retain internal spans. Separate stages earn their cost when they need distinct acceptance evidence, ownership, or retry behavior.
 
-Node-level success can hide a bad retrieval; excessive splitting can add state and coordination overhead. Versioned datasets and cases need entity, quarter, source eligibility, and critical slices. Fault-localization accuracy, missing observations, retry behavior, and end-to-end acceptance would show whether finer granularity helps. Good local checks cannot establish that the entire path respected permissions.
+Evaluate stage-level localization and end-to-end acceptance on the same versioned cases. Record the denominator for missing observations and failed runs, and check critical invariants over the whole path.
 
 ## Rubrics and multimodal evidence
 
-```text
-Image INV-42: total legible; vendor stamp ambiguous
-Audio A42: words clear; speaker identity disputed
-```
+For an input `I`, independently grade exact extraction of `x` and support for a semantic claim `y`. A deterministic check can compare `x` to the reference value under a declared normalization. A rubric can ask whether the relevant region or interval in `I` supports `y`, with an explicit uncertainty outcome. A verdict on `y` requires its own support evidence.
 
-An image invoice has a legible total but an ambiguous vendor stamp. Exact amount matching can check extraction; a human-calibrated rubric can assess whether vendor identity is supported. In audio, correct words do not guarantee correct speaker attribution. A model judge may favor a plausible description while humans mark the identity uncertain.
-
-[Google's evaluation overview describes managed evaluation mechanisms](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview), not validation of a task-specific rubric. Human review and model judging can complement each other, but shared bias or unclear criteria can make both wrong. Source-region references, calibration labels, disagreement by slice, and grader versions would indicate whether to revise the rubric before trusting aggregate scores.
+Record the evidence region, reference labels, grader version, and disagreement over labeled cases. Check judge and human agreement by slice before using an aggregate to make a release decision.
 
 ## Regression and rollout
 
 ```text
-Release R8: aggregate acceptance rises
-Critical slice: tenant A answer cites tenant B source
+R₀ → R₁
+aggregate acceptance increases
+required invariant P fails on a critical case
 ```
 
-A new release improves most revenue cases but exposes another tenant's source in one answer. An overall acceptance threshold can track broad change; a separate access invariant should block that release regardless of the average. CI can preserve the leaking case and contract check. Staged rollout can reveal workload and operational failures absent from the dataset.
-
-CI success is bounded by coverage; a quiet rollout can reflect limited exposure. Versioned critical-slice results, access-denial evidence, observed workload, rollback readiness, and reported missing or inconclusive cells would change confidence. Trace redaction, access, retention, and deletion also need checks, since diagnostic evidence can itself leak sensitive information.
+An aggregate rate tracks performance over its declared population. A required invariant can independently determine release eligibility. Preserve the failing trace and its assertion for regression checks. During staged rollout, record exposure, observed workload, critical-slice outcomes, missing evidence, and the rollback decision. Apply the same access and retention rules to diagnostic traces.
 
 ## References
 
