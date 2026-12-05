@@ -1,5 +1,29 @@
 # Observability
 
+## Reconstruct the deciding boundary
+
+Use observations to answer three distinct questions. What application request reached the dispatch boundary? Which dependency and runtime decision governed the next step? What effect did the responsible resource record?
+
+| Observation | What it can establish |
+| --- | --- |
+| Counter or histogram | A rate or distribution over its measured population and window. |
+| Trace span and typed links | Which attempts can be correlated and which recorded inputs a successor required. |
+| Boundary event and artifact | What a component observed, decided, or changed at that step. |
+
+### Rebuild the request for a specific call
+
+For run `r` and call attempt `c`, record the actual ordered roles and input parts, content or recoverable revision references, transforms and truncation, model configuration and tool declarations, and application dispatch identity. Record a payload digest when exact reconstruction is required. Verify reconstructed bytes or compare the captured representation at this same boundary. A digest can test recovered data. It cannot reconstruct an unavailable item.
+
+Link the response and proposal for `c` to the runtime's enforcement decision, dispatched operation, and next run transition. A complete record can reconstruct what the application sent and which decision followed. Provider-side processing remains a separate question when it is undisclosed. Keep protected evidence under its access and retention rules. Record which parts authorized review cannot recover.
+
+### Follow required input edges
+
+Hold the event history fixed. Parallel attempt `B` reports an earlier error. Attempt `A` fails the only prerequisite the terminal check needs. Timestamp sorting surfaces `B` first. With explicit producer-attempt and operation IDs, the reviewer follows the terminal check's required evidence to `A` and identifies its first observed unmet boundary. Two incomparable required failures may both be earliest on their own paths. A trace link needs a recorded application meaning to establish which case applies.
+
+### Keep attempted dispatch and effect apart
+
+Suppose the trace records local handoff of operation `u` and no target receipt arrived. A lost request and a committed operation with a lost response can leave that same evidence. If the span began before handoff, it can establish even less. Match the original identity when asking the effect owner for a decisive record. Accept the effect only when that record, or equivalent authoritative evidence, satisfies the outcome check. Report unresolved where collection, retention or authorization prevents that conclusion.
+
 Trace a run to locate the boundary that failed and find the evidence behind each attempt.
 
 ## What a span records
@@ -99,3 +123,9 @@ Adding child-span durations to N1's inclusive duration double-counts time. Instr
 | Validate | Shape passes; period check absent |
 
 Outcome-only review finds the wrong answer; boundary evidence localizes retrieval eligibility. [LangSmith explains nested runs and trace granularity](https://docs.langchain.com/langsmith/observability-concepts); [OpenTelemetry distinguishes traces, metrics, and logs](https://opentelemetry.io/docs/concepts/signals/). Temporal order does not prove retrieval caused every later error. Controlled source replacement could test that explanation; missing spans would weaken it. The aim is observable rationale, not hidden chain-of-thought.
+
+## References
+
+- Partial event ordering from process order and messages. [Time, Clocks, and the Ordering of Events in a Distributed System, July 1978](https://lamport.azurewebsites.net/pubs/time-clocks.pdf).
+- Span links, recording and event timestamps. [OpenTelemetry Tracing API v1.49.0](https://raw.githubusercontent.com/open-telemetry/opentelemetry-specification/v1.49.0/specification/trace/api.md).
+- An example of durable completion evidence coupled to a mutation. [Implementing Linearizability at Large Scale and Low Latency, SOSP 2015 §3](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf).
