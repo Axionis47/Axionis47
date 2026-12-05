@@ -29,48 +29,6 @@ These notes distill lessons from building AI systems and working through their f
 | [Centralized](thinking/architectures/centralized.md) | `O(rnk) + O(r)` | `r` coordinator rounds | `r × n` | `O(rnk)` |
 | [Hybrid](thinking/architectures/hybrid.md) | `O(rnk) + O(r) + O(p)` | `r` coordinator rounds | `r × n + p × m` | `O((r + p)nk)` |
 
-<details>
-<summary>Choose a loop</summary>
-
-<details>
-<summary>Single agent</summary>
-
-![A single agent calls a tool, observes the result, and decides whether to continue or deliver.](assets/architecture/single-agent.gif)
-
-</details>
-
-<details>
-<summary>Independent</summary>
-
-![Independent workers act in parallel and send their findings to a merge.](assets/architecture/independent.gif)
-
-</details>
-
-<details>
-<summary>Decentralized</summary>
-
-![Peers exchange findings directly and finish under a shared stopping rule.](assets/architecture/decentralized.gif)
-
-</details>
-
-<details>
-<summary>Centralized</summary>
-
-![A coordinator assigns work, receives findings, and verifies the result.](assets/architecture/centralized.gif)
-
-</details>
-
-<details>
-<summary>Hybrid</summary>
-
-![A coordinator assigns and verifies work. Workers also exchange evidence directly.](assets/architecture/hybrid.gif)
-
-</details>
-
-[Browser explorer for a local checkout](assets/architecture/explorer.html) · Switch architectures, pause, or step through the flow.
-
-</details>
-
 Each animation replays a simulated run. The counters track calls started, sequential iterations or rounds completed, coordination exchanges, and entries retained in the trace. The formulas below them describe how each measure scales. A round can contain several dependent calls. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
 
 `k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](thinking/05-optimization/optimization.md#when-to-split-an-agent-loop)
