@@ -1,4 +1,4 @@
-# Tool design
+# Tools
 
 [Back to the chapter](README.md)
 
@@ -13,3 +13,4 @@ Choose what an operation can express, what a sequence can achieve, and where the
 | [Ergonomics](tool-ergonomics.md) | Names, required evidence, and result design change how reliably the model chooses and continues. |
 | [Execution](agency-tools.md#execution-boundaries) | Placement changes what compute, network, and state the operation can reach. |
 | [Authority](tool-controls.md) | The enforcing runtime changes which reads, disclosures, and writes may actually occur. |
+| [Measurement](tool-measurement.md) | Count calls, verify the effect, and inspect what each call allowed the workflow to do. |

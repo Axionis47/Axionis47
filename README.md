@@ -61,25 +61,15 @@ Inference is a backend service. The application sends context and tool definitio
 
 # THE WRAPPING LAYER
 
-What can the model observe, and what can it do next? The model reasons from the context it receives and can propose an action with arguments. The runtime checks that proposal against the current state and permissions. If a tool runs, its result gives the model new evidence for the next decision.
+The harness assembles the context, exposes available tools, validates model output, and routes the next step.
 
 | Entry | Design question |
 | --- | --- |
-| [Ontology](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md) | Which entities and relationships must a decision interpret consistently? |
-| [OWL and SHACL](thinking/02-wrapping-layer/knowledge/owl-and-shacl.md) | Which statements follow from the graph, and which constraints must the stored data satisfy? |
-| [Retrieval](thinking/02-wrapping-layer/knowledge/retrieval.md) | Which eligible evidence can the system find and rank? |
-| [Multimodal RAG](thinking/02-wrapping-layer/knowledge/multimodal-rag.md) | Which representation preserves the evidence in another modality? |
-| [Context](thinking/02-wrapping-layer/knowledge/context-management.md) | What should this turn load, offload, or reconstruct? |
-| [Thinking axes for tools](thinking/02-wrapping-layer/tools.md) | Which choices define the model’s action surface? |
-| [Input shapes](thinking/02-wrapping-layer/tool-input-shapes.md) | Which inputs can one call express? |
-| [Reachability](thinking/02-wrapping-layer/reachability.md) | What outcomes can a legal sequence of calls achieve? |
-| [Tool exposure](thinking/02-wrapping-layer/tool-exposure.md) | Which tool definitions reach this request? |
-| [Ergonomics](thinking/02-wrapping-layer/tool-ergonomics.md) | How easily can the model choose a tool and use its result? |
-| [Tool controls](thinking/02-wrapping-layer/tool-controls.md) | What can execution read, disclose, or change? |
-| [Tool measurement](thinking/02-wrapping-layer/tool-measurement.md) | Which calls, trajectories, and effects distinguish the alternatives? |
-| [JSON in workflows](thinking/02-wrapping-layer/json-in-workflows.md) | How do fields, statuses, and evidence change the next transition? |
-| [Autonomy](thinking/02-wrapping-layer/autonomy.md) | Who chooses the next step, supplies its arguments, and decides when to stop? |
-| [Memory](thinking/02-wrapping-layer/memory.md) | What should survive across runs, and when should it expire or be checked again? |
+| [Context](thinking/02-wrapping-layer/knowledge/context-management.md) | Which instructions and evidence should reach the model on this turn? |
+| [Tools](thinking/02-wrapping-layer/tools.md) | What actions can the model propose, and what controls their execution? |
+| [JSON](thinking/02-wrapping-layer/json-in-workflows.md) | What crosses a workflow boundary, and what validates it? |
+| [Autonomy](thinking/02-wrapping-layer/autonomy.md) | Who chooses the next step and decides when to stop? |
+| [Memory](thinking/02-wrapping-layer/memory.md) | What should survive across runs, and when should it expire? |
 
 ---
 
