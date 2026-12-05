@@ -8,6 +8,17 @@ The agent requests an operation with arguments. The runtime checks whether it ma
 
 A tool call takes an operation `a` and current state `s`, and returns an observation `o`. An effectful call can also produce a new state `s′`. The observation gives the agent evidence about what happened.
 
+## Read and write tools
+
+Classify each operation by its allowed effects on the task state. A tool with both kinds of operation is write-capable. Pure computation can sit with reads when it uses the supplied inputs and leaves the task state unchanged.
+
+- [Read tools](read-tools.md) return evidence the next decision can use.
+- [Write tools](write-tools.md) change state or cause an external effect.
+
+## MCP and the agent loop
+
+The host discovers what a server offers, selects which tool definitions reach a model request, and decides what result evidence reaches the next one. [What the model sees through MCP](mcp-tool-exposure.md)
+
 ## Tool design decisions
 
 | Axis | What changes when it moves |
