@@ -4,6 +4,7 @@ const traces = {
   coordination: {
     title: "Inside one coordinator round",
     summary: "Worker A needs two iterations. Worker B returns while A is still working.",
+    captions: ["Assign both workers", "Both workers choose an action", "Both workers execute", "Both workers record an observation", "Worker B returns first", "Worker A executes its second action", "Worker A records its second observation", "Worker A returns its findings", "The coordinator reviews both results"],
     lanes: ["Worker A", "Worker B", "Coordinator"],
     tones: ["worker", "worker", "coord"],
     counters: [
@@ -30,6 +31,7 @@ const traces = {
   debate: {
     title: "Inside one peer debate round",
     summary: "Both peers propose, exchange evidence, and check agreement against the same rule.",
+    captions: ["Peers form proposals", "Peers exchange evidence", "Peers reconcile their results", "The protocol records the result"],
     lanes: ["Peer A", "Peer B", "Shared protocol"],
     tones: ["debate", "debate", "debate"],
     counters: [
@@ -42,7 +44,7 @@ const traces = {
       [["Reconcile using B"], ["Reconcile using A"], null],
       [null, null, ["Record agreed result", "d"]],
     ],
-    handoffs: { 2: ["both", null] },
+    handoffs: { 2: ["both"] },
     note: "The round advances after both peers reconcile and the protocol records their result.",
   },
 };
@@ -55,6 +57,10 @@ const play = byId("play");
 let scene = params.get("scene") === "debate" ? "debate" : "coordination";
 let step = traces[scene].steps.length;
 let timer;
+let animationFrame;
+let particles = [];
+let motionProgress = 1;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 sceneControl.value = scene;
 themeControl.value = ["light", "dark"].includes(params.get("theme")) ? params.get("theme") : "system";
@@ -67,23 +73,77 @@ function node(tag, text) {
   return element;
 }
 
-function handoff(direction, tone) {
-  const namespace = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(namespace, "svg");
-  svg.setAttribute("class", "handoff");
-  svg.setAttribute("viewBox", "0 0 40 16");
-  svg.setAttribute("aria-hidden", "true");
-  svg.dataset.active = Boolean(direction);
-  svg.dataset.tone = tone;
-  const arrow = document.createElementNS(namespace, "path");
-  const left = direction === "left" || direction === "both" ? " M 8 4 L 3 8 L 8 12" : "";
-  const right = direction === "right" || direction === "both" ? " M 32 4 L 37 8 L 32 12" : "";
-  arrow.setAttribute("d", "M 3 8 H 37" + left + right);
-  svg.append(arrow);
-  return svg;
+const svgNamespace = "http://www.w3.org/2000/svg";
+
+function svgNode(tag, attributes = {}) {
+  const element = document.createElementNS(svgNamespace, tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
 }
 
-function render() {
+function tokenPosition(fraction) {
+  motionProgress = fraction;
+  for (const { particle, path, reverse } of particles) {
+    const length = path.getTotalLength();
+    const travel = Math.min(0.92, Math.max(0.08, reverse ? 1 - fraction : fraction));
+    const point = path.getPointAtLength(length * travel);
+    particle.setAttribute("cx", point.x);
+    particle.setAttribute("cy", point.y);
+  }
+}
+
+function drawHandoffs() {
+  const graph = byId("actors");
+  const origin = graph.getBoundingClientRect();
+  const layer = svgNode("svg", { class: "paths", viewBox: `0 0 ${origin.width} ${origin.height}`, "aria-hidden": "true" });
+  graph.querySelector(".paths")?.remove();
+  const directions = traces[scene].handoffs[step] || [];
+  const routes = scene === "coordination" ? [[2, 0], [2, 1]] : [[0, 1]];
+  particles = [];
+
+  routes.forEach(([from, to], index) => {
+    const start = graph.querySelector(`[data-lane="${from}"] .disc`).getBoundingClientRect();
+    const end = graph.querySelector(`[data-lane="${to}"] .disc`).getBoundingClientRect();
+    const x1 = start.right - origin.left + 3;
+    const x2 = end.left - origin.left - 3;
+    const y1 = (start.top + start.bottom) / 2 - origin.top;
+    const y2 = (end.top + end.bottom) / 2 - origin.top;
+    const middle = (x1 + x2) / 2;
+    const direction = directions[index];
+    const group = svgNode("g", { class: "handoff", "data-port": index === 0 ? "a" : "b",
+      "data-active": Boolean(direction), "data-tone": scene === "coordination" ? "coord" : "debate" });
+    const route = y1 === y2 ? `M ${x1} ${y1} H ${x2}` : `M ${x1} ${y1} H ${middle} V ${y2} H ${x2}`;
+    const path = svgNode("path", { d: route });
+    group.append(path);
+    for (const reverse of [false, true]) {
+      if (direction !== "both" && direction !== (reverse ? "left" : "right")) continue;
+      const [x, y, tail] = reverse ? [x1, y1, x1 + 7] : [x2, y2, x2 - 7];
+      group.append(svgNode("path", { d: `M ${tail} ${y - 4} L ${x} ${y} L ${tail} ${y + 4}` }));
+      const particle = svgNode("circle", { r: 4 });
+      group.append(particle);
+      particles.push({ particle, path, reverse });
+    }
+    layer.append(group);
+  });
+
+  graph.append(layer);
+  tokenPosition(motionProgress);
+}
+
+function animateHandoffs() {
+  cancelAnimationFrame(animationFrame);
+  if (!particles.length || reducedMotion.matches) return;
+  let start;
+  function frame(now) {
+    start ??= now;
+    tokenPosition(Math.min(1, (now - start) / 520));
+    if (motionProgress < 1) animationFrame = requestAnimationFrame(frame);
+  }
+  animationFrame = requestAnimationFrame(frame);
+}
+
+function render(progress = 1) {
+  motionProgress = progress;
   const trace = traces[scene];
   const values = new Map(trace.counters.map(([key, , , initial]) => [key, initial]));
   const active = new Set();
@@ -100,11 +160,12 @@ function render() {
     });
   });
 
-  byId("title").textContent = trace.title;
+  byId("title").textContent = trace.captions[step - 1] || trace.title;
   byId("summary").textContent = trace.summary;
-  byId("note").textContent = trace.note;
+  byId("note").textContent = scene === "coordination"
+    ? "Each recorded observation advances the worker’s k. Review advances r."
+    : "Recording the reconciled result advances d.";
   const graph = byId("actors");
-  const directions = trace.handoffs[step] || [];
   graph.dataset.layout = scene;
 
   function actor(lane) {
@@ -117,7 +178,15 @@ function render() {
     if (scene === "coordination" && lane === 2 && step >= 2 && step <= 8) {
       event = step < 5 ? "Waiting for both workers" : step < 8 ? "Waiting for Worker A" : "Both findings received";
     }
-    card.append(node("strong", trace.lanes[lane]), node("span", event));
+    const key = scene === "coordination" ? ["a", "b", "r"][lane] : lane === 2 ? "d" : null;
+    const symbol = key === "a" || key === "b" ? "k" : key;
+    const disc = node("div", key ? `${symbol} = ${values.get(key)}` : trace.lanes[lane].slice(-1));
+    disc.className = "disc";
+    disc.dataset.tick = active.has(key) && !params.has("still");
+    const detail = node("div");
+    detail.className = "actor-body";
+    detail.append(node("strong", trace.lanes[lane]), node("span", event));
+    card.append(disc, detail);
     const stages = scene === "coordination"
       ? trace.workerIterations?.[lane]?.map((positions, index) => ({
         title: `Iteration ${index + 1}`,
@@ -152,20 +221,15 @@ function render() {
       group.append(controls);
       groups.append(group);
     });
-    card.append(groups);
+    detail.append(groups);
     return card;
   }
 
-  if (scene === "coordination") {
-    const toA = handoff(directions[0], "coord");
-    const toB = handoff(directions[1], "coord");
-    toA.dataset.port = "a";
-    toB.dataset.port = "b";
-    graph.replaceChildren(actor(2), toA, actor(0), toB, actor(1));
-  } else {
-    graph.replaceChildren(actor(0), handoff(directions[0], "debate"), actor(1), handoff(directions[1], "debate"), actor(2));
-  }
-  byId("step-label").textContent = step ? `Step ${step} of ${trace.steps.length}` : "Ready to start";
+  graph.replaceChildren(...(scene === "coordination" ? [2, 0, 1] : [0, 1, 2]).map(actor));
+  const kind = scene === "coordination" ? "Coordinator round" : "Peer debate";
+  const position = step ? `Step ${step} of ${trace.steps.length}` : "Ready to start";
+  byId("step-label").textContent = `${position} · ${kind} · n = ${values.get("n")}`;
+  drawHandoffs();
   byId("counters").replaceChildren(...trace.counters.map(([key, label, tone]) => {
     const counter = node("div");
     counter.className = "counter";
@@ -181,16 +245,17 @@ function render() {
 }
 
 function pause() {
+  cancelAnimationFrame(animationFrame);
   window.clearInterval(timer);
   timer = undefined;
 }
 
-function showAt(name, index) {
+function showAt(name, index, progress = 1) {
   pause();
   scene = name;
   sceneControl.value = name;
   step = Math.max(0, Math.min(index, traces[name].steps.length));
-  render();
+  render(progress);
 }
 
 sceneControl.addEventListener("change", () => showAt(sceneControl.value, traces[sceneControl.value].steps.length));
@@ -205,10 +270,16 @@ play.addEventListener("click", () => {
     timer = setInterval(() => {
       step++;
       if (step === traces[scene].steps.length) pause();
-      render();
-    }, 760);
+      render(reducedMotion.matches ? 1 : 0);
+      animateHandoffs();
+    }, 900);
   }
   render();
 });
-window.architectureRounds = Object.freeze({ showAt, length: name => traces[name].steps.length });
+window.architectureRounds = Object.freeze({
+  showAt,
+  length: name => traces[name].steps.length,
+  hasHandoff: (name, position) => Boolean(traces[name].handoffs[position]),
+});
 render();
+new ResizeObserver(drawHandoffs).observe(byId("actors"));
