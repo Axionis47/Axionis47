@@ -2,8 +2,8 @@
 
 [Back to Tools](tools.md)
 
-A write requests a state transition `s → s′` or causes an external effect. Its contract identifies the target, intended effect, and conditions under which the executor may commit it. A tool that can read and write is write-capable. Classify each operation by the effects available to its execution identity.
+A write requests a transition `s → s′` or causes an external effect. Its contract names the target, intended effect, conditions at commit, and evidence that confirms the outcome. A call can also read or compute along the way.
 
-The model can propose an operation using a revision `v` observed earlier. The executor checks live authority and compares `v` with the target's current revision at the effect boundary. The operation can commit when those checks and its other preconditions hold. The receipt should identify the operation and the confirmed effect.
+The model can propose a change using an earlier observation. The executor checks live authority and preconditions at the effect boundary, including any observed revision the proposal relies on. A receipt should identify the original operation and distinguish what was accepted from what actually committed.
 
-Distinguish a rejected proposal, a committed effect, and an unknown outcome after dispatch. For an unknown outcome, reconcile against authoritative state or the original operation ID before repeating the effect. [Effects and recovery](../04-production-and-ops/recovery.md)
+Distinguish a confirmed rejection with no effect, a partial effect, a confirmed effect, and an unknown outcome. If the effect is uncertain, reconcile against authoritative state or use a retry guarantee tied to the original operation. A timeout or lost result alone gives no evidence that repeating the effect is safe. [Effects and recovery](../04-production-and-ops/recovery.md)

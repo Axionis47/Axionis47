@@ -2,32 +2,34 @@
 
 [Back to the chapter](README.md)
 
-A tool gives an agent a way to observe or act beyond the information already in its context. A read can reveal current state. A computation can derive a value the next decision needs. A write can change what is possible next.
+A tool gives the model an operation it can request and the loop a result it can use. The model chooses the operation and its arguments. The runtime checks whether the call can run, executes it when allowed, and returns an observation for the next decision.
 
-The agent requests an operation with arguments. The runtime checks whether it may run, then executes it and returns an observation. The agent uses that observation to decide what to do next.
+## What needs to be possible?
 
-A tool call takes an operation `a` and current state `s`, and returns an observation `o`. An effectful call can also produce a new state `s′`. The observation gives the agent evidence about what happened.
+Start with the outcomes the loop must verify. Work backward from each outcome to the operations that can produce it and the evidence each operation requires. A toolset covers the task when it gives the loop a legal, usable sequence from the supported starting states within the run budget.
 
-## Read and write tools
+A sequence can break even when all its tools exist. An earlier result must supply the identity, version, or other fact the next call needs. When no legal operation can establish a required condition from any state the loop can reach, reasoning alone leaves that condition unresolved. When an allowed path exists but the loop cannot tell which step applies, inspect what evidence reaches the model. [Tool reachability](reachability.md)
 
-Classify each operation by its allowed effects on the task state. A tool with both kinds of operation is write-capable. Pure computation can sit with reads when it uses the supplied inputs and leaves the task state unchanged.
+## What capability does a call provide?
 
-- [Read tools](read-tools.md) return evidence the next decision can use.
-- [Write tools](write-tools.md) change state or cause an external effect.
+- [Read](read-tools.md) gives the loop evidence about state outside its supplied inputs. Check what it can observe, who can receive that evidence, and what the result establishes.
+- [Compute](compute-tools.md) derives a result from supplied inputs under defined rules. Check the semantics, accepted inputs, and work the operation can perform.
+- [Write](write-tools.md) changes state or causes an external effect. Check what the executor may change, what must be true at commit, and what proves the effect.
 
-## MCP and the agent loop
+Classify each operation at the boundary that matters to the task. One call can read, compute, and write. Some calls also change how the loop proceeds, such as suspending it until a result arrives. The contract should say when the loop can make its next decision.
 
-The host discovers what a server offers, selects which tool definitions reach a model request, and decides what result evidence reaches the next one. [What the model sees through MCP](mcp-tool-exposure.md)
+## How much discretion should the loop get?
 
-## Tool design decisions
+A constrained tool implements a fixed operation. A bundle can carry out a known sequence and handle branches its code can resolve. A programmable tool such as a shell lets the model choose the procedure inside a call, within what the executor can do. Separate this choice from how many effects the executor is allowed to produce.
 
-| Axis | What changes when it moves |
-| --- | --- |
-| [Input shape](tool-input-shapes.md) | The model supplies values, specifies a query or plan, or writes executable instructions. |
-| [Composition](agency-tools.md#tool-set-architectures) | The caller orders primitive actions, delegates a workflow, or combines both. |
-| [Reachability](reachability.md) | Different starting states, permissions, or operations change which outcomes have a legal path. |
-| [Exposure](tool-exposure.md) | The model sees different portions of the registered catalog on each turn. |
-| [Ergonomics](tool-ergonomics.md) | Names, required evidence, and result design change how reliably the model chooses and continues. |
-| [Execution](agency-tools.md#execution-boundaries) | Placement changes what compute, network, and state the operation can reach. |
-| [Authority](tool-controls.md) | The enforcing runtime changes which reads, disclosures, and writes may actually occur. |
-| [Measurement](tool-measurement.md) | Count calls, verify the effect, and inspect what each call allowed the workflow to do. |
+Keep a decision with the model when an intermediate observation can change the right action and the tool cannot apply that decision rule itself. Put the decision inside the tool when its code can apply the rule and return enough evidence for the next step. A bundle can reduce model turns, but its internal work still runs. Check whether bundling changes what can commit together, which intermediate effects can occur, and what remains recoverable. [Tool input shapes](tool-input-shapes.md) · [Tool-set architectures](agency-tools.md#tool-set-architectures)
+
+## What should a call return?
+
+Return the information the next decision depends on. Distinguish a rejected proposal with no effect, a partial effect, a confirmed effect, and an uncertain effect. A confirmed rejection can supply useful evidence when another attempt is allowed. An uncertain result needs a way to verify the original operation before repeating an effect. [Tool ergonomics](tool-ergonomics.md) · [Tool measurement](tool-measurement.md)
+
+## What reaches the context window?
+
+The host decides which tool definitions reach this call and which result fields reach the next call. The catalog and the actual execution permissions can differ from what the model sees. Follow the exposure, dispatch, and result boundaries to find where a usable path was lost. [What the model sees through MCP](mcp-tool-exposure.md) · [Tool exposure](tool-exposure.md)
+
+[Execution boundaries](agency-tools.md#execution-boundaries) · [Tool controls](tool-controls.md)

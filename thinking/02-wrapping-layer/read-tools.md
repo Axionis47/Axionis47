@@ -2,8 +2,10 @@
 
 [Back to Tools](tools.md)
 
-A read yields an observation of selected state. Given arguments `q` and state `s`, a read returns `o = read(q, s)` while leaving the task-relevant source state unchanged. Pure computation also yields an observation, derived from the supplied inputs.
+A read returns evidence about state outside the supplied inputs. Given a request `q` and source state `s`, the observation is `o = read(q, s)`. The read leaves the named source state unchanged and can change what the loop knows or which action it can take next.
 
-The executor checks which objects and fields the caller may observe. If a query or result crosses a boundary, it also checks what may be disclosed and to whom.
+Check authority for the target and fields, then check where the query and returned evidence may go. Access to the source and permission to disclose the result are separate decisions.
 
-The response should expose the scope and, when the next decision depends on freshness, the observed revision or timestamp. Distinguish an empty result within scope, an incomplete result, and a failed read. A later write can use the observed revision as a precondition and check it against live state. [Write tools](write-tools.md)
+Specify what a result establishes about scope, freshness, and completeness. An empty result within a known scope supports a different decision from a failed or incomplete read. Where revealing whether a resource exists would disclose protected information, return only the distinction the caller is allowed to use.
+
+A later write may depend on the observed revision. Carry it into the next request and check it against live state at the effect boundary. [Write tools](write-tools.md)
