@@ -2,6 +2,28 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Translate arrivals into work at each pool
+
+Start at the offered-run boundary. Let `λ` count offered runs per minute and let `D_p = (A_p, I_p, O_p)` describe one run's offered work at pool `p` under a stated dispatch and retry policy. Its units are attempts per run, input tokens per run, and output tokens per run. Sum each dimension across the run's attempts, including worker, synthesis, and retry calls where applicable. For demand projections, name the output estimate or reservation used for work that never generates a completion. Track actual generated output separately.
+
+For a workload whose mix and policy stay stable, the mean offered vector rate is `λ E[D_p]`. The units are attempts per minute and input and output tokens per minute, in separate columns. The computation first totals work within each run, then averages over the same offered-run population as `λ`, including runs with zero work at this pool. A cohort total divided by elapsed time is distinct from a timestamped pool-window total when some cohort attempts fall outside the window.
+
+| Peer decision | What the estimate needs |
+| --- | --- |
+| Offered and admitted work | Count upstream arrivals, admitted runs, attempted dispatches, pool admissions, and completions at their own boundaries. |
+| Calls and tokens | Use whole-run attempt and token sums under one accounting rule. Preserve provider-counted, cached, and billed quantities where these differ. |
+| Retries and fan-out | Join each attempt to its run, destination pool, and parent or retry cause. Re-estimate demand if policy or load changes the attempt pattern. |
+| Average and concurrency | Forecast mean rates and separately observe release times, queueing, and completion times. |
+| Pool and quota scope | Use the actual shared budget for each limit. One attempt can count toward more than one budget. |
+
+### Compare equal totals under different schedules
+
+After the same prerequisite, dispatch the same `k` calls serially or release them together. Hold inputs, work, and service durations fixed. With capacity to admit them all and no competition, the serial schedule has one call outstanding at its peak. The simultaneous release can have `k` outstanding. Both perform the same total work. An admission cap can keep active service below the offered peak. Measure departures, starts, and waiting at their respective boundaries before estimating a latency-constrained capacity.
+
+### Check what completion data can establish
+
+The same completed runs can coexist with different counts of rejected arrivals, throttled attempts, or abandoned runs. Join arrival, admission, dispatch, and outcome records to estimate offered runs per minute, attempted calls per minute, and throttled attempts per eligible attempt over a common window. Report coverage. A completed-run mean describes the recorded completed population.
+
 ## Hosting decision
 
 | Option | What to compare |
@@ -29,3 +51,8 @@ Load-test the quota estimate. Agent fan-out can produce spikes when several work
 ## Self-hosted capacity
 
 Measure sustainable throughput under the latency target using the real traffic mix. Watch waiting and running requests, GPU memory used by model weights and the KV cache, and saturation as context length or concurrency rises. The KV cache stores attention state used during generation. Budget space for it alongside the model weights when sizing a replica. Use the load test to decide how much concurrent work each replica can serve and whether you need more GPU memory per replica or more replicas behind the endpoint. [vLLM production metrics](https://docs.vllm.ai/en/latest/usage/metrics/) · [vLLM on memory and concurrency](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/)
+
+## References
+
+- Throttling status and limits of request-count semantics. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
+- An inference study distinguishing throughput from request rate under latency targets and modeling arrival and size distributions. [DistServe, arXiv v3, §§1, 4.1 and 6.1](https://arxiv.org/html/2401.09670v3)
