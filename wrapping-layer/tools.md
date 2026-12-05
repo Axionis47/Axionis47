@@ -2,6 +2,35 @@
 
 [Back to the chapter](../README.md#the-wrapping-layer)
 
+## Which tool sequence can establish the effect?
+
+Define the toolset against an acceptance rule. Start with authoritative state `S₀ = (x, v)`. The model proposes from its current evidence, the runtime dispatches allowed calls, and the executor checks live conditions before an effect. Read `r` supplies `(x, v)`. Compute `c` derives `p = g(x)`. Write `w(p, v)` requests the target state and requires a valid `p` and matching live revision `v`. Accept when an authoritative receipt establishes the requested effect.
+
+```text
+Caller evidence     ∅ → {x,v} → {x,v,p} → receipt
+Operation               r           c         w(p,v)
+Target state        S₀ → S₀    →    S₀    → S_goal
+```
+
+Each choice can vary independently when the others are held fixed.
+
+| Choice | What changes the decision |
+| --- | --- |
+| Effects | Classify what an operation observes, computes, or changes at the named boundary. Count disclosure and persistence where they occur. |
+| Call surface | Assign intermediate decisions to the actor that can see the needed evidence. Compare legal compositions and commit boundaries. |
+| Exposure | Inspect which names and schemas reach the deciding turn. Execution authority can remain constant while the model-visible catalog changes. |
+| Arguments and results | Preserve identities, scope, and revisions wherever a later call depends on them. Compare representations using the same allowed values and effects. |
+| Error and effect status | Preserve distinctions that change recovery. Check whether the executor can prove what happened to the original operation. |
+| Reachability | Check an actual legal sequence and how the model obtains the evidence to choose it within the stated horizon. |
+
+### Keep the primitive transitions fixed
+
+The sequence `r → c → w` reaches the goal if state stays at revision `v` through the guard. In this trace, `c` is the only available derivation of `p`. Moving `w` ahead of `c` removes its computed argument. A programmable surface can run all three primitives inside one invocation. A narrow surface can expose the same legal sequence through three calls under an adequate horizon. The whole sequence differs in single-call expressibility while the target state is reachable in both arms. A shorter call budget can change reachability. Count primitive work separately from caller invocations and measure actual completion separately from existence of a path.
+
+### Verify at the first uncertain effect
+
+After a write times out, a transport observation can fit two histories. The executor may have committed before the reply was lost, or the request may never have applied. A query for the original operation key can distinguish those histories when it returns an authoritative committed receipt or a definitive no-effect result. Pending, expired, and unavailable evidence leave uncertainty. Choose the next transition from that evidence or a documented safe retry guarantee. A protocol-level or tool-level error category can guide diagnosis while effect certainty remains a property of the operation contract.
+
 A tool gives the model an operation it can request and the loop a result it can use. The model chooses the operation and its arguments. The runtime checks whether the call can run, executes it when allowed, and returns an observation for the next decision.
 
 ## Tool reachability
@@ -141,3 +170,8 @@ Scope each operation by authenticated identity, action, resource, and destinatio
 | What does placement change? | Separate queue wait, startup, execution, and result delivery. Report cold and warm conditions, contention, and verified completions per unit time. |
 
 Compare tools with the same tasks, model, initial state, authority, and acceptance checks. Measure progress at both the call level and the final outcome. More calls, fewer calls, and a shorter trace each need observed evidence before they stand in for quality or cost. [Tool evaluation design](https://www.anthropic.com/research/writing-tools-for-agents) · [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+
+## References
+
+- [Model Context Protocol, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), revision 2025-11-25, Protocol Messages and Error Handling. Defines separate discovery, calls, and error channels.
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), June 2022, §§9.2.2 and 13.1.1. Illustrates retry semantics and conditional requests.
