@@ -8,7 +8,7 @@
 | [Caching](caching.md) | What work can be reused, and what invalidates it? |
 | [Latency and critical paths](latency-and-critical-paths.md) | Which steps and waits determine completion time, and how much work can overlap? |
 | [Bilevel optimization](bilevel-optimization.md) | When does an outer design decision depend on the result of an inner optimization? |
-| [Multi-agent coordination](multi-agent-coordination.md) | What do extra workers buy in verified outcomes, latency, and cost? |
+| [When to add another agent](multi-agent-coordination.md) | When do verified outcomes or shorter critical paths justify another agent loop? |
 
 ## Further reading
 

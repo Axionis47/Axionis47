@@ -2,6 +2,8 @@
 
 A fluent answer can conceal an early contract failure. The revenue and multimodal cases below are constructed illustrations, not model outputs, evaluator scores, or measured runs.
 
+Use an exact assertion when the outcome is observable and the criterion can be computed. For semantic claims, use a rubric that defines what evidence supports the conclusion and how to handle ambiguity. Both kinds of checks need an explicit acceptance criterion. The checks specific to a runtime gate are covered in [Guardrail measurement](guardrails.md#guardrail-measurement).
+
 ## Evaluation units
 
 ```text

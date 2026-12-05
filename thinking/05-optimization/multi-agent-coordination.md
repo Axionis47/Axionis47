@@ -1,6 +1,14 @@
-# Multi-agent coordination
+# When to add another agent
 
 [Back to the chapter](README.md)
+
+## When to split an agent loop
+
+Keep one loop when each observation changes the next question or when decisions depend on the same changing state. Move known independent steps into parallel harness execution. Give a branch its own loop when it can own a bounded subgoal and must select its next actions from observations. Define the brief, permissions, budget, evidence contract, merge owner, and stopping rule before comparing it with the baseline.
+
+Compare task outcomes under matched acceptance, tool authority, arrival load, and budget. Report extra model and tool work, coordination deliveries, context carried between workers, and time on the actual critical path. Count coordinator and verification work and measure how many failures or conflicting effects survive the merge. [Multi-agent performance by task structure](https://arxiv.org/abs/2512.08296v3)
+
+## Counting coordination work
 
 The [architecture table in the profile](../../README.md#agent-architectures) adapts the calls, depth, exchange, and memory entries from Table 2. Its depth counts iterations for the single-agent and independent rows and coordination rounds for the other rows. A worker can still have a serial model and tool loop inside a round. Queue delay, shared tool capacity, and required joins determine how much overlap occurs in a run. [Table 2 and its notation](https://arxiv.org/html/2512.08296v3#S3.T2)
 
@@ -8,13 +16,7 @@ The exchange counts model each protocol at a chosen level. A coordinator round w
 
 Using mean reasoning turns for the multi-agent variant and single-agent baseline, the study defines **turn overhead (%)** as `100 × (T_multi − T_single) / T_single` and **coordination efficiency** as success rate divided by `T_multi / T_single`. **Message density** is inter-agent messages divided by reasoning turns. The study estimates trace-level error amplification from execution traces and defines task-level amplification as the ratio of multi-agent to single-agent task error rates. Each ratio requires a nonzero denominator. The reported values describe 260 configurations across six benchmarks. [Metric definitions](https://arxiv.org/pdf/2512.08296#page=13) · [Reported comparison](https://arxiv.org/pdf/2512.08296#page=20)
 
-### When to split an agent loop
-
-Keep one loop when each observation changes the next question or when decisions depend on the same changing state. Move known independent steps into parallel harness execution. Give a branch its own loop when it can own a bounded subgoal and must select its next actions from observations. Define the brief, permissions, budget, evidence contract, merge owner, and stopping rule before comparing it with the baseline.
-
-Compare task outcomes under matched acceptance, tool authority, arrival load, and budget. Report extra model and tool work, coordination deliveries, context carried between workers, and time on the actual critical path. Count coordinator and verification work and measure how many failures or conflicting effects survive the merge. [Multi-agent performance by task structure](https://arxiv.org/abs/2512.08296v3)
-
-### Coordination costs by architecture
+## Coordination costs by architecture
 
 | Architecture | Where work or wait can grow | What to measure |
 | --- | --- | --- |
@@ -24,7 +26,7 @@ Compare task outcomes under matched acceptance, tool authority, arrival load, an
 | Decentralized | Peers pay for delivery, reconciliation, and termination. | Deliveries per round, token traffic, unresolved conflicts, and waits for required peers. |
 | Hybrid | Direct dependencies coexist with centralized decisions. | Peer time on the critical path, coordinator overhead, and what peer exchanges change in the accepted result. |
 
-### What to record in a run
+## What to record in a run
 
 | Measure | Counting rule |
 | --- | --- |

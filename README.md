@@ -75,15 +75,12 @@ The harness assembles the context, exposes available tools, validates model outp
 
 # EVALS AND GUARDRAILS
 
-Define what must be true at the end of a task and how to verify it. A recommendation needs evidence. A state change needs a check against the system that owns the record. Guardrails apply during the run, when the runtime decides whether an action can proceed.
+Evals check whether observed behavior meets a criterion. Use deterministic assertions for exact outcomes and a rubric for semantic judgments. Guardrails enforce conditions at runtime and are evaluated against the effects they allow or block.
 
 | Entry | Design question |
 | --- | --- |
-| [Evals](thinking/03-evals-and-guardrails/evaluation.md) | What behavior is measured, what evidence counts, and how is it graded? |
-| [Guardrail opportunities](thinking/03-evals-and-guardrails/guardrails.md) | At which boundaries can a gate prevent an effect? |
-| [Guardrail measurement](thinking/03-evals-and-guardrails/guardrail-measurement.md) | How often does a gate block just the effects it should block? |
-| [Read and write authority](thinking/03-evals-and-guardrails/state-access.md) | What evidence authorizes a protected read, disclosure, or write? |
-| [VM network boundaries](thinking/03-evals-and-guardrails/vm-network-boundaries.md) | Which component enforces each inbound or outbound crossing? |
+| [Evals](thinking/03-evals-and-guardrails/evaluation.md) | What behavior counts as success, and which check can establish it? |
+| [Guardrails](thinking/03-evals-and-guardrails/guardrails.md) | Where can the runtime intervene, and how do we verify its decisions? |
 
 ---
 
@@ -93,15 +90,13 @@ A run that can pause, retry, or move to a worker needs a record of what already 
 
 | Entry | Design question |
 | --- | --- |
-| [Harness shapes](thinking/04-production-and-ops/harness.md) | Which component owns progression through one call, one loop, or several stages? |
-| [Harness measurement](thinking/04-production-and-ops/harness-measurement.md) | Which observations explain correctness, recovery, and waiting? |
+| [Harness](thinking/04-production-and-ops/harness.md) | Who owns each transition, and how well does the run complete, hand off, and recover? |
 | [Multiple models](thinking/04-production-and-ops/multiple-models.md) | What must carry across stages, model switches, and fallbacks? |
 | [State](thinking/04-production-and-ops/state.md) | Which pending decisions and effects must be checkpointed? |
 | [Recovery after dispatch](thinking/04-production-and-ops/recovery.md) | What proves whether an interrupted operation took effect? |
 | [Artifacts](thinking/04-production-and-ops/artifacts.md) | What work product should remain inspectable, and how can a reviewer identify the exact version? |
 | [Observability](thinking/04-production-and-ops/observability.md) | What evidence is needed to reconstruct a run and locate a failure? |
-| [Serving](thinking/04-production-and-ops/serving.md) | Which work finishes within the request, and which goes to a worker? |
-| [Scaling](thinking/04-production-and-ops/scaling.md) | Which dependency saturates first as concurrent runs increase? |
+| [Serving and scaling](thinking/04-production-and-ops/serving.md) | What runs in the request, and which dependency saturates as load increases? |
 
 ---
 
@@ -115,7 +110,7 @@ Hold the task and acceptance criteria fixed when comparing designs. Once each op
 | [Caching](thinking/05-optimization/caching.md) | What work can be reused, and what invalidates it? |
 | [Latency and critical paths](thinking/05-optimization/latency-and-critical-paths.md) | Which steps and waits determine completion time, and how much work can overlap? |
 | [Bilevel optimization](thinking/05-optimization/bilevel-optimization.md) | When does an outer design decision depend on the result of an inner optimization? |
-| [Multi-agent coordination](thinking/05-optimization/multi-agent-coordination.md) | What do extra workers buy in verified outcomes, latency, and cost? |
+| [When to add another agent](thinking/05-optimization/multi-agent-coordination.md) | When do verified outcomes or shorter critical paths justify another agent loop? |
 
 ---
 

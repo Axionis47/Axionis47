@@ -44,11 +44,11 @@ State changes can arrive during a wait, retry, or model switch. Check expected r
 
 ## Scaling under load
 
-[Open Scaling under load](scaling.md)
+[Open Scaling under load](serving.md#scaling-under-load)
 
 ## Harness measurement
 
-[Open Harness measurement](harness-measurement.md)
+[Open Harness measurement](harness.md#harness-measurement)
 
 ## Rollback
 
