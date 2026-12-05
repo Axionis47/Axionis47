@@ -4,30 +4,39 @@
 
 ## What can the caller reconstruct?
 
-A model request begins with the ordered input the caller submits. Keep that submission separate from the effective input the serving system prepares. For one attempt, record the endpoint and contract version, the requested model, the ordered roles and content, the response mode, the tool declarations, the generation settings, and the limits that can change the call. Keep the caller attempt ID and any endpoint correlation ID so a recorded rejection or result can be joined to the request.
+An admitted attempt is reconstructable when its retained evidence identifies one effective request and one versioned capability contract. The record must recover the ordered input after preparation, the resolved model revision, and the settings that determine which responses and tool proposals the endpoint can produce. When evidence ends at submission, the caller can reconstruct what it sent and mark any subsequent choices as unknown.
 
-| Decision | What to retain |
+The caller assembles a submission from instructions, history, evidence, and declarations. The serving system prepares it by resolving model and content references, applying defaults, and handling overflow as its contract permits. Admission can reject the attempt before generation. For admitted attempts, the caller can store the prepared values when the serving system exposes them, or derive them from retained inputs and versioned preparation rules if those rules and inputs fully determine the result.
+
+| Boundary | Evidence for the attempt |
 | --- | --- |
-| Input roles and order | The exact ordered values or authorized, immutable references that can recover them. |
-| Capability | The requested model or deployment, along with any verified resolved revision. |
-| Response and tool declarations | Mode, schema values or versions, and enabled tool definitions and selection settings. |
-| Limits and identity | Output cap, truncation policy, applicable deadline, and attempt identity. |
-| Reconstruction | Contract and assembly versions, including where a default or serialization rule changes what was sent. |
+| Caller submits | Endpoint and contract version, caller attempt ID, requested model or deployment, and the exact ordered roles and content or authorized references to immutable values. Record the assembly and serialization versions when needed to regenerate the submission. |
+| Service prepares | Effective input, including the results of reference resolution and any truncation, an authoritative resolved model revision, and the applicable versioned capabilities. Keep the effective response mode and schema, tool declarations and selection settings, generation settings, and material limits such as the output cap and any enforced deadline. |
+| Service admits or rejects | Admission or rejection evidence, with any endpoint correlation ID joined to the caller attempt ID. Use the same join for a later result. Record a rejection's cause where the endpoint exposes it. |
 
-Compare two manifests for the same request. One retains the ordered items and their contents, the declarations, and the assembly versions. The other retains only the request ID, model label, and token counts. Swapping two equally sized items can preserve the summary while changing the request. The full manifest can distinguish these submissions. A summary can support exact reconstruction when it resolves to a separately retained, authorized request.
+Capture submission evidence at dispatch and bind preparation evidence to the same attempt when it becomes available. The reconstruction condition holds for as long as the authorized reader can resolve the retained references to the original values. An attempt ID and token count alone can match multiple requests, since distinct ordered inputs can have the same count. An ID can support reconstruction if it resolves to a retained request at the required boundary.
 
 ### Route an input that will not fit
 
-Hold model, response mode, tools, and output reserve fixed. Let `L` be the endpoint's effective input limit under those settings. With overflow rejection enabled, input within `L` can pass the size check. If prepared input exceeds `L`, the endpoint's admission component rejects it before generation. A local estimate can help prevent avoidable calls. On rejection, inspect the contract-specific cause or error detail, since a status alone can cover many failures. After identifying overflow, rebuild smaller input around the evidence the next decision still needs. If the endpoint instead trims input, verify what evidence survived before relying on the result.
+Let `n` be the prepared input size in tokens before any truncation and `L` the maximum input size in tokens under the effective endpoint contract. Hold the model revision, response mode, tools, and any output reservation fixed. Under overflow rejection, `n ≤ L` passes the size check and `n > L` causes the admission component to reject before generation. Inspect the contract-specific cause before rebuilding a smaller request around the evidence the next decision needs. If the contract trims input, verify which evidence survived before relying on the result.
+
+Count instructions, tool definitions, history, and tool results in every call that includes them. Per-call size answers whether that call fits. Summing input tokens across a run, including worker calls, synthesis, and retries, answers how much input work the run offers. Track total input, quota-counted input, and billed input separately where cache accounting differs.
 
 ### Record what an alias leaves open
 
-A saved request can reproduce the submitted alias while leaving the original model revision unresolved. To claim revision equality, obtain authoritative resolution for both attempts or use a supported pinned revision and verify that it matches the original. When the serving system does not expose effective input or other processing choices, limit the replay claim to what the caller observed and retained.
+Let `m` be the submitted alias, `X` the prepared ordered input, and `K(v)` the capabilities and effective settings under the endpoint contract at resolved revision `v`. In both paths the caller sends the same request, preparation yields `X`, and the service actually admits the attempt at revision `v`. The paths differ only in whether the reader retains the service's revision evidence.
 
-Record the model or deployment, context and tool schema versions, input tokens, output cap, and deadline. Include instructions, tool definitions, history, and tool results in the input count on every call that sends them. Track total input, provider-counted input, and billed input separately when cache accounting differs. Measure both per-call size and total demand per run, including worker calls, synthesis, and retries. Per-call size determines whether the request fits the context window. Per-run demand determines how much shared capacity one run needs. [Claude Messages API](https://platform.claude.com/docs/en/api/messages/create) · [Cache-aware rate limits](https://platform.claude.com/docs/en/api/rate-limits)
+| Trace | What the reader observes | Next decision |
+| --- | --- | --- |
+| Resolution retained | `m → v` is recorded for the attempt. `X` and `K(v)` are recoverable. | Compare `X` and `K(v)` with a later attempt to determine whether the effective request and capability contract match. |
+| Resolution missing | `m` and `X` are recoverable. The first missing field is the resolved revision at preparation. The same retained observations are compatible with a different revision `w`, which may support a different response mode. | Reconstruct the submission and `X`. Leave the original revision and capability equality unverified until authoritative evidence identifies the original resolution. |
+
+A supported pinned revision can identify the model for a new attempt. Matching it to a prior alias call still requires evidence of what the alias resolved to on that call. Reconstructing a request determines what was presented for generation and which contract applied. Deterministic sampling replay also needs a guarantee about the execution and its sampling state. A saved seed and matching model revision can be insufficient under an endpoint's contract. To establish which response the caller actually saw, retain the original result.
 
 ## References
 
-- Versioned request declaration, input, tools, and truncation behavior. [Responses create request parameters, client v2.0.0](https://raw.githubusercontent.com/openai/openai-python/v2.0.0/src/openai/types/responses/response_create_params.py)
-- Ordered role-tagged messages and output limits, API version 2026-10-21. [Messages create API](https://platform.claude.com/docs/en/api/messages/create)
-- A documented distinction between an alias and a dated model snapshot. [Model reference, GPT-4.1 snapshots](https://developers.openai.com/api/docs/models/gpt-4.1)
+- Client v2.0.0 defines conversation expansion, input, output configuration, tool declarations, and overflow handling. [Responses create request parameters](https://raw.githubusercontent.com/openai/openai-python/v2.0.0/src/openai/types/responses/response_create_params.py)
+- API version 2026-10-21 documents ordered role-tagged messages, preparation that can combine adjacent turns, and output limits. [Messages create API](https://platform.claude.com/docs/en/api/messages/create)
+- The model reference documents aliases, dated snapshots, and capability declarations. [GPT-4.1 model reference](https://developers.openai.com/api/docs/models/gpt-4.1)
+- The rate-limit documentation distinguishes total input, tokens counted against quota, and how cache reads are billed. [Cache-aware rate limits](https://platform.claude.com/docs/en/api/rate-limits)
+- The historical Chat Completions example describes best-effort consistency for its supported models, including possible variation with matching request parameters and backend fingerprint. [OpenAI Cookbook, November 2023](https://developers.openai.com/cookbook/examples/reproducible_outputs_with_the_seed_parameter)
