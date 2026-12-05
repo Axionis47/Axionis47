@@ -2,6 +2,33 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Which serving resource binds?
+
+Use a fixed mix of prompt and output lengths, a fixed per-replica model and scheduler, and an explicit deadline `D`. The operator offers generation requests, the replica scheduler admits work within its allocation and scheduling limits, and an independent acceptance check records which responses meet the required outcome by `D`. This measures a serving request. Multi-call run capacity requires a separate demand and acceptance calculation.
+
+| Choice | What to inspect |
+| --- | --- |
+| Admission | Offered, waiting, running, rejected and timed-out requests. Record the admission or delay reason. |
+| Prefill and decode | Prompt and generated tokens per second within their respective phases, active execution, and scheduler waits. |
+| Memory | Allocated physical attention-cache blocks and headroom, reusable prefixes, context expansion, and preemptions. |
+| Batch and replica count | Changes in work per replica, batch composition, routable headroom, and shared dependency capacity. |
+| Deadline throughput | Verified on-time completions per unit time, with attainment over all offered requests. |
+
+### Hold the request mix fixed
+
+Vary offered arrival rate with the same replicas, warm state, and length mix. Let `N_o` be requests offered in a window of `W` seconds and `N_D` the subset verified within their deadline. Follow each offered request through its deadline. Compute `N_o/W` as offered requests per second, `N_D/W` as deadline-constrained goodput, and `N_D/N_o` as attainment. Separate rejected, late, failed, and unresolved outcomes so a policy that rejects more work cannot silently improve its measured coverage.
+
+If the scheduler records allocation waits while compute has headroom, inspect per-replica attention-cache capacity. A replica with `K` free allocatable bytes cannot admit work needing `Δ > K` bytes at that step. Raising caller concurrency cannot supply those bytes. An additional warm replica can admit the request if it fits and routing can reach the new capacity. Separately test whether limiting active context reduces costly preemption. A limit can move wait upstream without raising goodput.
+
+### Locate first-output delay
+
+```text
+server ingress → first prefill dispatch → prefill finish → first output emitted
+       wait          prefill slices and gaps         transfer or later wait
+```
+
+A later first output can reflect extra queue wait or slower phase service. Aggregate utilization leaves those explanations open. Correlate stage timestamps, active execution slices, batch occupancy, and allocation reasons for the same requests. Keep first emit and client receipt separate. Compare matched length and traffic mixes before changing capacity.
+
 ## Translate arrivals into work at each pool
 
 Start at the offered-run boundary. Let `λ` count offered runs per minute and let `D_p = (A_p, I_p, O_p)` describe one run's offered work at pool `p` under a stated dispatch and retry policy. Its units are attempts per run, input tokens per run, and output tokens per run. Sum each dimension across the run's attempts, including worker, synthesis, and retry calls where applicable. For demand projections, name the output estimate or reservation used for work that never generates a completion. Track actual generated output separately.
@@ -56,3 +83,6 @@ Measure sustainable throughput under the latency target using the real traffic m
 
 - Throttling status and limits of request-count semantics. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
 - An inference study distinguishing throughput from request rate under latency targets and modeling arrival and size distributions. [DistServe, arXiv v3, §§1, 4.1 and 6.1](https://arxiv.org/html/2401.09670v3)
+
+- [PagedAttention, arXiv v1](https://arxiv.org/pdf/2309.06180v1), §§4.3–4.5. Describes physical cache allocation, sharing, and preemption in a serving implementation.
+- [DistServe, arXiv v3](https://arxiv.org/html/2401.09670v3), §2.3 and §6.3, Figure 10. Defines serving objectives and illustrates how queue, execution, and transfer delay can be measured separately.
