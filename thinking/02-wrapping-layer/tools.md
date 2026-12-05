@@ -2,7 +2,13 @@
 
 [Back to the chapter](README.md)
 
-Choose what an operation can express, what a sequence can achieve, and where the system enforces its effects. These decisions can move independently.
+A tool gives an agent a way to observe or act beyond the information already in its context. A read can reveal current state. A computation can derive a value the next decision needs. A write can change what is possible next.
+
+The agent requests an operation with arguments. The runtime checks whether it may run, then executes it and returns an observation. The agent uses that observation to decide what to do next.
+
+A tool call takes an operation `a` and current state `s`, and returns an observation `o`. An effectful call can also produce a new state `s′`. The observation gives the agent evidence about what happened.
+
+## Tool design decisions
 
 | Axis | What changes when it moves |
 | --- | --- |
