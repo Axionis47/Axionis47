@@ -2,64 +2,69 @@
 
 ## What can an evaluation establish?
 
-Define the unit, evidence, criterion, and downstream decision before choosing a grader. A model can report an effect. A state record or a receipt issued by the state owner can support a separate judgment about whether it occurred.
+An evaluation computes a verdict about a unit from its captured observations and a declared criterion. The evaluator chooses the unit and evidence contract, the recorder captures observations, and the grader applies the criterion to those observations and any required reference. The evaluation then aggregates the verdicts over a declared population. The decision owner uses the aggregate and any mandatory verdicts to decide whether to accept, review, or withhold the result.
 
-| Choice | What fixes the comparison |
-| --- | --- |
-| Unit and sample | Name the action, response, or complete run. Define the eligible population and any diagnostic slices. |
-| Evidence | Preserve the observation, source or executor, scope, operation identity, and revision the criterion needs. |
-| Criterion | Define the property and what supplies evidence for it. Decide whether proof is an obligation in its own right. |
-| Grader | Use an assertion for a computable predicate and a rubric when the evidence requires interpretation. Validate the procedure on the intended slice. |
-| Decision rule | Specify which verdicts count, which cases require independent review, and which obligations can block acceptance. |
-
-### Two verdicts from one run
-
-Let a run produce final state `S_f`, response `R`, and recorded observations `E`. If authoritative state evidence is available, an assertion can check whether `Q(S_f)` holds. A rubric can separately ask whether each required factual claim in `R` has support in `E`. A run can pass the state assertion and fail the response rubric if `R` adds an unsupported claim. Hold the run and records fixed. The target property changes.
-
-```text
-S_f + state criterion      → assertion → effect verdict
-R + E + support criterion  → rubric    → response verdict
-```
-
-If the state is unavailable and `R` only says the work completed, the state predicate is inconclusive. If the contract separately requires authoritative proof by a deadline, that obligation can fail at the cutoff while the effect remains unknown. Keep both verdicts visible to the acceptance owner.
-
-### When two graders disagree
-
-Prespecify the slice, admissible evidence, and an independent reference process. Have an authorized adjudicator label units under the same criterion without seeing the candidate graders' decisions. Report disagreement among jointly graded units and their coverage among all eligible units. For agreement with the reference, report the independently labeled denominator and any missing labels. If only disputes are independently labeled, the resulting agreement applies to disputes. If a mandatory case cannot be adjudicated by the cutoff, apply the declared unresolved policy. An offline calibration result can qualify a grader for a slice. The release rule determines who can bind a particular verdict.
-
-A fluent answer can conceal an early contract failure. The following traces specify cases and checks for evaluation.
-
-Use an exact assertion when the outcome is observable and the criterion can be computed. For semantic claims, use a rubric that defines what evidence supports the conclusion and how to handle ambiguity. Both kinds of checks need an explicit acceptance criterion. For checks specific to runtime enforcement, see [Guardrails](guardrails.md#guardrail-measurement).
+For unit `u`, let `O(u)` be the captured observations admissible under criterion `C`, `L(u)` the reference if `C` requires one, and `G` the versioned grading procedure. The recorded verdict is `G(O(u), C, L(u)) ∈ {pass, fail, unknown}`. The criterion names which observations establish each outcome. Record the unit and subject revision, criterion and grader revisions, evidence references with source revisions and capture times, and the reason for the verdict. Use `unknown` when required evidence or a required grade is unavailable and the criterion cannot be resolved.
 
 ## Evaluation units
 
-```text
-s₀ → retrieve E → assemble E′ → propose a → check C(a, E′)
-      required evidence e ∉ E        ↓
-                              acceptance still passes
-```
+Choose the unit that matches the decision. A complete run can establish task completion. An eligible transition can locate a failed contract. For retrieval, let `e` be a required, eligible observation, `E` the retrieved set, and `E′` the evidence passed to the next decision. If `e ∉ E`, retrieval fails its coverage check. A proposal `a` can still pass a local check `C_local(a, E′)` if the check requires support for the proposal from `E′` and the evidence present supports it. A run contract that also requires `e` still fails. Record the first failed boundary and the run verdict with their respective units. [Guardrail measurement](guardrails.md#guardrail-measurement)
 
-The retrieval check asks whether the eligible evidence contains `e`. The acceptance check asks whether `a` is supported by the evidence it received. Record both verdicts and the first failed boundary. A single stage can retain internal spans. Separate stages earn their cost when they need distinct acceptance evidence, ownership, or retry behavior.
+Grades support a comparison when the unit definition, acceptance criterion, evidence and reference rules, grading protocol, cutoff, and aggregation rules agree across variants. Compare versions on matched cases and equivalent starting conditions, or draw both samples from the same target population under a common sampling rule. Keep failures and missing observations in the eligible population. If the grading procedure changes, dual-grade the same frozen records and use independent labels to measure agreement on the intended slice. If the criterion changes, rescore both variants under a common criterion to compare their performance.
 
-Evaluate stage-level localization and end-to-end acceptance on the same versioned cases. Record the denominator for missing observations and failed runs, and check critical invariants over the whole path.
+### Two verdicts from one run
+
+A run produces response `R`, evidence `E`, and final state `S_f`. Let `Q(S_f)` be the required state predicate and `c` a claim in `R`. The state owner can supply an observation of `S_f` or a receipt that establishes `Q` for the run's operation, target, and revision. The response rubric requires an evidence reference that supports `c`. For a mixed criterion requiring both, the table derives the unit verdict from each component verdict.
+
+| Evidence available by cutoff | Deterministic state assertion | Semantic support rubric | Mixed verdict |
+| --- | --- | --- | --- |
+| Authoritative evidence establishes `Q`. An admissible observation supports `c`. | Pass | Pass | Pass |
+| Authoritative evidence establishes `Q`. A complete record lacks the support required for `c`. | Pass | Fail | Fail |
+| The state record is missing. Independently captured, admissible evidence supports `c`. | Unknown | Pass | Unknown |
+| Authoritative evidence establishes `¬Q`. The evidence needed to grade `c` was lost. | Fail | Unknown | Fail |
+
+The third row applies when `c` is a claim the other observations can establish. If `c` merely asserts the effect and the record is incomplete, the rubric can also return `unknown`. A separate contract that requires delivery of admissible proof of `Q` by cutoff can return `fail` for that obligation while `Q` is still `unknown`. Record both outcomes.
 
 ## Rubrics and multimodal evidence
 
-For an input `I`, independently grade exact extraction of `x` and support for a semantic claim `y`. A deterministic check can compare `x` to the reference value under a declared normalization. A rubric can ask whether the relevant region or interval in `I` supports `y`, with an explicit uncertainty outcome. A verdict on `y` requires its own support evidence.
+For input `I`, grade exact extraction of `x` against reference `x*` under declared normalization. Grade a semantic claim `y` with a rubric that identifies which evidence region or interval in `I` can support it and when the evidence leaves it unresolved. Store the input revision, region or interval, reference label, and grader revision with each grade. A passing extraction gives the value of `x`. The rubric still needs evidence for `y`.
 
-Record the evidence region, reference labels, grader version, and disagreement over labeled cases. Check judge and human agreement by slice before using an aggregate to make a release decision.
+### When two graders disagree
+
+For a proposed calibration, fix the slice and evidence rules before grading. Give graders `A` and `B` the same evidence and criterion. An independent reference reviewer applies that criterion without seeing the graders' outputs. For `N` eligible units, report disagreement as the fraction of jointly graded units on which `A` and `B` disagree. Report the jointly graded count over `N` alongside it. For each grader, report agreement among units with both its grade and an independent resolved label, and report independent label coverage over `N`. A rate is undefined when its denominator is zero. If only disputes receive independent labels, the resulting agreement applies to disputed units. Check the target slice before qualifying a grader for it.
+
+Qualification estimates suitability for a class of cases. Binding a verdict on a particular case requires the actor named in the release policy. The system under evaluation supplies outputs. The evaluator controls the criteria and admissible evidence, and the authorized grader or adjudicator issues the binding grade. The release owner checks the case, subject and evidence revisions, criterion, issuer, and cutoff against the release policy before acting. An adjudicator can bind a result only within the authority that policy grants.
 
 ## Regression and rollout
 
-```text
-R₀ → R₁
-aggregate acceptance increases
-required invariant P fails on a critical case
+For a fixed sample of `N > 0` eligible runs observed through cutoff `t`, let `P`, `F`, and `U` count pass, fail, and unknown. `P + F + U = N`. The verified pass fraction is `P/N`, and resolved coverage is `(P + F)/N`. An increase in `P/N` can coexist with a failing mandatory case. For a candidate revision `v`, let `M` be its prespecified set of mandatory cases and `B_p(v, m, t)` the binding verdict for case `m` by time `t` under policy `p`. Use `unknown` if no admissible verdict has bound. The release invariant is `release(v, t) ⇒ ∀m ∈ M, B_p(v, m, t) = pass`. A separate aggregate threshold can also apply.
+
+In this symbolic trace, the aggregate meets its threshold and all mandatory cases except semantic case `m ∈ M` have a binding pass. For `m`, graders `A` and `B` propose `pass` and `fail` from the same evidence and criterion. By decision cutoff `t_c`, the independent adjudicator has recorded no admissible verdict. The release owner reads the same paired grades, evidence and criterion revisions, and unresolved adjudication status under either policy.
+
+| Policy declared before grading | Binding verdict at `t_c` | Decision at `t_c` |
+| --- | --- | --- |
+| The preferred grader may bind on the specified slice if independent review is unresolved. The policy has designated qualified grader `A` for that role. | `B_p(v, m, t_c) = pass` on the authority of `A`. | The release owner can release because the common checks and `m` all pass. |
+| Only an independent adjudicator may bind a disputed grade. | `B_p(v, m, t_c) = unknown` because the adjudicator has supplied no verdict. | Withhold release because `m` lacks a binding pass. |
+
+The mandatory set, criterion, observations, proposed grades, aggregate, and cutoff are fixed in this comparison. The policy controls whose grade binds for `m`. A qualified grader can bind a result only when the policy grants that authority before the grades arrive.
+
+When the independent-reference policy leaves `m` unresolved, the release owner applies its declared rule for closing the attempt or holding it for review.
+
+```mermaid
+flowchart TD
+    S["At cutoff t_c, mandatory case m has no binding pass"]
+    S -->|"Policy closes at cutoff"| C["Release owner closes attempt as blocked"]
+    S -->|"Policy holds for review"| H["Release owner holds attempt pending to t_1"]
+    H -->|"Binding pass by t_1 and all checks still pass"| E["Candidate is eligible for release"]
+    H -->|"Binding fail or still unresolved at t_1"| C
+    H -->|"Binding pass by t_1, another check lacks a pass"| W["Release owner withholds release"]
 ```
 
-An aggregate rate tracks performance over its declared population. A required invariant can independently determine release eligibility. Preserve the failing trace and its assertion for regression checks. During staged rollout, record exposure, observed workload, critical-slice outcomes, missing evidence, and the rollback decision. Apply the same access and retention rules to diagnostic traces.
+When independent adjudication is required and `m` is unresolved at `t_c`, the release owner withholds release whether the attempt closes or stays pending. Closing makes the attempt terminal. Holding permits a later release in the same attempt if review binds a pass by the second cutoff `t_1 > t_c` and all release checks still pass. If review binds a pass by `t_1`, any other release check without a pass still blocks release. Record the revision, mandatory set, grade and evidence references, adjudicator status, policy revision, cutoff, decision time, and transition. A later grade updates a later decision. Preserve the snapshot at `t_c` for verified-by-cutoff reporting.
+
+Preserve the failing case and assertion for regression checks. During staged rollout, record exposure, workload, outcomes and missing evidence by critical slice, and the rollback decision. Apply the same access and retention rules to diagnostic traces.
 
 ## References
 
-- [AgentBench, arXiv v3](https://arxiv.org/html/2308.03688v3), §4.1 and Appendices B.1–B.2 and C.1. Describes interaction records, environment-specific checks, and aggregation over benchmark tasks.
-- [Judging LLM-as-a-Judge, arXiv v4](https://arxiv.org/html/2306.05685v4), §§3.3–3.4 and Appendix D.3. Reports order controls and population-specific agreement analysis.
+- In revision 3, §4.1 defines task weighting from a reference cohort, Appendix B.1 and B.2 document a completion action that triggers an environment check for applicable tasks, and Appendix C.1 distinguishes answer comparisons from state comparisons. These are benchmark design choices. [AgentBench, arXiv v3](https://arxiv.org/html/2308.03688v3)
+- In revision 4, §3.3 Table 2 reports 65.0% consistency for the GPT-4 judge with the default prompt when swapping the order of the same two answers on the 80 first-turn MT-Bench questions. The answers were sampled twice per question from GPT-3.5 at temperature 0.7, so the result describes order stability on that similar-answer slice. §3.4 specifies a swap-based rule. Appendix D.3 defines the populations for agreement and how alternative treatments of ties affect them. [Judging LLM-as-a-Judge, arXiv v4](https://arxiv.org/html/2306.05685v4)
