@@ -2,6 +2,35 @@
 
 [Back to the wrapping layer](../README.md#the-wrapping-layer)
 
+## When can a later run rely on a record?
+
+Choose the authority and validity rule for using a saved assertion. A memory hit supplies a candidate. The recall policy decides whether the candidate may become evidence for this run.
+
+Let run `R₁` observe value `x` at source revision `r₁`. An authorized writer stores record `m` with its identity, owner, allowed scope, source reference, revision, and validity rule. Later, `R₂` supplies an authenticated identity, requested scope, and decision requirement. The record may support a current-state decision when the reader is authorized, the record applies to that decision, and the available evidence establishes its validity. Hold the value and source revision fixed. A run-only grant stops `m` at the boundary of `R₁`. An authorized grant for the scope of `R₂` can permit reuse if the other conditions hold.
+
+| Peer decision | What changes the choice |
+| --- | --- |
+| Ownership and scope | A permitted later reader needs authorization for this use. |
+| Write and consolidation | Merge compatible claims only after establishing subject and scope. Preserve the evidence needed to check every material dependency. |
+| Recall and eligibility | Keep relevance and ranking separate from authority, applicability, and currency. |
+| Provenance and revision | Record which inputs produced the assertion and which revision supports it. |
+| Expiry, correction, and deletion | Check eligibility at recall. Apply each event's retention policy to the stored record and its recall representations. |
+
+### Follow a changed dependency
+
+```text
+R₁ observes x at r₁ → writer records m derived from r₁
+source advances to r₂ → R₂ recalls same m, still within its age limit
+age and scope alone → old assertion may enter the decision as current
+revision check with lineage → refresh, recompute, or withhold m
+```
+
+A lineage relation helps the recall policy identify the changed input. The policy still has to enforce its validity rule. A change notification can invalidate dependent records if the deciding path sees a sufficiently current invalidation view. If notification coverage or ordering is uncertain, compare the relevant revisions with the authority or withhold the record for current use. When an effect requires freshness, check the required revision at its boundary. Historical use has a different acceptance rule.
+
+### Resolve conflicting candidates
+
+If two eligible records disagree about the same claim and applicable time, preserve the disagreement. Ask the source authority for a current observation or an authorized principal for a scoped decision. When neither is available, mark the claim unresolved and defer the dependent transition or use a fallback independent of the claim. After resolution, bind the selected value to the new evidence and apply the correction policy.
+
 The harness listens for events such as a confirmed preference, a step that needs prior evidence, or a completed task. The memory policy decides whether to save, recall, update, retire, or take no action. The result of recall is a selection the context builder can use for the next model call.
 
 ## Scope and lifetime
@@ -46,3 +75,8 @@ When a step settles a decision, pass the decision and its conditions to the next
 Trigger a review when a validity window ends, a source changes, a trusted correction arrives, or someone requests deletion. Expired or superseded entries drop out of normal recall. When the retention policy allows historical lookup, keep the old record with its validity period. When deletion applies, remove the record from the store and clear any search or cache copies used to recall it.
 
 Check the lifecycle with successive tasks. Set a project preference, repeat the same instruction, use a one-time exception, then change the standing preference. Verify that retrieval finds the current value, the duplicate did not create another entry, and the exception did not carry into the next task. Close the task and check that its scratch work is gone from new model requests.
+
+## References
+
+- Provenance relations for derivation, revision, and invalidation. [W3C PROV-O Recommendation, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-o-20130430/#wasDerivedFrom)
+- A protocol example of invalidation with limited propagation coverage. [HTTP Caching, RFC 9111 §4.4](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.4)
