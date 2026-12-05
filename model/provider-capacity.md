@@ -4,19 +4,39 @@
 
 ## Compute the bound over the real quota scopes
 
-Let `Q_j` be the available allowance in dimension and pool `j` over window `W_j`, after accounting for other consumers. Let `D_j > 0` be the provider-counted demand per run for that dimension, including attempts that consume it. Use complete runs from a stated traffic mix and count work over a common horizon. A sustained admission rate `λ` requires `λ D_j ≤ Q_j / W_j` for each enforced dimension. The smallest `Q_j / (W_j D_j)` bounds runs per unit time. Tied minima bind together.
+Dispatch an attempt only when every quota it consumes can cover the new work on that quota's own scope and window. The application dispatcher chooses when to send a ready attempt. The provider enforces admission and any later usage charges. An attempt can debit several constraints at once, including a quota shared across routes and another for a narrower scope.
 
-This is a necessary average bound. Admission can still fail within a shorter interval or during a ramp, and accepted work can miss its deadline. Count requests, input and output units, and billed usage independently when the contract accounts for them differently. Treat unverified accounting as an estimate.
+### Check and reserve before dispatch
+
+For each applicable constraint `j`, let `H_j(t)` be the dispatcher’s estimate of free capacity at decision time `t`, after accounting for other consumers and outstanding reservations. Let `d_j` be a conservative bound on the capacity the attempt needs at that check, in the same units as `H_j(t)`. Dispatch requires `d_j ≤ H_j(t)` for every `j`. A window counts debits according to their charge times. A token bucket uses the balance after refill up to its burst capacity. A concurrency constraint uses free slots at that instant. During streaming, cover later charges in the windows that will carry them or rely on provider-side checks where usage cannot be bounded locally.
+
+Initialize the local ledger from current scope and quota evidence, accounting for work already in flight. Serialize each check and reservation across the applicable local budgets. An admitted reservation leaves each balance nonnegative, and a rejected reservation leaves all balances unchanged. Refill, expiry, and slot release create headroom under their own rules. Replace a reservation with observed usage at the documented stage and account for the reservation only once. A timeout can leave a charge or slot outstanding. Reconcile it before treating that capacity as available. The ledger establishes this property for the work the dispatcher controls. Applying it to provider admission requires complete scope coverage, a valid debit bound, and current headroom or a conservative allowance for unobserved use.
+
+| Same next attempt and scope | State at the shared token check | Dispatch decision |
+| --- | --- | --- |
+| Current budget | Free balance is `h`, and the next attempt requires `d ≤ h`. Every other check passes. | Reserve the debit and send. |
+| One peer debit arrives first | The peer uses `0 < δ ≤ h` from the same pool with no intervening refill. The free balance is now `h − δ < d`. | Defer until that pool can cover the debit, or end the attempt if the queue deadline expires. |
+
+The first difference is the shared token balance before the reservation. A dispatcher using the earlier value `h` for the second row can send an attempt that the provider throttles.
+
+### Convert quota and occupancy to runs per unit time
+
+Choose a stable run mix and dispatch policy. For each rate constraint `j`, let `D_j` be mean provider-counted debit per admitted run for that scope, including retries that consume it and runs with zero debit there. Let `Q_j` be the allowance per window of duration `W_j`, net of other traffic, or the equivalent refill over `W_j`. Use one time unit throughout. Over a long horizon `T`, admitted runs at rate `λ` consume about `λ T D_j` units and can use about `T Q_j/W_j` units, ignoring bounded starting balances and boundary work. Thus `λ ≤ Q_j/(W_j D_j)` when `D_j > 0`. Use the provider's metered units and replenishment rules for this calculation. An outstanding reservation can still block a dispatch under this average bound.
+
+| Constraint | Capacity available to this workload | Work per admitted run | Rate bound |
+| --- | --- | --- | --- |
+| Requests | `R` counted requests/minute | `a` counted requests/run | `R/a` runs/minute |
+| Input tokens | `I` quota units/minute | `i` input quota units/run | `I/i` runs/minute |
+| Output tokens | `O` quota units/minute | `o` output quota units/run | `O/o` runs/minute |
+| Concurrent requests | `C` slots available throughout | `s` slot-minutes/run | `C/s` runs/minute |
+
+For a concurrency cap, sum the time each attempt holds a provider slot, including overlapping attempts and retries that occupy slots. Average these sums over the same admitted-run population to get `s` in slot-minutes per run. Over `T` minutes, the cap supplies at most `CT` slot-minutes. Mean occupancy is `λs` slots for stable work with finite mean slot duration and negligible boundary work. Client queue time contributes only if it holds a slot under the contract. An average occupancy below `C` leaves open whether a fan-out can obtain all its slots at once.
+
+The minimum over enforced constraints with positive demand bounds sustained admission. A combined token meter uses one ratio with its counted input and output contributions summed under the provider's accounting rule. A strictly smaller ratio identifies the binding constraint in the calculation. Equal minima bind together. Short windows, bursts, quota ramp rules, and execution deadlines can lower the rate observed in a load test.
 
 ### Shared tokens and separate requests
 
-Suppose every run visits endpoints `A` and `B`, with token demand `t_A` and `t_B` per visit and one visit to each. If the two names debit one token allowance `Q` per window `W`, their token bound is `Q / [W(t_A + t_B)]`. Their separate request quotas remain separate inequalities. Compare this with two independently configured token pools that each have the same per-pool allowance. The token bound is then `min(Q / [Wt_A], Q / [Wt_B])`. Hold the workload and request quotas fixed. Only the token pool assignment changes. Check all dimensions again because a request bucket can still bind.
-
-### Attribute demand before changing placement
-
-If cache or failure accounting is unclear, compare equal inputs with verified cache hits and misses while holding the outcome class fixed. In a separate comparison, hold cache state fixed and compare equivalent successful and failed attempts, separating failures before admission from those that reach a chargeable phase. Record attempted requests, metered usage, available quota balances, resets, and status or retry details. Adjust for replenishment and background load when attributing a debit. If the observations cannot distinguish the rules, keep attribution unresolved. These are proposed tests.
-
-Pace the actual charged pools and bound queue age and retry budgets. Verify throttles per offered attempt and deadline-qualified verified runs per unit time under the same workload. A different placement earns its cost when it improves that measured capacity or latency without losing the required quality and data controls. Compare actual spend per verified run, including retries and idle reserved capacity. For a self-hosted route, measure the serving resource that limits work under the same latency target.
+Each run makes one attempt to route `A` and one to route `B`, using `t_A > 0` and `t_B > 0` token quota units. One shared allowance `Q` per window `W` yields the token bound `Q/[W(t_A + t_B)]`. If the same per-pool allowance applies to two independent pools, the bound is `min(Q/(Wt_A), Q/(Wt_B))`. Keep attempt counts, token demand, slot durations, and all other constraints fixed. Let `L` be the smallest unchanged bound. If `Q/[W(t_A + t_B)] < L < min(Q/(Wt_A), Q/(Wt_B))`, the minimum switches from the shared token quota to the constraint supplying `L`. Check measured headroom in the real scopes before changing placement.
 
 ## Which serving resource binds?
 
@@ -77,24 +97,24 @@ The same successful runs can coexist with different rejected arrivals, retry cou
 | Option | What to compare |
 | --- | --- |
 | **Managed on-demand API** | Check available models, shared quotas, cost at actual input and output usage, and performance under peaks. |
-| **Managed provisioned capacity** | Check whether available reserved capacity for the model covers sustained traffic and whether the commitment is justified by actual utilization. [Bedrock Provisioned Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html) |
-| **Self-hosted inference** | Check which model meets the task quality bar, whether it fits in available GPU memory, and how many replicas sustain the traffic target. Include GPU time during idle periods, serving infrastructure, and operations in the cost. One replica can span GPUs to fit a model. Multiple replicas can serve independent requests. [vLLM on scaling a replica](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [vLLM on replica deployments](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/) |
+| **Managed provisioned capacity** | Check whether available reserved capacity for the model covers sustained traffic and whether the commitment is justified by actual utilization. |
+| **Self-hosted inference** | Check which model meets the task quality bar, whether it fits in available GPU memory, and how many replicas sustain the traffic target. Include GPU time during idle periods, serving infrastructure, and operations in the cost. One replica can span GPUs to fit a model. Multiple replicas can serve independent requests. |
 
 Compare the options on the same tasks and traffic pattern. Check tool-call validity, verified outcome quality, p95 run latency, and verified runs per minute. Then compare inference cost per verified run, including retries and provisioned idle capacity, and apply any data or deployment requirements. If the hosting change also changes the model, run the same task evaluations so the quality difference is visible.
 
 ## Managed endpoint quotas
 
-Measure request attempts per minute, input tokens per minute, and output tokens per minute. For an API with separate quotas, use the provider's accounting for each, including how cached tokens and failed attempts count. A first estimate for a workload using one shared quota is the smallest of these ratios.
+The dispatcher needs the configured limits and the scope that applies to each attempt. Read them from the provider’s configuration interface and compare runtime observations such as reported limit, remaining capacity, replenishment time, and throttle reason. Record the observation time, quota scope, and attempt ID. A response header can be rounded, report only one limiting scope, or age while other consumers dispatch. A throttle status alone leaves the quota dimension and charge rule unresolved. The provider’s admission response establishes the outcome of that attempt.
 
-```text
-requests/minute quota     ÷ counted requests/run
-input tokens/minute quota ÷ counted input tokens/run
-output tokens/minute quota ÷ counted output tokens/run
-```
+### Attribute demand before changing placement
 
-For example, with illustrative limits of 120 requests, 120,000 input tokens, and 10,000 output tokens per minute, a single-agent run using 3 calls, 6,000 input tokens, and 300 output tokens is capped at **20 runs/minute by input tokens**. A run with four workers and a merge using 13 calls, 28,000 input tokens, and 2,400 output tokens is capped at **about 4.17 runs/minute by output tokens**. The endpoint and quotas are the same. The workload per run changed. · [Claude rate limits](https://platform.claude.com/docs/en/api/rate-limits)
+Keep the initial provider reservation, subsequent quota adjustments, and billed usage as distinct observations. An endpoint may reserve potential output on admission, adjust the debit as generation proceeds, and return unused capacity. Another endpoint may charge the output quota when tokens are generated. A cache read can appear in billed usage while consuming no input quota on that route. Use the documented accounting and phase boundaries to interpret the records.
 
-Load-test the quota estimate. Agent fan-out can produce spikes when several workers become ready at once. Track throttling, timeouts, retries, and queue growth. Set per-call and run deadlines, bound retries, and honor the provider's retry delay when supplied. [Claude throttling and ramp limits](https://platform.claude.com/docs/en/api/rate-limits)
+If a provider reserves `p + m` token units at admission, let `p` be counted input, `m` requested output allowance in the same units, and `h` the scoped balance. For two allowances satisfying `p + m₁ ≤ h < p + m₂`, only the first fits. Hold the input, scope, other checks, and intended completion fixed. Even if a completion would finish under either allowance, the first differing fact is the requested amount at admission. Billed output from previous completions cannot establish whether the larger reservation will fit.
+
+**Proposed test.** Compare equivalent attempts with different output allowances while holding the initial balance, cache state, and generated output fixed where execution reaches completion. In separate comparisons, vary cache hit status or failure stage. Record the attempted dispatch, admitted scope, reported balances and replenishment, throttle or retry details, final metered usage, and billed usage. Account for background activity and record unresolved charges when observations cannot distinguish the rules.
+
+Pace the charged pools, bound queue age and retry budgets, and honor a supplied retry delay before making another eligible attempt. Count throttles per dispatch attempt in the same scope over the observation window. Compare verified runs completed before their deadline per unit time under the same workload, along with spend per verified run including retries and the cost of idle provisioned capacity.
 
 ## Self-hosted capacity
 
@@ -102,12 +122,11 @@ Measure sustainable throughput under the latency target using the real traffic m
 
 ## References
 
-- HTTP 429 identifies rate limiting and may include retry timing. The standard leaves the counting rule and scope to the server. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
-- Defines serving goodput under per-request latency targets and models requests with distinct arrival and token-length distributions. The evaluation uses sampled input/output lengths and synthetic Poisson arrival timestamps. [DistServe, arXiv v3, §§2, 4.1 and 6.1](https://arxiv.org/html/2401.09670v3)
-
-- [PagedAttention, arXiv v1](https://arxiv.org/pdf/2309.06180v1), §§4.3–4.5. Describes physical cache allocation, sharing, and preemption in a serving implementation.
-- [DistServe, arXiv v3](https://arxiv.org/html/2401.09670v3), §2.3 and §6.3, Figure 10. Defines serving objectives and illustrates how queue, execution, and transfer delay can be measured separately.
-
-- Request, input and output meter dimensions, cache accounting, shared scopes, ramp limits and headers for one managed endpoint. [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits), retrieved 5 December 2026.
-- Throttling status and optional retry delay. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
-- An example of provisioned input and output throughput with an hourly capacity charge. [Amazon Bedrock Provisioned Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html), retrieved 5 December 2026.
+- Token-bucket pacing, model and workspace scopes, ramp limits, cache accounting, and the scope and precision of response headers. [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits), retrieved 5 December 2026.
+- Shared runtime quotas, initial reservations, adjustments, and billing for actual usage. [Amazon Bedrock runtime quotas](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-runtime.html) · [How tokens are counted](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html), retrieved 5 December 2026.
+- Throttling status and optional retry delay. The specification leaves counting and scope to the server. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4).
+- Steady-state relation between occupancy, arrival rate, and time in the same system. [Little, 1961, Theorem 1](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf).
+- Reserved model throughput and its hourly charge. [Amazon Bedrock Provisioned Throughput](https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html), retrieved 5 December 2026.
+- Deadline-constrained goodput, request size and arrival distributions, and separate measurement of queueing, execution, and transfer delay. [DistServe, arXiv v3, §§1, 2.3, 4.1, 6.1, and 6.3, Figure 10](https://arxiv.org/html/2401.09670v3).
+- Physical cache allocation, sharing, and preemption. [PagedAttention, arXiv v1, §§4.3–4.5](https://arxiv.org/pdf/2309.06180v1).
+- Replica sizing and deployment. [vLLM on scaling a replica](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [vLLM on replica deployments](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/).
