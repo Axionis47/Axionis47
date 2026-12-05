@@ -1,8 +1,8 @@
 # My engineering reasoning notes
 
-Start with the user’s task and what would count as success. Then work through the five-layer spine from Chapter 1 of LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048). The [profile](../README.md#note-from-building-reading-and-failing) links to the individual decisions under each layer.
+Start with the user’s task and what would count as success. Then work through the five-layer spine from Chapter 1 of LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048). The [profile](../README.md#notes-from-building-reading-and-failing) links to the individual decisions under each layer.
 
-[One loop](04-production-and-ops/state-recovery.md#one-loop) · [Agent architectures](../README.md#agent-architectures) · [Experiment reports and engineering decisions](experiments.md)
+[One loop](04-production-and-ops/one-loop.md) · [Agent architectures](../README.md#agent-architectures) · [Experiment reports and engineering decisions](experiments.md)
 
 ## Problem-First
 
@@ -17,15 +17,11 @@ State the data assumptions that would change the design, including access, fresh
 
 ## The five layers
 
-| Layer | Design decision | Notes |
-| --- | --- |
-| **1. The model** | What does each call receive, what can it return, and what meets the task’s quality bar? | [Model contracts, latency, and capacity](01-model/model-inference.md#request-contract) · [Channels](04-production-and-ops/state-recovery.md#channels) |
-| **2. The wrapping layer** | What knowledge can the agent use, what actions can it take, and what should it remember? | **Knowledge** · [Context](02-wrapping-layer/knowledge/context-management.md#evidence-selection) · [Retrieval](02-wrapping-layer/knowledge/retrieval.md#lookup-target) · [Multimodal RAG](02-wrapping-layer/knowledge/retrieval.md#multimodal-rag) · [Ontology](02-wrapping-layer/knowledge/knowledge-contracts.md#domain-meaning)<br>**Tools** · [Thinking axes](02-wrapping-layer/agency-tools.md#thinking-axes) · [Input shapes](02-wrapping-layer/agency-tools.md#tool-input-shapes) · [Tool measurement](02-wrapping-layer/agency-tools.md#tool-measurement) · [JSON in workflows](02-wrapping-layer/agency-tools.md#json-in-workflows)<br>**Memory** · [Scope and lifetime](02-wrapping-layer/memory.md#scope-and-lifetime) |
-| **3. Evals and guardrails** | What evidence verifies the outcome, and what condition must the runtime enforce before proceeding? | [Evaluation units](03-evals-and-guardrails/evaluation.md#evaluation-units) · [Guardrail opportunities](03-evals-and-guardrails/guardrails.md#checkpoints) · [State access](03-evals-and-guardrails/guardrails.md#state-access) · [VM network boundaries](03-evals-and-guardrails/guardrails.md#vm-network-boundaries) |
-| **4. Production and ops** | How is work served, observed, resumed, and rolled back? What stays accessible for review or continuation? | [Harness shapes](04-production-and-ops/state-recovery.md#harness-shapes) · [Harness measurement](04-production-and-ops/state-recovery.md#harness-measurement) · [Effects and recovery](04-production-and-ops/state-recovery.md#effects-and-recovery) · [Artifacts](04-production-and-ops/state-recovery.md#truth-and-representations) · [Observability](04-production-and-ops/observability.md#tracing-and-causality) · [Rollback](04-production-and-ops/state-recovery.md#rollback) |
-| **5. Optimization** | What measurable bottleneck justifies changing routing, caching, or the number of loops? | [Model routing](05-optimization/optimization.md#model-routing) · [Caching](05-optimization/optimization.md#caching) · [Latency and critical paths](05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](05-optimization/optimization.md#when-to-split-an-agent-loop) · [Cost per successful task](05-optimization/optimization.md#cost-per-successful-task) |
-
-[Run measurements](05-optimization/optimization.md#what-to-record-in-a-run) describe how to compare designs with fixed acceptance criteria.
+- [The model](01-model/README.md)
+- [The wrapping layer](02-wrapping-layer/README.md)
+- [Evals and guardrails](03-evals-and-guardrails/README.md)
+- [Production and ops](04-production-and-ops/README.md)
+- [Optimization](05-optimization/README.md)
 
 <details>
 <summary>Reading by question</summary>

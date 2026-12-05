@@ -12,7 +12,7 @@ These notes distill lessons from building AI systems and working through their f
 
 [Projects](#selected-projects) · [Work experience](#work-experience) · [Tech stack](#skills)
 
-**Start here** · [Problem first](thinking/00-problem-first.md#people-and-workflow) · [One loop](thinking/04-production-and-ops/state-recovery.md#one-loop) · [Agent architectures](#agent-architectures)
+**Start here** · [Problem first](thinking/00-problem-first.md) · [One loop](thinking/04-production-and-ops/one-loop.md) · [Agent architectures](#agent-architectures)
 
 ## Agent architectures
 
@@ -37,11 +37,11 @@ Blue marks worker iterations, amber marks coordinator rounds, and violet marks d
 
 Worker A completes two iterations across six dependent steps before returning. Worker B overlaps with A and returns earlier. The table counts iterations or rounds, and the replay shows the transitions inside them. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
 
-`k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](thinking/05-optimization/optimization.md#when-to-split-an-agent-loop)
+`k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/latency-and-critical-paths.md) · [When to split an agent loop](thinking/05-optimization/multi-agent-coordination.md#when-to-split-an-agent-loop)
 
-The [reading order](thinking/README.md#problem-first) starts with Problem-First scoping and follows the five layers from LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048).
+The [reading order](thinking/README.md) starts with Problem-First scoping and follows the five layers from LevelUp Labs’ [*Cracking the AI System Design Interview*](https://maven.com/aishwarya-kiriti/o/a05048).
 
-**Five layers** · [The model](#the-model) · [The wrapping layer](#the-wrapping-layer) · [Evals and guardrails](#evals-and-guardrails) · [Production and ops](#production-and-ops) · [Optimization](#optimization)
+**Five layers** · [The model](thinking/01-model/README.md) · [The wrapping layer](thinking/02-wrapping-layer/README.md) · [Evals and guardrails](thinking/03-evals-and-guardrails/README.md) · [Production and ops](thinking/04-production-and-ops/README.md) · [Optimization](thinking/05-optimization/README.md)
 
 ---
 
@@ -51,29 +51,35 @@ Inference is a backend service. The application sends context and tool definitio
 
 | Entry | Design question |
 | --- | --- |
-| [Request contract](thinking/01-model/model-inference.md#request-contract) | What does a model call receive, and which inputs, versions, and limits matter? |
-| [Response contract](thinking/01-model/model-inference.md#response-contract) | What can come back, and what must the application validate before using it? |
-| [Channels](thinking/04-production-and-ops/state-recovery.md#channels) | What can each participant send or receive, and what does the receiver check? |
-| [Latency and usage](thinking/01-model/model-inference.md#latency-and-usage) | Where does time go, and how much model work does one run consume? |
-| [Provider capacity](thinking/01-model/model-inference.md#provider-capacity) | Which request or token quota limits throughput, and what happens when it is hit? |
+| [Request contract](thinking/01-model/request-contract.md) | What does a model call receive, and which inputs, versions, and limits matter? |
+| [Response contract](thinking/01-model/response-contract.md) | What can come back, and what must the application validate before using it? |
+| [Channels](thinking/01-model/channels.md) | What can each participant send or receive, and what does the receiver check? |
+| [Latency and usage](thinking/01-model/latency-and-usage.md) | Where does time go, and how much model work does one run consume? |
+| [Provider capacity](thinking/01-model/provider-capacity.md) | Which request or token quota limits throughput, and what happens when it is hit? |
 
 ---
 
 # THE WRAPPING LAYER
 
-What can the model observe, and what can it do next? The model reasons from the context it receives and can propose an action with arguments. The runtime checks that proposal against the current state and permissions. If a tool runs, its result gives the model new evidence for the next decision. [How decisions are allocated](thinking/02-wrapping-layer/agency-tools.md#decision-allocation)
+What can the model observe, and what can it do next? The model reasons from the context it receives and can propose an action with arguments. The runtime checks that proposal against the current state and permissions. If a tool runs, its result gives the model new evidence for the next decision.
 
 | Entry | Design question |
 | --- | --- |
-| [Ontology](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md#domain-meaning) · [OWL and SHACL](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md#owl-and-shacl) | What do the facts mean, what reaches the model, and what checks the data? |
-| [Retrieval](thinking/02-wrapping-layer/knowledge/retrieval.md#lookup-target) · [Multimodal RAG](thinking/02-wrapping-layer/knowledge/retrieval.md#multimodal-rag) | Who issues the query, and which evidence survives selection and delivery? |
-| [Context](thinking/02-wrapping-layer/knowledge/context-management.md#assembly-and-dependencies) | What should this turn load, offload, or reconstruct? |
-| [Thinking axes for tools](thinking/02-wrapping-layer/agency-tools.md#thinking-axes) · [Input shapes](thinking/02-wrapping-layer/agency-tools.md#tool-input-shapes) · [Reachability](thinking/02-wrapping-layer/agency-tools.md#combined-action-space) | What can one call express, and what can a legal sequence achieve? |
-| [Tool exposure](thinking/02-wrapping-layer/agency-tools.md#tool-exposure) · [Ergonomics](thinking/02-wrapping-layer/agency-tools.md#tool-ergonomics) | What does the model see, and how reliably can it select, call, and continue? |
-| [Tool controls](thinking/02-wrapping-layer/agency-tools.md#tool-controls) · [Tool measurement](thinking/02-wrapping-layer/agency-tools.md#tool-measurement) | What can execution reach, and how do we compare surfaces and trajectories? |
-| [JSON in workflows](thinking/02-wrapping-layer/agency-tools.md#json-in-workflows) | How do fields, statuses, and evidence change the next transition? |
-| [Autonomy](thinking/02-wrapping-layer/agency-tools.md#decision-allocation) | Who chooses the next step, supplies its arguments, and decides when to stop? |
-| [Memory](thinking/02-wrapping-layer/memory.md#scope-and-lifetime) | What should survive across runs, and when should it expire or be checked again? |
+| [Ontology](thinking/02-wrapping-layer/knowledge/knowledge-contracts.md) | Which entities and relationships must a decision interpret consistently? |
+| [OWL and SHACL](thinking/02-wrapping-layer/knowledge/owl-and-shacl.md) | Which statements follow from the graph, and which constraints must the stored data satisfy? |
+| [Retrieval](thinking/02-wrapping-layer/knowledge/retrieval.md) | Which eligible evidence can the system find and rank? |
+| [Multimodal RAG](thinking/02-wrapping-layer/knowledge/multimodal-rag.md) | Which representation preserves the evidence in another modality? |
+| [Context](thinking/02-wrapping-layer/knowledge/context-management.md) | What should this turn load, offload, or reconstruct? |
+| [Thinking axes for tools](thinking/02-wrapping-layer/tools.md) | Which choices define the model’s action surface? |
+| [Input shapes](thinking/02-wrapping-layer/tool-input-shapes.md) | Which inputs can one call express? |
+| [Reachability](thinking/02-wrapping-layer/reachability.md) | What outcomes can a legal sequence of calls achieve? |
+| [Tool exposure](thinking/02-wrapping-layer/tool-exposure.md) | Which tool definitions reach this request? |
+| [Ergonomics](thinking/02-wrapping-layer/tool-ergonomics.md) | How easily can the model choose a tool and use its result? |
+| [Tool controls](thinking/02-wrapping-layer/tool-controls.md) | What can execution read, disclose, or change? |
+| [Tool measurement](thinking/02-wrapping-layer/tool-measurement.md) | Which calls, trajectories, and effects distinguish the alternatives? |
+| [JSON in workflows](thinking/02-wrapping-layer/json-in-workflows.md) | How do fields, statuses, and evidence change the next transition? |
+| [Autonomy](thinking/02-wrapping-layer/autonomy.md) | Who chooses the next step, supplies its arguments, and decides when to stop? |
+| [Memory](thinking/02-wrapping-layer/memory.md) | What should survive across runs, and when should it expire or be checked again? |
 
 ---
 
@@ -83,9 +89,11 @@ Define what must be true at the end of a task and how to verify it. A recommenda
 
 | Entry | Design question |
 | --- | --- |
-| [Evals](thinking/03-evals-and-guardrails/evaluation.md#evaluation-units) | What behavior is measured, what evidence counts, and how is it graded? |
-| [Guardrail opportunities](thinking/03-evals-and-guardrails/guardrails.md#checkpoints) · [Guardrail measurement](thinking/03-evals-and-guardrails/guardrails.md#guardrail-measurement) | Where can the system intercept each effect, and how can we verify that the check holds? |
-| [Read and write authority](thinking/03-evals-and-guardrails/guardrails.md#state-access) · [VM network boundaries](thinking/03-evals-and-guardrails/guardrails.md#vm-network-boundaries) | What can cross each state or network boundary, and who enforces it? |
+| [Evals](thinking/03-evals-and-guardrails/evaluation.md) | What behavior is measured, what evidence counts, and how is it graded? |
+| [Guardrail opportunities](thinking/03-evals-and-guardrails/guardrails.md) | At which boundaries can a gate prevent an effect? |
+| [Guardrail measurement](thinking/03-evals-and-guardrails/guardrail-measurement.md) | How often does a gate block just the effects it should block? |
+| [Read and write authority](thinking/03-evals-and-guardrails/state-access.md) | What evidence authorizes a protected read, disclosure, or write? |
+| [VM network boundaries](thinking/03-evals-and-guardrails/vm-network-boundaries.md) | Which component enforces each inbound or outbound crossing? |
 
 ---
 
@@ -95,27 +103,29 @@ A run that can pause, retry, or move to a worker needs a record of what already 
 
 | Entry | Design question |
 | --- | --- |
-| [Harness shapes](thinking/04-production-and-ops/state-recovery.md#harness-shapes) · [Harness measurement](thinking/04-production-and-ops/state-recovery.md#harness-measurement) | What changes from one call to stages or multiple loops, and how do we measure that change? |
-| [Multiple models](thinking/04-production-and-ops/state-recovery.md#multiple-models) | What must carry across stages, model switches, and fallbacks? |
-| [State](thinking/04-production-and-ops/state-recovery.md#checkpoint-boundaries) · [Recovery after dispatch](thinking/04-production-and-ops/state-recovery.md#effects-and-recovery) | What must persist, and how does a resumed run determine whether an effect happened? |
-| [Artifacts](thinking/04-production-and-ops/state-recovery.md#truth-and-representations) | What work product should remain inspectable, and how can a reviewer identify the exact version? |
-| [Observability](thinking/04-production-and-ops/observability.md#instrumenting-the-harness) | What evidence is needed to reconstruct a run and locate a failure? |
-| [Serving](thinking/04-production-and-ops/state-recovery.md#serving) | Which work finishes within the request, and which goes to a worker? |
-| [Scaling](thinking/04-production-and-ops/state-recovery.md#scaling-under-load) | Which dependency saturates first as concurrent runs increase? |
+| [Harness shapes](thinking/04-production-and-ops/harness.md) | Which component owns progression through one call, one loop, or several stages? |
+| [Harness measurement](thinking/04-production-and-ops/harness-measurement.md) | Which observations explain correctness, recovery, and waiting? |
+| [Multiple models](thinking/04-production-and-ops/multiple-models.md) | What must carry across stages, model switches, and fallbacks? |
+| [State](thinking/04-production-and-ops/state.md) | Which pending decisions and effects must be checkpointed? |
+| [Recovery after dispatch](thinking/04-production-and-ops/recovery.md) | What proves whether an interrupted operation took effect? |
+| [Artifacts](thinking/04-production-and-ops/artifacts.md) | What work product should remain inspectable, and how can a reviewer identify the exact version? |
+| [Observability](thinking/04-production-and-ops/observability.md) | What evidence is needed to reconstruct a run and locate a failure? |
+| [Serving](thinking/04-production-and-ops/serving.md) | Which work finishes within the request, and which goes to a worker? |
+| [Scaling](thinking/04-production-and-ops/scaling.md) | Which dependency saturates first as concurrent runs increase? |
 
 ---
 
 # OPTIMIZATION
 
-Hold the task and acceptance criteria fixed when comparing designs. Once each option meets the quality bar, compare the time users wait and the total cost of producing a verified result, including retries and coordination. [Cost per successful task](thinking/05-optimization/optimization.md#cost-per-successful-task)
+Hold the task and acceptance criteria fixed when comparing designs. Once each option meets the quality bar, compare the time users wait and the total cost of producing a verified result, including retries and coordination.
 
 | Entry | Design question |
 | --- | --- |
-| [Model routing](thinking/05-optimization/optimization.md#model-routing) | Which model meets the quality bar for each class of task? |
-| [Caching](thinking/05-optimization/optimization.md#caching) | What work can be reused, and what invalidates it? |
-| [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) | Which steps and waits determine completion time, and how much work can overlap? |
+| [Model routing](thinking/05-optimization/model-routing.md) | Which model meets the quality bar for each class of task? |
+| [Caching](thinking/05-optimization/caching.md) | What work can be reused, and what invalidates it? |
+| [Latency and critical paths](thinking/05-optimization/latency-and-critical-paths.md) | Which steps and waits determine completion time, and how much work can overlap? |
 | [Bilevel optimization](thinking/05-optimization/bilevel-optimization.md) | When does an outer design decision depend on the result of an inner optimization? |
-| [Multi-agent coordination](thinking/05-optimization/optimization.md#architecture-and-coordination) | What do extra workers buy in verified outcomes, latency, and cost? |
+| [Multi-agent coordination](thinking/05-optimization/multi-agent-coordination.md) | What do extra workers buy in verified outcomes, latency, and cost? |
 
 ---
 

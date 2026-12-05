@@ -6,7 +6,7 @@ The harness listens for events such as a confirmed preference, a step that needs
 
 ## Scope and lifetime
 
-Start with who will use the information next. A formatting exception for this report belongs to the current run. A standing rule for weekly reports can live at project scope. A personal preference may apply across projects if the user intends that scope. Give each record an owner or scope, a source, and a way to tell whether it is current. Use that scope when writing and when retrieving. [Run state, artifacts, context, and memory](../04-production-and-ops/state-recovery.md#truth-and-representations)
+Start with who will use the information next. A formatting exception for this report belongs to the current run. A standing rule for weekly reports can live at project scope. A personal preference may apply across projects if the user intends that scope. Give each record an owner or scope, a source, and a way to tell whether it is current. Use that scope when writing and when retrieving. [Run state, artifacts, context, and memory](../04-production-and-ops/artifacts.md)
 
 ## Storage
 

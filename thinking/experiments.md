@@ -1,6 +1,6 @@
 # Experiments and engineering decisions
 
-[Profile](../README.md) · [Tools and JSON contracts](02-wrapping-layer/agency-tools.md#what-the-agent-sees) · [Measurement](05-optimization/optimization.md#what-to-record-in-a-run)
+[Profile](../README.md) · [Tools and JSON contracts](02-wrapping-layer/tool-ergonomics.md#what-the-agent-sees) · [Measurement](05-optimization/multi-agent-coordination.md#what-to-record-in-a-run)
 
 ## Causal Analysis Workspace
 

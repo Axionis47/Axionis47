@@ -22,4 +22,4 @@ Trace coordinator traffic and peer traffic separately. Record whether each excha
 
 ## Optimization
 
-Use the centralized architecture as the comparison. Add a peer link where it can resolve a specific dependency, then measure the change in verified outcomes, latency, and communication cost. [Coordination costs by architecture](../05-optimization/optimization.md#coordination-costs-by-architecture)
+Use the centralized architecture as the comparison. Add a peer link where it can resolve a specific dependency, then measure the change in verified outcomes, latency, and communication cost. [Coordination costs by architecture](../05-optimization/multi-agent-coordination.md#coordination-costs-by-architecture)

@@ -14,7 +14,7 @@ Record query actor or producing step, parent query, rewrite version, filters, re
 
 ## Eligibility
 
-Determine which records this caller can receive and which versions apply. Resolve tenant, permissions, applicability, and freshness independently of similarity. Enforce access before releasing evidence and check any scope that changes when evidence is reused. Record which filters selected or excluded each evidence class and preserve distinctions between absence, access denial, and a lookup failure within the approved disclosure policy. [State access](../../03-evals-and-guardrails/guardrails.md#state-access)
+Determine which records this caller can receive and which versions apply. Resolve tenant, permissions, applicability, and freshness independently of similarity. Enforce access before releasing evidence and check any scope that changes when evidence is reused. Record which filters selected or excluded each evidence class and preserve distinctions between absence, access denial, and a lookup failure within the approved disclosure policy. [State access](../../03-evals-and-guardrails/state-access.md)
 
 ## Candidate generation
 
@@ -38,9 +38,7 @@ Use versioned references or graph relationships to include dependencies necessar
 
 ## Multimodal RAG
 
-Separate three design choices. The query can be text, a reference, a visual input, or a combination. The index can represent text, visual content, layout, or aligned modalities. The evidence delivered to the model can be extracted content, native media, or both. A retrieved visual item and a textual projection of it can expose different evidence to the model.
-
-Choose a retrievable unit and a citation unit that preserve the relevant information. Retain source version, modality, and region or time location for verification. Compare representations with the query author, evidence judgments, corpus, and final model policy held fixed. Report recall at the chosen unit and cutoff, evidence actually delivered, grounded acceptance, and per-stage latency and cost by modality. [MuRAG](https://arxiv.org/abs/2210.02928) · [ColPali](https://arxiv.org/html/2407.01449v6)
+[Open Multimodal RAG](multimodal-rag.md)
 
 ## Result and coverage
 

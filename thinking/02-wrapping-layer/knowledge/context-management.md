@@ -19,7 +19,7 @@ Keep ordered instructions, observations, and tool definitions in the application
 
 ## Freshness and compression
 
-Rehydrate references when detail is needed and revalidate live evidence when the original facts could have changed. Pin historical evidence to explain prior decisions. Keep durable run state and pending effects addressable through the runtime. Compare compaction by whether the next turn retains the obligations and evidence required to continue. Measure evidence retained and delivered, incorrect continuations, input tokens, reloads, and elapsed time at the deciding turn. [State and representations](../../04-production-and-ops/state-recovery.md#truth-and-representations) · [Caching](../../05-optimization/optimization.md#caching)
+Rehydrate references when detail is needed and revalidate live evidence when the original facts could have changed. Pin historical evidence to explain prior decisions. Keep durable run state and pending effects addressable through the runtime. Compare compaction by whether the next turn retains the obligations and evidence required to continue. Measure evidence retained and delivered, incorrect continuations, input tokens, reloads, and elapsed time at the deciding turn. [State and representations](../../04-production-and-ops/artifacts.md) · [Caching](../../05-optimization/caching.md)
 
 ## Access and injection
 
