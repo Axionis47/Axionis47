@@ -2,6 +2,26 @@
 
 [Back to the chapter](../README.md#optimization)
 
+## Separate dependency, elapsed time, and total work
+
+Compare another loop with the strongest single-loop harness that meets the same task, authority, and acceptance requirements. The single loop may already dispatch known independent operations concurrently. A second loop is a design option when a branch needs its own bounded decisions after new observations.
+
+### Check whether overlap survives the join
+
+Let independent branches `A` and `B` take `t_A` and `t_B` seconds, with the same durations and no queueing across the compared schedules. Final verification takes `j` seconds and requires both results. In a serial one-loop schedule, elapsed time is `t_A + t_B + j`. If both branches start together and the split adds `h` seconds on the critical path outside branch service and common verification, elapsed time is `max(t_A, t_B) + j + h`. Under these assumptions, splitting lowers elapsed time when `h < min(t_A, t_B)`.
+
+This is a derived schedule comparison. Sum model work, tool work, and coordination work separately in their applicable units. Elapsed time can fall even as total work grows. If the single-loop harness can overlap the work already, substitute its actual schedule before attributing any gain to added control.
+
+### Trace the dependency that still binds
+
+If `B` needs verified output from `A`, the required portion of `B` starts only after `A` arrives and passes verification. Changing owners retains that edge and can add a transfer, release decision, or wait. A split can still earn its handoff if a worker improves verified quality, lowers branch work or service time, or handles a genuinely independent part. For the handoff, record the operation or artifact identity, source revision, authorized receiver, and proof of release. Check that stale or unverified results cannot start dependent effects.
+
+### Decide within a shared budget
+
+Match task inputs, arrival load, authority, acceptance rules, and ceilings for calls, tokens, tool work and time. Charge all work within each run, including planning, deliveries, retries, conflict resolution, and verification. Pair outcomes on the same offered tasks. Report verified results per offered task, total cost per verified result where any exist, and elapsed time to verified delivery. Keep unresolved joins and rejected or conflicting effects visible.
+
+The join owner checks required result coverage, provenance, and conflicts before accepting. Compare that evidence with the same checks on the single-loop arm. Adopt the split when its measured quality or latency gain survives the shared constraints and verified join. A shorter schedule only predicts a gain under its stated assumptions.
+
 ## When to split an agent loop
 
 Keep one loop when each observation changes the next question or when decisions depend on the same changing state. Move known independent steps into parallel harness execution. Give a branch its own loop when it can own a bounded subgoal and must select its next actions from observations. Define the brief, permissions, budget, evidence contract, merge owner, and stopping rule before comparing it with the baseline.
@@ -39,3 +59,8 @@ Using mean reasoning turns for the multi-agent variant and single-agent baseline
 | Quality and cost | Count checked successes, unsupported claims, missed constraints, and timeouts. Divide total cost across all attempts by accepted tasks. Show counts and denominators with the rates. |
 
 Agents working on one request consume its shared budget. Serving many requests adds a separate question about throughput, queue age, and contention. Hold arrival load fixed in an architecture comparison and vary it explicitly when testing service capacity. [Agent Server scaling](https://docs.langchain.com/langsmith/agent-server-scale)
+
+## References
+
+- Work and longest-path model for dependency graphs. [Scheduling Multithreaded Computations by Work Stealing, September 1999 §2](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf).
+- Matched agent evaluation and coordination measurements in tested workloads. [Towards a Science of Scaling Agent Systems, arXiv v3 §§3 and 4.4](https://arxiv.org/html/2512.08296v3).
