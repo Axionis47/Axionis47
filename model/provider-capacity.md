@@ -47,25 +47,30 @@ A later first output can reflect extra queue wait or slower phase service. Aggre
 
 ## Translate arrivals into work at each pool
 
-Start at the offered-run boundary. Let `λ` count offered runs per minute and let `D_p = (A_p, I_p, O_p)` describe one run's offered work at pool `p` under a stated dispatch and retry policy. Its units are attempts per run, input tokens per run, and output tokens per run. Sum each dimension across the run's attempts, including worker, synthesis, and retry calls where applicable. For demand projections, name the output estimate or reservation used for work that never generates a completion. Track actual generated output separately.
+Choose a dispatch policy using the work offered to each quota or serving pool and the time at which it reaches that pool. The caller records offered runs at ingress. Its dispatcher chooses when to release eligible calls and where to send them. The receiving pool decides admission and records the usage it meters. Keep ingress, dispatch, admission, and completion as separate events.
 
-For a workload whose mix and policy stay stable, the mean offered vector rate is `λ E[D_p]`. The units are attempts per minute and input and output tokens per minute, in separate columns. The computation first totals work within each run, then averages over the same offered-run population as `λ`, including runs with zero work at this pool. A cohort total divided by elapsed time is distinct from a timestamped pool-window total when some cohort attempts fall outside the window.
+For a pool `p` and elapsed window `H = [s, t)` in minutes, let `A_p(H)` be the set of distinct attempts offered to that scope in `H`, timestamped when the dispatcher submits them. An attempt `a` has a work vector `w_p(a) = (1, i_p(a), o_p(a))` in attempts, input tokens, and output tokens. Use an explicit estimate or reservation for tokens that are unknown at dispatch, and label the counting rule for each dimension. The offered total is `W_p(H) = Σ_{a∈A_p(H)} w_p(a)`. Divide each component by `t − s` to get its mean rate over the same horizon. An attempt can contribute to multiple independently enforced scopes. Keep a total for each scope.
 
-| Peer decision | What the estimate needs |
-| --- | --- |
-| Offered and admitted work | Count upstream arrivals, admitted runs, attempted dispatches, pool admissions, and completions at their own boundaries. |
-| Calls and tokens | Use whole-run attempt and token sums under one accounting rule. Preserve provider-counted, cached, and billed quantities where these differ. |
-| Retries and fan-out | Join each attempt to its run, destination pool, and parent or retry cause. Re-estimate demand if policy or load changes the attempt pattern. |
-| Average and concurrency | Forecast mean rates and separately observe release times, queueing, and completion times. |
-| Pool and quota scope | Use the actual shared budget for each limit. One attempt can count toward more than one budget. |
+The total starts at zero and increases once per eligible attempt in that scope. Join dispatch records by attempt ID and scope so duplicate events contribute once. Worker calls, synthesis calls, and retries contribute when submitted. A retry has a new attempt ID and links to the original run. An admission, rejection, or cancellation updates the attempt outcome and leaves the offered amount in the tally. Cancellation before submission contributes no attempt at this boundary. Keep accepted usage, quota debits, billed usage, and actual serving work in separate measurements, using the meter’s own timestamps and cache accounting. Actual output can be partial, zero, or unobserved after cancellation. Missing observations leave a gap in the measured total.
+
+Let `λ` be offered runs per minute and `D_p(r)` be the sum of offered attempt vectors for run `r` across its lifetime. Average `D_p(r)` over the same ingress cohort used to compute `λ`, including runs that contribute zero and runs that never finish successfully. For a stable workload and dispatch policy, `λ E[D_p]` estimates the long-run offered rates in attempts per minute and input and output tokens per minute. A finite-window cohort average includes that cohort’s later attempts and excludes earlier runs’ carry-in. Use dispatch timestamps for window load. Re-estimate when workload mix, cache state, or retry policy changes.
 
 ### Compare equal totals under different schedules
 
-After the same prerequisite, dispatch the same `k` calls serially or release them together. Hold inputs, work, and service durations fixed. With capacity to admit them all and no competition, the serial schedule has one call outstanding at its peak. The simultaneous release can have `k` outstanding. Both perform the same total work. An admission cap can keep active service below the offered peak. Measure departures, starts, and waiting at their respective boundaries before estimating a latency-constrained capacity.
+In this derived trace, one prerequisite makes `k` independent calls ready for the same pool. Each has offered vector `w = (1, i, o)`. The pool starts each fixed window of length `Δ` minutes with allowance `q` attempts, where `1 ≤ q < k`. Keep token limits nonbinding and hold other traffic at zero. Disable retries to isolate the release schedule. The comparison horizon spans `k` such windows.
+
+| Dispatch schedule | Offered work in the first window | Offered work in each following window | Total offered work | First quota decision |
+| --- | --- | --- | --- | --- |
+| One call per window | `w` | `w` | `k w` | Every call fits the allowance at arrival. |
+| All calls in the first window | `k w` | Zero | `k w` | Attempt `q + 1` is the first to exceed the allowance. |
+
+Both mean vectors are `k w / (k Δ) = w / Δ`. The first window has `k` times as much offered work under simultaneous release. The pool may throttle at the attempt that exceeds the allowance, even while the mean request rate fits. For a replenishing quota, compare timestamped arrivals with measured or documented headroom at each attempt. Track queued and active calls separately because the same burst can wait upstream, wait at the pool, or exceed its admission limit.
+
+The first measurement that changes dispatch is the first metering event where the required charge exceeds available allowance in its scope. Compare that charge with headroom immediately before the event, using observed balances or accounting for prior debits, adjustments, replenishment, and resets. Count admission-time reservations at admission where the contract charges them there. If the quota counts output during generation, use the quota-counted output increments at their generation times. A dispatch-time output estimate forecasts later debits, whose timing also needs to be estimated. Join dispatch, admission, metering, and throttle records to locate the binding event. If pacing prevents the crossing and fits the run deadline, pace release and measure the added queue time from readiness to dispatch. If pacing exhausts the deadline, test a route with independently available capacity. For a capacity test, hold task mix, length distribution, cache conditions, and deadline fixed while varying arrivals. Measure queue growth, completed calls per minute, and verified on-time runs per minute separately. Token rates describe token work or allowance, and verified run throughput counts outcomes.
 
 ### Check what completion data can establish
 
-The same completed runs can coexist with different counts of rejected arrivals, throttled attempts, or abandoned runs. Join arrival, admission, dispatch, and outcome records to estimate offered runs per minute, attempted calls per minute, and throttled attempts per eligible attempt over a common window. Report coverage. A completed-run mean describes the recorded completed population.
+The same successful runs can coexist with different rejected arrivals, retry counts, and spent work from abandoned runs. Join ingress, dispatch, admission, metering, and terminal records by run and attempt ID. A retry must add its own work while the prior attempt remains counted. For example, `a₁ → throttle → a₂ → partial output → cancellation` contributes two offered attempts for that pool if both submissions are in the window. Include the observed partial generation in actual output and zero successful runs for that trace. Records limited to successful-run completions omit this run and both of its attempts. Attempt-terminal records can retain the throttle and cancellation. Report missing joins and unresolved usage as coverage gaps. For a throttle fraction, use throttled attempts divided by all attempts offered to that scope in the same dispatch window, after following them to their outcomes.
 
 ## Hosting decision
 
@@ -97,8 +102,8 @@ Measure sustainable throughput under the latency target using the real traffic m
 
 ## References
 
-- Throttling status and limits of request-count semantics. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
-- An inference study distinguishing throughput from request rate under latency targets and modeling arrival and size distributions. [DistServe, arXiv v3, §§1, 4.1 and 6.1](https://arxiv.org/html/2401.09670v3)
+- HTTP 429 identifies rate limiting and may include retry timing. The standard leaves the counting rule and scope to the server. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
+- Defines serving goodput under per-request latency targets and models requests with distinct arrival and token-length distributions. The evaluation uses sampled input/output lengths and synthetic Poisson arrival timestamps. [DistServe, arXiv v3, §§2, 4.1 and 6.1](https://arxiv.org/html/2401.09670v3)
 
 - [PagedAttention, arXiv v1](https://arxiv.org/pdf/2309.06180v1), §§4.3–4.5. Describes physical cache allocation, sharing, and preemption in a serving implementation.
 - [DistServe, arXiv v3](https://arxiv.org/html/2401.09670v3), §2.3 and §6.3, Figure 10. Defines serving objectives and illustrates how queue, execution, and transfer delay can be measured separately.
