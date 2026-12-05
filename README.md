@@ -6,7 +6,7 @@ My software engineering work includes six **TypeScript/Node.js services with Gra
 
 [Projects](#selected-projects) · [Engineering experiments](#engineering-experiments) · [Skills](#skills) · [Experience](#work-experience) · [Agent architectures](#agent-architectures) · [Portfolio](https://axionis47.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/siddharth-yalamanchili/)
 
-# Note from Building reading and failing
+# Notes from Building reading and failing
 
 These notes distill lessons from building AI systems and working through their failures. The approach starts with the task, the evidence that would show it succeeded, and the requirements every design must satisfy. From there, the choices depend on the work. What does the model need to see? Which actions can it propose, and what can the runtime authorize? What has to survive a pause, and when does another loop earn its cost? The notes follow these decisions from one model call to production.
 
