@@ -17,9 +17,15 @@ These notes distill lessons from building AI systems and working through their f
 ## Agent architectures
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/architecture/architecture-taxonomy.png">
-  <img src="assets/architecture/architecture-taxonomy.gif" alt="Animated comparison of five agent architectures. Running counters track model calls, sequential depth, coordination exchanges, and retained history. Scaling formulas and their symbols appear below the counters.">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/architecture/rounds-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/architecture/rounds-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/rounds-dark.gif">
+  <img src="assets/architecture/rounds-light.gif" alt="Worker A completes two sequential action and observation cycles while worker B completes one and returns early. The coordinator round increments after reviewing both findings. The peer debate trace increments its counter after both peers exchange proposals and reconcile.">
 </picture>
+
+Blue marks worker iterations, amber marks coordinator rounds, and violet marks debate rounds. Each counter increments when its result is recorded. [Step through both traces in a local browser](assets/architecture/rounds.html)
+
+<br>
 
 | Architecture | Model calls | Sequential depth | Coordination exchanges | Retained history |
 | --- | --- | --- | --- | --- |
@@ -29,7 +35,7 @@ These notes distill lessons from building AI systems and working through their f
 | [Centralized](thinking/architectures/centralized.md) | `O(rnk) + O(r)` | `r` coordinator rounds | `r × n` | `O(rnk)` |
 | [Hybrid](thinking/architectures/hybrid.md) | `O(rnk) + O(r) + O(p)` | `r` coordinator rounds | `r × n + p × m` | `O((r + p)nk)` |
 
-Each animation replays a simulated run. The counters track calls started, sequential iterations or rounds completed, coordination exchanges, and entries retained in the trace. The formulas below them describe how each measure scales. A round can contain several dependent calls. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
+Worker A completes two iterations across six dependent steps before returning. Worker B overlaps with A and returns earlier. The table counts iterations or rounds, and the replay shows the transitions inside them. [Architecture comparison in Table 2 of *Towards a Science of Scaling Agent Systems*](https://arxiv.org/html/2512.08296v3#S3.T2)
 
 `k` is the iteration limit per agent, `n` the agent count, `d` the debate rounds, `r` the coordinator rounds, `p` the peer rounds, and `m` the average peer requests per round. [Latency and critical paths](thinking/05-optimization/optimization.md#latency-and-critical-paths) · [When to split an agent loop](thinking/05-optimization/optimization.md#when-to-split-an-agent-loop)
 

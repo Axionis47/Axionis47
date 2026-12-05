@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agent architecture rounds</title>
+  <script src="./rounds.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #0d1117);
+      --ink: light-dark(#1f2328, #e6edf3);
+      --muted: light-dark(#57606a, #aab8cb);
+      --line: light-dark(#d0d7de, #30363d);
+      --worker: light-dark(#0550ae, #79c0ff);
+      --coord: light-dark(#8b4b00, #ffc579);
+      --debate: light-dark(#6639ba, #d2baff);
+      font: 16px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 800px; padding: 18px; margin: auto; }
+    figure { margin: 0; padding: 8px 2px; }
+    h1 { font-size: clamp(18px, 4vw, 24px); margin: 0; }
+    p { margin: 4px 0 0; }
+    figcaption p { color: var(--muted); font-size: .86rem; }
+    nav, .counters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+    nav { margin-bottom: 12px; }
+    nav button, nav select { min-height: 36px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); font: inherit; font-size: .85rem; padding: 4px 8px; }
+    nav button:enabled { cursor: pointer; }
+    nav button:disabled { opacity: .5; }
+    .counters { margin: 11px 0; padding: 0; list-style: none; }
+    .counter { display: flex; gap: 7px; align-items: baseline; border: 1px solid var(--line); border-radius: 4px; padding: 4px 7px; }
+    .counter dt { font-size: .76rem; }
+    .counter dd { margin: 0; font: 650 .9rem ui-monospace, monospace; }
+    .counter[data-tick="true"] { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 13%, var(--bg)); }
+    [data-tone="worker"] { --tone: var(--worker); }
+    [data-tone="coord"] { --tone: var(--coord); }
+    [data-tone="debate"] { --tone: var(--debate); }
+    [data-tone="neutral"] { --tone: var(--muted); }
+    .counter, .tick { color: var(--tone); }
+    table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .88rem; }
+    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    thead th { border-top: 1px solid var(--line); }
+    th:first-child { width: 51px; }
+    tbody th { font: .8rem ui-monospace, monospace; color: var(--muted); }
+    tr[data-current="true"] > * { background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
+    tr[data-current="true"] > th { box-shadow: inset 3px 0 var(--ink); color: var(--ink); font-weight: 650; }
+    td[data-tone] { border-left: 3px solid var(--tone); }
+    td.future { color: var(--muted); border-left-color: transparent; }
+    .tick { font-size: .78rem; font-weight: 650; white-space: nowrap; }
+    .footnote { margin-top: 9px; color: var(--muted); font-size: .82rem; }
+    :root[data-preview="true"] nav { display: none; }
+    :root[data-preview="true"] main { padding: 0; }
+    :root[data-preview="true"] figure { padding: 12px; }
+    @media (max-width: 520px) {
+      main { padding: 10px; }
+      table { font-size: .77rem; }
+      th, td { padding: 5px 4px; overflow-wrap: anywhere; }
+      th:first-child { width: 33px; }
+      .tick { white-space: normal; display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Replay controls">
+      <label>Trace <select id="scene"><option value="coordination">Coordinator round</option><option value="debate">Peer debate</option></select></label>
+      <button id="play" type="button">Replay</button>
+      <button id="back" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </nav>
+    <figure>
+      <figcaption><h1 id="title"></h1><p id="summary"></p></figcaption>
+      <dl class="counters" id="counters" aria-label="Run counters" aria-live="polite"></dl>
+      <table aria-label="Events by logical step"><thead id="lanes"></thead><tbody id="steps"></tbody></table>
+      <p class="footnote" id="note"></p>
+    </figure>
+    <noscript>Enable JavaScript to step through the round.</noscript>
+  </main>
+</body>
+</html>
