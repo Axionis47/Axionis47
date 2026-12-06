@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#the-wrapping-layer)
 
+## Decision map
+
+Who can choose the next action, bind its arguments, and stop an agent loop? The model receives observations and may propose a transition. The runtime admits that transition under the run’s authority and budget.
+
+**Action selection.** Compare **Fixed transition rule** with **Observation-based proposal**. Use a fixed rule when the evidence already determines the next operation. Delegate the choice when a new observation can make a different operation appropriate.
+
+**Argument binding.** Compare **Runtime-bound fields** with **Model-supplied fields**. Bind identities and scope from trusted runtime state. Check model-supplied values against the selected operation’s contract.
+
+**Stopping rule.** Compare **Budget stop** with **Verified acceptance**. A budget stop ends further work. A verifier records completion when the required evidence satisfies the acceptance rule.
+
+If a valid continuation proposal arrives after budget expiry, the runtime declines another dispatch. If required evidence is still missing, it records an unresolved outcome even when the model says the task is complete.
+
+![Decision map for autonomy, showing the immediate choices and their options.](../assets/decision-maps/autonomy.png)
+
 ## Who can advance the loop?
 
 Every dispatch requires a runtime admission for that operation. Every transition to `accepted` requires the runtime to verify the outcome predicate `V(E)` against current evidence and resolve any outstanding effect. The next-action selector proposes an operation. The runtime makes the proposal binding, and the executor carries it out under its live authority checks.
