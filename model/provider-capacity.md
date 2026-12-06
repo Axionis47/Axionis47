@@ -40,30 +40,41 @@ Each run makes one attempt to route `A` and one to route `B`, using `t_A > 0` an
 
 ## Which serving resource binds?
 
-Use a fixed mix of prompt and output lengths, a fixed per-replica model and scheduler, and an explicit deadline `D`. The operator offers generation requests, the replica scheduler admits work within its allocation and scheduling limits, and an independent acceptance check records which responses meet the required outcome by `D`. This measures a serving request. Multi-call run capacity requires a separate demand and acceptance calculation.
-
-| Choice | What to inspect |
-| --- | --- |
-| Admission | Offered, waiting, running, rejected and timed-out requests. Record the admission or delay reason. |
-| Prefill and decode | Prompt and generated tokens per second within their respective phases, active execution, and scheduler waits. |
-| Memory | Allocated physical attention-cache blocks and headroom, reusable prefixes, context expansion, and preemptions. |
-| Batch and replica count | Changes in work per replica, batch composition, routable headroom, and shared dependency capacity. |
-| Deadline throughput | Verified on-time completions per unit time, with attainment over all offered requests. |
+Change the resource that first prevents a request from advancing under the target workload. The operator offers requests according to an arrival trace. The ingress controller applies queue and deadline limits. The replica scheduler chooses which waiting or running requests to dispatch using batch slots and the allocator’s view of available KV cache, the attention state retained across generation steps. The load driver timestamps the offer and the first and final receipts on one monotonic clock. A response meets the time limit if `t_final - t_offer ≤ D`, with timestamps and `D` in seconds. A separate check verifies the response.
 
 ### Hold the request mix fixed
 
-Vary offered arrival rate with the same replicas, warm state, and length mix. Let `N_o` be requests offered in a window of `W` seconds and `N_D` the subset verified within their deadline. Follow each offered request through its deadline. Compute `N_o/W` as offered requests per second, `N_D/W` as deadline-constrained goodput, and `N_D/N_o` as attainment. Separate rejected, late, failed, and unresolved outcomes so a policy that rejects more work cannot silently improve its measured coverage.
+Replay the same arrivals, prompts, target output lengths, prefix-cache starting state, and deadline. At each load, let `λ = N_o / W` be the offered rate, with `N_o` requests offered in a window of `W` seconds. For ordinary autoregressive generation, let `p` be the mean prefill work in computed token positions per request, after prefix reuse and including any recomputation, and `d` be the mean decode work in subsequent tokens per request. Prefill produces the first token in this accounting. These means describe the work to serve the full offered mix. A mean computed only over responses that finished can miss work excluded by shedding or timeouts.
 
-If the scheduler records allocation waits while compute has headroom, inspect per-replica attention-cache capacity. A replica with `K` free allocatable bytes cannot admit work needing `Δ > K` bytes at that step. Raising caller concurrency cannot supply those bytes. An additional warm replica can admit the request if it fits and routing can reach the new capacity. Separately test whether limiting active context reduces costly preemption. A limit can move wait upstream without raising goodput.
+For independent prefill and decode pools, let `C_p` and `C_d` be upper service rates in their respective tokens per second for the stated model, context lengths, batching, and hardware. Over a sustained interval with bounded unfinished work, serving the entire mix requires `λp ≤ C_p` and `λd ≤ C_d`. Each pool must process the work that arrives there. The smallest applicable ratio of service rate to positive demand, `C_p/p` or `C_d/d`, bounds requests per second. Calibrate rate estimates under matching conditions because a token position can have different service cost as context and batch composition change. For a shared accelerator pool, the offered rates are `λ_p = λp` prefill token positions per second and `λ_d = λd` decode tokens per second. Serving the full offered mix requires `(λ_p, λ_d) ∈ R`, where `R` is the region of rate pairs the fixed configuration can sustain together with bounded unfinished work. Estimate `R` by replaying the fixed workload mix at different offered rates and recording which pairs the pool sustains without shedding. Standalone phase maxima can come from mutually exclusive schedules. These bounds describe potential service capacity. Burst arrivals, scheduling gaps, blocked allocations, and transfers can still consume the deadline.
+
+With the same offered work and initial headroom in both pools, lower only `C_p` until `C_p < λp`. Unfinished prefill work then grows at least `λp - C_p` token positions per second on average if all requests stay pending until served. The first difference appears before first-token generation. If only `C_d` falls below `λd` while prefill keeps up, the excess appears in work waiting after prefill. Queue limits and deadlines can convert either excess into ingress waits, rejections, or expirations. Compare phase backlog with admission and outcome counts to locate the excess.
+
+### Check memory at the next dispatch
+
+For a single KV allocation pool, let `B` be its capacity in physical blocks, sized after budgeting for weights and runtime memory. Let `U` be blocks already committed after any reclamation, counting shared blocks once, and let `Δ` be the extra blocks needed for the next batch after reuse. Starting from `U ≤ B`, the allocator can preserve the bound by checking and reserving together before dispatch, with `U + Δ ≤ B`. While a decode sequence remains resident, it retains the KV blocks its later steps need. Completion or eviction can release references. Under the allocator’s retention rules, a shared physical block becomes allocatable only after its last retaining reference is released. Chunked prefill and decode growth can both require another reservation.
+
+For the same ready request, scheduler choice, and `U`, compare a budget with `B - U = Δ` against a smaller budget with `B - U < Δ`. In the first state the reservation succeeds and the step can run. In the second state the first difference is the allocation decision. The scheduler can wait, preempt work, or decline the request according to policy. On retry it asks the allocator to check the current block demand in the same pool. Even with a free dispatch slot, the step must wait while `B - U < Δ` and can advance only after the allocator reserves the required blocks. The wait can leave too little time before `D`. When devices have separate allocation pools, check each pool used by the step. Free blocks on another replica matter when routing can send work there and the request fits on that replica.
 
 ### Locate first-output delay
 
 ```text
-server ingress → first prefill dispatch → prefill finish → first output emitted
-       wait          prefill slices and gaps         transfer or later wait
+offer → ingress decision → scheduler queue → first dispatch
+first dispatch → prefill slices and gaps → first token generated
+first token generated → first output emitted → first output received
+first token generated → decode steps and gaps → final response received
 ```
 
-A later first output can reflect extra queue wait or slower phase service. Aggregate utilization leaves those explanations open. Correlate stage timestamps, active execution slices, batch occupancy, and allocation reasons for the same requests. Keep first emit and client receipt separate. Compare matched length and traffic mixes before changing capacity.
+Join these events for each request. Record the queue reason, active execution intervals, gaps between scheduler steps, batch composition, new prefill and decode tokens, and allocatable KV blocks. In split serving, record the KV transfer and decode queue separately. Subtract timestamps only within a common or explicitly aligned clock domain. If clocks are unaligned, measure queue and service durations on each process’s own monotonic clock and correlate sends and receives by request and handoff IDs. The correlation establishes event order. Measuring one-way transfer time also requires a shared timebase or a known alignment. First-output delay can rise while active prefill time stays flat, so track server generation, server emit, and client receipt separately. A queue can shrink when requests expire or are rejected. Count those exits separately from requests dispatched into service.
+
+| First changed observation on the same offered trace | First test |
+| --- | --- |
+| Queue wait grows before first dispatch. The scheduler records a slot or admission limit while phase service and KV headroom are stable. | Change the recorded limit only. Check whether more work starts without moving wait to a later stage. |
+| Prefill work backs up and available prefill service is busy with KV headroom. First-token delay rises in prefill execution or between its slices. | Increase prefill service in its own pool, or change the prefill token budget per iteration in a shared pool. Measure the prefill interval and decode gaps. |
+| First-token timing is stable. Later token gaps grow as decode falls behind despite KV headroom. | Increase decode service in its own pool, or test a decode scheduling change in the shared pool. Measure the later gaps and whether first-token delay rises. |
+| A ready step records `Δ > B - U` with service headroom, or the allocator’s block shortage triggers preemption. | Increase the allocatable KV budget if memory permits. A separate test can lower the resident-context cap and track whether reduced rework offsets added admission wait. |
+
+These are proposed replay tests. Change one setting at a time and follow each offered request to its deadline. With `N_D` verified responses received by `D`, report measured goodput `N_D / W` in requests per second and attainment `N_D / N_o`. Include rejected, failed, late, and unresolved requests in the offered denominator. A change earns capacity when it raises goodput while meeting the required attainment and any first-output or token-gap targets. For a multi-call run, apply the deadline and verification at run level and account for each serving request the run generates.
 
 ## Translate arrivals into work at each pool
 
@@ -130,3 +141,4 @@ Measure sustainable throughput under the latency target using the real traffic m
 - Deadline-constrained goodput, request size and arrival distributions, and separate measurement of queueing, execution, and transfer delay. [DistServe, arXiv v3, §§1, 2.3, 4.1, 6.1, and 6.3, Figure 10](https://arxiv.org/html/2401.09670v3).
 - Physical cache allocation, sharing, and preemption. [PagedAttention, arXiv v1, §§4.3–4.5](https://arxiv.org/pdf/2309.06180v1).
 - Replica sizing and deployment. [vLLM on scaling a replica](https://docs.vllm.ai/en/stable/serving/parallelism_scaling/) · [vLLM on replica deployments](https://docs.vllm.ai/en/stable/serving/data_parallel_deployment/).
+- The documented engine events and per-request intervals distinguish queueing, prefill, decode, and preemption. Available metrics include cache use, token counts, and output timing. [vLLM metrics design](https://docs.vllm.ai/en/stable/design/metrics/) · [vLLM production metrics](https://docs.vllm.ai/en/latest/usage/metrics/)
