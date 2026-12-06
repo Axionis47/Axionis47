@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#optimization)
 
+## Decision map
+
+Which work can be skipped while preserving the accepted result? A candidate hit is usable only under the active computation identity, dependency versions, freshness rule, and access scope.
+
+- **Unit of reuse.** Reuse a complete result or Reuse intermediate work. Identify which computation is skipped and which checks or computation still run for the current request.
+- **Eligibility.** Match a versioned key or Revalidate current dependencies and access. The key identifies a candidate. Verify any requirement that may change before use.
+- **Invalidation.** Keep an eligible entry or Invalidate and recompute. Compare warm and cold paths over the same workload and charge validation when counting saved work.
+
+If access changes while the lookup text stays equal, apply the current access policy before reuse. The hit counter alone cannot establish that the cached result was eligible.
+
+![Decision map for caching, showing the immediate choices and their options.](../assets/decision-maps/caching.png)
+
 ## Separate key matches from reusable work
 
 Reuse a stored read result when it gives the next decision the same observation as an authorized recomputation at the point of use. The decision contract defines a projection `π_q(y,p)` of result `y` and provenance `p`. It includes the outcome and each payload or provenance field the next step consumes, such as a source revision or acquisition timestamp. Cache lookup finds a candidate. The serving runtime decides whether it can release that candidate to the caller or attach it to a downstream request.
