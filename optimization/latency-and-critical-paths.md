@@ -4,45 +4,60 @@
 
 ## Which delay controls verified delivery?
 
-Start with independent branches `A` and `B`, both eligible when the timing window opens. Each occupies one slot for `a` and `b` seconds respectively. A join `J` needs both verified results and takes `j` seconds. The scheduler controls dispatch. The join owner checks prerequisites and the verifier marks delivery. Assume no other work or overhead in the comparisons below.
+Optimize the event that controls when the required join can start or when its verified result can be delivered. Trace the last required receipt, the scheduler’s admission decision, and the final verification event.
 
-```text
-ready → A ─┐
-           ├→ J → verified delivery
-ready → B ─┘
-```
+Consider one run from request receipt to verified delivery. Independent branches `A` and `B` are eligible at request receipt. Initially the join `J` has neither receipt. For each branch, the verifier checks the run and result version and records acceptance in a receipt. The join owner marks `J` ready once both required receipts are available to it and refer to compatible versions. A missing or rejected receipt leaves `J` waiting. The scheduler admits ready work when an eligible slot and the scheduling policy allow it. The final verifier records delivery for the result produced from that pair of receipts.
 
-With separate slots and immediate dispatch, elapsed time is `max(a,b)+j` seconds. The longest required service path gives that bound. Total work `a+b+j` is measured in slot-seconds. A serial release policy produces `a+b+j` seconds with the same work and dependency graph. A single nonpreemptive shared slot imposes that serial time even when the scheduler dispatches each branch as soon as it can. Slot occupancy explains the order in the latter comparison. The branches have no new data dependency.
+For `i` in `{A, B}`, let `r_i` be the time the accepted receipt becomes available to the join owner. Let `r_J` be the time both prerequisites are satisfied, `s_J` the start of join service, and `T` the time of verified delivery. These are timestamps expressed in seconds since request receipt on one monotonic clock. In a distributed trace, use a common observation point or account for clock uncertainty before comparing timestamps. Write `d_A`, `d_B`, and `d_J` for occupied service durations in seconds, with each operation using one slot. In the model below, `d_J` is a contiguous interval on the join slot that ends at final verification.
 
-| Choice | What to establish |
-| --- | --- |
-| Dependencies | Each prerequisite, its required evidence, and its service duration. |
-| Work and span | Sum occupied service separately from the longest required service path. |
-| Concurrency | Check which eligible work competes for which slot. |
-| Join | Record the last required receipt, when the join is ready, and when its service starts. |
-| Elapsed time | Use verified delivery at the end boundary. State the sampled run population and which waits remain unattributed. |
+**Timing bound.** Assume the accepted receipts remain valid and available through join admission, and the pair is the complete prerequisite set. Before the later receipt arrives, a required input is still missing. At its arrival, both prerequisites hold, so `r_J = max(r_A, r_B)`. Since `s_J ≥ r_J` and delivery requires the join service, `T ≥ max(r_A, r_B) + d_J`. In this model, `T = r_J + q_J + d_J`, where `q_J = s_J − r_J` is the delay between readiness and service start. The lower bound is attained with immediate join admission. If a receipt can expire or be replaced, establish when a compatible pair was available at admission before using the readiness equality.
 
 ### Check slack and ties before changing a branch
 
-For an eager join, now let `a` and `b` be the observed verified-ready times of the two results relative to the same start. Shorten only `B`'s ready time by `δ ≥ 0`, with `δ ≤ b`, and hold join service and its admission assumptions fixed. The saving in seconds is `max(a,b)−max(a,b−δ)`. If `b≤a`, including a tie, the saving is zero. A unique later result can be shortened only until another required result determines join readiness.
+For an immediately admitted join, advance only `B`’s receipt by `δ` seconds, with `0 ≤ δ ≤ r_B`. The delivery saving is
 
-A composite branch span leaves its cause open. Record predecessor evidence, readiness, eligibility and queue timestamps, slot admission reason, service start and finish, and verified result. Record join readiness and join start separately. Before readiness, check the required dependency. After readiness, inspect capacity wait. Remove an ordering edge only if the contract permits the same action and verification without it. Change capacity only when the scheduling evidence supports that diagnosis. Measure the effect on matched runs.
+```text
+ΔT = max(r_A, r_B) − max(r_A, r_B − δ)
+   = min(δ, max(0, r_B − r_A)).
+```
 
-Trace request receipt through verified delivery as a dependency graph. Include dependent model and tool calls, retries, required joins, and approval waits. The elapsed critical path is the longest causal chain under the observed schedule. Record work across concurrently occupied resources separately.
+If `r_B > r_A`, `B` controls readiness and the saving stops at the gap `r_B − r_A`. If `r_B < r_A`, `B` has `r_A − r_B` seconds of slack. At a tie both branches control readiness, so advancing either alone saves zero seconds.
 
-For a model with `p` identical interchangeable execution slots, let `W` be the sum of occupied service time and `S` the longest dependency path of required service time. With fixed task dependencies, elapsed time is at least `max(S, W/p)`. This bound does not model heterogeneous pools, queue delays, network transfers, rate limits, or human waits. Attribute those separately in real traces. Count reasoning turns, model calls, delivery events, and retained history with declared units. [Work and span analysis](https://doi.org/10.1145/324133.324234) · [Architecture costs in Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+Now let `r_A < r_B` and compare the same change with a join slot held by other work until `f > r_B`. Give `J` the slot as soon as it is ready and the slot is free. The table follows the same branches, receipt versions, join service, and verification rule in both schedules. Arrows show the baseline and then the result of advancing `B`’s receipt by `δ > 0`.
 
-Measure run-level latency percentiles on comparable workloads. Keep time to first usable result and time to verified delivery separate. At joins, record when all required inputs were ready and when merge execution began. This separates a slow dependency from waiting for merge capacity. [SLO guidance](https://sre.google/workbook/implementing-slos/) · [Harness Measurement](../production-and-ops/harness-measurement.md)
+| Lane | Join slot immediately available | Join slot occupied until `f` |
+| --- | --- | --- |
+| `A` receipt | `r_A` | `r_A` |
+| `B` receipt | `r_B → r_B − δ` | `r_B → r_B − δ` |
+| `J` ready, requires `A` and `B` | `r_B → max(r_A, r_B − δ)` | `r_B → max(r_A, r_B − δ)` |
+| `J` starts, requires readiness and a slot | `r_B → max(r_A, r_B − δ)` | `f → f` |
+| Verified delivery | `r_B + d_J → max(r_A, r_B − δ) + d_J` | `f + d_J → f + d_J` |
+
+The first join event that differs across the two schedules is service start. In the idle case, advancing `B` saves up to `r_B − r_A` seconds. With contention, the admission rule is `s_J = max(r_J, f)` and earlier readiness increases the observed wait by the amount saved at readiness. Test earlier slot availability in that case. If an intervention also changes when the slot opens, recompute from both timestamps.
+
+### Separate dependency span from scheduled elapsed time
+
+For the service-only version of the graph, assume verification and receipt handoff for each branch finish with its service, and both branches start on separate idle slots at request receipt. With immediate join admission, `T = S = max(d_A, d_B) + d_J`. The longer branch through `J` gives the service critical path, with two such paths if the durations tie. Total work is `W = d_A + d_B + d_J` slot-seconds. If the two branches instead share one nonpreemptive slot and each eligible operation starts as soon as it can, `T = d_A + d_B + d_J` seconds. Slot occupancy serializes the branches. Both schedules execute the same dependency graph and consume `W` slot-seconds. A serial release policy on separate idle slots can produce the same elapsed time. The admission evidence distinguishes these mechanisms.
+
+For a fixed graph of required operations that each occupy one of `p` identical slots, with `W` in slot-seconds and `S` the longest required service path in seconds, `T ≥ max(S, W/p)`. The work bound follows from at most `p × T` available slot-seconds. Each path’s dependency order supplies the span bound. The bound gives a floor for a single run. Predicting observed elapsed time also requires the admission schedule and any additional causal delays.
+
+### Locate the wait in a run trace
+
+Record run and attempt IDs, the receipt versions consumed, prerequisite readiness, queue entry, slot admission and its reason, service start and finish, result acceptance, and verified delivery. Follow causal edges back from delivery, including required retries and approval waits. At each join follow the prerequisite that last became valid, or the resource or policy event that actually released waiting work. Keep both possible controlling paths when timing uncertainty prevents ordering their events. Attribute a positive `s_J − r_J` to contention only when the scheduler records that a compatible slot was unavailable. Compare causal ordering through receipts and trace links when clocks cannot resolve close events.
+
+Measure time to first usable result and time to verified delivery separately. For latency percentiles, declare the workload, observation window, sampling unit, and treatment of incomplete runs. Count model calls, reasoning turns, and coordination events separately. Measure retained context in a declared unit. The architecture comparison in the references gives structural counts for its particular designs. Use timed run evidence to estimate elapsed time. [Harness Measurement](../production-and-ops/harness-measurement.md)
 
 ## Cost per successful task
 
-Divide total cost over all attempted runs by the number of independently accepted tasks. Include model and tool work, retries, failed runs, verification, and infrastructure attributable to the workload. Record human review in minutes unless the report defines a conversion to cost. If zero tasks qualify, report the count and total cost and leave cost per accepted task undefined.
+Divide total attributable cost across all attempts by the number of distinct tasks that pass independent acceptance. Include model and tool work, retries, failed runs, verification, and infrastructure used by the measured workload. Record human review in minutes unless the report defines a cost conversion. If zero tasks qualify, report the count and total cost and leave cost per accepted task undefined.
 
 ## Controlled measurements
 
-Declare the variable under comparison and hold the cases, model, evidence, tools, authority, acceptance, and budget constant where they are compatible with the question. Use serial execution to measure isolated performance. Use a declared arrival profile for capacity measurements. Record workload, warm state, versions, trace provenance, sample counts, and which runs were incomplete or inconclusive. Keep replays separate from live model latency, cost, and quality results.
+In a proposed comparison, vary one scheduling rule, resource limit, or branch operation. Match cases, model, evidence, tools, authority, acceptance criteria, and budget wherever the chosen intervention permits. Use serial runs to measure isolated operation durations. For capacity and latency under load, use a declared arrival profile and report workload mix, warm state, versions, trace provenance, and sample counts. Account for incomplete and inconclusive runs. Use replays to check dependency and admission rules and live runs to estimate latency, cost, and quality.
 
 ## References
 
-- [Scheduling Multithreaded Computations by Work Stealing](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf), Journal of the ACM, 1999, §2. Defines work and critical-path bounds under the processor model.
-- [OpenTelemetry Tracing API](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links), specification v1.49.0, Specifying links and Add Events. Defines primitives for causal links and timestamped evidence.
+- Blumofe and Leiserson, *Scheduling Multithreaded Computations by Work Stealing*, Journal of the ACM, 1999, §2. Defines work and span on an instruction DAG and derives the processor-model lower bounds. [Author-hosted paper](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf) · [DOI](https://doi.org/10.1145/324133.324234)
+- OpenTelemetry Tracing API, specification v1.49.0, “Specifying links” and “Add Events.” Defines trace links and timestamped events usable for prerequisite and admission evidence. [Tracing API](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links)
+- Kim et al., *Towards a Science of Scaling Agent Systems*, arXiv v3, Table 2. Gives modeled call counts, sequential depth, and coordination overhead for its architecture definitions. [Architecture costs in Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+- Thurgood and Ferguson with Hidalgo and Beyer, *The Site Reliability Workbook*, Chapter 2. Defines request latency indicators with thresholds and observation windows. [Implementing SLOs](https://sre.google/workbook/implementing-slos/)
