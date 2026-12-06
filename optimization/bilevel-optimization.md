@@ -2,6 +2,18 @@
 
 [Back to Optimization](../README.md#optimization)
 
+## Decision map
+
+Which outer design is best after accounting for the inner result it induces? Define the inner objective, constraints and procedure before evaluating its result against the outer acceptance rule.
+
+- **Inner result.** Use an exact feasible minimizer or Use a budgeted solver result. The outer evaluator receives the candidate produced by the stated procedure. Mark a finite-search result as such.
+- **Comparison control.** Match inner budgets or Charge a deliberate budget difference. Compare under the same resource contract, or include the budget difference in the outer design and its cost.
+- **Equal inner objectives.** Declare a tie policy or Report ranking sensitivity. Two inner results may score equally under the lower objective and produce different upper outcomes.
+
+If the outer ranking reverses when an inner tie is broken differently, state the chosen tie policy or leave the ranking conditional.
+
+![Decision map for bilevel optimization, showing the immediate choices and their options.](../assets/decision-maps/bilevel-optimization.png)
+
 ## When reoptimizing changes the outer choice
 
 Use bilevel optimization when the deployed design will run a separate optimization to choose its settings and the outer decision depends on those settings. Compare each design at the setting its inner solver would return. A comparison at a shared setting answers the deployment question for a setting that stays fixed.
@@ -49,3 +61,4 @@ In a proposed test, lock the selected and baseline pairs and the release rule be
 - Dempe, *Bilevel optimization: theory, algorithms and applications*, preprint 2018-11, §§1 and 4.1.1. Describes the lower-level solution constraint and multiple-minimizer interpretations. [Preprint and PDF](https://optimization-online.org/2018/08/6773/)
 - Franceschi et al., *Bilevel Programming for Hyperparameter Optimization and Meta-Learning*, ICML 2018, §§2–3. Defines a finite-iteration inner approximation and gives sufficient conditions for convergence to the exact problem. [Paper](https://proceedings.mlr.press/v80/franceschi18a/franceschi18a.pdf)
 - Hu et al., *Automated Design of Agentic Systems*, arXiv v2, §§3–4. Describes model-generated configurations scored by an external evaluator and experiments with distinct validation and test cases. [Revision 2](https://arxiv.org/abs/2408.08435v2) · [Full text](https://arxiv.org/html/2408.08435v2)
+- [Franceschi et al., Bilevel Programming for Hyperparameter Optimization and Meta-Learning, §2](https://proceedings.mlr.press/v80/franceschi18a.html)
