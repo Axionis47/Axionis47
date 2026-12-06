@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#optimization)
 
+## Decision map
+
+When does an added agent improve verified outcomes or delivery time? Compare one loop and a split under the same budget, task dependencies, and rule for accepting the combined result.
+
+- **Partition of work.** Split independent branches or Keep dependent work ordered. An added loop can overlap ready work. A required result still gates its successor.
+- **Authority at a handoff.** Use coordinator release or Delegate release under checks. Specify who can authorize the next action and which evidence must be current at that boundary.
+- **Response to conflict.** Reopen the conflicting branch or Stop with the join pending. Both choices keep the same final acceptance rule. Reopen when the run has authority and budget to reconcile the conflict.
+
+Two workers can finish early and still leave the run pending if their findings refer to incompatible revisions. Measure elapsed time through the verified outcome.
+
+![Decision map for multi-agent coordination, showing the immediate choices and their options.](../assets/decision-maps/multi-agent-coordination.png)
+
 ## Separate dependency, elapsed time, and total work
 
 Add a loop when a branch can choose its next actions within its own scope and the split improves verified outcomes or delivery time within the run budget. Compare with one loop that already overlaps every operation it can legally dispatch. Both designs finish at the same join, where the final owner checks the required findings together.
@@ -82,3 +94,5 @@ Concurrent branches draw from the resources needed to serve other runs. Hold arr
 - The work and longest-path definitions for dependency graphs. [Blumofe and Leiserson, Scheduling Multithreaded Computations by Work Stealing, September 1999 §2](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf)
 - Architecture counts, evaluation controls, and coordination measures for the tested workloads. [Kim et al., Towards a Science of Scaling Agent Systems, arXiv v3 §§3 and 4.4](https://arxiv.org/html/2512.08296v3) · [Study record](https://arxiv.org/abs/2512.08296v3) · [Table 2 and its notation](https://arxiv.org/html/2512.08296v3#S3.T2) · [Metric definitions](https://arxiv.org/pdf/2512.08296v3#page=13) · [Reported comparison](https://arxiv.org/pdf/2512.08296v3#page=20)
 - A serving implementation with separate request concurrency, execution capacity, and a queue. [Agent Server scaling, Request vs. run concurrency](https://docs.langchain.com/langsmith/agent-server-scale#request-vs-run-concurrency)
+- [Kim et al., Towards a Science of Scaling Agent Systems, §3.1](https://arxiv.org/html/2512.08296v3#S3.SS1)
+- [Blumofe, The Cilk language and work-stealing scheduler](https://www.usenix.org/legacy/publications/library/proceedings/ana97/full_papers/blumofe/blumofe_html/node2.html)
