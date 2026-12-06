@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+What facts must survive a process loss for the next decision to be consistent? Keep the committed run position, evidence references, and pending effects recoverable at a named revision. The runtime projects eligible facts to the model, while the resource owner attests to external effects.
+
+**Reconstruction.** Compare **Consistent snapshot** with **Committed event replay**. A snapshot directly restores a named checkpoint. Replay reconstructs it from retained events under supported interpretation rules.
+
+**Decision view.** Compare **Versioned model projection** with **Live read by the runtime**. The model can propose a transition with its scoped evidence. The committing actor checks the live facts the operation depends on.
+
+**External effect recovery.** Compare **Reconcile with the owner first** with **Replay under the original identity**. Keep the recorded intent pending until authoritative evidence resolves it. Replay only when the effect owner guarantees deduplication under the current scope.
+
+Two workers can resume from revision v and both propose an advance. An atomic revision check at commit allows one worker to advance v to a new revision. The other must reread the current state before attempting a new transition.
+
+![Decision map for state, showing the immediate choices and their options.](../assets/decision-maps/state.png)
+
 ## Preserve the evidence the next decision needs
 
 Checkpoint a run where losing its position would invalidate a handoff, repeat expensive work, or leave a consequential effect in doubt. **For the supported recovery horizon, resuming the same committed run revision reconstructs every fact confirmed by that revision. A pending external effect stays unresolved until the run owner commits matching evidence of its disposition.** A later revision can advance the run while preserving the facts that supported earlier decisions.
