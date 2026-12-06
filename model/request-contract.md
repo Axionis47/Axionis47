@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Decision map
+
+Choose which request boundary a later reader must reconstruct. The caller assembles ordered inputs and settings. The serving endpoint may expand references, apply defaults, and admit or reject the prepared input. Bind both records to the same attempt.
+
+- **Input record.** Choose **Inline ordered input** or **Immutable content references**. A reference supports reconstruction when its version and content can still be resolved.
+- **Model identity.** Choose **Pinned model revision** or **Alias with recorded resolution**. Use the effective revision and capability contract to compare attempts.
+- **Response surface.** Choose **Explicit declarations** or **Recorded effective defaults**. Keep the schema, tool choices, and material context and output limits that govern the response.
+
+If the resolved revision is missing, the submitted request can remain reconstructable while the effective model identity stays unresolved. A size rejection can route to a smaller request after checking what evidence the decision still requires.
+
+![Decision map for request contract, showing the immediate choices and their options.](../assets/decision-maps/request-contract.png)
+
 ## What can the caller reconstruct?
 
 An admitted attempt is reconstructable when its retained evidence identifies one effective request and one versioned capability contract. The record must recover the ordered input after preparation, the resolved model revision, and the settings that determine which responses and tool proposals the endpoint can produce. When evidence ends at submission, the caller can reconstruct what it sent and mark any subsequent choices as unknown.
