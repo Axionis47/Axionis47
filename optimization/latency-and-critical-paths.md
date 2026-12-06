@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#optimization)
 
+## Decision map
+
+Which better-timed event would bring verified delivery forward? Total work describes aggregate service demand. A dependency span describes the longest chain of required work. Observed elapsed time also includes scheduling and waiting.
+
+- **Dependency.** Hold work until the final join or Admit eligible work in stages. Stages can start when their own prerequisites are satisfied. Final verification still requires the same results in both designs.
+- **Available capacity.** Overlap independent service or Account for shared-slot waiting. Branches that may run concurrently can still contend for the same slot.
+- **Timing evidence.** Estimate dependency span or Measure verified delivery. Use readiness, admission and service timestamps to distinguish a prerequisite wait from a capacity wait.
+
+Speeding an early branch leaves the join unchanged while another required result still arrives last. Measure when that last result becomes usable by the verifier.
+
+![Decision map for latency and critical paths, showing the immediate choices and their options.](../assets/decision-maps/latency-and-critical-paths.png)
+
 ## Which delay controls verified delivery?
 
 Optimize the event that controls when the required join can start or when its verified result can be delivered. Trace the last required receipt, the scheduler’s admission decision, and the final verification event.
@@ -61,3 +73,4 @@ In a proposed comparison, vary one scheduling rule, resource limit, or branch op
 - OpenTelemetry Tracing API, specification v1.49.0, “Specifying links” and “Add Events.” Defines trace links and timestamped events usable for prerequisite and admission evidence. [Tracing API](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links)
 - Kim et al., *Towards a Science of Scaling Agent Systems*, arXiv v3, Table 2. Gives modeled call counts, sequential depth, and coordination overhead for its architecture definitions. [Architecture costs in Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
 - Thurgood and Ferguson with Hidalgo and Beyer, *The Site Reliability Workbook*, Chapter 2. Defines request latency indicators with thresholds and observation windows. [Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+- [Blumofe, The Cilk language and work-stealing scheduler](https://www.usenix.org/legacy/publications/library/proceedings/ana97/full_papers/blumofe/blumofe_html/node2.html)
