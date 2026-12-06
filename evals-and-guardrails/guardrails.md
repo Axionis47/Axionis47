@@ -2,6 +2,20 @@
 
 [Back to evals and guardrails](../README.md#evals-and-guardrails)
 
+## Decision map
+
+Where must a policy hold for a protected effect to proceed? Identify the operation and its resource owner, then specify which trusted evidence satisfies the policy at the point the owner can release the effect.
+
+**Protected effect.** Compare **Resource write** with **Read or disclosure**. Name the principal, target, and relevant destination. They determine the facts the gate must check.
+
+**Enforcement point.** Compare **Dispatch gate** with **Conditional commit**. Dispatch can prevent an operation from being issued. A conditional commit can stop the effect if the deciding resource revision has changed since dispatch.
+
+**Missing evidence.** Compare **Deny or wait** with **Scoped escalation**. Keep the effect on hold while the gate requests evidence or an authorized actor reviews the policy conditions.
+
+A dispatch verdict can say that a request was permitted at revision v. If the effect owner becomes unreachable before furnishing a receipt, the caller keeps the outcome unknown and reconciles before another mutation.
+
+![Decision map for guardrails, showing the immediate choices and their options.](../assets/decision-maps/guardrails.png)
+
 ## Place the check where it can control the effect
 
 A guardrail can prevent a forbidden effect when the component that controls the transition checks the exact operation against authoritative evidence and binds a positive verdict to that transition. Start by naming the effect. A request sent, a write committed, and a result released are separate effects, each with its own owner.
