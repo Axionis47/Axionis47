@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Decision map
+
+Choose what a receiver may do with a message. The receiver uses a bound role and contract revision to select its decoder, then checks the source, recipient, scope, and task or operation. The effect owner checks current authority before committing work.
+
+- **Routing envelope.** Choose **Explicit typed channel** or **Shared transport with typed envelope**. The receiver needs equivalent evidence of the role and scope either way.
+- **Allowed use.** Choose **Admitted instruction** or **Observation as evidence**. An authorized instruction can direct work while an observation can supply evidence under its own contract.
+- **Adapter handoff.** Choose **Original provenance** or **Verified mapping by a trusted adapter**. Preserve the fields the receiver relies on for its next decision.
+
+Identical bytes can carry different allowed uses. If an adapter produces the same outer envelope for both upstream roles and removes the binding, the receiver must obtain trusted provenance before admitting a role-dependent use.
+
+![Decision map for channels, showing the immediate choices and their options.](../assets/decision-maps/channels.png)
+
 ## What may the receiver do with a message?
 
 Choose the uses a channel must support, then bind the fields that distinguish those uses. A message carries an envelope and a payload. The envelope identifies the sender, intended receiver, role, contract revision, and relevant task, turn, or operation. Provenance is the evidence that binds those claims to each other and to the received payload. The receiver can obtain that evidence from a trusted local call path, an authenticated message, or a verified reference to a prior admission record.
