@@ -4,79 +4,64 @@
 
 ## When can a later run rely on a record?
 
-Choose the authority and validity rule for using a saved assertion. A memory hit supplies a candidate. The recall policy decides whether the candidate may become evidence for this run.
+Decide what a later run must verify before treating a saved claim as current. The source authority determines the value for claim key `k`. A memory record `m` is a durable artifact that carries a value and the evidence it came from. Run `R₁` observes value `x` at source revision `r₁`. The memory writer saves `m₁` with `k`, `x`, a reference to the evidence at `r₁`, the owner, the permitted scope `S`, and an expiry time `T`. The memory store tracks the record's status separately from the source revision. Run `R₂` asks for `k` on behalf of an authenticated principal, in scope `S`, for decision `D`.
 
-Let run `R₁` observe value `x` at source revision `r₁`. An authorized writer stores record `m` with its identity, owner, allowed scope, source reference, revision, and validity rule. Later, `R₂` supplies an authenticated identity, requested scope, and decision requirement. The record may support a current-state decision when the reader is authorized, the record applies to that decision, and the available evidence establishes its validity. Hold the value and source revision fixed. A run-only grant stops `m` at the boundary of `R₁`. An authorized grant for the scope of `R₂` can permit reuse if the other conditions hold.
+**Recall invariant.** Whenever the context builder releases a record as a current fact, the record is active and unexpired, the reader may use it for `D` in the requested scope, and its evidence supports the claim at the source revision required by `D`. Here `D` requires the authoritative revision at release. A historical decision can request a past revision under its own access and retention rules.
 
-| Peer decision | What changes the choice |
-| --- | --- |
-| Ownership and scope | A permitted later reader needs authorization for this use. |
-| Write and consolidation | Merge compatible claims only after establishing subject and scope. Preserve the evidence needed to check every material dependency. |
-| Recall and eligibility | Keep relevance and ranking separate from authority, applicability, and currency. |
-| Provenance and revision | Record which inputs produced the assertion and which revision supports it. |
-| Expiry, correction, and deletion | Check eligibility at recall. Apply each event's retention policy to the stored record and its recall representations. |
+With an empty store there is nothing to admit. A write creates a candidate. Only the recall policy can admit it as current, using the record status, permission, clock, and revision checks. Corrections and revocations change the state those checks read. Expiry takes effect at `T`, even if cleanup runs later. Use a consistent snapshot of the record, grant, source revision, and clock taken at release. If the policy checks those fields earlier, make release atomic with verifying that all checked versions still match and reevaluating every time-dependent eligibility rule at release time `t`. This includes `t < T` for record expiry and `t < G` if the grant expires at `G`. An effect that requires freshness beyond that snapshot checks the relevant versions at its own boundary. [Guardrails at dispatch and commit](../evals-and-guardrails/guardrails.md#dispatch-and-commit)
 
 ### Follow a changed dependency
 
-```text
-R₁ observes x at r₁ → writer records m derived from r₁
-source advances to r₂ → R₂ recalls same m, still within its age limit
-age and scope alone → old assertion may enter the decision as current
-revision check with lineage → refresh, recompute, or withhold m
-```
+The same symbolic item takes these paths. `m₂` is a replacement for the same key, supported by value `y` at a corrected source revision `r₂`.
 
-A lineage relation helps the recall policy identify the changed input. The policy still has to enforce its validity rule. A change notification can invalidate dependent records if the deciding path sees a sufficiently current invalidation view. If notification coverage or ordering is uncertain, compare the relevant revisions with the authority or withhold the record for current use. When an effect requires freshness, check the required revision at its boundary. Historical use has a different acceptance rule.
+| Transition | Component and evidence | What the next run can do |
+| --- | --- | --- |
+| Write `m₁` | The writer verifies the scoped grant and binds `x` to evidence at `r₁`. The store records the revision and write receipt. | A later lookup can find `m₁`. |
+| Recall before `T` | The policy checks that `m₁` is active, the reader can use it in `S`, and the source still reports `r₁`. The context builder records `k`, the admitted revision, and the evidence reference. | `R₂` can use `x` for `D` at that snapshot. |
+| Correct the source to `r₂` before recall | The same lookup returns `m₁` before `T`, with the same scope and relevance. The authoritative revision is now `r₂`. This is the first differing field at admission. | Withhold `x` as current. Read the source, verify `y`, and write `m₂` if it qualifies for reuse. Continue using `y` once it meets the decision's evidence requirement. |
+| Revoke access to the item in `S` | The policy consults the effective grant. `m₂` may still match the source revision. | Withhold the item from the revoked reader and defer the dependent decision or use an independent fallback. |
+| Reach the active record's expiry | The policy compares the release time with that record's expiry. | Reacquire evidence if permitted, or leave the claim unresolved. |
+
+A policy that checks age and scope alone takes the reuse path in both recall cases. A revision check distinguishes them. An invalidation feed can supply this evidence when it covers the relevant changes and is known to be current through the deciding snapshot. If coverage or ordering is uncertain, check with the authority. If that check is unavailable, withhold the current claim.
 
 ### Resolve conflicting candidates
 
-If two eligible records disagree about the same claim and applicable time, preserve the disagreement. Ask the source authority for a current observation or an authorized principal for a scoped decision. When neither is available, mark the claim unresolved and defer the dependent transition or use a fallback independent of the claim. After resolution, bind the selected value to the new evidence and apply the correction policy.
-
-The harness listens for events such as a confirmed preference, a step that needs prior evidence, or a completed task. The memory policy decides whether to save, recall, update, retire, or take no action. The result of recall is a selection the context builder can use for the next model call.
+If records propose different values for the same claim, scope, and applicable time, ask the source authority for an observation or an authorized principal to settle the claim for that scope. Keep an unresolved result if the evidence is equivocal or the authority is unavailable. The context builder can pass that status without presenting either value as current. A step that requires the claim then waits or takes a fallback independent of it.
 
 ## Scope and lifetime
 
-Start with who will use the information next. A formatting exception for this report belongs to the current run. A standing rule for weekly reports can live at project scope. A personal preference may apply across projects if the user intends that scope. Give each record an owner or scope, a source, and a way to tell whether it is current. Use that scope when writing and when retrieving. [Run state, artifacts, context, and memory](../production-and-ops/artifacts.md)
+Set scope from the authorized intended use. An exception for `R₁` stays within `R₁`. A grant for `S` can carry the item into `R₂` when `R₂` belongs to `S` and the use is allowed. Choose the useful recall window and the retention period separately. A retained historical record still needs an authorized use and an applicable time. [Run state, artifacts, context, and memory](../production-and-ops/artifacts.md)
 
 ## Storage
 
-Files are a natural starting point for a local agent. Markdown works for project notes people also read. JSON files work for small records with predictable fields. A keyed store or relational database helps when several workers need scoped queries and concurrent updates. A search index can help find candidates by meaning, with each hit pointing back to the stored record. Long-running coding harnesses can use progress files alongside versioned artifacts. [Anthropic's progress-file example](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
-
-An illustrative record for a standing project preference carries the value and where it came from.
-
-```json
-{
-  "scope": "project:reporting",
-  "key": "weekly_report_timezone",
-  "value": "UTC",
-  "source_ref": "event:message-17",
-  "version": 1,
-  "status": "active"
-}
-```
+Start with an exact lookup keyed by claim and scope in a versioned store. A file can serve a single writer. Concurrent writers need a way to serialize changes to the same item or reject a write based on an outdated record version. Where open-ended recall justifies a search index, have each hit resolve to a record ID and version in the store. The recall policy checks that record before its payload reaches the context builder.
 
 ## Write policy
 
-Run the write policy after an explicit save request, a confirmed preference or decision, or a task milestone that produced reusable information. A model can extract a candidate. Check its scope, source, and likely future use before storing it. A request to use local time for one report stays in that run. An instruction to use UTC for all weekly reports can create a project memory. Use the stable record key and source reference to recognize a repeated event. [Mem0 on extracting candidates and deciding which changes to make](https://arxiv.org/html/2504.19413v1)
+An explicit save, confirmed scoped assertion, or reusable decision can trigger a write. For a typed source event, map the known fields directly and deduplicate by claim key, scope, and source event identity. For free text, a model can propose a claim, scope, and source span. Verify the binding before the writer admits a record. An ambiguous scope or unsupported inference stays a candidate until there is evidence to resolve it.
 
 ## Recall policy
 
-Trigger lookup when a step needs prior information. The context builder might look up the reporting timezone before drafting the next weekly report. Use an exact lookup for a known key. For an open-ended question, search for candidates and check that each one is relevant to the decision. Apply owner, scope, and validity checks before inserting the selected entries into context. If a step depends on an uncertain or stale memory, check its source or ask for clarification. [Dynamic recall in Generative Agents](https://arxiv.org/html/2304.03442v2)
+Use the exact key when the next step names a claim. For open-ended recall, use lexical or semantic search to propose candidates within the permitted search scope. Relevance ranks how closely a candidate bears on `D`. Recency ranks by elapsed time since an event or access. An older relevant item can remain valid, and a recently accessed item can already be stale. Favor semantic search when it improves the rate of needed evidence found without raising the rate of inadmissible claims released. Keep the same admission checks for either lookup. [Retrieval ranking](context.md#ranking)
 
 ## Consolidation
 
-Consolidate when a new candidate overlaps an existing record or a scheduled pass finds duplicate records. Match the entity and scope before merging. An identical preference can leave the record as it is. A confirmed change can create a new current version and supersede the old one. Conflicting evidence can stay open until a trusted source resolves it. Keep references to the evidence behind any merged record. [Mem0 on add, update, delete, and no-change decisions](https://arxiv.org/html/2504.19413v1)
+Merge repeated claims only after matching their subject, scope, and applicability. Preserve each dependency needed to verify a derived claim. On correction, have the store mark the previous record superseded when it activates the replacement. Commit the change only if the current record version still matches the writer's input. A model can propose duplicates or contradictions. The writer resolves their status against the evidence and authorization.
 
 ## Moving on
 
-When a step settles a decision, pass the decision and its conditions to the next step. Keep a source reference for verification. The next step can release the earlier working context once it has the information it needs. When the task closes or the objective changes, stop automatically loading its scratch work. Save the result and any unresolved obligations in run state. Consider promotion to longer-lived memory only for information that passes the write policy. [Context freshness and compression](context.md#freshness-and-compression)
+Pass the accepted decision, its conditions, and the evidence revision to the next step. Save unresolved obligations in run state and stop carrying scratch context once the step no longer needs it. On resume, recheck a retained claim when the new step requires current evidence. [Context freshness and compression](context.md#freshness-and-compression)
 
 ## Expiration and forgetting
 
-Trigger a review when a validity window ends, a source changes, a trusted correction arrives, or someone requests deletion. Expired or superseded entries drop out of normal recall. When the retention policy allows historical lookup, keep the old record with its validity period. When deletion applies, remove the record from the store and clear any search or cache copies used to recall it.
+Stop current recall at expiry or revocation. A deletion also removes the representations covered by the retention policy, such as search entries and cached copies, and prevents an older copy from restoring the item. Check current eligibility while cleanup is pending. Over a fixed interval of runs, compare verified useful recalls with source reads avoided, and count bytes retained across the store and its copies, revision checks per recall, and cleanup work per correction or deletion. Retain the item only as long as the verified reuse or a required historical use justifies that work.
 
-Check the lifecycle with successive tasks. Set a project preference, repeat the same instruction, use a one-time exception, then change the standing preference. Verify that retrieval finds the current value, the duplicate did not create another entry, and the exception did not carry into the next task. Close the task and check that its scratch work is gone from new model requests.
+**Proposed check.** Replay the table with a duplicate write, an index hit on `m₁` after the source advances, a revoked reader, and an unresolved conflict. In both expiry cases, let the preliminary checks succeed and hold every checked version fixed. First hold the grant valid through `T` and attempt release at `t = T`. Withhold the record as expired. Then use a grant that expires at `G < T`, check before `G`, and attempt release at `t = G`. Withhold the still-unexpired record because the grant has expired. Inspect the context and next transition as well as the store. The expected evidence is a single record for the repeated event, no stale or unauthorized value released as current, and a deferred decision or independent fallback when the claim remains unresolved.
 
 ## References
 
-- Provenance relations for derivation, revision, and invalidation. [W3C PROV-O Recommendation, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-o-20130430/#wasDerivedFrom)
-- A protocol example of invalidation with limited propagation coverage. [HTTP Caching, RFC 9111 §4.4](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.4)
+- Provenance vocabulary for derivation, revision, and invalidation. These relations describe lineage. The recall policy in this note defines the admission rule. [W3C PROV-O Recommendation, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-o-20130430/#wasDerivedFrom)
+- A protocol example in which invalidation reaches intervening caches on the write path. This limits what can be inferred about copies elsewhere. [HTTP Caching, RFC 9111 §4.4, June 2022](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.4)
+- Extraction of candidate facts and model-selected update operations over retrieved neighbors. [Chhikara et al., Mem0, arXiv v1, §2.1](https://arxiv.org/html/2504.19413v1#S2.SS1)
+- Recency, relevance, and importance as distinct ranking inputs in a simulated environment. [Park et al., Generative Agents, arXiv v2, §4.1](https://arxiv.org/html/2304.03442v2#S4.SS1)
+- A progress file and versioned changes used together to resume work across sessions. [Anthropic, Effective harnesses for long-running agents, November 2025](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
