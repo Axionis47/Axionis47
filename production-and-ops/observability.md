@@ -1,5 +1,17 @@
 # Observability
 
+## Decision map
+
+Which observations explain why a run reached its outcome? Start from a required transition and trace it back to the actual inputs, the deciding component, and any recorded effect.
+
+- **Request evidence.** Record versioned input references or Retain a diagnostic summary. A versioned record with input order can reconstruct the material seen by the caller. A coarse summary limits which decisions a reviewer can reconstruct.
+- **Causal order.** Use dependency and operation links or Compare timestamp order. Links identify which predecessor a transition required. Timestamps show observed order and delay.
+- **Effect evidence.** Attempted dispatch only or Verified outcome by receipt. A dispatch log supports attempted dispatch. Verify the outcome through evidence from the component responsible for the effect.
+
+If two branches finish out of timestamp order, follow the required predecessor of the blocked join. When a dispatch is visible and its receipt is missing, keep the effect unverified.
+
+![Decision map for observability, showing the immediate choices and their options.](../assets/decision-maps/observability.png)
+
 ## Reconstruct the deciding boundary
 
 Record which proposal the runtime used, what it permitted and dispatched, and which effect the authoritative resource recorded. Use timestamps to measure duration and locate events. Attribute a transition only when the records identify the inputs it consumed and the result its owner recorded. A timestamp order can fit several different histories.
