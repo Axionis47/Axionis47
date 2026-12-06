@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+Which version of a work product can a later stage accept? The producer records an identity and the consumer checks that identity at the point of use. The required evidence depends on what acceptance means.
+
+- **Artifact identity.** Pin a content digest or Resolve a mutable name. Pin and verify a digest for an exact handoff. When the consumer must read the latest revision, treat the resolved revision as a fresh handoff and validate it.
+- **Evidence of origin.** Verify byte identity or Verify linked provenance. A digest check establishes that the bytes match. Claims about who produced them or which inputs were used need provenance bound to the same identity.
+- **Inspection over time.** Retain the bytes or Retain reconstruction inputs. Reconstruction supports the original handoff claim only when the recovered bytes verify against the recorded identity.
+
+If the bytes match the expected digest but the provenance identifies another artifact, the byte check passes and the claimed origin remains unresolved.
+
+![Decision map for artifacts, showing the immediate choices and their options.](../assets/decision-maps/artifacts.png)
+
 ## Verify the artifact at the point of use
 
 Pin each work product that a later stage or reviewer needs to inspect the accepted result. Keep the logical name for discovery. Give the consumer the exact version, the expected digest, and the evidence for accepting that version.
