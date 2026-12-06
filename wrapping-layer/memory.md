@@ -2,6 +2,20 @@
 
 [Back to the wrapping layer](../README.md#the-wrapping-layer)
 
+## Decision map
+
+What information should survive a run, and when may a later run use it as evidence? A retained item needs an owner, provenance, and a validity rule. A later run applies those rules before relying on the item.
+
+**What survives.** Compare **Source-linked item** with **Derived item with lineage**. An independent item keeps its original evidence reference. A consolidated item must preserve the dependencies that can change its meaning or validity.
+
+**Recall eligibility.** Compare **Relevance alone** with **Scope and revision check**. Ranking finds candidates. The consumer checks whether the source revision and access scope make a candidate eligible for the current decision.
+
+**Conflict handling.** Compare **Reread the source** with **Keep the conflict unresolved**. Use an authoritative read to resolve competing values when available. An unresolved conflict may require another observation before choosing.
+
+Suppose an item was derived from source revision v1, then the source moves to v2. It can still be relevant to the query. If recall requires current evidence, the consumer uses the lineage link to withhold it or reread the source.
+
+![Decision map for memory, showing the immediate choices and their options.](../assets/decision-maps/memory.png)
+
 ## When can a later run rely on a record?
 
 Decide what a later run must verify before treating a saved claim as current. The source authority determines the value for claim key `k`. A memory record `m` is a durable artifact that carries a value and the evidence it came from. Run `R₁` observes value `x` at source revision `r₁`. The memory writer saves `m₁` with `k`, `x`, a reference to the evidence at `r₁`, the owner, the permitted scope `S`, and an expiry time `T`. The memory store tracks the record's status separately from the source revision. Run `R₂` asks for `k` on behalf of an authenticated principal, in scope `S`, for decision `D`.
