@@ -4,6 +4,10 @@
 
 A coordinator owns assignment and final acceptance. Workers can also communicate directly when a specified dependency or conflict requires it.
 
+[Architecture reference · Kim et al., Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+
+![Four peers check neighboring reports before sending their own reports to the coordinator for final review.](../assets/architecture/matched-hybrid.gif)
+
 ## The model
 
 Account for the central route first, then measure what each peer exchange adds. A peer message adds provider demand when it triggers a model call or adds tokens to an existing one. Track whether the new call also sits on the critical path.
