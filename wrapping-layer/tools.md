@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#the-wrapping-layer)
 
+## Decision map
+
+Choose the operational surface a loop needs to reach its target state. A tool can expose a read, computation, or proposed write. The runtime checks the write against current authority and state, and its effect owner supplies confirmation.
+
+- **Capabilities.** A **Read** observes system state, such as a file at a named revision. **Compute** derives a value from supplied inputs, such as a digest from bytes, without changing application state. A **Write with a live precondition** can change that state, such as replacing a file only if its current revision matches the supplied revision.
+- **Call surface.** Compare **Narrow typed primitives** with a **Broader program surface** such as Bash. A typed tool names an operation and its arguments. Bash accepts shell programs and can compose several operations in a call. Both can reach the same state when they expose equivalent operations and composition. A program surface asks the caller to reason about more possible execution paths.
+- **Outcome evidence.** Choose **Confirmed operation receipt** or **Unknown effect with reconciliation**. A transport timeout can leave the effect unresolved even when the proposal was valid.
+
+When a write times out after dispatch, verify the operation's status before treating another attempt as safe. Reachability, permission, and effect confirmation answer separate questions.
+
+![Decision map for tools, showing the immediate choices and their options.](../assets/decision-maps/tools.png)
+
 ## Which tool sequence can establish the effect?
 
 Choose the call boundary where the actor making the next decision can see the evidence it needs.
