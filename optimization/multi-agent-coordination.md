@@ -4,63 +4,81 @@
 
 ## Separate dependency, elapsed time, and total work
 
-Compare another loop with the strongest single-loop harness that meets the same task, authority, and acceptance requirements. The single loop may already dispatch known independent operations concurrently. A second loop is a design option when a branch needs its own bounded decisions after new observations.
+Add a loop when a branch can choose its next actions within its own scope and the split improves verified outcomes or delivery time within the run budget. Compare with one loop that already overlaps every operation it can legally dispatch. Both designs finish at the same join, where the final owner checks the required findings together.
 
 ### Check whether overlap survives the join
 
-Let independent branches `A` and `B` take `t_A` and `t_B` seconds, with the same durations and no queueing across the compared schedules. Final verification takes `j` seconds and requires both results. In a serial one-loop schedule, elapsed time is `t_A + t_B + j`. If both branches start together and the split adds `h` seconds on the critical path outside branch service and common verification, elapsed time is `max(t_A, t_B) + j + h`. Under these assumptions, splitting lowers elapsed time when `h < min(t_A, t_B)`.
+The run records the required findings `R`, the exact input versions `V`, and who may produce, read, and release each finding. A worker can submit a report for a finding in `R`. The report identifies the run and requirement, the input revisions the worker used, the finding and its revision, the authenticated producer, and the evidence the verifier must check. A worker's `done` status records that it returned a report.
 
-This is a derived schedule comparison. Sum model work, tool work, and coordination work separately in their applicable units. Elapsed time can fall even as total work grows. If the single-loop harness can overlap the work already, substitute its actual schedule before attributing any gain to added control.
+**Join invariant.** Every recorded acceptance names a finding for every requirement in `R`. Each selected finding uses the exact versions of its dependencies in `V`, and shared inputs and dependencies agree across the selection. The producer had the required scope, the release is authorized at commitment, each finding passes its evidence check, and the set passes the rule for resolving conflicts. The join owner can inspect the contract, report revisions, and verification records before deciding.
+
+The run starts pending with no acceptance. While pending, recording a report, retrying it, or recording a failed check leaves the run pending. Only the join owner can commit acceptance. The commit checks the active contract, applicable authority, selected report and evidence revisions, and relevant conflict records together. Use one transaction or an equivalent conditional commit. A change to the required revision or to the applicable scope invalidates an earlier check before commitment. The acceptance record pins the checked revisions, the selected findings, and the authority and verification decisions. A downstream action that requires current evidence still checks at its own effect boundary. [Dispatch and commit](../evals-and-guardrails/guardrails.md#dispatch-and-commit)
+
+Take required findings `A` and `B` with a shared input fixed at revision `v`. In both traces `A` has already returned at `v`. The authority, evidence rules, and deadlines are the same. Both reports pass their local evidence checks against the versions they actually used.
+
+| Second report | Apparent progress | First deciding observation | Join owner's next step |
+| --- | --- | --- | --- |
+| `B` used `v` | Both branches report `done`. | Both reports cite the required shared revision and satisfy the remaining join checks. | Record acceptance using these two report revisions. |
+| `B` used `v′`, where `v′ ≠ v` | Both branches report `done`. | `B` cites a different shared revision when its report is checked. | Keep the join pending. Rerun `B` at `v` if it is available and the budget permits. Otherwise end unresolved or start a new run with a new contract. |
 
 ### Trace the dependency that still binds
 
-If `B` needs verified output from `A`, the required portion of `B` starts only after `A` arrives and passes verification. Changing owners retains that edge and can add a transfer, release decision, or wait. A split can still earn its handoff if a worker improves verified quality, lowers branch work or service time, or handles a genuinely independent part. For the handoff, record the operation or artifact identity, source revision, authorized receiver, and proof of release. Check that stale or unverified results cannot start dependent effects.
+Independent branches can decide from their own initial inputs and observations. If `B` needs a verified output from `A`, only the parts of `B` that can proceed without that output can overlap `A`. The authorized release owner must check `A`'s evidence, record which finding revision makes `B` runnable, and give `B` access within its scope. After execution, `B` returns its finding, evidence, and the revision of `A` it used. The join owner verifies `B`'s evidence and checks that `B` cites the selected revision of `A` before accepting both findings. Moving ownership can change the release delay while preserving the dependency.
+
+For a derived schedule comparison, consider one run with two independent, equally scoped branches. Both arms use the same capacity and verifier. Assume enough capacity for all legal overlap, no queueing or retries, and equal service times for corresponding work. Each duration below is in seconds. `j` is common final verification, and `h` is the split's added time on the critical path outside the shared work, such as dispatch before either branch or collection before verification.
+
+| What becomes runnable | Strongest legal one-loop schedule | Two isolated loops |
+| --- | --- | --- |
+| Both operations are known and can dispatch together. The operations take `t_A` and `t_B`. | `max(t_A, t_B) + j` | `max(t_A, t_B) + j + h` |
+| After a common prefix of `p`, each branch needs its own model decision, taking `d_A` and `d_B`. Scoping requires separate requests. One loop can have only one decision active, and the same pool can serve both isolated loops concurrently. | `p + d_A + d_B + j` | `p + max(d_A, d_B) + j + h` |
+
+In the first row there is no additional overlap to buy. In the second row the split is faster when `h < min(d_A, d_B)`. If the baseline can combine the decisions within the same scope or perform more of the work in code, use that legal schedule. If queueing, quota limits, or new dependencies change either arm's attainable overlap, use the observed timings and trace.
 
 ### Decide within a shared budget
 
-Match task inputs, arrival load, authority, acceptance rules, and ceilings for calls, tokens, tool work and time. Charge all work within each run, including planning, deliveries, retries, conflict resolution, and verification. Pair outcomes on the same offered tasks. Report verified results per offered task, total cost per verified result where any exist, and elapsed time to verified delivery. Keep unresolved joins and rejected or conflicting effects visible.
+In a proposed paired comparison, offer both arms the same tasks and initial input revisions, arrival schedule, model and tool versions, hardware and concurrency limits, authority and allowed effects, and acceptance tests. Use the same arrival window and follow each offered task to the same relative deadline. Set equal per-run ceilings for calls, tokens, and tool work. For each offered task, count verified delivery by the deadline, including unresolved joins and timeouts in the denominator. Compare deadline coverage, elapsed time to verified delivery with its sampled population, and total cost per verified result, charging unsuccessful attempts as well. Probe the join with an incompatible version, an unauthorized result, and missing or conflicting evidence.
 
-The join owner checks required result coverage, provenance, and conflicts before accepting. Compare that evidence with the same checks on the single-loop arm. Adopt the split when its measured quality or latency gain survives the shared constraints and verified join. A shorter schedule only predicts a gain under its stated assumptions.
+A faster split earns its cost when the verified time gain meets the latency target and the verified outcome and resource limits still pass. A split that reaches more verified outcomes can earn extra work when it still meets the latency and cost targets. Treat access violations and conflicting or unsupported accepted findings as failures under the same acceptance rules in both arms.
 
 ## When to split an agent loop
 
-Keep one loop when each observation changes the next question or when decisions depend on the same changing state. Move known independent steps into parallel harness execution. Give a branch its own loop when it can own a bounded subgoal and must select its next actions from observations. Define the brief, permissions, budget, evidence contract, merge owner, and stopping rule before comparing it with the baseline.
-
-Compare task outcomes under matched acceptance, tool authority, arrival load, and budget. Report extra model and tool work, coordination deliveries, context carried between workers, and time on the actual critical path. Count coordinator and verification work and measure how many failures or conflicting effects survive the merge. [Multi-agent performance by task structure](https://arxiv.org/abs/2512.08296v3)
+Give one branch its own loop if it can act on new observations within a bounded subgoal and its required findings can cross the join as verifiable records. Give it an input and authority scope, a budget, an evidence contract, and a stopping rule. Start with one decision owner for a chain that shares changing state. In that chain, an extra loop needs a separately runnable portion or a measurable improvement in verified findings to earn the handoff.
 
 ## Counting coordination work
 
-The [architecture table in the profile](../README.md#agent-architectures) adapts the calls, depth, exchange, and memory entries from Table 2. Its depth counts iterations for the single-agent and independent rows and coordination rounds for the other rows. A worker can still have a serial model and tool loop inside a round. Queue delay, shared tool capacity, and required joins determine how much overlap occurs in a run. [Table 2 and its notation](https://arxiv.org/html/2512.08296v3#S3.T2)
+The [architecture table in the profile](../README.md#agent-architectures) adapts the calls, depth, exchange, and memory entries from Kim et al. Their depth counts iterations for the single-agent and independent rows and rounds for the other rows. A worker can have a serial model and tool loop inside a round. Count every call and delivery and use the actual dependency graph for timing.
 
-The exchange counts model each protocol at a chosen level. A coordinator round with one dispatch and one reply per worker has `2N` deliveries for `N` workers. `N(N−1)` counts one directed delivery from each of `N` peers to every other peer in a full exchange. A broadcast may be one send and many deliveries. Count retries, aggregation, and peer traffic explicitly so the meaning stays clear.
+One dispatch and one reply for each of `N` workers yields `2N` deliveries. One directed delivery from each of `N` peers to every other peer yields `N(N−1)`. A broadcast can be one send and many deliveries. Count retries, aggregation, and peer traffic at the stated boundary.
 
-Using mean reasoning turns for the multi-agent variant and single-agent baseline, the study defines **turn overhead (%)** as `100 × (T_multi − T_single) / T_single` and **coordination efficiency** as success rate divided by `T_multi / T_single`. **Message density** is inter-agent messages divided by reasoning turns. The study estimates trace-level error amplification from execution traces and defines task-level amplification as the ratio of multi-agent to single-agent task error rates. Each ratio requires a nonzero denominator. The reported values describe 260 configurations across six benchmarks. [Metric definitions](https://arxiv.org/pdf/2512.08296#page=13) · [Reported comparison](https://arxiv.org/pdf/2512.08296#page=20)
+Kim et al. define turn overhead as `100 × (T_multi − T_single) / T_single` percent, where `T` is mean reasoning turns per trial. Coordination efficiency divides task success rate by `T_multi / T_single`. Message density divides inter-agent messages by reasoning turns. The trace-level error measure estimates propagation from execution traces. Task-level amplification divides the multi-agent task error rate by its one-loop counterpart. These ratios require positive denominators. The reported comparison covers 260 configurations across six benchmarks, with matched reasoning-token budgets and tool access. Measure wall-clock savings separately against the one-loop baseline with legal concurrent dispatch.
 
 ## Coordination costs by architecture
 
 | Architecture | Where work or wait can grow | What to measure |
 | --- | --- | --- |
-| Single agent | Observations and decisions are ordered within one loop. | Serial model and tool work, context growth, verification, and retries. |
-| Independent | Required branches can run concurrently before a join. | Branch service times and queue delays, last required arrival, merge work, and duplicate findings. |
-| Centralized | A coordinator may share state and handle several dependent rounds. | Coordinator versus worker calls, join delay per round, checking, and reassignment. |
-| Decentralized | Peers pay for delivery, reconciliation, and termination. | Deliveries per round, token traffic, unresolved conflicts, and waits for required peers. |
-| Hybrid | Direct dependencies coexist with centralized decisions. | Peer time on the critical path, coordinator overhead, and what peer exchanges change in the accepted result. |
+| Single agent | One loop owns the next decision and the harness can dispatch known independent operations. | Serialized decisions, overlap from concurrent dispatch, verification, and retries. |
+| Independent | Branches can finish concurrently before a join. | Time of the last usable required arrival, join work, and duplicate effort. |
+| Centralized | A coordinator handles dispatch, release, and verification across dependent rounds. | Coordinator and worker calls, delay per release, and reassignment. |
+| Decentralized | Peers handle delivery, reconciliation, and termination. | Deliveries per round, unresolved conflicts, and waits for required peers. |
+| Hybrid | A delegated peer can release certain dependencies while the coordinator owns final acceptance. | Peer time on the critical path, coordinator work, and the findings that change acceptance. |
 
 ## What to record in a run
 
 | Measure | Counting rule |
 | --- | --- |
-| Wall-clock latency | Record request receipt, first usable result, and verified delivery. Follow the actual dependencies, including waits and blocking retries. |
-| Queue delay | Time from a job entering its runnable queue to execution start. Record request and worker queues separately when they both exist. |
-| Coordination time | Time planning, dispatching, or aggregating on the critical path. Track overlapping work once in elapsed time. |
-| Communication | Count delivered task, result, progress, and retry messages by type. Count their tokens each time they appear in an actual model input. Use the same tokenizer and attribution rule across configurations. |
-| Coordinator share and duplicate work | Divide coordinator model tokens by total model tokens. Record repeated retrievals or investigations when they add no useful evidence. |
-| Handoff fidelity | Required facts and constraints preserved divided by those tested. Check evidence references as well as text. Report this where handoffs occur. |
-| Quality and cost | Count checked successes, unsupported claims, missed constraints, and timeouts. Divide total cost across all attempts by accepted tasks. Show counts and denominators with the rates. |
+| Wall-clock latency | Measure seconds from offered request receipt to verified delivery. Record deadline failures separately. |
+| Critical path | Sum durations along the longest required dependency chain in the realized run. Attribute waits for runnable work, required handoffs, and blocking retries to their observed causes. Parallel intervals contribute once to elapsed seconds. |
+| Queue and coordination time | Record seconds from queue admission to service start at each resource. Mark planning, release, reconciliation, and aggregation spans that delay delivery. |
+| Total work | Count model calls, input and output tokens, tool operations, and service seconds by resource across all branches and retries. Report each unit separately. |
+| Coordinator share and duplicate work | Divide coordinator model tokens by total model tokens when positive. Count repeated operations and their resource use when they yield no new required evidence or independent check. |
+| Communication and handoff fidelity | Count deliveries by type and repeat tokens at each model input. Divide required facts and constraints preserved at a handoff by the number tested, including evidence references and input revisions. |
+| Quality and cost | Record accepted runs and join failures by cause. Divide total cost for the offered tasks by verified results if any exist. Report the offered and accepted counts. |
 
-Agents working on one request consume its shared budget. Serving many requests adds a separate question about throughput, queue age, and contention. Hold arrival load fixed in an architecture comparison and vary it explicitly when testing service capacity. [Agent Server scaling](https://docs.langchain.com/langsmith/agent-server-scale)
+Concurrent branches draw from the resources needed to serve other runs. Hold arrival load fixed for the architecture comparison. Vary it explicitly to measure changes in throughput, queue age, and contention. [Latency and critical paths](latency-and-critical-paths.md)
 
 ## References
 
-- Work and longest-path model for dependency graphs. [Scheduling Multithreaded Computations by Work Stealing, September 1999 §2](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf).
-- Matched agent evaluation and coordination measurements in tested workloads. [Towards a Science of Scaling Agent Systems, arXiv v3 §§3 and 4.4](https://arxiv.org/html/2512.08296v3).
+- Inductive assertions for concurrent transitions and the distinction between proving safety and proving termination. [Lamport, Proving the Correctness of Multiprocess Programs, March 1977 §II](https://lamport.azurewebsites.net/pubs/proving.pdf)
+- The work and longest-path definitions for dependency graphs. [Blumofe and Leiserson, Scheduling Multithreaded Computations by Work Stealing, September 1999 §2](https://www.cs.utexas.edu/~venkatar/sys_perf_analysis/ws_theory.pdf)
+- Architecture counts, evaluation controls, and coordination measures for the tested workloads. [Kim et al., Towards a Science of Scaling Agent Systems, arXiv v3 §§3 and 4.4](https://arxiv.org/html/2512.08296v3) · [Study record](https://arxiv.org/abs/2512.08296v3) · [Table 2 and its notation](https://arxiv.org/html/2512.08296v3#S3.T2) · [Metric definitions](https://arxiv.org/pdf/2512.08296v3#page=13) · [Reported comparison](https://arxiv.org/pdf/2512.08296v3#page=20)
+- A serving implementation with separate request concurrency, execution capacity, and a queue. [Agent Server scaling, Request vs. run concurrency](https://docs.langchain.com/langsmith/agent-server-scale#request-vs-run-concurrency)
