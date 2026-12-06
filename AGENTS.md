@@ -10,4 +10,4 @@ Put one topic and one link in each technical table row. Link directly to a dedic
 
 ## Visuals
 
-Agree on the question and layout for each section before adding a visual. Put the visual next to the section it explains. Check the light and dark previews at README width, and verify playback and the events that advance each counter.
+Decide and review the text of each technical section first. Then make one visualization for its main inference and place it immediately after the text it explains. A step-by-step GIF or replay counts as one visualization. Check the light and dark previews at README width, and verify playback and the events that advance each counter.
