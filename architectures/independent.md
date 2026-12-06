@@ -4,6 +4,10 @@
 
 Workers run in parallel and hand their results to a merge step. Each branch can complete its assignment without waiting for another worker.
 
+[Architecture reference · Kim et al., Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+
+![Four workers prepare reports in parallel, then the merge verifies the complete manifest.](../assets/architecture/matched-independent.gif)
+
 ## The model
 
 Each branch makes its own model calls. Branches that share a quota draw from the same capacity, even on different workers. Count requests, input tokens, and output tokens across every branch and the merge. Limit fan-out against that shared budget.
