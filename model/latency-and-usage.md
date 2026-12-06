@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Decision map
+
+Choose sustained load by counting verified outcomes that meet the run deadline. Define the offered cohort, time origin, deadline, and verifier first. Use service timings and token counters to locate lost capacity.
+
+- **Measurement boundary.** Choose **Offer to verified result** or **Service-only timing**. The first measures delivery to the workflow. The second diagnoses serving work.
+- **Useful capacity.** Choose **Verified on-time runs** or **Raw token throughput**. Verified goodput credits outcomes per unit time. Token throughput counts service work.
+- **Timeout accounting.** Choose **Follow through the deadline** for the final deadline verdict or **Report at an early cutoff** for a provisional view. Keep deadline misses in the offered cohort. At an early cutoff, mark a run unresolved when its deadline is still open and its verdict is unknown.
+
+If ten offered runs yield eight verified results before an early cutoff, the remaining two can still earn credit until their deadlines. At the deadline a run without a verified result earns zero on-time credit. For completed-run percentiles, state that the population consists of runs with completion timestamps. On the same offered cohort and window, higher token throughput with fewer verified on-time runs means lower goodput.
+
+![Decision map for latency and goodput, showing the immediate choices and their options.](../assets/decision-maps/latency-and-goodput.png)
+
 ## Measure the rate of verified work
 
 Choose a serving configuration at the offered load by counting how many eligible runs reach the required outcome by their deadlines. A latency percentile describes a timed population. It can improve while fewer of the original offers finish on time.
