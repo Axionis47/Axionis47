@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+What should own the transitions between a run’s start and its accepted outcome? Start with the required evidence and terminal predicate. Use the smallest execution shape that can obtain the evidence and make the necessary decisions.
+
+**Execution shape.** Compare **Single bounded call** with **Loop or staged handoff**. One call can propose a result from available inputs. Use a loop or stage transition when a later decision depends on a new observation.
+
+**Partial result.** Compare **Admit the next stage** with **Wait for predecessor evidence**. The next stage can start if its entry predicate already holds. Otherwise record the required result that is still pending.
+
+**Resume authority.** Compare **Resume with the current owner** with **Transfer to a fenced owner**. A wake event makes waiting work eligible for reconsideration. On transfer, the commit boundary checks the new owner generation so the previous owner cannot advance the same state.
+
+If a stage returns a valid partial result but leaves obligation o open, the controller checks the next stage’s entry predicate before advancing. Required evidence remains pending until an authorized actor records its disposition.
+
+![Decision map for harness, showing the immediate choices and their options.](../assets/decision-maps/harness.png)
+
 ## Make control explicit at each transition
 
 Choose the smallest execution shape that can make the decisions a run needs. Start with a goal, a versioned acceptance rule, allowed operations, and a budget. The harness keeps the phase, status, revision, current owner and ownership generation, remaining budget, evidence references, and pending obligations in the durable run record. An obligation identifies a required result or effect, who resolves it, and what evidence can close it. The model sees an authorized projection and can propose an action or result. The effect owner observes its resource and supplies evidence of what happened there.
@@ -83,3 +97,4 @@ Pass the successor the accepted result references, scope, and pending obligation
 - Predetermined code paths and model-directed tool use describe distinct forms of orchestration. [Building effective agents, December 2024](https://www.anthropic.com/research/building-effective-agents).
 - A recipient can check generation evidence for a protected operation. [Burrows, The Chubby lock service, OSDI 2006, §2.4](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/).
 - In RIFL, durable operation-bound completion records are stored atomically with the mutations and retained for eligible retries. [Lee et al., Implementing Linearizability at Large Scale and Low Latency, SOSP 2015, §§3–4](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf).
+- [Temporal Event History](https://docs.temporal.io/encyclopedia/event-history). Durable events let a recovering worker reconstruct workflow progress.
