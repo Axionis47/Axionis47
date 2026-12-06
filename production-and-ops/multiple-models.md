@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+When can a different model take over a stage? The new model must see the permitted evidence and emit a result the stage can consume. The harness carries the stage contract, authority, accepted evidence revisions, and pending operations across the handoff.
+
+**Capability match.** Compare **Equivalent response mode** with **Compatible adapter**. An adapter must preserve every distinction that affects routing or acceptance. If it cannot, choose a different destination or pause.
+
+**Request reconstruction.** Compare **Continuation reference** with **Explicit state projection**. Check what the continuation interface preserves. Rebuild the instructions, evidence, and allowed tools from the canonical stage record when needed.
+
+**Pending effect.** Compare **Reconcile original operation** with **Retry with original identity**. Use definitive evidence or an operation contract that permits safe retry. A pending effect stays unresolved until its owning contract can settle it.
+
+If the first model disconnects while dispatch evidence lags, the replacement may have enough context to propose the same intent. The runtime still needs a receipt, proof of non-dispatch, or an eligible retry with the original operation identity before acting.
+
+![Decision map for multiple models, showing the immediate choices and their options.](../assets/decision-maps/multiple-models.png)
+
 ## Preserve the transition across a model handoff
 
 Change the model assignment when the harness can build a compatible request from the accepted run state and enforce the same stage rules on the result. The model sees the permitted request and proposes a result. The harness decides whether the proposal can advance the stage, and the runtime authorizes any effect against current state.
