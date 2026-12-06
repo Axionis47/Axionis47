@@ -1,5 +1,19 @@
 # Evaluation
 
+## Decision map
+
+Which verdict can support the decision to release a system? Define the unit being judged, the evidence it produces, and the criterion for calling it successful. A run can supply evidence for several verdicts.
+
+**Evaluation unit.** Compare **Run-level effect** with **Response-level claim**. Judge an effect with the evidence that establishes the resource state. Judge a response by whether its claims follow from the recorded observations.
+
+**Grading rule.** Compare **Executable assertion** with **Calibrated rubric**. Use an assertion for a criterion that can be evaluated against recorded state. Use a rubric for judgments that need semantic interpretation and check the grader on a relevant reference cohort.
+
+**Reporting scope.** Compare **Overall cohort** with **Prespecified slice**. Keep the denominator visible in each result, especially where grader disagreement or missing evidence can change a release decision.
+
+If the only evidence is a completion message, the effect verdict stays inconclusive or fails under the prespecified missing-evidence rule. The quality of the response can still be assessed on its own criterion.
+
+![Decision map for evals, showing the immediate choices and their options.](../assets/decision-maps/evals.png)
+
 ## What can an evaluation establish?
 
 An evaluation computes a verdict about a unit from its captured observations and a declared criterion. The evaluator chooses the unit and evidence contract, the recorder captures observations, and the grader applies the criterion to those observations and any required reference. The evaluation then aggregates the verdicts over a declared population. The decision owner uses the aggregate and any mandatory verdicts to decide whether to accept, review, or withhold the result.
@@ -68,3 +82,4 @@ Preserve the failing case and assertion for regression checks. During staged rol
 
 - In revision 3, §4.1 defines task weighting from a reference cohort, Appendix B.1 and B.2 document a completion action that triggers an environment check for applicable tasks, and Appendix C.1 distinguishes answer comparisons from state comparisons. These are benchmark design choices. [AgentBench, arXiv v3](https://arxiv.org/html/2308.03688v3)
 - In revision 4, §3.3 Table 2 reports 65.0% consistency for the GPT-4 judge with the default prompt when swapping the order of the same two answers on the 80 first-turn MT-Bench questions. The answers were sampled twice per question from GPT-3.5 at temperature 0.7, so the result describes order stability on that similar-answer slice. §3.4 specifies a swap-based rule. Appendix D.3 defines the populations for agreement and how alternative treatments of ties affect them. [Judging LLM-as-a-Judge, arXiv v4](https://arxiv.org/html/2306.05685v4)
+- [Judging LLM-as-a-Judge, arXiv v4, December 2023](https://arxiv.org/html/2306.05685v4#S3.SS3), §3.3 and Appendix D. Describes order sensitivity and agreement variation in the tested judge populations.
