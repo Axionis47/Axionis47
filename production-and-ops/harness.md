@@ -4,59 +4,82 @@
 
 ## Make control explicit at each transition
 
-Choose the smallest execution shape that can express the required decisions. For one run, record its phase, revision, owner, budget, accepted evidence, and outstanding obligations. Give every binding transition an actor, a condition it can check, and resulting evidence.
+Choose the smallest execution shape that can make the decisions a run needs. Start with a goal, a versioned acceptance rule, allowed operations, and a budget. The harness keeps the phase, status, revision, current owner and ownership generation, remaining budget, evidence references, and pending obligations in the durable run record. An obligation identifies a required result or effect, who resolves it, and what evidence can close it. The model sees an authorized projection and can propose an action or result. The effect owner observes its resource and supplies evidence of what happened there.
 
-| Decision | What changes the choice |
-| --- | --- |
-| Execution shape | A later observation requires interpretation that the initial call or a runtime branch cannot supply. |
-| Transition ownership | The deciding actor needs current authority and budget at the effect boundary. |
-| Handoff | The successor explicitly accepts the predecessor result and its unresolved obligations. |
-| Waiting | The runtime records the awaited event, its identity, and the timeout route. |
-| Resumption | The current owner verifies the wake against the durable state and conditionally advances it. |
+**Invariant.** Every committed run transition follows a legal edge, has a requesting actor authorized for that edge at commit, and records evidence that satisfies its conditions. If a run is `succeeded`, its record contains a verifier pass bound to the accepted output and evidence, and no required obligation is pending.
+
+| Transition | Who can commit it through the run store | What the transition records |
+| --- | --- | --- |
+| Start → `active` | Scheduler with admission authority. | The entry condition, assigned owner, initial obligations, and budget. |
+| `active` → `active` | Current run worker. | The chosen step, evidence for its preconditions, and any change to budget, phase, or obligations. |
+| `active` → `waiting` | Current run worker. | The pending obligation, the event that can wake the run, and the timeout route. |
+| `active` → `active` or `waiting` → `waiting` | Scheduler with reassignment authority. | The reassignment condition, such as lease expiry, and the successor and new ownership generation. The phase, any wait, and obligations carry forward. |
+| `waiting` → `active` | Current run worker. | A matching wake event with its consumption recorded, or the timeout evidence for an allowed recovery route. |
+| `active` → `succeeded` | Current run worker. | The verifier pass for the current acceptance inputs and evidence that every required obligation is resolved. |
+| `active` or `waiting` → `stopped` | Runtime component with stop authority for this run. | The stop evidence, such as authorized cancellation or budget exhaustion, and the unresolved work with its disposition and owner. |
+
+The run starts with an authorized entry and no success claim. Each accepted step accounts for obligations it creates before dispatch and closes them only against the evidence their contracts require. A wait, handoff, or reassignment carries unresolved obligations forward. The success edge checks the verifier verdict and obligation set together. The stop edge records its own terminal disposition.
+
+The run store atomically checks the expected revision, the authenticated requesting actor, its current authority for the requested edge, and the edge's evidence conditions, then commits the new state and evidence together. For a worker edge governed by a lease, the store checks the holder and generation and requires the lease to be live at the commit point. In this design the run store owns the lease record and uses its authoritative clock to evaluate expiry. The scheduler and the component that stops the run are each checked against the authority for their own edge. A failed check leaves the durable state unchanged. These rules constrain what a run can claim even if a dependency never returns.
 
 ### Introduce a new decision boundary
 
-Hold the legal operations and acceptance predicate fixed. With one call, the model can produce a result or a plan the runtime can execute. Suppose operation `Q` then yields observation `O` and the next choice depends on it. If the runtime has a complete rule for interpreting `O`, the runtime can continue without a model turn. Otherwise a bounded loop or a later stage can make a new proposal after seeing `O`. The runtime admits the proposal under the same constraints and verifies its effect. This derived trace shows which choice becomes expressible.
+Fix the graph `Q → O → {A, B} → V`. Operation `Q` supplies observation `O`, `A` and `B` are the candidate next actions, and verifier `V` checks the resulting evidence. Give both selectors the same permitted fields of `O` and hold the actions, dispatch gates, and acceptance rule fixed.
+
+| Implementation | Who selects the candidate after `O` | Who makes the choice binding |
+| --- | --- | --- |
+| Code selects the branch | A runtime rule maps `O` to a candidate. | The runtime checks the edge against current state and commits admission. |
+| One model decision selects the branch | A model call receives `O` and proposes `A` or `B`. | The runtime validates the proposal and applies the same edge checks before admission. |
+
+Use code when a rule can make the required choice from the supported observations. Evaluate a model decision when interpreting `O` is the missing capability. The initial model call can supply a plan when the runtime can apply it after `Q`. If the model needs `O` to make the choice, call it after `Q`. Both implementations have the same legal paths by construction. In a matched test, measure verified completion across the same admitted cases and record wrong branches, invalid proposals, and the added call's latency. The invariant alone gives no completion rate.
 
 ### Route a partial result
 
-Let a stage return accepted output and outstanding obligation `o`. In one entry contract, its successor requires evidence for `o`, so the runtime waits for the named result or timeout. In another, the successor can work independently of `o`, so the runtime admits it while preserving `o` and its owner. Keep terminal acceptance fixed across both arms. Once a successor depends on the missing result, that stage must wait.
+Suppose a stage returns an accepted output with required obligation `o` still pending. A successor that needs `o` waits for its evidence or timeout. A successor whose entry conditions are already met can proceed after its owner accepts the handoff, and the record retains `o` with a named resolution owner. The run can succeed only once `o` is closed and the final result passes verification. Record a handoff with the predecessor result reference, required revision, and disposition of each pending obligation.
 
 ### Verify the authority to resume
 
-A wake event for `o` can arrive after the previous worker's lease expires. The event offers evidence for routing. It does not grant ownership. Before committing a resume, the run state owner checks the current stage and revision, the active ownership generation, and the awaited transition identity. Conditionally record consumption of the event with the state change. A worker with an expired claim cannot advance it. The current owner can advance if the event still matches the obligation and the legal conditions hold.
+A wake event offers evidence for a transition. Suppose worker `a` holds generation `g` at revision `v` and receives the event recorded for this wait. With a live lease and satisfied edge conditions, the store can record event consumption with the transition to `active`. If `a` submits the same request after its lease expires but before reassignment, the phase, revision, generation, actor, and event can all still match. The lease check at commit fails, so the run remains `waiting` and the event stays available. The scheduler may commit reassignment, after which a worker with a current lease can try the wake against the new revision.
 
-When a previous attempt may already have dispatched an effect, resolve its operation identity and outcome before repeating it. Apply ownership checks at the resources they protect. A state-store check alone cannot stop an executor that accepts stale requests.
-
-The harness assembles requests, handles model results, and advances the run. Its execution shape determines which decisions belong to application code and which belong to a model loop.
+If a delayed worker can still reach the resource, the protected executor also needs an applicable authority check. Reconcile any operation that might already have executed before considering another dispatch.
 
 ## Execution shapes
 
-| Shape | Who selects the next step | What changes in the runtime |
+| Shape | Who selects the next step | When it earns its place |
 | --- | --- | --- |
-| One call | The application defines the task and handles the output. | Assemble inputs, decode the one response, verify it, and decide whether to return or stop. |
-| One tool loop | One model-driven loop proposes actions within an allowed surface. | Route validated observations back to the same loop. Track step, token, and time consumption. Define stop and wait conditions. |
-| Stage-based harness | The application owns stage transitions. A stage can run code, a model call, or a bounded loop. | Give each stage an entry condition, result contract, state owner, permitted tools, and continuation rule. Persist the handoff if it must survive interruption. |
-| Multiple loops | Each loop selects actions for an assigned goal. The coordination protocol governs handoffs and stopping. | Attribute ownership, state writes, budgets, and failures per loop. Define merge readiness, adjudication, and what happens when a required result is missing. |
+| One call | Application code routes the model's one result. | The model can produce a candidate from the initial inputs, and later handling follows a known rule. |
+| One tool loop | The model proposes the next action after each relevant observation. The runtime admits it and controls the stop and wait conditions. | Multiple observations can change the next proposal within one authority scope. |
+| Stage-based harness | Application code owns stage transitions. A stage may run code, one model call, or a bounded loop. | A boundary needs a separate result check, authority scope, or durable wait. |
+| Multiple loops | Loop owners propose within assigned scopes. The coordination rule determines who admits shared transitions and who can release the join. | Separate bounded loops can advance independently or need distinct decision ownership. The join has a rule for missing and conflicting results. |
 
-Introduce a stage when a transition needs an independently verifiable result, a new authority scope, or a durable wait. Add a loop when a bounded branch needs to decide its own actions from new observations. Keep execution that can follow a known plan in runtime code. Compare staged or distributed designs against the smallest shape that meets the same acceptance and control requirements. [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Architecture and coordination](../optimization/multi-agent-coordination.md)
+Compare each added boundary against the smallest shape that can meet the same acceptance and control conditions. [Architecture and coordination](../optimization/multi-agent-coordination.md)
 
 ## Runtime responsibilities
 
 ### Request, proposal, and execution
 
-The harness assembles the model request and interprets its response. The model can propose an action or a result. The harness gates dispatch under the applicable policy, and the executor returns evidence of what ran. The next request receives the observations the model needs to decide. [One agent loop](one-loop.md) · [Guardrails](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
+The harness assembles the request and checks proposals before dispatch. An effectful operation receives a stable identity linked to its intended effect and target in the durable record. The executor applies the checks for its resource and returns an authoritative receipt or another observable disposition. The harness projects only the evidence the next decision needs and can access. [One agent loop](one-loop.md) · [Guardrails](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
 
 ### Verify, continue, or stop
 
-A verifier checks the result against the acceptance condition. The harness decides whether to continue, stop, or wait for a pending obligation. Record the decision, its evidence, and the event or limit that can advance or end the run. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+Assume `o` requires proof that operation `k` committed. Its receipt identifies the operation, target, scope, committed outcome, and resulting revision when relevant. In both traces, the run is waiting for the result of `k`, a wake event matches that wait, and the other acceptance inputs are ready. The verifier checks the resulting evidence before the runtime can commit success.
+
+| Trace | First differing field | Legal next state |
+| --- | --- | --- |
+| Receipt from the effect owner binds the required outcome to `k`. | `receipt.operation = k` | Resume, record the receipt and close `o`, then commit success if the verifier passes. |
+| The receipt reports the same outcome and target for a different operation `j`. | `receipt.operation = j`, with `j ≠ k` | The receipt cannot close `o`. Keep the obligation pending and reconcile `k`, or stop with an unresolved disposition if the budget or policy requires it. |
+
+A verifier verdict must refer to the exact acceptance inputs, including any evidence revisions that matter to the rule. Budget exhaustion permits a stop. A model's completion proposal goes through verification like any other candidate result. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
 
 ### Hand off, wait, and resume
 
-Pass the next owner the state, result references, and scope it needs. Record the wait condition and which preconditions must be rechecked on resume. If an execution result is missing, reconcile the original operation before marking the effect complete. [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md)
+Pass the successor the accepted result references, scope, and pending obligations it needs to route. Persist the position and expected wake before releasing the current worker. If the result of a prior dispatch is unavailable, ask the effect owner about the original operation identity. Keep an uncertain outcome pending until authoritative evidence resolves it or an authorized stop records who owns follow-up. [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md)
 
 ## References
 
-- Observation-conditioned action selection. [ReAct, arXiv v3 §2](https://arxiv.org/html/2210.03629v3).
-- Event-triggered transition selection with conditions. [SCXML Recommendation §3.13 and Appendix D](https://www.w3.org/TR/2015/REC-scxml-20150901/).
-- Generation evidence checked by the resource receiving a protected operation. [The Chubby lock service, OSDI 2006 §2.4](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/).
+- Inductive assertions require a valid initial state and preservation by each step. [Lamport, Proving the Correctness of Multiprocess Programs, 1977, §II](https://lamport.azurewebsites.net/pubs/proving.pdf).
+- Event matching and conditions determine enabled state transitions. [W3C SCXML Recommendation, September 2015, §3.13 and Appendix D](https://www.w3.org/TR/2015/REC-scxml-20150901/).
+- Observation-conditioned action selection appears in the model interaction pattern. [Yao et al., ReAct, arXiv v3, §2](https://arxiv.org/html/2210.03629v3).
+- Predetermined code paths and model-directed tool use describe distinct forms of orchestration. [Building effective agents, December 2024](https://www.anthropic.com/research/building-effective-agents).
+- A recipient can check generation evidence for a protected operation. [Burrows, The Chubby lock service, OSDI 2006, §2.4](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/).
+- In RIFL, durable operation-bound completion records are stored atomically with the mutations and retained for eligible retries. [Lee et al., Implementing Linearizability at Large Scale and Low Latency, SOSP 2015, §§3–4](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf).
