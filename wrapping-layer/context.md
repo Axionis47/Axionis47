@@ -2,6 +2,18 @@
 
 [Back to the wrapping layer](../README.md#the-wrapping-layer)
 
+## Decision map
+
+Choose which evidence reaches the deciding model call and keep enough provenance to reconstruct its ordered request. The assembler selects eligible blocks, applies the budget, and records what it actually delivers.
+
+- **Evidence selection.** Choose **Eligible and ranked blocks** or **Broader retrieval followed by filtering**. A candidate hit may be removed before the request. Measure each boundary separately.
+- **Representation.** Choose **Full source blocks** or **Verified projections**. Preserve the dependencies the next decision needs, even when the evidence is compacted.
+- **Continuity.** Choose **Retain in context** or **Offload with versioned reload**. Reopening a finding requires the actual source revision or a projection that preserves the required inference.
+
+If retriever output stays fixed and assembly trims the only source for a retained conclusion, the lost dependency is an assembly failure. Inspect the delivered manifest and recover the required revision before relying on that conclusion.
+
+![Decision map for context, showing the immediate choices and their options.](../assets/decision-maps/context.png)
+
 ## Which evidence reaches the deciding call?
 
 Dispatch a deciding call only when its ordered request contains the instructions and evidence required to make that decision. The retrieval system returns eligible candidates. The assembler selects and transforms those candidates into request blocks. The runtime checks the assembled request against the decision's requirements and records what it sends. The model proposes a next step from the delivered blocks. The service that owns an effect applies the live checks that govern it. [Guardrail opportunities](../evals-and-guardrails/guardrails.md#guardrail-opportunities)
