@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Decision map
+
+Find the quota that first limits dispatch. Compare each enforced allowance with demand measured in its own units and scope. Account for replenishment, short bursts, and metering rules before interpreting a rate estimate.
+
+- **Quota meter.** Check whether the **Request budget binds first** or the **Token budget binds first** as dispatch increases. Every applicable constraint remains in force, including independent input and output token meters where the provider enforces both.
+- **Accounting scope.** Choose **Shared quota pool** or **Independent quota pools**. Endpoint names can share a binding ledger. Combine demand wherever meter scope is shared.
+- **Dispatch policy.** Choose **Pace within the current pool** or **Route to eligible independent capacity**. Both choices must preserve the outcome requirement and fit the run deadline.
+
+If two endpoints each offer 40 token units per minute to one 60-unit token pool, the shared demand is 80 even with separate request headroom. Use measured debits or stated estimates so caching, retries, and time-window effects stay visible.
+
+![Decision map for provider capacity, showing the immediate choices and their options.](../assets/decision-maps/provider-capacity.png)
+
+[Demand per run](demand-per-run.md) · [Self-hosted capacity](self-hosted-capacity.md)
+
 ## Compute the bound over the real quota scopes
 
 Dispatch an attempt only when every quota it consumes can cover the new work on that quota's own scope and window. The application dispatcher chooses when to send a ready attempt. The provider enforces admission and any later usage charges. An attempt can debit several constraints at once, including a quota shared across routes and another for a narrower scope.
