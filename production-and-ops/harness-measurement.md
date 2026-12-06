@@ -2,6 +2,22 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+What evidence shows that a harness completed work correctly? Fix the run cohort, cutoff, and acceptance rule. Count verified outcomes from receipts bound to the run, then count handoffs and recovery effects with their own denominators.
+
+**Cohort.** Compare **Eligible offers** with **Admitted runs**. Offered-run results show coverage through admission. Admitted-run results show what happened after a run started.
+
+**Outcome evidence.** Compare **Terminal label** with **Verified acceptance receipt**. Credit an accepted outcome when the receipt binds the evaluated attempt and result to the run. Report unresolved runs at the cutoff.
+
+**Handoff evidence.** Compare **Emitted handoffs** with **Consumed handoffs**. Count a handoff as consumed when the downstream stage admits the intended version for use. Use all required handoffs eligible for delivery in the same cohort and window as the denominator.
+
+**Recovery measurement.** Compare **Retry attempts** with **Distinct committed effects**. Use an operation identity to separate attempts from effects. A retry may recover the recorded result without repeating the operation.
+
+Two harnesses can report the same verified success count while one repeats a committed effect after a lost reply. Compare duplicate effects among eligible resumed operations to make that difference visible.
+
+![Decision map for harness measurement, showing the immediate choices and their options.](../assets/decision-maps/harness-measurement.png)
+
 ## Count what the harness verified
 
 Compare execution shapes on verified completion across eligible offers and among the runs they admit. Fix eligibility, workload, authority, acceptance rule version, and budget before collecting outcomes. The intake component records one stable ID per eligible offered run before the admission decision. The admission ledger records the disposition for that ID. The harness records attempts and transitions. The accepting component binds each verdict to the run, the attempt and result it evaluated, and the evidence it used. The state owner supplies evidence of committed effects.
@@ -79,3 +95,4 @@ Gate measurements compare allowed and blocked effects with the intended policy. 
 - Leslie Lamport, 1977, §II. The inductive assertion method establishes a state predicate from the initial state and the steps that preserve it. [Proving the Correctness of Multiprocess Programs](https://lamport.azurewebsites.net/pubs/proving.pdf)
 - OpenTelemetry Tracing API v1.49.0, Specifying links and Add Events. Trace links correlate spans and events record timestamped observations. [Tracing API](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links)
 - Lee et al., SOSP 2015, §3. RIFL uses stable operation IDs and completion records written atomically with the operation's mutations, with a lookup path for retries. [Implementing Linearizability at Large Scale and Low Latency](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf)
+- [Implementing Linearizability at Large Scale and Low Latency](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf), SOSP 2015, §3. RIFL binds completion to an operation identity and stores its record atomically with the operation.
