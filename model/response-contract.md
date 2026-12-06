@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#the-model)
 
+## Decision map
+
+Decide which producer observation can advance a model result. Buffer fragments by response and item identity. The producer determines finality, the caller validates the final payload, and the runtime determines whether the proposed action may execute.
+
+- **Finality boundary.** Choose **Response-level finality** or **Authoritative item finality**. An item can advance early when the contract says its terminal event authorizes use even if the enclosing response later closes differently.
+- **Validated result.** Choose **Answer validation** or **Proposal validation and admission**. Check an answer against the workflow's evidence criteria. Send a valid action proposal to runtime admission.
+- **Unknown outcome.** Choose **Recover by response ID** or **Reconcile before repeat**. A missing terminal event leaves disposition unknown. Safe repetition follows the operation's retry contract.
+
+Hold the argument bytes and schema result fixed. If the caller requires response-level finality, a complete-looking item followed by an incomplete response remains ineligible. A dispatched effect still needs its own receipt or authoritative state check.
+
+![Decision map for response contract, showing the immediate choices and their options.](../assets/decision-maps/response-contract.png)
+
 ## Route by the response's final disposition
 
 Dispatch requires authoritative final evidence permitting the exact proposal, payload validation by the caller, and admission by the runtime. Accepting the requested outcome requires the evidence specified by the workflow. For an answer, that can be final content that passes the answer checks. For an external effect, it must come from the operation owner or an authoritative observation of the effect.
