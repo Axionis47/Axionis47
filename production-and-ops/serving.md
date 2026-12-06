@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+What must finish before the caller gets a response, and which stage limits verified completions as load rises? Separate admission, waiting, service, and the evidence that the work finished.
+
+- **Response boundary.** Return the verified result or Acknowledge and track. A synchronous response carries the finished result. A worker path can acknowledge admission earlier and expose status until verification completes.
+- **Admission under load.** Queue within the deadline or Reject excess work. Admit work against a budget that includes waiting and service. Queue length alone cannot establish that a deadline is attainable.
+- **Capacity decision.** Add worker capacity or Protect shared dependency capacity. Choose based on where ready work waits. More workers can offer more load to an already constrained dependency.
+
+If worker utilization falls as latency rises, inspect downstream waiting and service before deciding where to add capacity.
+
+![Decision map for serving and scaling, showing the immediate choices and their options.](../assets/decision-maps/serving-and-scaling.png)
+
 Choose in-request execution when it can meet the response and outcome deadlines. When it would miss either deadline, use a durable handoff if the caller permits it and the worker path can meet both deadlines. To increase sustained throughput, identify which resource first runs out of capacity for the work each run sends to it.
 
 ## Locate the wait before adding capacity
@@ -88,3 +100,4 @@ For a placement comparison, match the request and worker traces within each cold
 - Denning and Buzen, 1978, §§3–4 and Table I. Derive operational rate relationships using a defined observation window and explain when job flow is balanced. [The Operational Analysis of Queueing Network Models](https://www.columbia.edu/~ww2040/8100S12/DenningBuzen1978.pdf#page=12)
 - Little, 1961, Theorems 1 and 2 and discussion. Gives conditions for the mean occupancy relationship and describes the choice of queue boundary. [A Proof for the Queuing Formula](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf)
 - Specification v1.49.0, Specifying links and Add Events. Defines cross-trace links and timestamped span events. [OpenTelemetry Tracing API](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links)
+- [Blumofe, The Cilk language and work-stealing scheduler](https://www.usenix.org/legacy/publications/library/proceedings/ana97/full_papers/blumofe/blumofe_html/node2.html)
