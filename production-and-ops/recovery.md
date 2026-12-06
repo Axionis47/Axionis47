@@ -2,6 +2,17 @@
 
 [Back to the chapter](../README.md#production-and-ops)
 
+## Decision map
+
+How can a resumed run determine what an interrupted operation did? Keep the pending operation identity until the effect owner supplies evidence or the workflow records that the outcome remains unresolved.
+
+- **Evidence of the effect.** Validate the receipt or Query the owner. Match the evidence to the pending operation identity and intended effect. A verified success lets the workflow continue.
+- **Permission to dispatch again.** Retry with owner protection or Wait or escalate. Retry when the owner guarantees replay of the same operation in the current scope and horizon, or when authoritative evidence establishes that the original cannot produce an effect.
+
+If the response is lost and the retry guarantee expires, leave the effect unresolved. A timeout establishes that the caller lacks a response.
+
+![Decision map for recovery after dispatch, showing the immediate choices and their options.](../assets/decision-maps/recovery-after-dispatch.png)
+
 ## Resolve the original operation before moving on
 
 Before dispatch, the runtime records pending operation `k` with its exact action and arguments, target, authorized scope, expected target revision `v`, run revision, and dependent obligations. The executor decides whether the effect commits and owns the evidence. The runtime records the outcome and decides whether the run can advance.
