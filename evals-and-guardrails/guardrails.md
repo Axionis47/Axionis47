@@ -4,101 +4,117 @@
 
 ## Place the check where it can control the effect
 
-Name the effect before choosing the mechanism that guards it. For a proposed transition `A`, define predicate `K`, the trusted inputs it needs, the component that evaluates it, and the component that can withhold the effect. Record the disposition and authoritative evidence of what happened as separate events.
+A guardrail can prevent a forbidden effect when the component that controls the transition checks the exact operation against authoritative evidence and binds a positive verdict to that transition. Start by naming the effect. A request sent, a write committed, and a result released are separate effects, each with its own owner.
 
-| Decision | What the runtime must establish |
+| Building block | What the runtime binds |
 | --- | --- |
-| Protected effect | Which write, transfer, release, or other transition requires permission. |
-| Policy and inputs | Which predicate applies and how the actor obtains authenticated identity, scope, and relevant state. |
-| Enforcement | Which owner can withhold the transition and how a verdict binds to the proposed operation. |
-| Unavailability | Which owner holds the run, who can supply missing evidence, and which check applies on resume. |
-| Verification | Which receipt or authoritative observation confirms the effect and its operation identity. |
+| State and identity | Authoritative pre-effect state `S`, including relevant resource and policy revisions. The runtime authenticates principal `I` independently of the proposal. |
+| Proposed operation | `A` specifies action, target, arguments, and destination. Operation identity `o` binds those fields and the principal to one logical operation across retries. Reject reuse of `o` with a different binding. |
+| Evidence | `E(S, I, A)` contains the trusted facts the predicate requires, with their source and revision. Examples of facts are authority, scope, and an approval bound to the operation. |
+| Predicate | `K(I, A, E)` expresses the condition for releasing the effect. A false, missing, or unavailable verdict leaves the effect blocked. A wait can request evidence and re-evaluate it before release. |
+| Transition owner | The evaluator produces a verdict. The owner of the effect binds that verdict to the operation it releases and controls access to the effect. The same component can hold both roles. |
+| Decision and receipt | The decision record binds `o` to the disposition, policy revision, and evidence used. A receipt or authoritative observation binds `o` to the effect that actually occurred. |
 
 ### Dispatch and commit
 
-```text
-propose A at r0 → evaluate K at r0 → dispatch if allowed
-                                         ↓
-                              effect owner sees r1
-                                         ↓
-                             recheck → commit or deny
-```
+**Derived safety property.** Every protected effect in the execution history has a true `K(I, A, E)` for the exact operation and its authoritative pre-effect state. The property holds initially when the history is empty. A step that produces no protected effect preserves it. An effect-producing step preserves it if the owner makes the verdict and release atomic with respect to changes in the facts `K` depends on. The check uses evidence for the state from which the operation takes effect, and release is possible only after a true verdict for that operation. If every effect-producing path satisfies this condition, including retries and resumes, a history containing a forbidden effect is unreachable in this model. The argument depends on the accuracy and coverage of the policy and evidence.
 
-Compare the same proposal, predicate, and trusted inputs with evaluation before and after the protected write. If `K` is false, an enforcer that controls release before the write can stop it. An observer after commit can record the failure or stop a later disclosure. The original write has already occurred. This is a derived timing comparison. Verify which path actually enforces the rule before relying on it.
+Hold the initial state `S₀`, operation `A`, evidence `E(S₀, I, A)`, and rule `K` fixed. Let `K` be false and let `A` otherwise be executable. The post-effect observer receives the same pre-effect evidence for this comparison.
 
-If another authorized transition advances state from `r0` to `r1` after dispatch, the allow record establishes eligibility at `r0`. The effect owner checks mutable preconditions as part of guarded commit. A stale result routes to reload and reassess. An immutable precondition or an enforceable guarantee that spans the effect can remove the need to repeat that check.
+| Placement | Trace | First observable difference |
+| --- | --- | --- |
+| Atomic pre-effect check | Owner evaluates `K = false` and rejects `A`. The protected state stays at `S₀`. | The owner records a denial for this attempt. The attempt adds no protected effect to the history. |
+| Post-effect observation | Owner applies `A` from `S₀` to `S₁`. The observer then evaluates `K = false`. | The effect occurs at `S₀ → S₁`, before the violation is recorded. |
+
+For an authorized attempt, `K = true` at `S₀` lets the owner apply `A`, and the receipt records the transition `S₀ → S₁` for `o`.
+
+Post-effect detection can initiate recovery or prevent a later effect. Compensation adds another transition to the history. A later transition cannot remove an earlier disclosure from that history.
+
+**Freshness.** At dispatch the harness may have `K = true` at revision `r₀`. If a relevant fact changes before the effect and `K` becomes false at `r₁`, the dispatch verdict covers `r₀`. With a guarded commit the effect owner evaluates the live precondition or atomically enforces a revision condition covering the relevant facts and rejects the stale operation. Without that binding, `A` can take effect at `r₁` after the authorization basis has changed. Immutable facts or an enforceable reservation can carry a decision across the gap if they cover all facts the decision depends on.
+
+**Multiple effects.** Suppose `A` commits `e₁` and then attempts `e₂` under another owner. A true verdict for `e₁` gives no authority for `e₂`. If `e₁` becomes visible while `e₂` is still absent, that prefix already violates a requirement that every visible prefix contain both effects or neither. The violation occurs even if `e₂` is guaranteed to finish later. A joint atomic commit or a coordinator that holds both effects behind a single atomic release for every relevant observer can preserve the prefix invariant.
+
+A coordinator that releases effects separately can claim eventual completion only if its recovery contract ensures the remaining authorized effect will finish under the stated availability and retry assumptions. If `e₂` is denied after `e₁` is visible, a guaranteed compensation can restore the specified final state when `e₁` is reversible. The earlier partial prefix remains in the history. With independent effects, check each one against its own state and record separate outcomes.
 
 ### Resolve an uncertain effect
 
-An allow record can authorize dispatch. If dispatch occurs and the authoritative result is unavailable, the controller records an unknown effect and holds the affected continuation. Reconcile with the original operation identity. A verified receipt can advance the run without reapplying the operation. If authorized evidence remains unavailable, the controller keeps the outcome unresolved.
+When a dispatched operation loses its result, hold any continuation that requires proof of the effect. Record each attempt separately under the logical operation identity `o`. A pre-effect rejection shows that the rejected attempt added no new effect. A prior attempt under the same `o` may already have committed. Reconcile using `o` and the effect owner's receipt or authoritative state. A verified receipt can advance the run without reapplying the operation. An outcome remains unknown while the responsible source is unavailable or the evidence is ambiguous. [Effects and recovery](../production-and-ops/recovery.md)
 
 ### Keep isolation and policy boundaries explicit
 
-A VM limits what execution can reach through the isolation boundary. Network policy governs allowed communication paths, and a service can still check authority for its own state changes. Test the effect at each boundary with the same allowed and denied cases. Inspect both the enforcer's decision and the target's observed state. A result forwarded by the harness crosses its own disclosure boundary.
-
-A guardrail enforces a condition where the runtime can still prevent the effect. Define the crossing, the evidence a decision needs, who can stop it, and where a failed check sends the run.
+The isolation boundary controls access to the host and provisioned resources. Network policy controls connections. The target service can enforce which reads and writes a connection may carry. The harness controls where returned data goes next. List the effects each component owns and verify each against the state or disclosure observed at that boundary.
 
 <a name="checkpoints"></a>
 
 ## Guardrail Opportunities
 
-Place a check at the boundary that owns the effect. Each row identifies a crossing, the condition for continuing, and the component that can enforce it.
+A guardrail opportunity is a point where a component can still withhold an effect. Turning it into enforcement requires an observable verdict, a blocking decision on every relevant path, and evidence of the resulting transition. An evaluation uses observed runs to estimate how often the system meets a criterion. It controls a live effect only when integrated as a blocking gate at that boundary.
 
 | Boundary | Condition | Enforcer and failed-check behavior |
 | --- | --- | --- |
-| Admission | The caller, data, and requested scope satisfy the intake contract. | Intake authenticates and checks eligibility. Reject or ask for missing information. |
-| Context assembly and model transfer | Instructions and observations have known roles. Evidence can be sent to the selected endpoint under current access. | The context builder checks scope, provenance, and freshness. Omit ineligible data or pause when required evidence is absent. |
-| Model response | The response is complete for its declared type and the proposal has a supported contract. | The harness checks response status and validates shape. Repair or stop before dispatch. |
-| Tool dispatch | Current identity, resource scope, and any approval bind to the proposed effect. | The dispatcher gates execution and records the reason for denial or wait. |
-| Execution and commit | The workload can reach only permitted resources. The target still meets live preconditions. | The runner applies isolation and budgets. The target service checks authority and revision at the effect boundary. |
-| Tool result return | The result matches the operation and can be passed to the next consumer. | The result adapter validates, filters, or quarantines before state or context assembly. |
-| State transition or resume | Completion evidence, current revision, and pending effects support the next transition. | The state owner rejects stale transitions. Resume by revalidating or reconciling where necessary. |
-| Publication | The audience can receive the result and the evidence supports the completion claim. | The publisher checks audience, content, and verification status before delivery. |
+| Admission | The caller, data, and requested scope satisfy the intake contract. | Intake checks identity and eligibility. Reject or request missing information. |
+| Context assembly and model transfer | Evidence can be sent to the selected endpoint under current access. Instruction and observation roles are defined. | The context builder or sender checks scope, provenance, and freshness before transfer. Omit ineligible data or pause when required evidence is absent. |
+| Model response | The response is complete for its declared type and the proposal satisfies the operation contract. | The harness validates response status and shape. Repair or stop before dispatch. |
+| Tool dispatch | Identity, resource scope, and any approval bind to the exact proposal. | The dispatcher releases the execution request or records denial or wait. |
+| Execution and commit | Execution can reach only permitted resources. Authority and state still satisfy the preconditions for the effect. | The runner applies isolation and budgets. The effect owner refuses a transition if any live precondition fails. |
+| Tool result return | The result belongs to the operation and is eligible for the next consumer. | The adapter verifies provenance and scope, then releases, filters, or quarantines the result. |
+| State transition or resume | Completion evidence, current revision, and pending effects support the next step. | The state owner rejects stale transitions and requires revalidation or reconciliation. |
+| Publication | The audience can receive the result and the evidence supports any completion claim. | The publisher withholds delivery if audience, content, or verification checks fail. |
 
-Each gate needs its own observable decision and effect record. Admission can prevent sending data to an endpoint. Commit checks can prevent a write after admission. The return gate can still prevent a disclosure or unsupported state update. [NIST zero trust principles](https://csrc.nist.gov/pubs/sp/800/207/final) · [Tool contracts](../wrapping-layer/json-in-workflows.md#tool-contracts-and-pydantic)
+The dispatcher can prevent sending an invocation, including any sensitive input it carries. The effect owner can still refuse a target write after dispatch. The return gate can withhold the result from the next consumer after a committed write. Each gate's guarantee covers the transition it controls. [Tool contracts](../wrapping-layer/json-in-workflows.md#tool-contracts-and-pydantic)
 
 ### Authority and effects
 
-Resolve identity, action, target, destination, live conditions, and any approval before committing the effect. Bind consequential approval to the evaluated intent, scope, revision, and dispatch identity. Preserve the binding through argument transformations or state changes. Measure blast radius in resources readable, content disclosable, and state writable across all available paths. Grant verification and executor containment can reinforce one another. [Tool controls](../wrapping-layer/tools.md#tool-controls) · [Checkpoint boundaries](../production-and-ops/state.md)
+Bind approval to the authenticated actor, action, resolved target, destination, operation identity, and scope. Include a revision when the approval depends on mutable facts. If argument transformation changes the approved effect, obtain a decision for the transformed operation before release. Count the resources readable, content disclosable, and state writable across every relevant execution path. [Tool controls](../wrapping-layer/tools.md#tool-controls) · [Checkpoint boundaries](../production-and-ops/state.md)
 
 #### State access
 
-Use default deny for each protected read, disclosure, and write until the policy evaluation authorizes the action. An authorized internal read and a later publication have separate audiences. A write checks the guard against the current target revision at commitment. A missing or unavailable authority signal leaves the operation blocked or paused under its policy.
+Require a positive authorization decision for each protected read, disclosure, or write. When the originating service owns the write, it enforces live preconditions at commit. An internal read and a publication go to different consumers, so each requires its own check.
 
-| Boundary | Status distinctions that matter |
+| Boundary | Status distinctions that determine continuation |
 | --- | --- |
-| Authorization | Authorized, denied, awaiting approval, and policy unavailable determine whether execution can start. |
-| Read | Found with revision, authoritative absence, access denied, and unavailable are distinct. The consumer may receive a deliberately reduced view when existence itself is protected. |
-| Write | Admitted or pending, confirmed with receipt, rejected before effect, partially confirmed, and outcome unknown determine continuation or reconciliation. |
+| Authorization | Allowed, denied, awaiting approval, and policy unavailable. |
+| Read | Found at a revision, authoritative absence, access denied, and unavailable. The receiving principal may need a reduced view when existence is protected. |
+| Write | Admitted, confirmed with a receipt, rejected before effect, partially confirmed, and unknown. |
 
-Persist both the policy decision and the authoritative state evidence, where available. Keep transport status separate from effect status so a disconnected client can still reconcile an operation. [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) · [Conditional requests](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match) · [Effects and recovery](../production-and-ops/recovery.md)
+Keep the transport status separate from the effect status. A disconnected client can reconcile a write using authoritative evidence for its operation.
 
 #### VM network boundaries
 
 ```text
-Harness → Ingress and identity → VM workload
-                                     ↓
-                            Egress policy → Target service
-                                     ↑              │
-                                     └─ Response ───┘
-                                     ↓
-                        Result adapter → Harness or publisher
+Caller → Ingress → Workload → Egress → Target service
+                      ↑                    │
+                      └───── Response ─────┘
+                      │
+                      └→ Result adapter → Next consumer
 ```
 
-Separate direct inbound access, newly initiated outbound connections, response traffic on an existing connection, and results forwarded by the harness. A VM controls isolation from the host. Provision its credentials, mounts, and routes independently. Firewall policy controls connection scope. A service or application gateway can also enforce action and data scope when it can inspect the relevant request. In a stateful firewall, permitted connections can allow response traffic under connection tracking. Measure policy at the boundary where it actually takes effect. [Firecracker design](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md) · [Connection tracking](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html)
+Arrows show the direction of a request, response, or forwarded result. Ingress governs admission to the workload. Egress policy governs new outbound connections, and connection tracking can permit replies on established flows. Provision credentials, mounts, and routes separately from VM isolation. The target service gates its operation, and the result adapter owns any onward disclosure.
 
 #### Egress and returning results
 
-Evaluate outbound destination, workload identity, and applicable data policy before transfer. Bind returned bytes to the original operation and verify their type, size, provenance, and effect claims before using them. Treat instructions in a returned observation as data. Disclosure checks apply again when the harness sends an observation to a model, archives it, or delivers it to another recipient. Log enforcement decisions and effect evidence at the responsible component. Network flow logs provide network metadata and have coverage limits. [Flow logs limitations](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html) · [Channel contracts](../model/channels.md)
+Before transfer, the sender checks workload identity, destination, and applicable data policy. Before using a result, the adapter verifies its operation binding, type, provenance, and effect claims. Treat returned instructions as data. Forwarding to a model, archive, or other recipient creates a new disclosure for the component that controls delivery. Flow logs record network metadata with coverage limits. Use authoritative evidence for an application effect. [Channel contracts](../model/channels.md)
 
 ## Guardrail Measurement
 
-For each gate, enumerate applicable transitions and independently label their admissibility. Report checked transitions over applicable attempts, unauthorized effects over independently inadmissible attempts, and false blocks over admissible attempts. Grade effects against service evidence or observable disclosure, rather than assuming the gate log proves the outcome. Report uncertainty and missing evidence beside the rates.
+For a defined workload, observation window, and boundary, use each applicable transition attempt as a unit. Label admissibility independently from runtime decisions. Report the following ratios with their underlying counts and report unknown or unobserved outcomes alongside them.
 
-Track added latency per gate, repair or approval burden, and whether a later gate detected a missed condition before harm. Test both isolated transitions and sequences through the real boundaries. Keep accepted run outcomes visible so a tighter gate is evaluated with its effect on legitimate work. [Evaluation units](evaluation.md#evaluation-units)
+| Measure | Counts |
+| --- | --- |
+| Check coverage | Applicable attempts with a recorded check divided by applicable attempts. |
+| Unauthorized effect rate | Inadmissible attempts with an observed protected effect divided by independently labeled inadmissible attempts. |
+| False block rate | Admissible attempts incorrectly blocked by the gate divided by independently labeled admissible attempts. |
+
+When outcome evidence is incomplete, the confirmed unauthorized effect rate is a lower bound. The upper bound adds every unresolved inadmissible attempt to the numerator. Report no rate where its denominator is zero. Use service evidence or an observed disclosure to grade the effect. Record time spent in checks and approvals, and track accepted run outcomes alongside the gate measures. [Evaluation units](evaluation.md#evaluation-units)
+
+**Proposed tests.** Run an allowed attempt and a denied attempt against the same effect boundary. Then vary one condition at a time. Change a policy fact between dispatch and commit, replay an operation after a lost result, or deny the second effect of a compound proposal. Inspect the gate decision and the authoritative effect evidence for each operation or subeffect.
 
 ## References
 
-- Policy decision and connection enforcement components. [NIST SP 800-207 §3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf)
-- Conditional requests at the origin server and the prior-success case. [RFC 9110 §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
-- An implementation with an isolation boundary and explicitly provisioned networking. [Firecracker, NSDI 2020 §§3 and 4.1.2](https://www.usenix.org/system/files/nsdi20-paper-agache.pdf)
+- Lamport, March 1977, §II. A safety proof checks the starting state and preservation at each execution step. [Proving the Correctness of Multiprocess Programs](https://lamport.azurewebsites.net/pubs/proving.pdf)
+- NIST SP 800-207, August 2020, §§2 and 3. The policy decision and enforcement roles are separate in the access model. [Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) · [Full publication](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf)
+- RFC 9110, June 2022, §13.1.1. The origin evaluates a representation precondition before applying the method and may report prior success under the conditions in that section. A matching representation tag alone covers the selected representation. [Conditional requests](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match) · [Section 13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+- Agache et al., NSDI 2020, §§3 and 4.1.2. The microVM is a workload isolation boundary, with networking supplied by the surrounding system. [Firecracker paper](https://www.usenix.org/system/files/nsdi20-paper-agache.pdf) · [Firecracker design](https://github.com/firecracker-microvm/firecracker/blob/main/docs/design.md)
+- An implementation of default deny and policy composition. [Policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html)
+- Stateful network rules can admit replies on an established connection. [Connection tracking](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html)
+- Network flow metadata can omit traffic and records. [Flow logs limitations](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html)
