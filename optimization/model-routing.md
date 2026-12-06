@@ -2,6 +2,18 @@
 
 [Back to the chapter](../README.md#optimization)
 
+## Decision map
+
+Which eligible model should handle a decision? Compare policies on the same offered cases and acceptance rule. Include all work and spend required to produce an accepted result.
+
+- **Eligibility.** Use a fixed eligible set or Filter per case. A model must have the capability and authority the decision requires before it can be ranked.
+- **Assignment policy.** Assign a fixed eligible model or Route or escalate by signal. A fixed assignment supplies a baseline. A routing signal may improve allocation, while extra calls and selection errors affect the result.
+- **Evidence for switching.** Compare at fixed spend or Compare at a common quality floor. Measure verified outcomes under a matched budget, or measure spend and latency at a declared quality requirement.
+
+If the signal favors a model that cannot return the required result type, exclude that model before ranking. Record a no-route outcome if the remaining set is empty.
+
+![Decision map for model routing, showing the immediate choices and their options.](../assets/decision-maps/model-routing.png)
+
 ## Test the assignment without changing acceptance
 
 Choose a routing policy when evidence available at the point of assignment predicts a better verified outcome or lower cost for the same stage. Eligibility comes first. At every dispatch, the selected deployment must support the stage's required input, tool, and result modes. The live grant must permit the exact data sent to that deployment and the operations exposed to it. An adapter belongs in the candidate set only after its representation and authority checks preserve the stage contract.
