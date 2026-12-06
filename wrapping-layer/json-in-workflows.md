@@ -2,6 +2,20 @@
 
 [Back to the chapter](../README.md#the-wrapping-layer)
 
+## Decision map
+
+Which part of a JSON contract authorizes the next workflow step? JSON is a text format for exchanging structured values. Parsing recovers a value from bytes. The schema checks the value’s shape. The consumer interprets the command, and the resource owner checks whether the effect is permitted against current state.
+
+**Payload shape.** Compare **Complete versioned record** with **Partial command**. A complete record packages the intended replacement. A partial command needs explicit meanings for an omitted field and a field set to null.
+
+**Proposal producer.** Compare **Deterministic producer** with **Model proposal**. Use code when typed inputs uniquely determine the command. A model can propose an action when interpreting the available observations requires judgment.
+
+**Validation placement.** Compare **Ingress plus owner validation** with **Owner-only validation**. Earlier schema validation rejects invalid values before dispatch. In both designs, the effect owner validates the command and applies the live precondition at commit.
+
+A command can satisfy the schema while naming stale revision v. If the target has advanced to v+1, the effect owner rejects the conditional write. The workflow can reread or wait using that disposition.
+
+![Decision map for json, showing the immediate choices and their options.](../assets/decision-maps/json.png)
+
 ## What JSON represents
 
 JSON is a text format for exchanging values between programs. A JSON text encodes one value. It can be an object, array, string, number, boolean, or `null`. Both conventional applications and model-assisted applications use it to carry requests, commands, events, and results.
@@ -113,3 +127,4 @@ If the application needs judgment to select a candidate, compare the producers o
 - Typed strictness and input-mode differences. [Pydantic 2.12 strict mode](https://pydantic.dev/docs/validation/2.12/concepts/strict_mode/#as-a-validation-parameter)
 - Declared schema support, empirical coverage, and compliance in constrained generation. [JSONSchemaBench v3 §5](https://arxiv.org/html/2501.10868v3#S5)
 - A protocol example of conditional execution and response after a change already appears applied. [HTTP Semantics, RFC 9110 §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+- [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html#section-3), §§3–4. JSON value and object syntax.
