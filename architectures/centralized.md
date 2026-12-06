@@ -4,6 +4,10 @@
 
 A coordinator assigns work, reads the returned findings, and decides whether another round is needed before accepting the result.
 
+[Architecture reference · Kim et al., Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+
+![Four workers report to the coordinator, whose recorded review advances the round counter.](../assets/architecture/matched-centralized.gif)
+
 ## The model
 
 Track planning, worker execution, and synthesis separately. The coordinator can have longer prompts or generations than a worker, so a low call count can still consume much of the token budget. If the roles use different quota groups, calculate the load for each group separately.
