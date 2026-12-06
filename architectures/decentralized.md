@@ -4,6 +4,10 @@
 
 Peers exchange findings and challenge claims directly. A protocol determines when they have enough evidence to stop and how they record unresolved disagreement.
 
+[Architecture reference · Kim et al., Table 2](https://arxiv.org/html/2512.08296v3#S3.T2)
+
+![Four peers exchange twelve directed reports and record agreement on the manifest.](../assets/architecture/matched-decentralized.gif)
+
 ## The model
 
 A peer message can become input tokens on several recipients’ next model calls. Measure the generated tokens for the sender and the input tokens actually consumed by each receiver. Track usage by round to see where more exchanges stop paying off.
