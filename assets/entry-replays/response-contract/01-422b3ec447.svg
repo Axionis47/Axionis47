@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="698" viewBox="0 0 760 698" role="img" aria-labelledby="title description">
+<title id="title">Route by the response&#x27;s final disposition</title>
+<desc id="description">Task T starts at revision 7 with permission granted and an empty operation slot. A parseable proposal is provisional while the response is open. For the reference Claude stream, the adapter requires block closure, the same-message tool_use reason, message_stop and exact arguments for the identified block. With all the evidence, the caller validates and may submit for binding and admission. Executor handoff needs a durable permit and live checks.</desc>
+<metadata>{
+  &quot;approved_page_sha256&quot;: &quot;f0a08ffc51611ecb1b9d3c54f1e361751b36e1bfbd97d2dab986a5998a9648eb&quot;,
+  &quot;section&quot;: &quot;Route by the response&#x27;s final disposition&quot;,
+  &quot;sketches&quot;: [
+    &quot;Evidence matrix: open proposal | closed block | governing stop and exact content | validation and handoff rows.&quot;,
+    &quot;Gated chain: open proposal -&gt; adapter evidence join -&gt; caller validation -&gt; runtime handoff gate.&quot;
+  ],
+  &quot;selection&quot;: &quot;The chain puts the governing stop before validation and visibly separates submission from executor handoff. The matrix makes the authorization boundaries easier to read as independent checklist items.&quot;,
+  &quot;text_basis&quot;: [
+    {
+      &quot;passage&quot;: &quot;A parseable tool proposal can arrive while the response is still open.&quot;,
+      &quot;representation&quot;: &quot;First card keeps a parseable candidate at the open response checkpoint.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;T starts at revision 7, the principal has permission, and the operation slot is empty.&quot;,
+      &quot;representation&quot;: &quot;Initial revision, permission and slot labels.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The controller requires whole-response finality&quot;,
+      &quot;representation&quot;: &quot;The adapter join names the closure boundary and holds validation pending until closure.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;the caller retains the complete indexed argument sequence for the identified client tool block proposing A for T at `expected_revision` 7.&quot;,
+      &quot;representation&quot;: &quot;The exact argument sequence is attached to the identified block in the join.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;It observes block closure, the same-message `tool_use` reason and `message_stop`.&quot;,
+      &quot;representation&quot;: &quot;Block closure and the two same-response governing observations in the join.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The adapter joins that evidence and routes the exact candidate to validation. Passing validation permits submission for binding and runtime admission.&quot;,
+      &quot;representation&quot;: &quot;Arrows through the adapter and caller cards, then submission after validation passes.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Executor handoff still requires a durable permit and live checks of sender authority, permission, deadline, reserved budget, effect state and any repeat protection.&quot;,
+      &quot;representation&quot;: &quot;Separate runtime handoff gate lists the durable and live prerequisites.&quot;
+    }
+  ]
+}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#596674"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.75" y="0.75" width="758.5" height="696.5" rx="25" fill="#faf8f1" stroke="#aab3bc" stroke-width="1.5"/>
+<text x="36" y="55" font-size="37" font-weight="700" fill="#202b34">When a proposal can advance</text>
+<path d="M36 78 H724" stroke="#b4bdc4" stroke-width="1.5"/>
+<path d="M380 216 V245" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 393 V422" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 516 V545" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="36" y="104" width="688" height="112" rx="10" fill="#edf4fa" stroke="#8cabc4" stroke-width="1.5"/>
+<text x="56" y="140" font-size="31" font-weight="700" fill="#13568e">Parseable candidate, open response</text>
+<text x="56" y="173" font-size="26" font-weight="400" fill="#202b34">Task T at revision 7  ·  Permission granted</text>
+<text x="56" y="203" font-size="26" font-weight="400" fill="#202b34">Operation slot empty  ·  Proposal A stays provisional</text>
+<rect x="36" y="245" width="688" height="148" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="56" y="281" font-size="31" font-weight="700" fill="#633b91">Adapter joins governing evidence</text>
+<text x="56" y="314" font-size="26" font-weight="400" fill="#202b34">Identified block closes  +  exact arguments retained</text>
+<text x="56" y="344" font-size="26" font-weight="400" fill="#202b34">Same-message tool_use reason  +  message_stop</text>
+<text x="56" y="374" font-size="26" font-weight="400" fill="#202b34">Until the response closes, validation stays pending.</text>
+<rect x="36" y="422" width="688" height="94" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="56" y="458" font-size="31" font-weight="700" fill="#00675c">Caller validates the exact candidate</text>
+<text x="56" y="491" font-size="26" font-weight="400" fill="#202b34">Pass → submit for binding and runtime admission</text>
+<rect x="36" y="545" width="688" height="120" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="56" y="581" font-size="31" font-weight="700" fill="#633b91">Runtime gates executor handoff</text>
+<text x="56" y="614" font-size="26" font-weight="400" fill="#202b34">Durable permit + live sender authority, permission,</text>
+<text x="56" y="644" font-size="26" font-weight="400" fill="#202b34">deadline, reserved budget, effect and repeat checks</text>
+</g></svg>

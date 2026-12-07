@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="987" viewBox="0 0 760 987" role="img" aria-labelledby="title description">
+<title id="title">Recover the model response or authorize a new create</title>
+<desc id="description">Interruption leaves governing closure unobserved. The original attempt k retains its response ID r, evidence and debit. A supported lookup or resume stays on k and r. A correlated final result proceeds to classification. Access loss or a different ID leaves eligibility unestablished. A fresh create travels through its own egress decision. The controller checks intended use, route, access, deadline and allowance. A potentially duplicative create requires evidence that relevant earlier sends could never apply or documented protection covering those sends. Without either, the controller denies the repeat. Each authorized new handoff spends a debit under a fresh k.</desc>
+<metadata>{
+  &quot;approved_page_sha256&quot;: &quot;f0a08ffc51611ecb1b9d3c54f1e361751b36e1bfbd97d2dab986a5998a9648eb&quot;,
+  &quot;section&quot;: &quot;Recover the model response or authorize a new create&quot;,
+  &quot;sketches&quot;: [
+    &quot;Sequence: interruption -&gt; lookup -&gt; final record or failed lookup -&gt; fresh create gate.&quot;,
+    &quot;Fork: interrupted k -&gt; same-response recovery with two results; interrupted k -&gt; separately authorized create with a guarded fresh debit.&quot;
+  ],
+  &quot;selection&quot;: &quot;The fork gives recovery and create separate routes from interruption. A single timeline can make a failed lookup look like create authorization.&quot;,
+  &quot;text_basis&quot;: [
+    {
+      &quot;passage&quot;: &quot;Timeout, EOF or read failure without a governing record ends delivery with closure unobserved. Preserve the debit, identities, prefix and metadata.&quot;,
+      &quot;representation&quot;: &quot;Starting card records the original attempt, response identity, debit and retained prefix.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Use a supported lookup or resume to recover evidence for the same `r` under `k`.&quot;,
+      &quot;representation&quot;: &quot;Upper outgoing route remains on the same response ID and attempt.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A correlated final record goes to classification.&quot;,
+      &quot;representation&quot;: &quot;Recovery success returns to governing classification.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;If access is lost or the returned ID differs, recovery first leaves eligibility unestablished and advances no evidence to classification.&quot;,
+      &quot;representation&quot;: &quot;Changed recovery result ends with eligibility unestablished.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A fresh proposal needs its own egress decision.&quot;,
+      &quot;representation&quot;: &quot;Separate route from interruption enters a separate create gate.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;At create egress, check the intended use, route, access, deadline and allowance.&quot;,
+      &quot;representation&quot;: &quot;Egress gate checks the named prerequisites.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A potentially duplicative create needs scoped evidence that relevant earlier sends could never apply or documented protection that covers them.&quot;,
+      &quot;representation&quot;: &quot;The gate names both ways to clear the repeat guard and scopes each to the relevant earlier sends.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Ambiguous loss keeps the repeat gate closed for an effectful create until the controller obtains the required evidence.&quot;,
+      &quot;representation&quot;: &quot;The gate explicitly denies repeat when neither requirement is met, so a failed lookup alone cannot authorize a repeat.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Give each handoff a fresh `k`, single-use authorization and debit immediately before egress.&quot;,
+      &quot;representation&quot;: &quot;Authorized exit marks the new attempt and one debit before handoff.&quot;
+    }
+  ]
+}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#596674"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.75" y="0.75" width="758.5" height="985.5" rx="25" fill="#faf8f1" stroke="#aab3bc" stroke-width="1.5"/>
+<text x="36" y="55" font-size="37" font-weight="700" fill="#202b34">Recover or create after interruption</text>
+<path d="M36 78 H724" stroke="#b4bdc4" stroke-width="1.5"/>
+<path d="M60 215 V621" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 285 H94" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M60 621 H94" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M409 355 V377 H248 M409 377 H570" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 377 V401" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M570 377 V401" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M409 821 V850" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="36" y="104" width="688" height="111" rx="10" fill="#edf4fa" stroke="#8cabc4" stroke-width="1.5"/>
+<text x="56" y="140" font-size="31" font-weight="700" fill="#13568e">Interrupted attempt k</text>
+<text x="56" y="173" font-size="26" font-weight="400" fill="#202b34">Closure unobserved  ·  Keep response ID r and debit</text>
+<text x="56" y="203" font-size="26" font-weight="400" fill="#202b34">Retain the prefix and metadata</text>
+<rect x="94" y="244" width="630" height="111" rx="10" fill="#edf4fa" stroke="#8cabc4" stroke-width="1.5"/>
+<text x="114" y="280" font-size="31" font-weight="700" fill="#13568e">Supported lookup or resume</text>
+<text x="114" y="313" font-size="26" font-weight="400" fill="#202b34">Same response r, same k, original debit retained</text>
+<rect x="94" y="401" width="306" height="143" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="114" y="437" font-size="29" font-weight="700" fill="#00675c">Correlated final</text>
+<text x="114" y="470" font-size="26" font-weight="400" fill="#202b34">Send to governing</text>
+<text x="114" y="500" font-size="26" font-weight="400" fill="#202b34">classification</text>
+<rect x="416" y="401" width="308" height="143" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="436" y="437" font-size="25" font-weight="700" fill="#865208">Wrong ID or no access</text>
+<text x="436" y="470" font-size="26" font-weight="400" fill="#202b34">Eligibility remains</text>
+<text x="436" y="500" font-size="26" font-weight="400" fill="#202b34">unestablished</text>
+<rect x="94" y="576" width="630" height="245" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="114" y="612" font-size="30" font-weight="700" fill="#633b91">Controller’s create egress decision</text>
+<text x="114" y="645" font-size="26" font-weight="400" fill="#202b34">Check use, route, access, deadline and allowance.</text>
+<text x="114" y="686" font-size="26" font-weight="700" fill="#633b91">Potential repeat requires either</text>
+<text x="114" y="716" font-size="26" font-weight="400" fill="#202b34">• Proof relevant earlier sends could never apply</text>
+<text x="114" y="746" font-size="26" font-weight="400" fill="#202b34">• Documented protection covering those sends</text>
+<text x="114" y="791" font-size="26" font-weight="700" fill="#865208">Without either, deny the repeat.</text>
+<rect x="94" y="850" width="630" height="103" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="114" y="886" font-size="30" font-weight="700" fill="#00675c">If authorized, create with a fresh k</text>
+<text x="114" y="919" font-size="26" font-weight="400" fill="#202b34">Record the debit before the single-use handoff</text>
+</g></svg>

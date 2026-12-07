@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="712" viewBox="0 0 760 712" role="img" aria-labelledby="title description">
+<title id="title">A complete proposal can still be rejected</title>
+<desc id="description">The runtime binds and admits complete validated proposal A against task revision 7. A numbered release is durably recorded before its permit is usable. After the live checks and handoff, the executor compares expected_revision 7 to the live revision at commit. With revision 7, authoritative commitment lets the verifier accept. If the live revision moved to 8 after handoff, the executor rejects the write and the verifier withholds acceptance.</desc>
+<metadata>{
+  &quot;approved_page_sha256&quot;: &quot;f0a08ffc51611ecb1b9d3c54f1e361751b36e1bfbd97d2dab986a5998a9648eb&quot;,
+  &quot;section&quot;: &quot;A complete proposal can still be rejected&quot;,
+  &quot;sketches&quot;: [
+    &quot;Swimlanes: caller -&gt; runtime checks -&gt; executor, with separate rows for live revision 7 and live revision 8.&quot;,
+    &quot;Forked commit comparison: shared submission, admission and handoff -&gt; paired live revision values at the same executor check.&quot;
+  ],
+  &quot;selection&quot;: &quot;The aligned commit cards show the only changed input next to the two outcomes. Repeated swimlane labels obscure the shared prerequisites.&quot;,
+  &quot;text_basis&quot;: [
+    {
+      &quot;passage&quot;: &quot;The caller submits A with governing and validation evidence.&quot;,
+      &quot;representation&quot;: &quot;First card and arrow submit complete A with the two evidence types.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The runtime binds an empty slot to `o`&quot;,
+      &quot;representation&quot;: &quot;Runtime binding stage.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Admission checks current permission, target revision, budget and operation state.&quot;,
+      &quot;representation&quot;: &quot;Runtime admission stage holds revision 7 and passing conditions fixed.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;It durably records the next numbered release before making its permit usable.&quot;,
+      &quot;representation&quot;: &quot;Release record precedes a usable permit.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;At handoff require live sender authority and recheck permission, deadline, reserved budget, effect state and any repeat protection.&quot;,
+      &quot;representation&quot;: &quot;Handoff card requires live checks.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;At commit the executor tests `expected_revision` against the live revision.&quot;,
+      &quot;representation&quot;: &quot;Both commit cards compare the same expected revision with a different live revision.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;In the baseline, authoritative commitment of the conditional change under `o` lets the verifier accept it.&quot;,
+      &quot;representation&quot;: &quot;Revision 7 route commits and establishes authoritative acceptance.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;T advances to revision 8 after handoff and before commit.&quot;,
+      &quot;representation&quot;: &quot;Revision 8 branches only after the shared handoff.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The executor rejects the conditional write.&quot;,
+      &quot;representation&quot;: &quot;Revision 8 route shows rejection at the executor.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Each branch withholds acceptance of the proposed effect unless authoritative evidence establishes commitment under `o`.&quot;,
+      &quot;representation&quot;: &quot;The rejected branch withholds acceptance.&quot;
+    }
+  ]
+}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#596674"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.75" y="0.75" width="758.5" height="710.5" rx="25" fill="#faf8f1" stroke="#aab3bc" stroke-width="1.5"/>
+<text x="36" y="55" font-size="37" font-weight="700" fill="#202b34">Revision can change after handoff</text>
+<path d="M36 78 H724" stroke="#b4bdc4" stroke-width="1.5"/>
+<path d="M380 212 V240" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 349 V377" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M380 480 V507 H202 M380 507 H558" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M202 507 V533" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M558 507 V533" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="36" y="104" width="688" height="108" rx="10" fill="#edf4fa" stroke="#8cabc4" stroke-width="1.5"/>
+<text x="56" y="140" font-size="31" font-weight="700" fill="#13568e">Complete, validated proposal A</text>
+<text x="56" y="173" font-size="26" font-weight="400" fill="#202b34">Submit with governing and validation evidence</text>
+<rect x="36" y="240" width="688" height="109" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="56" y="276" font-size="31" font-weight="700" fill="#633b91">Runtime binds operation o and admits</text>
+<text x="56" y="309" font-size="26" font-weight="400" fill="#202b34">Checks pass with task T at revision 7</text>
+<rect x="36" y="377" width="688" height="103" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="56" y="413" font-size="31" font-weight="700" fill="#633b91">Record release, then hand off</text>
+<text x="56" y="446" font-size="26" font-weight="400" fill="#202b34">Live checks and durable permit precede handoff</text>
+<rect x="36" y="533" width="332" height="146" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="56" y="569" font-size="31" font-weight="700" fill="#00675c">Live revision 7</text>
+<text x="56" y="602" font-size="26" font-weight="400" fill="#202b34">Expected 7 → commit</text>
+<text x="56" y="632" font-size="26" font-weight="400" fill="#202b34">Verifier accepts on</text>
+<text x="56" y="662" font-size="26" font-weight="400" fill="#202b34">authoritative commitment</text>
+<rect x="392" y="533" width="332" height="146" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="412" y="569" font-size="31" font-weight="700" fill="#865208">Live revision 8</text>
+<text x="412" y="602" font-size="25" font-weight="400" fill="#202b34">Expected 7 → reject</text>
+<text x="412" y="632" font-size="25" font-weight="400" fill="#202b34">Executor rejects at commit.</text>
+<text x="412" y="662" font-size="25" font-weight="400" fill="#202b34">Acceptance is withheld.</text>
+</g></svg>

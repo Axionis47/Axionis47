@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="798" viewBox="0 0 760 798" role="img" aria-labelledby="title description">
+<title id="title">What can happen after a valid-looking prefix?</title>
+<desc id="description">An identified candidate has the same parseable prefix in four alternative continuations. After block closure whole-response eligibility is still pending. A compatible governing stop with matching identities and exact final content enables validation. An output-limit incomplete result withholds validation even for identical bytes. A governing refusal withdraws any preview and withholds binding validation. EOF before governing stop leaves closure unobserved and retains the closed block and reason for recovery.</desc>
+<metadata>{
+  &quot;approved_page_sha256&quot;: &quot;f0a08ffc51611ecb1b9d3c54f1e361751b36e1bfbd97d2dab986a5998a9648eb&quot;,
+  &quot;section&quot;: &quot;What can happen after a valid-looking prefix?&quot;,
+  &quot;sketches&quot;: [
+    &quot;Aligned strips: repeat the same candidate and block closure in four rows, then show the varying governing event and gate outcome.&quot;,
+    &quot;State machine: one pending state feeds four direct branches with event and outcome on the same card.&quot;
+  ],
+  &quot;selection&quot;: &quot;The state machine shows the prefix and pending state once so the reader can attribute the changed outcome to the governing event. The rows are alternatives from a shared state.&quot;,
+  &quot;text_basis&quot;: [
+    {
+      &quot;passage&quot;: &quot;The block closes and the enclosing response remains open.&quot;,
+      &quot;representation&quot;: &quot;Shared initial state stores the candidate and its closed block.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Record scoped closure and keep whole-response eligibility pending.&quot;,
+      &quot;representation&quot;: &quot;Shared state carries pending eligibility into the four alternative branches.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A governing stop arrives with a compatible reason, matching item and call identities where applicable, and exact final content.&quot;,
+      &quot;representation&quot;: &quot;Complete branch lists the governing stop and its identity/content predicates.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Classify the candidate as eligible for validation.&quot;,
+      &quot;representation&quot;: &quot;Complete branch permits validation.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Substituting OpenAI `response.incomplete` with `max_output_tokens` for eligible completion changes classification even with identical candidate bytes.&quot;,
+      &quot;representation&quot;: &quot;Incomplete route applies the output limit while holding the bytes fixed.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Record the outcome and withhold binding validation.&quot;,
+      &quot;representation&quot;: &quot;Incomplete and refusal routes both withhold validation.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A governing refusal withdraws the preview and leaves the operation slot empty.&quot;,
+      &quot;representation&quot;: &quot;Refusal route retracts the preview and shows no operation binding.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;EOF arrives after the reason and before the governing stop.&quot;,
+      &quot;representation&quot;: &quot;Disconnected route takes EOF before governing closure.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Record interruption with closure unobserved. Retain the reason and closed block for recovery.&quot;,
+      &quot;representation&quot;: &quot;Disconnected route leaves closure unobserved and retains the reason and closed block for recovery.&quot;
+    }
+  ]
+}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#596674"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.75" y="0.75" width="758.5" height="796.5" rx="25" fill="#faf8f1" stroke="#aab3bc" stroke-width="1.5"/>
+<text x="36" y="55" font-size="37" font-weight="700" fill="#202b34">One prefix, four dispositions</text>
+<path d="M36 78 H724" stroke="#b4bdc4" stroke-width="1.5"/>
+<path d="M62 215 V682" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 274 H103" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 410 H103" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 546 H103" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 682 H103" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="36" y="104" width="688" height="111" rx="10" fill="#edf4fa" stroke="#8cabc4" stroke-width="1.5"/>
+<text x="56" y="140" font-size="31" font-weight="700" fill="#13568e">Same parseable candidate prefix</text>
+<text x="56" y="173" font-size="26" font-weight="400" fill="#202b34">Tool block closed  ·  Whole response still pending</text>
+<rect x="103" y="232" width="621" height="124" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="123" y="268" font-size="31" font-weight="700" fill="#00675c">Complete → eligible for validation</text>
+<text x="123" y="301" font-size="26" font-weight="400" fill="#202b34">Compatible governing stop, matching identities</text>
+<text x="123" y="331" font-size="26" font-weight="400" fill="#202b34">and exact final content</text>
+<rect x="103" y="368" width="621" height="124" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="123" y="404" font-size="31" font-weight="700" fill="#865208">Incomplete → withhold validation</text>
+<text x="123" y="437" font-size="26" font-weight="400" fill="#202b34">Output limit changes classification even when</text>
+<text x="123" y="467" font-size="26" font-weight="400" fill="#202b34">the candidate bytes are identical</text>
+<rect x="103" y="504" width="621" height="124" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="123" y="540" font-size="31" font-weight="700" fill="#633b91">Refusal → withhold validation</text>
+<text x="123" y="573" font-size="26" font-weight="400" fill="#202b34">Governing refusal withdraws any preview.</text>
+<text x="123" y="603" font-size="26" font-weight="400" fill="#202b34">The operation slot stays empty.</text>
+<rect x="103" y="640" width="621" height="124" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="123" y="676" font-size="30" font-weight="700" fill="#865208">Disconnected → closure unobserved</text>
+<text x="123" y="709" font-size="26" font-weight="400" fill="#202b34">EOF after reason, before governing stop</text>
+<text x="123" y="739" font-size="26" font-weight="400" fill="#202b34">Keep the reason and closed block for recovery</text>
+</g></svg>

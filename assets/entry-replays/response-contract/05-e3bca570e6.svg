@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="872" viewBox="0 0 760 872" role="img" aria-labelledby="title description">
+<title id="title">Settle the operation against its current releases</title>
+<desc id="description">For operation o, release 1 was irrevocably dropped, so the effect is currently unapplied. Durably recording release 2 adds it to the current scope before its permit is usable. Release 2 has no conclusive coverage, so the effect is unresolved. A duplicate receipt for release 1 covers only release 1. Release 2 commitment settles the operation. Permission revocation at first handoff with conclusive pre-send retirement restores currently unapplied and leaves the goal unsatisfied. If sender loss prevents conclusive retirement, release 2 keeps the effect unresolved.</desc>
+<metadata>{
+  &quot;approved_page_sha256&quot;: &quot;f0a08ffc51611ecb1b9d3c54f1e361751b36e1bfbd97d2dab986a5998a9648eb&quot;,
+  &quot;section&quot;: &quot;Settle the operation against its current releases&quot;,
+  &quot;sketches&quot;: [
+    &quot;Three parallel traces: each repeats release 1 proof, release 2 authorization and a different release 2 outcome.&quot;,
+    &quot;Ledger snapshots: scoped release 1 proof -&gt; scope expands to release 2 -&gt; compare three settlement branches directly below the expanded scope.&quot;
+  ],
+  &quot;selection&quot;: &quot;Snapshots show where coverage stops as scope expands. Directly labeled release IDs and outcomes make the ledger readable during comparison and keep the delayed duplicate separate from release 2 proof.&quot;,
+  &quot;text_basis&quot;: [
+    {
+      &quot;passage&quot;: &quot;Suppose reconciliation proves release 1 was irrevocably dropped. The runtime records the effect as currently unapplied.&quot;,
+      &quot;representation&quot;: &quot;First ledger card marks release 1 dropped and current effect unapplied.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Without commitment, currently unapplied requires conclusive no-effect or no-send evidence for every release in the current nonempty scope.&quot;,
+      &quot;representation&quot;: &quot;Scope label explains why proof for the only recorded release initially settles the unapplied status.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Authorizing release 2 durably expands the scope and makes the current effect unresolved before its permit is usable.&quot;,
+      &quot;representation&quot;: &quot;Second ledger card adds release 2 and immediately changes effect to unresolved.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;A delayed duplicate of release 1&#x27;s receipt adds no coverage for release 2.&quot;,
+      &quot;representation&quot;: &quot;Duplicate receipt card text retains coverage of release 1 alone.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Release 2&#x27;s commitment would settle `o`.&quot;,
+      &quot;representation&quot;: &quot;Commitment branch settles the operation.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The verifier accepts on operation commitment or on a verified answer in the answer workflow.&quot;,
+      &quot;representation&quot;: &quot;Verifier acceptance follows authoritative commitment.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Change only permission before release 2&#x27;s first handoff. The first different successor is denial and conclusive pre-send retirement.&quot;,
+      &quot;representation&quot;: &quot;Permission branch denies handoff and depicts proven no-send retirement.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;The receipt and retirement now cover both releases, so the effect returns to currently unapplied and the goal stays unsatisfied.&quot;,
+      &quot;representation&quot;: &quot;Combined coverage restores unapplied, with the goal unsatisfied.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;If sender loss prevents conclusive retirement, release 2 remains unresolved.&quot;,
+      &quot;representation&quot;: &quot;Sender loss branch carries unresolved release 2 into the current effect.&quot;
+    },
+    {
+      &quot;passage&quot;: &quot;Any release that can still apply keeps the effect unresolved.&quot;,
+      &quot;representation&quot;: &quot;Final branch labels why release 2 uncertainty persists.&quot;
+    }
+  ]
+}</metadata>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#596674"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0.75" y="0.75" width="758.5" height="870.5" rx="25" fill="#faf8f1" stroke="#aab3bc" stroke-width="1.5"/>
+<text x="36" y="55" font-size="37" font-weight="700" fill="#202b34">Settlement follows the release ledger</text>
+<path d="M36 78 H724" stroke="#b4bdc4" stroke-width="1.5"/>
+<path d="M380 226 V254" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 435 V755" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 487 H104" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 621 H104" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M62 755 H104" fill="none" stroke="#596674" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="36" y="104" width="688" height="122" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="56" y="140" font-size="31" font-weight="700" fill="#00675c">Currently unapplied</text>
+<text x="56" y="173" font-size="26" font-weight="400" fill="#202b34">Release 1 · Reconciliation proves it was dropped</text>
+<text x="56" y="203" font-size="26" font-weight="400" fill="#202b34">Current scope contains only release 1</text>
+<rect x="36" y="254" width="688" height="181" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="56" y="290" font-size="29" font-weight="700" fill="#865208">Unresolved as soon as release 2 is recorded</text>
+<text x="56" y="323" font-size="26" font-weight="400" fill="#202b34">Release 1 · Proven dropped</text>
+<text x="56" y="353" font-size="26" font-weight="400" fill="#202b34">Release 2 · Added to scope before permit is usable</text>
+<text x="56" y="383" font-size="26" font-weight="400" fill="#202b34">A duplicate receipt for release 1 still covers only 1</text>
+<rect x="104" y="449" width="620" height="122" rx="10" fill="#e8f5ef" stroke="#80ad9f" stroke-width="1.5"/>
+<text x="124" y="485" font-size="31" font-weight="700" fill="#00675c">Release 2 commits → settled</text>
+<text x="124" y="518" font-size="26" font-weight="400" fill="#202b34">Authoritative commitment settles operation o</text>
+<text x="124" y="548" font-size="26" font-weight="400" fill="#202b34">and lets the verifier accept.</text>
+<rect x="104" y="583" width="620" height="122" rx="10" fill="#f2edf8" stroke="#ab96c3" stroke-width="1.5"/>
+<text x="124" y="619" font-size="29" font-weight="700" fill="#633b91">Permission revoked → handoff denied</text>
+<text x="124" y="652" font-size="24" font-weight="400" fill="#202b34">Proven no send for release 2 → currently unapplied</text>
+<text x="124" y="682" font-size="24" font-weight="400" fill="#202b34">Evidence now covers both releases. Goal unsatisfied.</text>
+<rect x="104" y="717" width="620" height="122" rx="10" fill="#fbf1df" stroke="#c7a572" stroke-width="1.5"/>
+<text x="124" y="753" font-size="29" font-weight="700" fill="#865208">Sender lost → retirement unproven</text>
+<text x="124" y="786" font-size="25" font-weight="400" fill="#202b34">Release 2 can still apply → effect stays unresolved</text>
+</g></svg>
