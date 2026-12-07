@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="788" viewBox="0 0 760 788" role="img" aria-labelledby="title desc">
+<title id="title">Hand off, wait, and resume · Which commit wins the race?</title>
+<desc id="desc">The two paths start at runnable r with a live claim before D and the only read charged, awarded and still eligible in the ledger. Trusted proof establishes permanent pre-submission loss and no crossing, queued or in-flight send. Failure first reaches runnable r+1, ends eligibility and stales the old park. Fresh park fails the eligibility guard. Parking first reaches suspended r+1, then definitive failure at r+2 clears the wait on the same charge while leaving intake and signoff absent. No replacement slot remains. Once all legal paths close, control can close incomplete.</desc>
+<metadata>Approved page receipt 187ff22ab98241ab9c9ce520952c6309; SHA-256 1e6f1a81077ea849157a2bfa555c8ca94a29935f6b6044626e15b48fc610c3c1</metadata>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+.route { fill: none; stroke-width: 2.5; }
+.rule { fill: none; stroke-width: 1.3; }
+text {fill:#182131;}
+.muted {fill:#47566b;}
+.canvas {fill:#ffffff; stroke:#cdd5e0;}
+.plain {fill:#f2f5f9; stroke:#cdd5e0;}
+.route {stroke:#617086;}
+.rule {stroke:#cdd5e0;}
+.arrowhead {fill:#617086;}
+.work {fill:#eff6ff; stroke:#164989;}
+.work-fg {fill:#164989;}
+.evidence {fill:#e9f8f3; stroke:#006253;}
+.evidence-fg {fill:#006253;}
+.control {fill:#f5effd; stroke:#553187;}
+.control-fg {fill:#553187;}
+.guard {fill:#fff7de; stroke:#815100;}
+.guard-fg {fill:#815100;}
+.receipt {fill:#fff0f3; stroke:#873449;}
+.receipt-fg {fill:#873449;}
+@media (prefers-color-scheme: dark) {
+text {fill:#eff4fb;}
+.muted {fill:#b6c2d2;}
+.canvas {fill:#0d1117; stroke:#39465a;}
+.plain {fill:#161f2c; stroke:#39465a;}
+.route {stroke:#a5b3c6;}
+.rule {stroke:#39465a;}
+.arrowhead {fill:#a5b3c6;}
+.work {fill:#13283f; stroke:#a5ccff;}
+.work-fg {fill:#a5ccff;}
+.evidence {fill:#102c2b; stroke:#8ce1cc;}
+.evidence-fg {fill:#8ce1cc;}
+.control {fill:#281c3c; stroke:#dec1ff;}
+.control-fg {fill:#dec1ff;}
+.guard {fill:#352813; stroke:#ffd483;}
+.guard-fg {fill:#ffd483;}
+.receipt {fill:#361f2b; stroke:#ffb6c7;}
+.receipt-fg {fill:#ffb6c7;}
+}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" viewBox="0 0 7 7"><path class="arrowhead" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+<rect x="1" y="1" width="758" height="786" rx="22" class="canvas" stroke-width="1.4"/>
+<text x="25" y="37" font-size="21" font-weight="700" class="control-fg">Hand off, wait, and resume</text>
+<text x="24" y="79" font-size="36" font-weight="700" class="">Which commit wins the race?</text>
+<rect x="24" y="102" width="712" height="103" rx="12" class="plain" stroke-width="1.4"/>
+<text x="38" y="132" font-size="24" font-weight="700" class="">Same deciding head · runnable r</text>
+<text x="38" y="160" font-size="22" font-weight="400" class="">Sole read charged, awarded and eligible in the ledger.</text>
+<text x="38" y="186" font-size="22" font-weight="400" class="">Park proposal prepared under a live claim before D.</text>
+<rect x="24" y="219" width="712" height="103" rx="12" class="evidence" stroke-width="1.4"/>
+<text x="38" y="249" font-size="24" font-weight="700" class="evidence-fg">Same trusted proof · outside the ledger</text>
+<text x="38" y="277" font-size="22" font-weight="400" class="">Original winner permanently lost the ability to submit.</text>
+<text x="38" y="303" font-size="22" font-weight="400" class="">No crossing or queued or in-flight send.</text>
+<path d="M380 322v16H197v15" class="route" marker-end="url(#arrow)"/>
+<path d="M380 322v16H563v15" class="route" marker-end="url(#arrow)"/>
+<rect x="24" y="356" width="346" height="103" rx="12" class="control" stroke-width="1.4"/>
+<text x="38" y="386" font-size="24" font-weight="700" class="control-fg">Failure commits first</text>
+<text x="38" y="414" font-size="22" font-weight="400" class="">r+1 · Runnable</text>
+<text x="38" y="440" font-size="22" font-weight="400" class="">Read loses result eligibility</text>
+<rect x="390" y="356" width="346" height="103" rx="12" class="control" stroke-width="1.4"/>
+<text x="404" y="386" font-size="24" font-weight="700" class="control-fg">Parking commits first</text>
+<text x="404" y="414" font-size="22" font-weight="400" class="">r+1 · Suspended</text>
+<text x="404" y="440" font-size="22" font-weight="400" class="">Wait binds the awarded read</text>
+<path d="M197 459V475" class="route" marker-end="url(#arrow)"/>
+<path d="M563 459V475" class="route" marker-end="url(#arrow)"/>
+<rect x="24" y="478" width="346" height="103" rx="12" class="guard" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="38" y="508" font-size="24" font-weight="700" class="guard-fg">Park denied at r+1</text>
+<text x="38" y="536" font-size="22" font-weight="400" class="">Old proposal is stale</text>
+<text x="38" y="562" font-size="22" font-weight="400" class="">Fresh park fails eligibility</text>
+<rect x="390" y="478" width="346" height="103" rx="12" class="control" stroke-width="1.4"/>
+<text x="404" y="508" font-size="24" font-weight="700" class="control-fg">Failure commits at r+2</text>
+<text x="404" y="536" font-size="22" font-weight="400" class="">Wait clears on original charge</text>
+<text x="404" y="562" font-size="22" font-weight="400" class="">Runnable, intake and o absent</text>
+<path d="M197 581v15H380v16" class="route" marker-end="url(#arrow)"/>
+<path d="M563 581v15H380" class="route"/>
+<rect x="24" y="615" width="712" height="105" rx="12" class="receipt" stroke-width="1.4"/>
+<text x="38" y="645" font-size="24" font-weight="700" class="receipt-fg">Failure exhausts lookup · no replacement slot</text>
+<text x="38" y="673" font-size="22" font-weight="400" class="">Control can close once all legal paths are exhausted.</text>
+<text x="38" y="699" font-size="22" font-weight="400" class="">The receipt records failure and the spent charge.</text>
+<path d="M24 734H736" class="rule"/>
+<path d="M24 755h17" class="route" marker-end="url(#arrow)"/>
+<text x="49" y="761" font-size="20" font-weight="400" class="muted">Store order</text>
+<rect x="242" y="745" width="16" height="16" rx="3" class="control" stroke-width="1.4"/>
+<text x="267" y="761" font-size="20" font-weight="400" class="muted">Store commit</text>
+<rect x="509" y="745" width="16" height="16" rx="3" class="guard" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="534" y="761" font-size="20" font-weight="400" class="muted">Denial at same head</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="737" viewBox="0 0 760 737" role="img" aria-labelledby="title desc">
+<title id="title">Verify and close · When can a pass close the run?</title>
+<desc id="desc">Both branches start at runnable head r with B’s candidate and matching signoff settlement committed. The verifier receipt names the exact pending basis. Checking and publication leave head and charges fixed. Before D, under a live claim, the store admits a canonical exact pass. The store can then close accepted before D with all required obligations settled and live authority. If the verdict first becomes available at D, admission is denied at r. Independent control can close for deadline with the application still pending.</desc>
+<metadata>Approved page receipt 187ff22ab98241ab9c9ce520952c6309; SHA-256 1e6f1a81077ea849157a2bfa555c8ca94a29935f6b6044626e15b48fc610c3c1</metadata>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+.route { fill: none; stroke-width: 2.5; }
+.rule { fill: none; stroke-width: 1.3; }
+text {fill:#182131;}
+.muted {fill:#47566b;}
+.canvas {fill:#ffffff; stroke:#cdd5e0;}
+.plain {fill:#f2f5f9; stroke:#cdd5e0;}
+.route {stroke:#617086;}
+.rule {stroke:#cdd5e0;}
+.arrowhead {fill:#617086;}
+.work {fill:#eff6ff; stroke:#164989;}
+.work-fg {fill:#164989;}
+.evidence {fill:#e9f8f3; stroke:#006253;}
+.evidence-fg {fill:#006253;}
+.control {fill:#f5effd; stroke:#553187;}
+.control-fg {fill:#553187;}
+.guard {fill:#fff7de; stroke:#815100;}
+.guard-fg {fill:#815100;}
+.receipt {fill:#fff0f3; stroke:#873449;}
+.receipt-fg {fill:#873449;}
+@media (prefers-color-scheme: dark) {
+text {fill:#eff4fb;}
+.muted {fill:#b6c2d2;}
+.canvas {fill:#0d1117; stroke:#39465a;}
+.plain {fill:#161f2c; stroke:#39465a;}
+.route {stroke:#a5b3c6;}
+.rule {stroke:#39465a;}
+.arrowhead {fill:#a5b3c6;}
+.work {fill:#13283f; stroke:#a5ccff;}
+.work-fg {fill:#a5ccff;}
+.evidence {fill:#102c2b; stroke:#8ce1cc;}
+.evidence-fg {fill:#8ce1cc;}
+.control {fill:#281c3c; stroke:#dec1ff;}
+.control-fg {fill:#dec1ff;}
+.guard {fill:#352813; stroke:#ffd483;}
+.guard-fg {fill:#ffd483;}
+.receipt {fill:#361f2b; stroke:#ffb6c7;}
+.receipt-fg {fill:#ffb6c7;}
+}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" viewBox="0 0 7 7"><path class="arrowhead" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+<rect x="1" y="1" width="758" height="735" rx="22" class="canvas" stroke-width="1.4"/>
+<text x="25" y="37" font-size="21" font-weight="700" class="control-fg">Verify and close</text>
+<text x="24" y="79" font-size="36" font-weight="700" class="">When can a pass close the run?</text>
+<rect x="24" y="102" width="712" height="103" rx="12" class="plain" stroke-width="1.4"/>
+<text x="38" y="132" font-size="24" font-weight="700" class="">Runnable r · exact verification basis pending</text>
+<text x="38" y="160" font-size="22" font-weight="400" class="">B candidate + draft dispatch and manifest + evidence e at v</text>
+<text x="38" y="186" font-size="22" font-weight="400" class="">+ matching settlement + predicate version</text>
+<rect x="24" y="219" width="712" height="78" rx="12" class="evidence" stroke-width="1.4"/>
+<text x="38" y="249" font-size="24" font-weight="700" class="evidence-fg">Verifier publishes a pass receipt for that basis</text>
+<text x="38" y="277" font-size="22" font-weight="400" class="">Checking and publication hold revision and charges fixed.</text>
+<path d="M380 297v17H197v14" class="route" marker-end="url(#arrow)"/>
+<path d="M380 297v17H563v14" class="route" marker-end="url(#arrow)"/>
+<rect x="24" y="331" width="346" height="77" rx="12" class="work" stroke-width="1.4"/>
+<text x="38" y="361" font-size="24" font-weight="700" class="work-fg">Evaluated before D</text>
+<text x="38" y="389" font-size="22" font-weight="400" class="">Receipt available, claim live</text>
+<rect x="390" y="331" width="346" height="77" rx="12" class="guard" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="404" y="361" font-size="24" font-weight="700" class="guard-fg">First available at D</text>
+<text x="404" y="389" font-size="22" font-weight="400" class="">Same basis, deadline reached</text>
+<path d="M197 408V425" class="route" marker-end="url(#arrow)"/>
+<path d="M563 408V425" class="route" marker-end="url(#arrow)"/>
+<rect x="24" y="428" width="346" height="77" rx="12" class="control" stroke-width="1.4"/>
+<text x="38" y="458" font-size="24" font-weight="700" class="control-fg">Store admits exact pass</text>
+<text x="38" y="486" font-size="22" font-weight="400" class="">r+1 · Pass admitted</text>
+<rect x="390" y="428" width="346" height="77" rx="12" class="guard" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="404" y="458" font-size="24" font-weight="700" class="guard-fg">Store denies admission</text>
+<text x="404" y="486" font-size="22" font-weight="400" class="">r · Application still pending</text>
+<path d="M197 505V522" class="route" marker-end="url(#arrow)"/>
+<path d="M563 505V522" class="route" marker-end="url(#arrow)"/>
+<rect x="24" y="525" width="346" height="110" rx="12" class="receipt" stroke-width="1.4"/>
+<text x="38" y="555" font-size="24" font-weight="700" class="receipt-fg">Accepted receipt</text>
+<text x="38" y="583" font-size="22" font-weight="400" class="">Before D with live authority</text>
+<text x="38" y="609" font-size="22" font-weight="400" class="">and all obligations settled.</text>
+<rect x="390" y="525" width="346" height="110" rx="12" class="receipt" stroke-width="1.4"/>
+<text x="404" y="555" font-size="24" font-weight="700" class="receipt-fg">Deadline receipt</text>
+<text x="404" y="583" font-size="22" font-weight="400" class="">Independent control closes.</text>
+<text x="404" y="609" font-size="22" font-weight="400" class="">Records pending application.</text>
+<text x="24" y="666" font-size="22" font-weight="600" class="muted">Accepted receipt links the admitted pass to the exact basis.</text>
+<path d="M24 683H736" class="rule"/>
+<path d="M24 704h17" class="route" marker-end="url(#arrow)"/>
+<text x="49" y="710" font-size="20" font-weight="400" class="muted">Trace order</text>
+<rect x="234" y="694" width="16" height="16" rx="3" class="guard" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="259" y="710" font-size="20" font-weight="400" class="muted">Deadline guard</text>
+<rect x="503" y="694" width="16" height="16" rx="3" class="receipt" stroke-width="1.4"/>
+<text x="528" y="710" font-size="20" font-weight="400" class="muted">Terminal receipt</text>
+</svg>
