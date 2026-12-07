@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="757" viewBox="0 0 640 757" role="img" aria-labelledby="title description">
+<title id="title">Authority and effects</title>
+<desc id="description">Both return plans start from the same confirmed r8 write for recipient R at destination D. At the first opportunity R is authorized. The staged plan exposes field one under L1 and its receipt is delayed. The single release holds both fields. After revocation the first-access enforcer blocks field two under L2 or blocks both fields under the single release. Each terminal no-handoff record covers its own scope. The staged return stays unresolved while L1 evidence is pending and settles as partial when matched pre-revocation history arrives and the plan is closed.</desc>
+<style>
+svg {
+  --bg: #ffffff; --base: #f6f8fa; --ink: #1f2328; --muted: #4b5561;
+  --line: #c8d1db; --arrow: #667787;
+  --work: #0550ae; --work-bg: #eaf3ff; --work-line: #9dbdea;
+  --info: #11634f; --info-bg: #e9f7f2; --info-line: #8ec7b7;
+  --decision: #6639ba; --decision-bg: #f3eefc; --decision-line: #bca7df;
+  --gate: #814100; --gate-bg: #fff2dc; --gate-line: #d2a166;
+  --effect: #a40e32; --effect-bg: #fceef2; --effect-line: #e0a0b1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --bg: #0d1117; --base: #161b22; --ink: #e6edf3; --muted: #b6c1cf;
+    --line: #44505d; --arrow: #8292a5;
+    --work: #9acfff; --work-bg: #172b43; --work-line: #426998;
+    --info: #91e2ca; --info-bg: #142d2a; --info-line: #3f7668;
+    --decision: #dcc5ff; --decision-bg: #2a223b; --decision-line: #725b94;
+    --gate: #ffc681; --gate-bg: #332719; --gate-line: #936633;
+    --effect: #ffb5c2; --effect-bg: #38222a; --effect-line: #9a5267;
+  }
+}
+.frame { fill: var(--bg); stroke: var(--line); }
+.neutral { --tint: var(--base); --border: var(--line); --tone: var(--muted); }
+.work { --tint: var(--work-bg); --border: var(--work-line); --tone: var(--work); }
+.info { --tint: var(--info-bg); --border: var(--info-line); --tone: var(--info); }
+.decision { --tint: var(--decision-bg); --border: var(--decision-line); --tone: var(--decision); }
+.gate { --tint: var(--gate-bg); --border: var(--gate-line); --tone: var(--gate); }
+.effect { --tint: var(--effect-bg); --border: var(--effect-line); --tone: var(--effect); }
+.panel { fill: var(--tint); stroke: var(--border); stroke-width: 1.25; }
+.major { fill: var(--ink); font-weight: 700; font-size: 31px; letter-spacing: -.35px; }
+.label { fill: var(--tone, var(--muted)); font-size: 20px; font-weight: 690; }
+.body { fill: var(--ink); font-size: 22px; font-weight: 560; }
+.muted { fill: var(--muted); font-size: 20px; font-weight: 530; }
+.small { fill: var(--ink); font-size: 20px; font-weight: 540; }
+.arrow { fill: none; stroke: var(--arrow); stroke-width: 2; }
+.tip { fill: var(--arrow); }
+.rule { stroke: var(--line); stroke-width: 1.4; }
+</style>
+<rect class="frame" x="1" y="1" width="638" height="755" rx="19" />
+<text class="label" x="23" y="36" >Authority and effects</text>
+<text class="major" x="23" y="79" >Revocation between handoffs</text>
+<g class="work">
+<rect class="panel" x="23" y="101" width="594" height="71" rx="12" />
+<text class="label" x="37" y="129" >Shared starting state</text>
+<text class="small" x="37" y="157" >Confirmed r8 • both fields held for recipient R at D</text>
+</g>
+<text class="label" x="23" y="205" >First access opportunity • R authorized</text>
+<line class="rule" x1="23" y1="214" x2="617" y2="214" />
+<g class="effect">
+<rect class="panel" x="23" y="227" width="288" height="98" rx="12" />
+<text class="label" x="37" y="255" >Staged return</text>
+<text class="body" x="37" y="283" >L1 exposes field 1</text>
+<text class="body" x="37" y="308" >L1 receipt delayed</text>
+</g>
+<g class="neutral">
+<rect class="panel" x="329" y="227" width="288" height="98" rx="12" />
+<text class="label" x="343" y="255" >Single release</text>
+<text class="body" x="343" y="283" >Fields 1 and 2 held</text>
+<text class="body" x="343" y="308" >for the next opportunity</text>
+</g>
+<line class="arrow" x1="167" y1="325" x2="167" y2="341" />
+<path class="tip" d="M163 340h8l-4 6z"/>
+<line class="arrow" x1="473" y1="325" x2="473" y2="341" />
+<path class="tip" d="M469 340h8l-4 6z"/>
+<g class="gate">
+<rect class="panel" x="23" y="352" width="594" height="44" rx="12" />
+<text class="label" x="37" y="380" >R’s release grant is revoked</text>
+</g>
+<text class="label" x="23" y="429" >Second opportunity • first-access enforcer</text>
+<line class="rule" x1="23" y1="438" x2="617" y2="438" />
+<g class="gate">
+<rect class="panel" x="23" y="451" width="288" height="99" rx="12" />
+<text class="label" x="37" y="479" >L2 blocked</text>
+<text class="small" x="37" y="507" >Field 2 stays inaccessible</text>
+<text class="small" x="37" y="532" >Field 1 was exposed</text>
+</g>
+<g class="gate">
+<rect class="panel" x="329" y="451" width="288" height="99" rx="12" />
+<text class="label" x="343" y="479" >Full scope blocked</text>
+<text class="small" x="343" y="507" >Fields 1 and 2</text>
+<text class="small" x="343" y="532" >stay inaccessible</text>
+</g>
+<line class="arrow" x1="167" y1="550" x2="167" y2="565" />
+<path class="tip" d="M163 564h8l-4 6z"/>
+<line class="arrow" x1="473" y1="550" x2="473" y2="565" />
+<path class="tip" d="M469 564h8l-4 6z"/>
+<g class="info">
+<rect class="panel" x="23" y="574" width="288" height="153" rx="12" />
+<text class="label" x="37" y="602" >L2 no-handoff evidence</text>
+<text class="small" x="37" y="630" >Closes L2 only</text>
+<text class="small" x="37" y="655" >L1 pending until matched</text>
+<text class="small" x="37" y="680" >pre-revocation history</text>
+<text class="small" x="37" y="705" >Partial once plan closes</text>
+</g>
+<g class="info">
+<rect class="panel" x="329" y="574" width="288" height="153" rx="12" />
+<text class="label" x="343" y="602" >Full no-handoff evidence</text>
+<text class="small" x="343" y="630" >Covers both fields</text>
+<text class="small" x="343" y="655" >Withheld once</text>
+<text class="small" x="343" y="680" >plan closes</text>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="686" viewBox="0 0 640 686" role="img" aria-labelledby="title description">
+<title id="title">Recovery after dispatch</title>
+<desc id="description">After possible transmission, the controller holds effects that depend on a confirmed write. It seeks authenticated owner history for the saved operation and attempt IDs. A matched r8 commit settles the historical write even after revocation. In the changed trace the lookup misses, then the owner refuses a late arrival after admission expiry. An earlier copy could have bound, so the attempt remains unresolved. Operation-level no effect requires owner evidence excluding every possible bind and closing further admission.</desc>
+<style>
+svg {
+  --bg: #ffffff; --base: #f6f8fa; --ink: #1f2328; --muted: #4b5561;
+  --line: #c8d1db; --arrow: #667787;
+  --work: #0550ae; --work-bg: #eaf3ff; --work-line: #9dbdea;
+  --info: #11634f; --info-bg: #e9f7f2; --info-line: #8ec7b7;
+  --decision: #6639ba; --decision-bg: #f3eefc; --decision-line: #bca7df;
+  --gate: #814100; --gate-bg: #fff2dc; --gate-line: #d2a166;
+  --effect: #a40e32; --effect-bg: #fceef2; --effect-line: #e0a0b1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --bg: #0d1117; --base: #161b22; --ink: #e6edf3; --muted: #b6c1cf;
+    --line: #44505d; --arrow: #8292a5;
+    --work: #9acfff; --work-bg: #172b43; --work-line: #426998;
+    --info: #91e2ca; --info-bg: #142d2a; --info-line: #3f7668;
+    --decision: #dcc5ff; --decision-bg: #2a223b; --decision-line: #725b94;
+    --gate: #ffc681; --gate-bg: #332719; --gate-line: #936633;
+    --effect: #ffb5c2; --effect-bg: #38222a; --effect-line: #9a5267;
+  }
+}
+.frame { fill: var(--bg); stroke: var(--line); }
+.neutral { --tint: var(--base); --border: var(--line); --tone: var(--muted); }
+.work { --tint: var(--work-bg); --border: var(--work-line); --tone: var(--work); }
+.info { --tint: var(--info-bg); --border: var(--info-line); --tone: var(--info); }
+.decision { --tint: var(--decision-bg); --border: var(--decision-line); --tone: var(--decision); }
+.gate { --tint: var(--gate-bg); --border: var(--gate-line); --tone: var(--gate); }
+.effect { --tint: var(--effect-bg); --border: var(--effect-line); --tone: var(--effect); }
+.panel { fill: var(--tint); stroke: var(--border); stroke-width: 1.25; }
+.major { fill: var(--ink); font-weight: 700; font-size: 31px; letter-spacing: -.35px; }
+.label { fill: var(--tone, var(--muted)); font-size: 20px; font-weight: 690; }
+.body { fill: var(--ink); font-size: 22px; font-weight: 560; }
+.muted { fill: var(--muted); font-size: 20px; font-weight: 530; }
+.small { fill: var(--ink); font-size: 20px; font-weight: 540; }
+.arrow { fill: none; stroke: var(--arrow); stroke-width: 2; }
+.tip { fill: var(--arrow); }
+.rule { stroke: var(--line); stroke-width: 1.4; }
+</style>
+<rect class="frame" x="1" y="1" width="638" height="684" rx="19" />
+<text class="label" x="23" y="36" >Recovery after dispatch</text>
+<text class="major" x="23" y="79" >A refusal only covers its scope</text>
+<g class="work">
+<rect class="panel" x="23" y="101" width="594" height="95" rx="12" />
+<text class="label" x="37" y="129" >Controller • possible transmission</text>
+<text class="small" x="37" y="157" >Write unresolved. Hold dependent effects.</text>
+<text class="small" x="37" y="182" >Look up saved operation and attempt IDs in owner history.</text>
+</g>
+<line class="arrow" x1="320" y1="196" x2="320" y2="213" />
+<line class="arrow" x1="167" y1="213" x2="473" y2="213" />
+<line class="arrow" x1="167" y1="213" x2="167" y2="224" />
+<path class="tip" d="M163 223h8l-4 6z"/>
+<line class="arrow" x1="473" y1="213" x2="473" y2="224" />
+<path class="tip" d="M469 223h8l-4 6z"/>
+<g class="info">
+<rect class="panel" x="23" y="230" width="288" height="97" rx="12" />
+<text class="label" x="37" y="258" >Authenticated lookup</text>
+<text class="body" x="37" y="286" >Matched r8 commit</text>
+<text class="body" x="37" y="311" >Evidence for A</text>
+</g>
+<g class="gate">
+<rect class="panel" x="329" y="230" width="288" height="97" rx="12" />
+<text class="label" x="343" y="258" >Authenticated lookup</text>
+<text class="body" x="343" y="286" >Lookup misses</text>
+<text class="body" x="343" y="311" >Outcome still unknown</text>
+</g>
+<line class="arrow" x1="473" y1="327" x2="473" y2="345" />
+<path class="tip" d="M469 344h8l-4 6z"/>
+<g class="decision">
+<rect class="panel" x="329" y="352" width="288" height="97" rx="12" />
+<text class="label" x="343" y="380" >Record service</text>
+<text class="small" x="343" y="408" >Late arrival after expiry</text>
+<text class="small" x="343" y="433" >Owner refuses this arrival</text>
+</g>
+<g class="effect">
+<rect class="panel" x="23" y="352" width="288" height="97" rx="12" />
+<text class="label" x="37" y="380" >Commit evidence</text>
+<text class="small" x="37" y="408" >Historical r8 verified</text>
+<text class="small" x="37" y="433" >Even after revocation</text>
+</g>
+<line class="arrow" x1="167" y1="327" x2="167" y2="345" />
+<path class="tip" d="M163 344h8l-4 6z"/>
+<line class="arrow" x1="167" y1="449" x2="167" y2="465" />
+<path class="tip" d="M163 464h8l-4 6z"/>
+<line class="arrow" x1="473" y1="449" x2="473" y2="465" />
+<path class="tip" d="M469 464h8l-4 6z"/>
+<g class="info">
+<rect class="panel" x="23" y="474" width="288" height="96" rx="12" />
+<text class="label" x="37" y="502" >Controller • settled</text>
+<text class="small" x="37" y="530" >Historical write</text>
+<text class="small" x="37" y="555" >accounted for</text>
+</g>
+<g class="gate">
+<rect class="panel" x="329" y="474" width="288" height="96" rx="12" />
+<text class="label" x="343" y="502" >Controller • unresolved</text>
+<text class="small" x="343" y="530" >Earlier copy could have</text>
+<text class="small" x="343" y="555" >bound before expiry</text>
+</g>
+<g class="neutral">
+<rect class="panel" x="23" y="590" width="594" height="76" rx="12" />
+<text class="label" x="37" y="618" >To settle the whole operation without a write</text>
+<text class="small" x="37" y="646" >Owner evidence excludes every bind and closes admission.</text>
+</g>
+</svg>

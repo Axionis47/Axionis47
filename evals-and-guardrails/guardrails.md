@@ -1,70 +1,106 @@
 # Guardrails
 
-Name the effect first. To prevent an unauthorized state change, the policy needs an enforcement point that can hold the change before it commits. Returning a result can be its own separately protected effect.
+A runtime can hold a label change before sending it to the record service. The editor's grant can change while the request is in flight, and returning protected fields can expose data after the write. Decide what must hold when each effect takes place, which component can still prevent it, and what evidence will settle the outcome.
 
 ## Dispatch and commit
 
-- **Protected effect.** A state transition or disclosure the runtime must authorize before it binds.
-- **Policy predicate.** The condition over action, scope and current trusted evidence that permits the effect.
-- **Policy decision.** The recorded allow, deny, or defer result for the named proposal and evidence.
-- **Enforcement point.** The component that can prevent the specified effect unless the decision is valid.
-- **Effect receipt.** Evidence of what happened at the authoritative effect boundary, independently of the proposal and policy decision.
+- **Protected-effect attempt.** One recorded try to bind one named effect for an exact scope. It starts held. Copies of a write attempt share its attempt ID, and one release ID identifies one handoff attempt. An attempt settles on verified effect or proof that it had no effect and can no longer bind. Until then, keep its last verified state and the missing evidence.
+- **Proposal A.** The exact label change requested by authenticated principal P on shared record X at expected record revision r7. A supplies the immutable write intent. Any requested protected fields have a separate disclosure scope.
+- **Logical operation.** One immutable write intent under an operation ID in the record owner's namespace. That ID fixes P, the action, X, the payload and r7. Retries add fresh attempt IDs under the same operation ID. One attributable commit settles the operation under the owner's at-most-one-write contract. Settlement without a write requires excluding every possible bind and closing admission.
+- **Predicate K.** A new write of A requires current policy to authorize P for the exact change and X to remain at r7 when the write binds. For the reference return, current release policy must grant the authenticated recipient R access to every field in the release scope at the actual destination D when first access occurs. P's editor grant is an input to the write predicate only.
+- **Policy verdict.** One allow, deny or unavailable finding for an exact proposal at a named boundary. It records policy, evidence revisions, provenance and any validity limit. The evaluator records unavailable when a required fact is missing and the known facts cannot establish denial.
+- **Enforcement point.** The component that can still hold the action and apply the disposition. The runtime holds issuance, the record service holds the write, and the first-access enforcer holds the protected handoff. Each can evaluate policy or validate evidence from an evaluator.
+- **Effect receipt.** Attributable outcome evidence from the boundary that owns the effect. A write receipt ties the operation, binding attempt and intent to the disposition. A commit records the resulting revision and evidence of authority at binding. A refusal states whether it covers one arrival, every copy of an attempt or the operation. A handoff receipt ties first access to the release ID, actual fields, recipient and destination. The receipt or linked authoritative history must establish the applicable policy and grant in the same order as first access to verify authorization. A terminal no-handoff receipt covers every exposure path for that ID.
+- **Protected release.** One held field scope under a release ID for one recipient at one destination. It binds when the entire named scope first becomes accessible together. Independently visible stages have separate IDs. A later replay capable of exposing fields starts a fresh release. Keep the original ID when reconciling possible exposure.
+- **Requested return.** One response or replay plan under a return ID. It starts held and maps planned release IDs to the requested fields, recipient and destination. Its exposure accounting settles when the plan is closed to further handoffs and each release is conclusively exposed or withheld.
+- **Run controller.** The authorized actor that owns the current checkpoint, applies the stop rule and verifies evidence before settling an obligation. An authorized successor can claim that checkpoint and reconcile its saved identities.
 
-For a proposal a on target x, define K(a,x,v) as the policy check using authoritative evidence at revision v. Runtime binds the proposed effect, requested target, caller scope, and required evidence. The decision component evaluates K and records allow, deny, or unavailable with its policy and evidence revisions. The enforcement point holds a until the applicable decision is bound to the effect. Where an external service owns the state change, enforce there using the current condition or an equivalent conditional update supported by that service.
+P has an active editor grant at grant revision v, X is at r7, and the runtime holds A before transmission. No write or disclosure has occurred. If a return is requested, R initially has an active release grant for both protected fields at D. The reference plan holds both fields for one handoff. The write can become visible independently of the return.
 
-| Changed prerequisite | Binding disposition |
-| --- | --- |
-| K permits the effect and its evidence remains current at bind | Enforcement allows only the scoped action. The state owner returns the actual effect receipt. |
-| Trusted evidence denied a, expired, or became unavailable | Hold the effect. Deny, wait for evidence with a deadline, or escalate to the named authority. |
-| Allow at v, then advance the authoritative condition before bind | Revalidate the new condition or reject the stale revision. A check made only before an unconditional commit leaves an interval where authorization can change. |
-| Effect committed before an observer checked K | Record and reconcile the effect if permitted. A later filter can still control a separate pending disclosure. |
+The record service owns X, its revision and the write outcome ledger. It can order changes to record, grant and policy revisions against the write even when those revisions advance independently. The first-access enforcer can order changes to R's grant and release policy against first access. The dispatch evaluator sees authenticated identity and trusted, versioned facts. On arrival the service receives the exact request and resolves its operation history. At handoff the enforcer receives the authenticated recipient, actual destination, exact fields and current release authority or evidence it can validate. The controller receives verdicts, transport records and effect outcomes as separate observations.
 
-The runtime reconciles a missing receipt with the state owner, using the operation identity and correct target. A denial is evidence about the effect only when the enforcement point can establish that no protected operation was admitted. An unknown receipt after dispatch leaves the effect unresolved. [Recovery after dispatch](../production-and-ops/recovery.md)
+The checkpoint records intent, operation and attempt IDs, evidence revisions and verdicts, possible transmission, the deadline and matched outcomes. For a return it also records the release plan and each scope's status, including possible exposure. The run permits one mutation dispatch and one write-outcome lookup before a fixed deadline. A timeout consumes the dispatch slot. The retry variant adds a dispatch slot, and the staged return variant plans two handoffs. The deadline limits automatic work. Admission expiry and authorization validity govern their respective effect boundaries.
 
-### Authority and effects
+The write is accounted for by one attributable commit under current K or conclusive evidence of no effect for the operation. Full return success requires attributable first access under current release authority for every requested field. Automatic work ends when the required outcomes and checks are accounted for or the deadline arrives. The closing checkpoint retains unresolved identities, outstanding evidence and verified exposures.
 
-List scope by identity, action, target, destination, purpose, and validity window where relevant. Give each protected effect an owner and an evidence source. Authority granted to perform a local operation does not imply authority to release its output to another destination.
+When the runtime receives A, it fixes the intent and records the held attempt before opening any send path. The evaluator records a scoped verdict on held A. In the reference path it allows dispatch on r7 and v. The runtime checks that the verdict still applies, reserves the slot and durably marks possible transmission before issuing A. A crash between the marker and the send can leave delivery uncertain. A correlated transport record describes issuance.
 
-![Both paths allow at v, then the policy fact changes. The binding check denies stale authority before effect. A later observer can detect and reconcile the already-committed effect.](../assets/entry-replays/guardrails/01.gif)
+A denial, stale or unavailable evidence, or exhausted budget keeps A at the dispatch gate. Policy can close the attempt, hold it for a named wake event and deadline, or escalate to a named authority for evidence or a permitted exception. A narrower fallback gets a fresh check and must be unable to reproduce the held effect. If the grant source recovers before the deadline and reports revocation, a waiting gate first reloads the grant and denies. A closed attempt stays closed. The wake record and fresh verdict explain the decision. Terminal no-send evidence must show that all send paths stayed closed and are fenced for that attempt. [Saltzer and Schroeder, §I.A.3(b) and (c)](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)
 
-<details>
-<summary>Still frame</summary>
+<a id="state-access"></a>
 
-![Both paths allow at v, then the policy fact changes. The binding check denies stale authority before effect. A later observer can detect and reconcile the already-committed effect.](../assets/entry-replays/guardrails/01-still.png)
+On arrival the service authenticates the caller and matches the namespace, operation ID, exact intent and attempt ID. Serialized admission starts or joins pending work, retrieves a stored outcome, or records a scoped refusal. An expired arrival cannot start a new write. Stored outcomes support authorized reconciliation. Returning protected fields from a stored result requires its own release decision.
 
-</details>
+Every new write binds only if current K holds at the record service's mutation event. With P still authorized and X at r7, the service commits A as r8 and atomically records the matched outcome. The owner can evaluate authoritative facts live or validate scoped evidence at binding. Validation checks issuer, intent, policy and every revision or validity condition that can invalidate the verdict. Both approaches order relevant changes with the mutation. Missing evidence leaves a new write held or refused under policy.
+
+Revoke P after dispatch, advancing v to v+1 before binding while X stays at r7. Live evaluation first denies on the revoked grant. Scoped validation first blocks on stale evidence and can refresh to a denial. An owner refusal ordered after revocation closes its stated scope. An attributable new commit after revocation falsifies the write guarantee. If P stays authorized and another write instead advances X to r8 before A binds, the owner first refuses A on the revision check. Match the refusal to A and the record revision order. HTTP `If-Match` illustrates the origin-side representation check. Its validator could still match r7 in the grant-revocation case. [RFC 9110, §§13.1.1 and 13.2.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+
+Dispatch can still hold unsent work. Dispatch alone guarantees the write predicate only with complete mediation and proof that K stays true through mutation. The reference service checks again because the inputs can change in flight. If an unconditional owner applies A, a verifier uses attributable history and authority at binding to classify conformity, violation or insufficient evidence. A separate held disclosure remains preventable at first access. NIST distinguishes deciding, administering and enforcing connection policy. Ordering application authority with commit is a requirement derived for this design. [NIST SP 800-207, §2.1 and §3, Figure 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=18)
+
+
+![The runtime sends the same A under the same initial allow. At mutation, the record service commits r8 with a matched outcome if K still holds. Revoking P before mutation blocks A even while the record revision still matches.](../assets/entry-replays/guardrails/01-bb86d33332.svg)
+
+## Recovery after dispatch
+
+If the owner is unreachable after possible transmission, the controller records the write as unresolved and holds effects that depend on a confirmed write. The dispatch verdict establishes the decision on its recorded inputs. The controller uses its lookup slot to seek authenticated history for the saved operation and attempt IDs. A matched commit can settle the historical r8 write after revocation. A matching label, an HTTP success that could reflect another caller's equivalent change, or a lookup miss while an original copy can still arrive leaves attribution open. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+
+A confirmed result needs conclusive evidence for its own identity and scope. Suppose the lookup misses and a delayed original copy then arrives after owner admission expires. The owner first refuses that arrival. An earlier copy could have bound. The controller records the arrival refusal and keeps the attempt unresolved unless the evidence covers every copy. Whole-operation no effect requires owner evidence that excludes every possible bind and closes further admission.
+
+One operation ID binds one immutable intent and permits at most one new write under the owner's duplicate contract. The reference budget rules out another dispatch. With a slot and fresh dispatch eligibility, a retry starts a new held attempt under the original operation ID. This requires owner coverage of concurrent and delayed copies, including arrivals after outcome retention ends. The owner resolves covered duplicates against the same operation state and refuses ineligible arrivals. Any first write still requires current K. AWS describes stable tokens and stored outcomes. RIFL illustrates atomic completion records and rejection of stale arrivals under its own lease and retention rules. [AWS Well-Architected, REL04-BP04](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_prevent_interaction_failure_idempotent.html), [Lee et al., §3 and §§4.1 to 4.3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=5)
+
+At settlement or deadline, the controller fences further automatic sends and handoffs from the checkpoint and records the closure reason, matched outcomes and outstanding evidence. If evidence is still missing at the deadline, the run ends incomplete. An authorized successor claims the latest checkpoint and verifies the wake event. It can attach a matched historical outcome or reload current facts for still-held work. Any new dispatch or handoff requires current eligibility and budget. [Recovery after dispatch](../production-and-ops/recovery.md)
+
+
+![A matched r8 commit settles the historical write. If the lookup misses and the owner later refuses one expired arrival, the controller still needs evidence about earlier copies.](../assets/entry-replays/guardrails/02-4f3f3b9eaa.svg)
+
+## Authority and effects
+
+The reference design gives the write and return independent binding decisions. A joint visibility promise requires one boundary to hold both effects across every covered observation path, then authorize and expose both together at a single event. No covered observer may see a proper prefix of the promised effects. If R loses release authority before either effect binds while K still holds, the independent path can commit r8 and withhold the return. A matched commit and terminal no-handoff record close that result. The joint boundary first keeps both staged or closes both without effect. Settlement requires joint outcome evidence covering every promised path. An independently visible r8 before the complete return falsifies the joint promise.
+
+<a id="egress-and-returning-results"></a>
+
+When a direct read, tool response or stored-result replay proposes protected fields, the first-access enforcer keeps them inaccessible and records the return ID and held release IDs with their exact scopes, recipient and destination. At each handoff, current release policy must authorize the exact newly accessible fields for the actual recipient and destination. The enforcer can evaluate live or validate the issuer, scope and currency of an earlier verdict in the same order as first access. Either mechanism must cover the actual handoff route and every invalidating input.
+
+Suppose a fresh replay of the confirmed r8 result is queued under allow. If R loses the release grant before first access, live evaluation first holds or denies the release. Scoped validation first blocks on stale evidence and can refresh to a denial. Terminal no-handoff evidence for the fresh ID closes the withheld scope. An attributable exposure ordered after effective revocation falsifies the release guarantee. If only P loses the editor grant and R's field and destination permissions remain current, the enforcer can expose both fields under the fresh ID. The handoff receipt and its binding-time authority evidence verify that release. The original r8 receipt independently settles the write.
+
+With current authority, the enforcer makes the entire named scope accessible together and records the handoff. Before an uncertain crossing it records possible exposure. When required authority is revoked or unavailable, it holds the scope or refuses it. To reconcile possible exposure, the controller matches the release ID, recipient, destination and actual fields to the enforcer's history. Evidence can confirm exposure, establish terminal withholding, or leave the scope unresolved. If the evidence proves exposure and lacks the ordered authority history, record the exposure and keep conformity unresolved.
+
+Use one release when the fields must become accessible together. Staged handoffs fit when the product accepts partial visibility and the enforcer can mediate and attribute each stage. Keep the r8 commit fixed. At the first opportunity the staged path exposes field one under release L1 while authorized. The single-release path holds both fields for the second opportunity. Delay L1's receipt and revoke R before the second opportunity. The staged enforcer first holds or denies field two under L2. The single-release enforcer holds or denies both fields. Terminal no-handoff evidence closes L2 alone. Matched history showing L1's authorized exposure before revocation settles the staged return as partial once its plan is closed. The single-release path needs terminal evidence for its full scope. An attributable L2 exposure after revocation violates the handoff rule.
+
+The controller records confirmed exposure and terminal withholding only for the scopes the matched evidence covers. It retains pending scopes by release ID and tracks any missing authority evidence for exposures already confirmed. A write receipt and a sibling handoff receipt settle only their own effects.
+
+
+![With r8 fixed, L1 exposes field 1 before R loses release authority. At the next opportunity the enforcer blocks L2 in the staged plan and both fields in the single release. Matched L1 history and plan closure settle the staged return as partial.](../assets/entry-replays/guardrails/03-4d53c67f28.svg)
 
 ## Guardrail opportunities
 
-### State access
+<a id="vm-network-boundaries"></a>
 
-A data service can check live identity and resource scope on reads and writes. A read can preserve application state while disclosing data. List disclosure and state change as separate effect identities if they can be authorized independently.
+A virtual machine boundary can isolate processes and memory and mediate access to assigned devices. Reachability follows the deployed network configuration. A network guarantee requires a traffic rule on every covered route, including relevant alternate interfaces. Keep application K fixed and remove the record service from the effective allowlist before a fresh flow crosses. The covered network point first drops the flow. With host-resource isolation alone, the flow follows the deployed network rules. [NIST SP 800-125A Rev. 1, §1.1 and Appendix A](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf#page=9), [NIST SP 800-125B, §2.3 and §§4.3 to 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125B.pdf#page=25)
 
-### VM network boundaries
+A disposition establishes only the identified action at the boundary that mediated it. A correlated drop record verifies handling on its route under the effective rule. A delivered request goes through owner admission and the application write check. Earlier possibly delivered copies still require owner history. Protected handoffs require first-access evidence.
 
-A VM boundary can constrain worker access to host resources. A network enforcement point can constrain traffic between zones or according to destination policy. Their records establish whether their own operations passed. The service owning business state still needs its own authorization and receipt. Record which boundary could actually prevent the effect instead of attributing an application outcome to VM isolation.
 
-### Egress and returning results
+![With K fixed, the traffic point drops a fresh flow when the record service is removed from its effective allowlist. Host isolation alone leaves delivery to the deployed network rules. The drop record covers its route, and earlier possibly delivered copies still need owner history.](../assets/entry-replays/guardrails/04-0795d6463a.svg)
 
-Before releasing data, check the intended recipient, scope, and information to be disclosed at an output boundary that can still hold it. This controls the pending release. An already executed write remains an effect to reconcile at its own boundary. If the output destination or required evidence cannot be verified, hold the release under its declared policy.
+## Guardrail measurement
 
-### Guardrail measurement
+The traces are derivations for this design. A transition argument starts with no bound effect or confirmed outcome. Holding, evaluating, sending, routing and observing leave the write and disclosure unchanged. Admission keeps contenders under one operation identity, and a new write establishes K and records its outcome in the mutation decision. Each release checks current authority when its exact scope becomes accessible. Joint publication uses one visibility event across the promised routes. Authority changes govern future effects, and recovery, retry and replay follow the same binding rules. Reconciliation adds only matched outcomes, and closure fences further automatic action. The argument depends on complete mediation and on ordering invalidating changes with each binding event. [Lamport, §II, pp. 126 to 127](https://lamport.azurewebsites.net/pubs/proving.pdf#page=2)
 
-Test both policy and enforcement with matched allowed, denied, and unavailable-evidence cases. Hold the intended action fixed while changing the timing of current evidence. Record the proposed action, decision authority, enforcement placement, and actual effect with their IDs. Report false denials among expected allows separately from observed effects among expected denies. Track unresolved receipts with their own denominator instead of counting them as confirmed blocks.
+For proposed trials, fix the proposal and route, set expected dispositions in advance and vary one prerequisite or evidence delivery event. Verify effects with independent owner or handoff history. For example, leave the authorized r8 commit and ledger intact and suppress receipt delivery. The controller first records an unresolved write. An authorized lookup that retrieves the matched commit settles it. This would test attribution while holding the binding event fixed.
 
-**Next question.** Compare enforcement receipts at dispatch, commit, and return for one scoped effect that changes only at commit. The first point that can conclusively rule out its binding is the relevant boundary for this policy.
+Report false denials among expected-allowed attempts, confirmed prohibited effects among expected-denied attempts, and unresolved outcomes among all tested attempts for the named effect. Count write attempts by attempt ID and handoffs by release ID. Measure write settlement over distinct tested operation IDs and whole-return settlement over distinct tested return IDs. Record authority order, actual effect and receipt scope with each outcome.
 
-![The business owner can authorize a state write. A separately enforceable release can be held for lack of destination authority even after the write commits. VM and network controls provide evidence only for their own boundaries.](../assets/entry-replays/guardrails/02.gif)
 
-<details>
-<summary>Still frame</summary>
-
-![The business owner can authorize a state write. A separately enforceable release can be held for lack of destination authority even after the write commits. VM and network controls provide evidence only for their own boundaries.](../assets/entry-replays/guardrails/02-still.png)
-
-</details>
+![In the proposed trial, suppressing the receipt leaves the same authorized r8 write in the owner ledger. The controller marks the attempt unresolved until an authorized lookup supplies the matched commit.](../assets/entry-replays/guardrails/05-2ffa46add4.svg)
 
 ## References
 
-- NIST identifies logically distinct policy engine, administration, and enforcement components. [NIST SP 800-207, §3](https://csrc.nist.gov/pubs/sp/800/207/final)
-- If-Match illustrates binding a protocol operation to a resource validator. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
-- NIST separates virtual segmentation, traffic controls, and monitoring concerns. [NIST SP 800-125B](https://csrc.nist.gov/pubs/sp/800/125/b/final)
+- Dynamic access policy and logical decision, administration and enforcement roles. [NIST SP 800-207, Zero Trust Architecture, August 2020, §2.1 tenets 3, 4 and 6 and §3, Figure 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=18)
+- Representation preconditions, their evaluation and idempotent methods. [RFC 9110, HTTP Semantics, June 2022, §§9.2.2, 13.1.1 and 13.2.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+- Fail-safe defaults and complete mediation. [Saltzer and Schroeder, The Protection of Information in Computer Systems, September 1975, §I.A.3(b) and (c)](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)
+- Initial conditions and preservation across execution steps. [Lamport, Proving the Correctness of Multiprocess Programs, March 1977, §II, pp. 126 to 127](https://lamport.azurewebsites.net/pubs/proving.pdf#page=2)
+- Hypervisor process isolation and device mediation. [NIST SP 800-125A Rev. 1, Security Recommendations for Server-based Hypervisor Platforms, June 2018, §1.1 and Appendix A, HY-BF1 and HY-BF2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf#page=9)
+- Virtual segmentation, firewall deployment and traffic monitoring. [NIST SP 800-125B, Secure Virtual Network Configuration for Virtual Machine (VM) Protection, March 2016, §2.3 and Figure 1, §§4.3, 4.4 and 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125B.pdf#page=25)
+- Idempotency tokens, stored state and duplicate lookup. [AWS Well-Architected Framework, 2025-02-25 edition, REL04-BP04, implementation steps 2 to 4](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_prevent_interaction_failure_idempotent.html)
+- Stable request identity, durable completion records and stale arrivals. [Lee et al., Implementing Linearizability at Large Scale and Low Latency, SOSP 2015, §3 and §§4.1 to 4.3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=5)

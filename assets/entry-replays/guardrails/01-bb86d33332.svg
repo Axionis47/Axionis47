@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="693" viewBox="0 0 640 693" role="img" aria-labelledby="title description">
+<title id="title">Dispatch and commit</title>
+<desc id="description">The runtime allows dispatch of held label change A using editor grant v and record revision r7. Both traces send the same A. At the record service&#x27;s mutation gate, an active editor grant and r7 permit commit as r8 with a matched ledger entry. If the grant advances to revoked v+1 before binding and r7 still matches, live evaluation denies A. A refusal closes its named scope. A missing matched outcome leaves the effect unresolved.</desc>
+<style>
+svg {
+  --bg: #ffffff; --base: #f6f8fa; --ink: #1f2328; --muted: #4b5561;
+  --line: #c8d1db; --arrow: #667787;
+  --work: #0550ae; --work-bg: #eaf3ff; --work-line: #9dbdea;
+  --info: #11634f; --info-bg: #e9f7f2; --info-line: #8ec7b7;
+  --decision: #6639ba; --decision-bg: #f3eefc; --decision-line: #bca7df;
+  --gate: #814100; --gate-bg: #fff2dc; --gate-line: #d2a166;
+  --effect: #a40e32; --effect-bg: #fceef2; --effect-line: #e0a0b1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --bg: #0d1117; --base: #161b22; --ink: #e6edf3; --muted: #b6c1cf;
+    --line: #44505d; --arrow: #8292a5;
+    --work: #9acfff; --work-bg: #172b43; --work-line: #426998;
+    --info: #91e2ca; --info-bg: #142d2a; --info-line: #3f7668;
+    --decision: #dcc5ff; --decision-bg: #2a223b; --decision-line: #725b94;
+    --gate: #ffc681; --gate-bg: #332719; --gate-line: #936633;
+    --effect: #ffb5c2; --effect-bg: #38222a; --effect-line: #9a5267;
+  }
+}
+.frame { fill: var(--bg); stroke: var(--line); }
+.neutral { --tint: var(--base); --border: var(--line); --tone: var(--muted); }
+.work { --tint: var(--work-bg); --border: var(--work-line); --tone: var(--work); }
+.info { --tint: var(--info-bg); --border: var(--info-line); --tone: var(--info); }
+.decision { --tint: var(--decision-bg); --border: var(--decision-line); --tone: var(--decision); }
+.gate { --tint: var(--gate-bg); --border: var(--gate-line); --tone: var(--gate); }
+.effect { --tint: var(--effect-bg); --border: var(--effect-line); --tone: var(--effect); }
+.panel { fill: var(--tint); stroke: var(--border); stroke-width: 1.25; }
+.major { fill: var(--ink); font-weight: 700; font-size: 31px; letter-spacing: -.35px; }
+.label { fill: var(--tone, var(--muted)); font-size: 20px; font-weight: 690; }
+.body { fill: var(--ink); font-size: 22px; font-weight: 560; }
+.muted { fill: var(--muted); font-size: 20px; font-weight: 530; }
+.small { fill: var(--ink); font-size: 20px; font-weight: 540; }
+.arrow { fill: none; stroke: var(--arrow); stroke-width: 2; }
+.tip { fill: var(--arrow); }
+.rule { stroke: var(--line); stroke-width: 1.4; }
+</style>
+<rect class="frame" x="1" y="1" width="638" height="691" rx="19" />
+<text class="label" x="23" y="36" >Dispatch and commit</text>
+<text class="major" x="23" y="79" >The write gate checks K again</text>
+<g class="work">
+<rect class="panel" x="23" y="101" width="594" height="94" rx="12" />
+<text class="label" x="37" y="129" >Runtime • dispatch gate</text>
+<text class="small" x="37" y="157" >Held A, editor grant v, record X at r7</text>
+<text class="small" x="37" y="182" >Scoped allow → mark possible transmission → send A</text>
+</g>
+<line class="arrow" x1="320" y1="195" x2="320" y2="209" />
+<line class="arrow" x1="167" y1="209" x2="473" y2="209" />
+<line class="arrow" x1="167" y1="209" x2="167" y2="218" />
+<path class="tip" d="M163 217h8l-4 6z"/>
+<line class="arrow" x1="473" y1="209" x2="473" y2="218" />
+<path class="tip" d="M469 217h8l-4 6z"/>
+<g class="neutral">
+<rect class="panel" x="23" y="224" width="288" height="94" rx="12" />
+<text class="label" x="37" y="252" >On the way to the service</text>
+<text class="body" x="37" y="280" >P’s grant stays active at v</text>
+<text class="body" x="37" y="305" >X remains at r7</text>
+</g>
+<g class="gate">
+<rect class="panel" x="329" y="224" width="288" height="94" rx="12" />
+<text class="label" x="343" y="252" >On the way to the service</text>
+<text class="body" x="343" y="280" >P revoked at v + 1</text>
+<text class="body" x="343" y="305" >X remains at r7</text>
+</g>
+<text class="label" x="23" y="353" >Record service • live K at mutation</text>
+<line class="rule" x1="23" y1="362" x2="617" y2="362" />
+<g class="decision">
+<rect class="panel" x="23" y="375" width="288" height="96" rx="12" />
+<text class="label" x="37" y="403" >Both conditions pass</text>
+<text class="body" x="37" y="431" >P authorized</text>
+<text class="body" x="37" y="456" >Record revision matches</text>
+</g>
+<g class="decision">
+<rect class="panel" x="329" y="375" width="288" height="96" rx="12" />
+<text class="label" x="343" y="403" >Grant condition fails</text>
+<text class="body" x="343" y="431" >P unauthorized</text>
+<text class="body" x="343" y="456" >Revision still matches</text>
+</g>
+<line class="arrow" x1="167" y1="471" x2="167" y2="488" />
+<path class="tip" d="M163 487h8l-4 6z"/>
+<line class="arrow" x1="473" y1="471" x2="473" y2="488" />
+<path class="tip" d="M469 487h8l-4 6z"/>
+<g class="effect">
+<rect class="panel" x="23" y="494" width="288" height="95" rx="12" />
+<text class="label" x="37" y="522" >A commits as r8</text>
+<text class="body" x="37" y="550" >Matched ledger outcome</text>
+<text class="body" x="37" y="575" >Authority at binding</text>
+</g>
+<g class="gate">
+<rect class="panel" x="329" y="494" width="288" height="95" rx="12" />
+<text class="label" x="343" y="522" >Service denies A</text>
+<text class="body" x="343" y="550" >Owner refusal closes</text>
+<text class="body" x="343" y="575" >its stated scope</text>
+</g>
+<g class="neutral">
+<rect class="panel" x="23" y="607" width="594" height="66" rx="12" />
+<text class="label" x="37" y="635" >Without matched outcome evidence</text>
+<text class="small" x="37" y="663" >Keep the last verified state and the attempt unresolved.</text>
+</g>
+</svg>

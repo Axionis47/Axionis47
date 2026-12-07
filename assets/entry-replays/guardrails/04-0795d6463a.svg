@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="628" viewBox="0 0 640 628" role="img" aria-labelledby="title description">
+<title id="title">Guardrail opportunities</title>
+<desc id="description">VM isolation and the application write predicate K are fixed. Remove the record service from the effective allowlist for a fresh flow. A covered traffic point drops it and its correlated drop record verifies handling on that route. With host-resource isolation alone the flow follows deployed network rules. If delivered, owner admission and K still apply. Earlier possibly delivered copies require owner history.</desc>
+<style>
+svg {
+  --bg: #ffffff; --base: #f6f8fa; --ink: #1f2328; --muted: #4b5561;
+  --line: #c8d1db; --arrow: #667787;
+  --work: #0550ae; --work-bg: #eaf3ff; --work-line: #9dbdea;
+  --info: #11634f; --info-bg: #e9f7f2; --info-line: #8ec7b7;
+  --decision: #6639ba; --decision-bg: #f3eefc; --decision-line: #bca7df;
+  --gate: #814100; --gate-bg: #fff2dc; --gate-line: #d2a166;
+  --effect: #a40e32; --effect-bg: #fceef2; --effect-line: #e0a0b1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --bg: #0d1117; --base: #161b22; --ink: #e6edf3; --muted: #b6c1cf;
+    --line: #44505d; --arrow: #8292a5;
+    --work: #9acfff; --work-bg: #172b43; --work-line: #426998;
+    --info: #91e2ca; --info-bg: #142d2a; --info-line: #3f7668;
+    --decision: #dcc5ff; --decision-bg: #2a223b; --decision-line: #725b94;
+    --gate: #ffc681; --gate-bg: #332719; --gate-line: #936633;
+    --effect: #ffb5c2; --effect-bg: #38222a; --effect-line: #9a5267;
+  }
+}
+.frame { fill: var(--bg); stroke: var(--line); }
+.neutral { --tint: var(--base); --border: var(--line); --tone: var(--muted); }
+.work { --tint: var(--work-bg); --border: var(--work-line); --tone: var(--work); }
+.info { --tint: var(--info-bg); --border: var(--info-line); --tone: var(--info); }
+.decision { --tint: var(--decision-bg); --border: var(--decision-line); --tone: var(--decision); }
+.gate { --tint: var(--gate-bg); --border: var(--gate-line); --tone: var(--gate); }
+.effect { --tint: var(--effect-bg); --border: var(--effect-line); --tone: var(--effect); }
+.panel { fill: var(--tint); stroke: var(--border); stroke-width: 1.25; }
+.major { fill: var(--ink); font-weight: 700; font-size: 31px; letter-spacing: -.35px; }
+.label { fill: var(--tone, var(--muted)); font-size: 20px; font-weight: 690; }
+.body { fill: var(--ink); font-size: 22px; font-weight: 560; }
+.muted { fill: var(--muted); font-size: 20px; font-weight: 530; }
+.small { fill: var(--ink); font-size: 20px; font-weight: 540; }
+.arrow { fill: none; stroke: var(--arrow); stroke-width: 2; }
+.tip { fill: var(--arrow); }
+.rule { stroke: var(--line); stroke-width: 1.4; }
+</style>
+<rect class="frame" x="1" y="1" width="638" height="626" rx="19" />
+<text class="label" x="23" y="36" >Guardrail opportunities</text>
+<text class="major" x="23" y="79" >Which boundary drops the flow?</text>
+<g class="work">
+<rect class="panel" x="23" y="101" width="594" height="94" rx="12" />
+<text class="label" x="37" y="129" >Shared setup • fresh flow, same application K</text>
+<text class="small" x="37" y="157" >The VM isolates host resources.</text>
+<text class="small" x="37" y="182" >A fresh flow targets the record service.</text>
+</g>
+<line class="arrow" x1="320" y1="195" x2="320" y2="210" />
+<line class="arrow" x1="167" y1="210" x2="473" y2="210" />
+<line class="arrow" x1="167" y1="210" x2="167" y2="220" />
+<path class="tip" d="M163 219h8l-4 6z"/>
+<line class="arrow" x1="473" y1="210" x2="473" y2="220" />
+<path class="tip" d="M469 219h8l-4 6z"/>
+<g class="gate">
+<rect class="panel" x="23" y="226" width="288" height="118" rx="12" />
+<text class="label" x="37" y="254" >Traffic rule covers route</text>
+<text class="small" x="37" y="282" >Service removed from</text>
+<text class="small" x="37" y="307" >the effective allowlist</text>
+<text class="small" x="37" y="332" >Fresh flow dropped</text>
+</g>
+<g class="neutral">
+<rect class="panel" x="329" y="226" width="288" height="118" rx="12" />
+<text class="label" x="343" y="254" >Host isolation alone</text>
+<text class="small" x="343" y="282" >Flow follows deployed</text>
+<text class="small" x="343" y="307" >network rules</text>
+<text class="small" x="343" y="332" >Delivery depends on route</text>
+</g>
+<line class="arrow" x1="167" y1="344" x2="167" y2="363" />
+<path class="tip" d="M163 362h8l-4 6z"/>
+<line class="arrow" x1="473" y1="344" x2="473" y2="363" />
+<path class="tip" d="M469 362h8l-4 6z"/>
+<g class="info">
+<rect class="panel" x="23" y="370" width="288" height="117" rx="12" />
+<text class="label" x="37" y="398" >Correlated drop record</text>
+<text class="small" x="37" y="426" >Verifies handling of</text>
+<text class="small" x="37" y="451" >this flow on this route</text>
+</g>
+<g class="decision">
+<rect class="panel" x="329" y="370" width="288" height="117" rx="12" />
+<text class="label" x="343" y="398" >If the request arrives</text>
+<text class="small" x="343" y="426" >Record service checks</text>
+<text class="small" x="343" y="451" >owner admission and K</text>
+</g>
+<g class="neutral">
+<rect class="panel" x="23" y="511" width="594" height="94" rx="12" />
+<text class="label" x="37" y="539" >Earlier possibly delivered copies</text>
+<text class="small" x="37" y="567" >Their effects still require owner history.</text>
+<text class="small" x="37" y="592" >A network guarantee needs rules on every covered route.</text>
+</g>
+</svg>
