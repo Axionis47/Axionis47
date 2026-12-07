@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="810" viewBox="0 0 640 810" role="img" aria-labelledby="freshness-and-compression-title freshness-and-compression-desc">
+<title id="freshness-and-compression-title">Can reload restore coverage?</title>
+<desc id="freshness-and-compression-desc">At the symbolic budget of 3,500 input tokens, the 3,700-token verbatim form fails fit. Two forms of 3,400 tokens fit, and only the one preserving the signed-receipt condition covers E@7. The compact draft without the condition triggers reload from the pinned locator. A resolver returning the expected E@7 allows the assembler to restore the predicate and check coverage and full fit again. A return of E@8 is a revision mismatch and leaves the obligation unresolved. The gate holds handoff while the gap remains.</desc>
+<style>svg {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 21px;
+}
+.title { font-size: 33px; font-weight: 730; letter-spacing: -.55px; }
+.sub { font-size: 21px; }
+.h { font-size: 23px; font-weight: 700; }
+.note { font-size: 20px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 690; }
+.rule { stroke-width: 1.5; }
+.edge { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.blocked { stroke-dasharray: 5 4; }
+text {fill:#1f2328}
+.sub {fill:#57606a}
+.canvas {fill:#ffffff;stroke:#d0d7de}
+.card {fill:#f6f8fa;stroke:#d0d7de}
+.rule {stroke:#d0d7de}
+.edge {stroke:#57606a}
+.kind-work .accent {fill:#0550ae}
+.kind-work .card {fill:#eff6ff}
+.kind-work .blocked {stroke:#0550ae}
+.kind-info .accent {fill:#11634f}
+.kind-info .card {fill:#edf8f5}
+.kind-info .blocked {stroke:#11634f}
+.kind-decision .accent {fill:#6639ba}
+.kind-decision .card {fill:#f7f2ff}
+.kind-decision .blocked {stroke:#6639ba}
+.kind-gate .accent {fill:#8b4b00}
+.kind-gate .card {fill:#fff6e8}
+.kind-gate .blocked {stroke:#8b4b00}
+.kind-effect .accent {fill:#a40e32}
+.kind-effect .card {fill:#fff1f3}
+.kind-effect .blocked {stroke:#a40e32}
+svg[data-theme="dark"] text {fill:#e6edf3}
+svg[data-theme="dark"] .sub {fill:#aab8cb}
+svg[data-theme="dark"] .canvas {fill:#0d1117;stroke:#30363d}
+svg[data-theme="dark"] .card {fill:#161b22;stroke:#30363d}
+svg[data-theme="dark"] .rule {stroke:#30363d}
+svg[data-theme="dark"] .edge {stroke:#aab8cb}
+svg[data-theme="dark"] .kind-work .accent {fill:#79c0ff}
+svg[data-theme="dark"] .kind-work .card {fill:#102238}
+svg[data-theme="dark"] .kind-work .blocked {stroke:#79c0ff}
+svg[data-theme="dark"] .kind-info .accent {fill:#7ae0c3}
+svg[data-theme="dark"] .kind-info .card {fill:#102920}
+svg[data-theme="dark"] .kind-info .blocked {stroke:#7ae0c3}
+svg[data-theme="dark"] .kind-decision .accent {fill:#d2baff}
+svg[data-theme="dark"] .kind-decision .card {fill:#241b36}
+svg[data-theme="dark"] .kind-decision .blocked {stroke:#d2baff}
+svg[data-theme="dark"] .kind-gate .accent {fill:#ffc579}
+svg[data-theme="dark"] .kind-gate .card {fill:#302213}
+svg[data-theme="dark"] .kind-gate .blocked {stroke:#ffc579}
+svg[data-theme="dark"] .kind-effect .accent {fill:#ffa6b5}
+svg[data-theme="dark"] .kind-effect .card {fill:#321e28}
+svg[data-theme="dark"] .kind-effect .blocked {stroke:#ffa6b5}
+@media (prefers-color-scheme: dark) {
+svg:not([data-theme="light"]) text {fill:#e6edf3}
+svg:not([data-theme="light"]) .sub {fill:#aab8cb}
+svg:not([data-theme="light"]) .canvas {fill:#0d1117;stroke:#30363d}
+svg:not([data-theme="light"]) .card {fill:#161b22;stroke:#30363d}
+svg:not([data-theme="light"]) .rule {stroke:#30363d}
+svg:not([data-theme="light"]) .edge {stroke:#aab8cb}
+svg:not([data-theme="light"]) .kind-work .accent {fill:#79c0ff}
+svg:not([data-theme="light"]) .kind-work .card {fill:#102238}
+svg:not([data-theme="light"]) .kind-work .blocked {stroke:#79c0ff}
+svg:not([data-theme="light"]) .kind-info .accent {fill:#7ae0c3}
+svg:not([data-theme="light"]) .kind-info .card {fill:#102920}
+svg:not([data-theme="light"]) .kind-info .blocked {stroke:#7ae0c3}
+svg:not([data-theme="light"]) .kind-decision .accent {fill:#d2baff}
+svg:not([data-theme="light"]) .kind-decision .card {fill:#241b36}
+svg:not([data-theme="light"]) .kind-decision .blocked {stroke:#d2baff}
+svg:not([data-theme="light"]) .kind-gate .accent {fill:#ffc579}
+svg:not([data-theme="light"]) .kind-gate .card {fill:#302213}
+svg:not([data-theme="light"]) .kind-gate .blocked {stroke:#ffc579}
+svg:not([data-theme="light"]) .kind-effect .accent {fill:#ffa6b5}
+svg:not([data-theme="light"]) .kind-effect .card {fill:#321e28}
+svg:not([data-theme="light"]) .kind-effect .blocked {stroke:#ffa6b5}
+}</style>
+<rect x="1" y="1" width="638" height="808" rx="16" class="canvas"/>
+<text x="24" y="49" class="title" text-anchor="start">Can reload restore coverage?</text>
+<text x="24" y="80" class="sub" text-anchor="start">A request must pass both fit and coverage.</text>
+<g data-step="1">
+<rect x="24" y="102" width="592" height="172" rx="12" class="card"/>
+<text x="38" y="132" class="h" text-anchor="start">Symbolic comparison · B = 3,500 input tokens</text>
+<path d="M38 145 L602 145" class="rule"/>
+<path d="M38 184 L602 184" class="rule"/>
+<path d="M38 223 L602 223" class="rule"/>
+<g class="kind-gate">
+<text x="38" y="173" class="note" text-anchor="start">Verbatim</text>
+<text x="311" y="173" class="mono note" text-anchor="middle">3,700</text>
+<text x="374" y="173" class="note accent" text-anchor="start">Fails fit</text>
+</g>
+<g class="kind-info">
+<text x="38" y="212" class="note" text-anchor="start">Checked compact</text>
+<text x="311" y="212" class="mono note" text-anchor="middle">3,400</text>
+<text x="374" y="212" class="note accent" text-anchor="start">Fits · Covers E@7</text>
+</g>
+<g class="kind-gate">
+<text x="38" y="251" class="note" text-anchor="start">Condition dropped</text>
+<text x="311" y="251" class="mono note" text-anchor="middle">3,400</text>
+<text x="374" y="251" class="note accent" text-anchor="start">Fits · Coverage gap</text>
+</g>
+</g>
+<g data-step="2">
+<g class="kind-gate">
+<rect x="24" y="290" width="592" height="101" rx="12" class="card"/>
+<text x="38" y="319" class="h accent" text-anchor="start">Compacted draft</text>
+<text x="38" y="345" class="note" text-anchor="start">Expedited conclusion and pinned locator remain.</text>
+<text x="38" y="369" class="note" text-anchor="start">Signed-receipt condition is missing.</text>
+</g>
+</g>
+<g data-step="3">
+<path d="M320 396 V413 m-5 -6 l5 6 5 -6" class="edge"/>
+<g class="kind-decision">
+<rect x="24" y="420" width="592" height="101" rx="12" class="card"/>
+<text x="38" y="449" class="h accent" text-anchor="start">Coverage gap triggers reload</text>
+<text x="38" y="475" class="note" text-anchor="start">While eligible, use attempt ID, permission and locator.</text>
+<text x="38" y="499" class="note" text-anchor="start">Resolver expects E@7.</text>
+</g>
+</g>
+<g data-step="4">
+<path d="M320 525 v9 H168 v13 m-5 -6 5 6 5 -6 M320 534 H472 v13 m-5 -6 5 6 5 -6" class="edge"/>
+<g class="kind-info">
+<rect x="24" y="554" width="288" height="74" rx="12" class="card"/>
+<text x="38" y="583" class="h accent" text-anchor="start">Returns E@7</text>
+<text x="38" y="609" class="note" text-anchor="start">Verified for rendering</text>
+</g>
+<g class="kind-gate">
+<rect x="328" y="554" width="288" height="74" rx="12" class="card"/>
+<text x="342" y="583" class="h accent" text-anchor="start">Returns E@8</text>
+<text x="342" y="609" class="note" text-anchor="start">Revision mismatch</text>
+</g>
+</g>
+<g data-step="5">
+<path d="M168 632 V649 m-5 -6 l5 6 5 -6" class="edge"/>
+<path d="M472 632 V649 m-5 -6 l5 6 5 -6" class="edge"/>
+<g class="kind-info">
+<rect x="24" y="656" width="288" height="99" rx="12" class="card"/>
+<text x="38" y="685" class="h accent" text-anchor="start">Restore the condition</text>
+<text x="38" y="711" class="note" text-anchor="start">Recheck coverage</text>
+<text x="38" y="735" class="note" text-anchor="start">and full fit before freeze</text>
+</g>
+<g class="kind-effect">
+<rect x="328" y="656" width="288" height="99" rx="12" class="card blocked"/>
+<text x="342" y="685" class="h accent" text-anchor="start">E@7 unresolved</text>
+<text x="342" y="711" class="note" text-anchor="start">Handoff held while</text>
+<text x="342" y="735" class="note" text-anchor="start">the gap remains</text>
+</g>
+<text x="38" y="784" class="note" text-anchor="start">No model input yet</text>
+<text x="342" y="784" class="note" text-anchor="start">No model input</text>
+</g>
+</svg>
