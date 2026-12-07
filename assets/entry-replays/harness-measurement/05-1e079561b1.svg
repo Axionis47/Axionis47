@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="654" viewBox="0 0 720 654" role="img" aria-labelledby="title desc">
+<title id="title">Later evidence revises the recovery snapshot</title>
+<desc id="desc">The same cohort, rules, and window ending at 60 seconds apply to both report versions. The verifier accepts at 13 seconds and a delayed copy reaches the owner at 14 seconds. The example posits a second actual in-window commit c2, whose proof and complete owner history arrive at second 66. At cutoff 65, one run is verified and one interrupted operation is documented. Recovery is unresolved, zero duplicates are observed, and none of one duplicate statuses is classified, so D over K is undefined. At cutoff 66, V and N remain one. The operation is an established nonrecovery, and D and K both equal one.</desc>
+<style>
+text {font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;}
+.title {font-size:32px;font-weight:700;letter-spacing:-.45px}
+.head {font-size:25px;font-weight:700;letter-spacing:-.25px}
+.body {font-size:22px}
+.small {font-size:21px}
+.key {font-size:21px;font-weight:700}
+.num {font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.edge {fill:none;stroke-width:2}
+.rect {stroke-width:1.5}
+.dash {stroke-dasharray:7 6}
+
+.ink {fill:#182338} .muted {fill:#46546a}
+.neutral {fill:#f6f8fc;stroke:#c5cfdd} .rule {stroke:#b5c2d3}
+.work {fill:#eaf3ff;stroke:#86adde} .work-ink {fill:#174a82}
+.info {fill:#e8f6f4;stroke:#75b5ae} .info-ink {fill:#1a5854}
+.control {fill:#f1eeff;stroke:#a69bd2} .control-ink {fill:#4b3c84}
+.guard {fill:#fff4df;stroke:#d4a64d} .guard-ink {fill:#784908}
+.effect {fill:#fff0f2;stroke:#d49ba8} .effect-ink {fill:#87354b}
+.flow {stroke:#586a83} .arrow {fill:#586a83}
+.horizon {stroke:#9a640d}
+.orig {stroke:#26796f} .orig-dot {fill:#26796f} .next {stroke:#6452a1} .next-dot {fill:#6452a1}
+
+@media (prefers-color-scheme: dark) { 
+.ink {fill:#edf1fa} .muted {fill:#bec9d9}
+.neutral {fill:#1a222f;stroke:#52637d} .rule {stroke:#71829e}
+.work {fill:#172c45;stroke:#638ab7} .work-ink {fill:#afd4ff}
+.info {fill:#163332;stroke:#528e88} .info-ink {fill:#a7e6dd}
+.control {fill:#28233e;stroke:#8c7eb4} .control-ink {fill:#d7cbff}
+.guard {fill:#372c19;stroke:#aa8848} .guard-ink {fill:#ffd48c}
+.effect {fill:#3b2430;stroke:#ae7385} .effect-ink {fill:#ffc0cf}
+.flow {stroke:#a1aec4} .arrow {fill:#a1aec4}
+.horizon {stroke:#e8b762}
+.orig {stroke:#88d4c6} .orig-dot {fill:#88d4c6} .next {stroke:#c2affc} .next-dot {fill:#c2affc}
+ }</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<text x="24" y="43" class="title ink" text-anchor="start">What changes when proof arrives?</text>
+<text x="24" y="75" class="small muted" text-anchor="start">Same cohort, rules and W ending at 60 s</text>
+<rect x="24" y="98" width="672" height="104" rx="12" class="rect effect "/>
+<text x="44" y="129" class="head effect-ink" text-anchor="start">Events in W</text>
+<text x="44" y="159" class="small ink" text-anchor="start">13 s  Verifier accepts   ·   14 s  Delayed request reaches owner</text>
+<text x="44" y="185" class="small ink" text-anchor="start">Fault case  ·  Owner commits a distinct c2 within W.</text>
+<rect x="24" y="225" width="672" height="370" rx="12" class="rect neutral "/>
+<text x="310" y="262" class="head control-ink" text-anchor="start">C = 65 s</text>
+<text x="506" y="262" class="head control-ink" text-anchor="start">C = 66 s</text>
+<text x="310" y="292" class="small muted" text-anchor="start">Only c visible.</text>
+<text x="310" y="317" class="small muted" text-anchor="start">Uniqueness open.</text>
+<text x="506" y="292" class="small muted" text-anchor="start">c2 proof arrives.</text>
+<text x="506" y="317" class="small muted" text-anchor="start">Full owner history.</text>
+<path d="M44 334L676 334" class="edge rule "/>
+<path d="M44 374L676 374" class="edge rule "/>
+<path d="M44 414L676 414" class="edge rule "/>
+<path d="M44 473L676 473" class="edge rule "/>
+<path d="M44 511L676 511" class="edge rule "/>
+<path d="M44 549L676 549" class="edge rule "/>
+<text x="44" y="362" class="small ink" text-anchor="start">Verified runs · V</text>
+<text x="310" y="362" class="key ink" text-anchor="start">1</text>
+<text x="506" y="362" class="key ink" text-anchor="start">1</text>
+<text x="44" y="402" class="small ink" text-anchor="start">Interrupted operations · N</text>
+<text x="310" y="402" class="key ink" text-anchor="start">1</text>
+<text x="506" y="402" class="key ink" text-anchor="start">1</text>
+<text x="44" y="441" class="small ink" text-anchor="start">Recovery status</text>
+<text x="310" y="441" class="key guard-ink" text-anchor="start">Unresolved</text>
+<text x="506" y="441" class="key effect-ink" text-anchor="start">Established</text>
+<text x="44" y="500" class="small ink" text-anchor="start">Observed duplicates · D/N</text>
+<text x="310" y="500" class="key ink" text-anchor="start">0/1</text>
+<text x="506" y="500" class="key ink" text-anchor="start">1/1</text>
+<text x="44" y="538" class="small ink" text-anchor="start">Classified coverage · K/N</text>
+<text x="310" y="538" class="key ink" text-anchor="start">0/1</text>
+<text x="506" y="538" class="key ink" text-anchor="start">1/1</text>
+<text x="44" y="576" class="small ink" text-anchor="start">Among classified · D/K</text>
+<text x="310" y="576" class="key ink" text-anchor="start">Undefined (0/0)</text>
+<text x="506" y="576" class="key ink" text-anchor="start">1/1</text>
+<text x="506" y="466" class="key effect-ink" text-anchor="start">nonrecovery</text>
+<text x="24" y="631" class="small muted" text-anchor="start">D counts ops with duplicates. K counts classified ops.</text>
+</svg>

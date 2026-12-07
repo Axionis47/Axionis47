@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="705" viewBox="0 0 720 705" role="img" aria-labelledby="title desc">
+<title id="title">One numerator, three populations</title>
+<desc id="desc">Five eligible offers include four documented admissions and one offer outside documented admissions, whose status is unspecified in the example. Classified admissions consist of two verified successes, one affirmative failure, and one unresolved outcome. The rates are two fifths of offers, two fourths of admissions, and two thirds of resolved admissions, with three fourths resolution coverage. If admission proof is missing at the cutoff, the offer remains unresolved at intake and outside documented admissions.</desc>
+<style>
+text {font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;}
+.title {font-size:32px;font-weight:700;letter-spacing:-.45px}
+.head {font-size:25px;font-weight:700;letter-spacing:-.25px}
+.body {font-size:22px}
+.small {font-size:21px}
+.key {font-size:21px;font-weight:700}
+.num {font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.edge {fill:none;stroke-width:2}
+.rect {stroke-width:1.5}
+.dash {stroke-dasharray:7 6}
+
+.ink {fill:#182338} .muted {fill:#46546a}
+.neutral {fill:#f6f8fc;stroke:#c5cfdd} .rule {stroke:#b5c2d3}
+.work {fill:#eaf3ff;stroke:#86adde} .work-ink {fill:#174a82}
+.info {fill:#e8f6f4;stroke:#75b5ae} .info-ink {fill:#1a5854}
+.control {fill:#f1eeff;stroke:#a69bd2} .control-ink {fill:#4b3c84}
+.guard {fill:#fff4df;stroke:#d4a64d} .guard-ink {fill:#784908}
+.effect {fill:#fff0f2;stroke:#d49ba8} .effect-ink {fill:#87354b}
+.flow {stroke:#586a83} .arrow {fill:#586a83}
+.horizon {stroke:#9a640d}
+.orig {stroke:#26796f} .orig-dot {fill:#26796f} .next {stroke:#6452a1} .next-dot {fill:#6452a1}
+
+@media (prefers-color-scheme: dark) { 
+.ink {fill:#edf1fa} .muted {fill:#bec9d9}
+.neutral {fill:#1a222f;stroke:#52637d} .rule {stroke:#71829e}
+.work {fill:#172c45;stroke:#638ab7} .work-ink {fill:#afd4ff}
+.info {fill:#163332;stroke:#528e88} .info-ink {fill:#a7e6dd}
+.control {fill:#28233e;stroke:#8c7eb4} .control-ink {fill:#d7cbff}
+.guard {fill:#372c19;stroke:#aa8848} .guard-ink {fill:#ffd48c}
+.effect {fill:#3b2430;stroke:#ae7385} .effect-ink {fill:#ffc0cf}
+.flow {stroke:#a1aec4} .arrow {fill:#a1aec4}
+.horizon {stroke:#e8b762}
+.orig {stroke:#88d4c6} .orig-dot {fill:#88d4c6} .next {stroke:#c2affc} .next-dot {fill:#c2affc}
+ }</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<text x="24" y="43" class="title ink" text-anchor="start">One numerator, three populations</text>
+<text x="24" y="75" class="small muted" text-anchor="start">Five-offer example at cutoff C</text>
+<rect x="24" y="98" width="672" height="56" rx="12" class="rect work "/>
+<text x="44" y="134" class="head work-ink" text-anchor="start">Eligible offers · E = 5</text>
+<path d="M360 154V176H224V189" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M360 176H566V189" class="edge flow" marker-end="url(#arrow)"/>
+<rect x="24" y="195" width="400" height="59" rx="12" class="rect control "/>
+<rect x="436" y="195" width="260" height="59" rx="12" class="rect guard "/>
+<text x="44" y="232" class="head control-ink" text-anchor="start">Documented admissions · A = 4</text>
+<text x="453" y="220" class="key guard-ink">Outside A · 1 offer</text>
+<text x="453" y="244" class="small ink">Rejected or unresolved</text>
+<path d="M224 254V275H118V287" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M224 275H361V287" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M361 275H602V287" class="edge flow" marker-end="url(#arrow)"/>
+<rect x="24" y="293" width="188" height="76" rx="12" class="rect info "/>
+<rect x="266" y="293" width="190" height="76" rx="12" class="rect neutral "/>
+<rect x="506" y="293" width="190" height="76" rx="12" class="rect neutral "/>
+<text x="118" y="323" class="key info-ink" text-anchor="middle">Verified success</text>
+<text x="118" y="351" class="head ink" text-anchor="middle">V = 2</text>
+<text x="361" y="323" class="key ink" text-anchor="middle">Affirmative failure</text>
+<text x="361" y="351" class="head ink" text-anchor="middle">F = 1</text>
+<text x="601" y="323" class="key ink" text-anchor="middle">Unresolved run</text>
+<text x="601" y="351" class="head ink" text-anchor="middle">U = 1</text>
+<text x="24" y="405" class="key muted" text-anchor="start">A = V + F + U</text>
+<path d="M177 398L696 398" class="edge rule "/>
+<rect x="24" y="424" width="328" height="79" rx="12" class="rect neutral "/>
+<text x="41" y="472" class="num info-ink" text-anchor="start">2/5</text>
+<text x="112" y="455" class="key ink" text-anchor="start">Of eligible offers</text>
+<text x="112" y="484" class="small muted" text-anchor="start">V / E</text>
+<rect x="368" y="424" width="328" height="79" rx="12" class="rect neutral "/>
+<text x="385" y="472" class="num info-ink" text-anchor="start">2/4</text>
+<text x="456" y="455" class="key ink" text-anchor="start">Of admitted runs</text>
+<text x="456" y="484" class="small muted" text-anchor="start">V / A</text>
+<rect x="24" y="516" width="328" height="79" rx="12" class="rect neutral "/>
+<text x="41" y="564" class="num info-ink" text-anchor="start">2/3</text>
+<text x="112" y="547" class="key ink" text-anchor="start">Of resolved runs</text>
+<text x="112" y="576" class="small muted" text-anchor="start">V / (V + F)</text>
+<rect x="368" y="516" width="328" height="79" rx="12" class="rect neutral "/>
+<text x="385" y="564" class="num info-ink" text-anchor="start">3/4</text>
+<text x="456" y="547" class="key ink" text-anchor="start">Resolution coverage</text>
+<text x="456" y="576" class="small muted" text-anchor="start">(V + F) / A</text>
+<rect x="24" y="613" width="672" height="74" rx="12" class="rect guard dash"/>
+<text x="44" y="643" class="key guard-ink" text-anchor="start">Missing admission receipt at C?</text>
+<text x="44" y="672" class="body ink" text-anchor="start">Keep the offer in E as unresolved admission, outside A.</text>
+</svg>

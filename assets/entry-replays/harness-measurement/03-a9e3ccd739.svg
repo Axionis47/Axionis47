@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="687" viewBox="0 0 720 687" role="img" aria-labelledby="title desc">
+<title id="title">Which attempt governs handoff credit?</title>
+<desc id="desc">Stage s remains unsettled through W ending at second 20. Attempt b uses revision x at 6 seconds, and its receipt arrives at second 64, before cutoff 65 in both cases. When reselection occurs at second 21, b governs and handoff credit is one. When reselection moves to second 19, a governs and never binds x, so governing-attempt credit is zero. Historical credit is one in both cases.</desc>
+<style>
+text {font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;}
+.title {font-size:32px;font-weight:700;letter-spacing:-.45px}
+.head {font-size:25px;font-weight:700;letter-spacing:-.25px}
+.body {font-size:22px}
+.small {font-size:21px}
+.key {font-size:21px;font-weight:700}
+.num {font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.edge {fill:none;stroke-width:2}
+.rect {stroke-width:1.5}
+.dash {stroke-dasharray:7 6}
+
+.ink {fill:#182338} .muted {fill:#46546a}
+.neutral {fill:#f6f8fc;stroke:#c5cfdd} .rule {stroke:#b5c2d3}
+.work {fill:#eaf3ff;stroke:#86adde} .work-ink {fill:#174a82}
+.info {fill:#e8f6f4;stroke:#75b5ae} .info-ink {fill:#1a5854}
+.control {fill:#f1eeff;stroke:#a69bd2} .control-ink {fill:#4b3c84}
+.guard {fill:#fff4df;stroke:#d4a64d} .guard-ink {fill:#784908}
+.effect {fill:#fff0f2;stroke:#d49ba8} .effect-ink {fill:#87354b}
+.flow {stroke:#586a83} .arrow {fill:#586a83}
+.horizon {stroke:#9a640d}
+.orig {stroke:#26796f} .orig-dot {fill:#26796f} .next {stroke:#6452a1} .next-dot {fill:#6452a1}
+
+@media (prefers-color-scheme: dark) { 
+.ink {fill:#edf1fa} .muted {fill:#bec9d9}
+.neutral {fill:#1a222f;stroke:#52637d} .rule {stroke:#71829e}
+.work {fill:#172c45;stroke:#638ab7} .work-ink {fill:#afd4ff}
+.info {fill:#163332;stroke:#528e88} .info-ink {fill:#a7e6dd}
+.control {fill:#28233e;stroke:#8c7eb4} .control-ink {fill:#d7cbff}
+.guard {fill:#372c19;stroke:#aa8848} .guard-ink {fill:#ffd48c}
+.effect {fill:#3b2430;stroke:#ae7385} .effect-ink {fill:#ffc0cf}
+.flow {stroke:#a1aec4} .arrow {fill:#a1aec4}
+.horizon {stroke:#e8b762}
+.orig {stroke:#88d4c6} .orig-dot {fill:#88d4c6} .next {stroke:#c2affc} .next-dot {fill:#c2affc}
+ }</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<text x="24" y="43" class="title ink" text-anchor="start">Which attempt governs handoff credit?</text>
+<text x="24" y="75" class="small muted" text-anchor="start">Stage s is unsettled through W. Attempt a never binds x.</text>
+<rect x="24" y="96" width="672" height="52" rx="12" class="rect info "/>
+<text x="44" y="130" class="key info-ink" text-anchor="start">Both cases  ·  Use receipt arrives at 64 s, before C = 65 s</text>
+<text x="25" y="181" class="small muted" text-anchor="start">Occurrence order</text>
+<text x="224" y="181" class="key muted" text-anchor="middle">6 s</text>
+<text x="351" y="181" class="key muted" text-anchor="middle">19 s</text>
+<text x="450" y="181" class="key guard-ink" text-anchor="middle">20 s</text>
+<text x="554" y="181" class="key muted" text-anchor="middle">21 s</text>
+<path d="M450 190L450 414" class="edge horizon dash"/>
+<text x="25" y="238" class="key ink" text-anchor="start">Case: 21 s</text>
+<text x="25" y="264" class="small muted" text-anchor="start">Selection</text>
+<path d="M184 258L554 258" class="edge orig "/>
+<path d="M554 258L671 258" class="edge next "/>
+<circle cx="224" cy="258" r="6" class="orig-dot"/>
+<circle cx="554" cy="258" r="6" class="next-dot"/>
+<text x="224" y="243" class="small info-ink" text-anchor="middle">b uses x</text>
+<text x="563" y="242" class="key control-ink" text-anchor="start">b → a</text>
+<text x="415" y="282" class="key info-ink" text-anchor="middle">b</text>
+<text x="647" y="282" class="key control-ink" text-anchor="middle">a</text>
+<text x="25" y="350" class="key ink" text-anchor="start">Case: 19 s</text>
+<text x="25" y="376" class="small muted" text-anchor="start">Selection</text>
+<path d="M184 370L351 370" class="edge orig "/>
+<path d="M351 370L671 370" class="edge next "/>
+<circle cx="224" cy="370" r="6" class="orig-dot"/>
+<circle cx="351" cy="370" r="6" class="next-dot"/>
+<text x="224" y="355" class="small info-ink" text-anchor="middle">b uses x</text>
+<text x="351" y="355" class="key control-ink" text-anchor="middle">b → a</text>
+<text x="406" y="394" class="key control-ink" text-anchor="middle">a</text>
+<text x="450" y="443" class="key guard-ink" text-anchor="middle">W ends</text>
+<rect x="24" y="464" width="672" height="168" rx="12" class="rect neutral "/>
+<text x="426" y="495" class="key ink" text-anchor="middle">21 s reselection</text>
+<text x="604" y="495" class="key ink" text-anchor="middle">19 s reselection</text>
+<path d="M44 508L676 508" class="edge rule "/>
+<text x="44" y="538" class="body ink" text-anchor="start">Governing attempt at 20 s</text>
+<text x="426" y="538" class="head info-ink" text-anchor="middle">b</text>
+<text x="604" y="538" class="head control-ink" text-anchor="middle">a</text>
+<text x="44" y="575" class="body ink" text-anchor="start">Governing-attempt credit</text>
+<text x="426" y="575" class="head info-ink" text-anchor="middle">1/1</text>
+<text x="604" y="575" class="head control-ink" text-anchor="middle">0/1</text>
+<text x="44" y="611" class="body ink" text-anchor="start">Historical-use credit</text>
+<text x="426" y="611" class="head info-ink" text-anchor="middle">1/1</text>
+<text x="604" y="611" class="head info-ink" text-anchor="middle">1/1</text>
+<text x="24" y="663" class="small muted" text-anchor="start">One required, eligible handoff h in each case.</text>
+</svg>

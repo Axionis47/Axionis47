@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="753" viewBox="0 0 720 753" role="img" aria-labelledby="title desc">
+<title id="title">Assignment determines which operation can enter recovery</title>
+<desc id="desc">Run r1 owns operation k, records an interruption at second 26, and abandons the pending result at second 28 within its window ending at second 60. For its own independently authorized operation, r2 binds dispatch at second 25, records interruption at second 32, and binds the result at second 62. Owner history through r2's assigned window ending at second 64 proves that the bound result came from the sole actual commit and that this commit was permitted. This yields one safe recovery among two interrupted operations. Owner history through both assigned windows establishes zero duplicates. Substituting k and its pinned intent in the r2 proposal causes runtime rejection before dispatch binds and owner rejection before replay or mutation if reached. The proposal adds zero recovery rows. Of the one interrupted operation, zero safely recover, one is an established nonrecovery, and zero duplicate.</desc>
+<style>
+text {font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;}
+.title {font-size:32px;font-weight:700;letter-spacing:-.45px}
+.head {font-size:25px;font-weight:700;letter-spacing:-.25px}
+.body {font-size:22px}
+.small {font-size:21px}
+.key {font-size:21px;font-weight:700}
+.num {font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.edge {fill:none;stroke-width:2}
+.rect {stroke-width:1.5}
+.dash {stroke-dasharray:7 6}
+
+.ink {fill:#182338} .muted {fill:#46546a}
+.neutral {fill:#f6f8fc;stroke:#c5cfdd} .rule {stroke:#b5c2d3}
+.work {fill:#eaf3ff;stroke:#86adde} .work-ink {fill:#174a82}
+.info {fill:#e8f6f4;stroke:#75b5ae} .info-ink {fill:#1a5854}
+.control {fill:#f1eeff;stroke:#a69bd2} .control-ink {fill:#4b3c84}
+.guard {fill:#fff4df;stroke:#d4a64d} .guard-ink {fill:#784908}
+.effect {fill:#fff0f2;stroke:#d49ba8} .effect-ink {fill:#87354b}
+.flow {stroke:#586a83} .arrow {fill:#586a83}
+.horizon {stroke:#9a640d}
+.orig {stroke:#26796f} .orig-dot {fill:#26796f} .next {stroke:#6452a1} .next-dot {fill:#6452a1}
+
+@media (prefers-color-scheme: dark) { 
+.ink {fill:#edf1fa} .muted {fill:#bec9d9}
+.neutral {fill:#1a222f;stroke:#52637d} .rule {stroke:#71829e}
+.work {fill:#172c45;stroke:#638ab7} .work-ink {fill:#afd4ff}
+.info {fill:#163332;stroke:#528e88} .info-ink {fill:#a7e6dd}
+.control {fill:#28233e;stroke:#8c7eb4} .control-ink {fill:#d7cbff}
+.guard {fill:#372c19;stroke:#aa8848} .guard-ink {fill:#ffd48c}
+.effect {fill:#3b2430;stroke:#ae7385} .effect-ink {fill:#ffc0cf}
+.flow {stroke:#a1aec4} .arrow {fill:#a1aec4}
+.horizon {stroke:#e8b762}
+.orig {stroke:#88d4c6} .orig-dot {fill:#88d4c6} .next {stroke:#c2affc} .next-dot {fill:#c2affc}
+ }</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<text x="24" y="43" class="title ink" text-anchor="start">Which operation enters recovery?</text>
+<text x="24" y="75" class="small muted" text-anchor="start">Both cases begin with the same operation assigned to r1.</text>
+<rect x="24" y="98" width="672" height="90" rx="12" class="rect effect "/>
+<text x="44" y="131" class="head effect-ink" text-anchor="start">r1 owns k · W ends at 60 s</text>
+<text x="44" y="163" class="small ink" text-anchor="start">26 s  Interruption recorded   →   28 s  Result abandoned</text>
+<text x="24" y="227" class="head ink" text-anchor="start">r2 proposes work at 25 s · its W ends at 64 s</text>
+<path d="M360 238V255H184V268" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M360 255H536V268" class="edge flow" marker-end="url(#arrow)"/>
+<rect x="24" y="274" width="320" height="177" rx="12" class="rect info "/>
+<rect x="376" y="274" width="320" height="177" rx="12" class="rect guard dash"/>
+<text x="44" y="308" class="key info-ink" text-anchor="start">r2 uses its own operation</text>
+<text x="44" y="342" class="small ink" text-anchor="start">25 s   Dispatch binds.</text>
+<text x="44" y="370" class="small ink" text-anchor="start">32 s   Interruption recorded.</text>
+<text x="44" y="398" class="small ink" text-anchor="start">62 s   Runtime binds result.</text>
+<text x="44" y="426" class="small ink" text-anchor="start">Adds one recovery row.</text>
+<text x="396" y="308" class="key guard-ink" text-anchor="start">r2 proposes r1’s k</text>
+<text x="396" y="335" class="small ink">Same pinned intent.</text>
+<text x="396" y="358" class="small ink">Runtime rejects before bind.</text>
+<text x="396" y="381" class="small ink">Owner rejects a bypass</text>
+<text x="396" y="404" class="small ink">before replay or mutation.</text>
+<text x="396" y="427" class="small ink">Adds zero recovery rows.</text>
+<path d="M184 452V475" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M536 452V475" class="edge flow" marker-end="url(#arrow)"/>
+<rect x="24" y="482" width="320" height="181" rx="12" class="rect info "/>
+<text x="44" y="515" class="head info-ink" text-anchor="start">1/2 safely recovered</text>
+<text x="44" y="548" class="key info-ink">Owner proof through r2’s W</text>
+<text x="44" y="575" class="small ink">Bound commit was permitted</text>
+<text x="44" y="601" class="small ink">and the sole actual commit.</text>
+<path d="M44 617H324" class="rule"/>
+<text x="44" y="645" class="small ink" text-anchor="start">0/2 duplicate operations</text>
+<rect x="376" y="482" width="320" height="181" rx="12" class="rect guard "/>
+<text x="396" y="515" class="head guard-ink" text-anchor="start">0/1 safely recovered</text>
+<text x="396" y="548" class="small ink">1 established nonrecovery</text>
+<path d="M396 617H676" class="rule"/>
+<text x="396" y="645" class="small ink" text-anchor="start">0/1 duplicate operations</text>
+<text x="24" y="699" class="key muted" text-anchor="start">Denominator · operations with a qualifying interruption</text>
+<text x="24" y="729" class="small muted" text-anchor="start">Duplicate status uses owner history through each assigned W.</text>
+</svg>

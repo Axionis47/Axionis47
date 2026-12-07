@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" role="img" aria-labelledby="title desc">
+<title id="title">Receipts that earn credit</title>
+<desc id="desc">In the reference run, one eligible offer e is admitted as r. The report counts events through second 60 from evidence available by second 65. Delivery prerequisites make handoff h eligible and activate stage s. The consumer binds x to a for y, and the controller settles s with a and y. The runtime records the interruption when the reply was lost, then binds the existing commit c, and the owner history proves c was the sole commit. The runtime stops at 12 seconds and the verifier accepts at 13 seconds. The report credits one verified run, one successful stage, one correct handoff, one safely recovered operation, and zero duplicate operations. If a delivery prerequisite stays unmet, h stays ineligible and s inactive.</desc>
+<style>
+text {font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;}
+.title {font-size:32px;font-weight:700;letter-spacing:-.45px}
+.head {font-size:25px;font-weight:700;letter-spacing:-.25px}
+.body {font-size:22px}
+.small {font-size:21px}
+.key {font-size:21px;font-weight:700}
+.num {font-size:29px;font-weight:700;font-variant-numeric:tabular-nums}
+.edge {fill:none;stroke-width:2}
+.rect {stroke-width:1.5}
+.dash {stroke-dasharray:7 6}
+
+.ink {fill:#182338} .muted {fill:#46546a}
+.neutral {fill:#f6f8fc;stroke:#c5cfdd} .rule {stroke:#b5c2d3}
+.work {fill:#eaf3ff;stroke:#86adde} .work-ink {fill:#174a82}
+.info {fill:#e8f6f4;stroke:#75b5ae} .info-ink {fill:#1a5854}
+.control {fill:#f1eeff;stroke:#a69bd2} .control-ink {fill:#4b3c84}
+.guard {fill:#fff4df;stroke:#d4a64d} .guard-ink {fill:#784908}
+.effect {fill:#fff0f2;stroke:#d49ba8} .effect-ink {fill:#87354b}
+.flow {stroke:#586a83} .arrow {fill:#586a83}
+.horizon {stroke:#9a640d}
+.orig {stroke:#26796f} .orig-dot {fill:#26796f} .next {stroke:#6452a1} .next-dot {fill:#6452a1}
+
+@media (prefers-color-scheme: dark) { 
+.ink {fill:#edf1fa} .muted {fill:#bec9d9}
+.neutral {fill:#1a222f;stroke:#52637d} .rule {stroke:#71829e}
+.work {fill:#172c45;stroke:#638ab7} .work-ink {fill:#afd4ff}
+.info {fill:#163332;stroke:#528e88} .info-ink {fill:#a7e6dd}
+.control {fill:#28233e;stroke:#8c7eb4} .control-ink {fill:#d7cbff}
+.guard {fill:#372c19;stroke:#aa8848} .guard-ink {fill:#ffd48c}
+.effect {fill:#3b2430;stroke:#ae7385} .effect-ink {fill:#ffc0cf}
+.flow {stroke:#a1aec4} .arrow {fill:#a1aec4}
+.horizon {stroke:#e8b762}
+.orig {stroke:#88d4c6} .orig-dot {fill:#88d4c6} .next {stroke:#c2affc} .next-dot {fill:#c2affc}
+ }</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="arrow"/></marker></defs>
+<text x="24" y="43" class="title ink" text-anchor="start">Which receipts earn credit?</text>
+<text x="24" y="75" class="small muted" text-anchor="start">Reference trace · W ends at 60 s · evidence cutoff C = 65 s</text>
+<rect x="24" y="98" width="320" height="58" rx="12" class="rect work "/>
+<rect x="376" y="98" width="320" height="58" rx="12" class="rect control "/>
+<text x="44" y="135" class="head work-ink" text-anchor="start">0 s  ·  Eligible offer e</text>
+<text x="396" y="135" class="head control-ink" text-anchor="start">1 s  ·  Run r admitted</text>
+<path d="M347 127H369" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M536 157V175H184V185" class="edge flow" marker-end="url(#arrow)"/>
+<path d="M536 175V185" class="edge flow" marker-end="url(#arrow)"/>
+<rect x="24" y="191" width="320" height="212" rx="12" class="rect info "/>
+<text x="44" y="222" class="head info-ink" text-anchor="start">Stage &amp; handoff</text>
+<text x="44" y="254" class="body ink" text-anchor="start">Publication + delivery</text>
+<text x="44" y="282" class="body ink" text-anchor="start">prerequisites → eligible h.</text>
+<text x="44" y="310" class="body ink" text-anchor="start">Controller activates s.</text>
+<text x="44" y="338" class="body ink" text-anchor="start">Consumer binds x to a for y.</text>
+<text x="44" y="366" class="body ink" text-anchor="start">12 s   s settles with a and y.</text>
+<rect x="376" y="191" width="320" height="212" rx="12" class="rect effect "/>
+<text x="396" y="222" class="head effect-ink" text-anchor="start">Effect &amp; runtime result</text>
+<text x="396" y="254" class="small ink" text-anchor="start">9 s   Owner commits c via d1.</text>
+<text x="396" y="282" class="small ink" text-anchor="start">10 s   Interruption logged.</text>
+<text x="396" y="310" class="small ink" text-anchor="start">11 s   Replay returns c via d2.</text>
+<text x="396" y="338" class="small ink" text-anchor="start">Runtime binds the result.</text>
+<text x="396" y="366" class="small ink" text-anchor="start">Audit proves sole c through W.</text>
+<text x="44" y="426" class="small muted">Policy p checks generation, use of x for y, and a permitted commit.</text>
+<rect x="24" y="435" width="672" height="78" rx="12" class="rect control "/>
+<text x="44" y="464" class="key control-ink" text-anchor="start">12 s  Stop closes dispatch</text>
+<text x="392" y="464" class="key control-ink" text-anchor="start">13 s  Verifier accepts y</text>
+<path d="M360 450L360 498" class="edge rule"/>
+<text x="44" y="494" class="small ink" text-anchor="start">Runtime stop receipt</text>
+<text x="392" y="494" class="small ink" text-anchor="start">Acceptance disposition</text>
+<rect x="24" y="532" width="672" height="105" rx="12" class="rect neutral "/>
+<text x="44" y="560" class="key ink">1/1 admitted run verified</text>
+<text x="44" y="589" class="key ink">1/1 declared stage succeeded</text>
+<text x="44" y="618" class="key ink">1/1 required handoff credited</text>
+<text x="382" y="560" class="key ink">Interrupted operations</text>
+<text x="382" y="589" class="key ink">1/1 safely recovered</text>
+<text x="382" y="618" class="key ink">0/1 with duplicate commits</text>
+<rect x="24" y="655" width="672" height="79" rx="12" class="rect guard dash"/>
+<text x="44" y="684" class="key guard-ink" text-anchor="start">If a delivery prerequisite stays unmet through W</text>
+<text x="44" y="714" class="body ink" text-anchor="start">h stays ineligible and s never activates.</text>
+</svg>
