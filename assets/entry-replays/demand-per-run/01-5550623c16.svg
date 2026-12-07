@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="797" viewBox="0 0 640 797" role="img" aria-labelledby="title description">
+<title id="title">Count work at each pool. Count visits where they become ready</title>
+<desc id="description">One offered run creates one ready visit at P with 200 modeled input and 20 modeled output tokens. P releases at 10 seconds, then runtime acceptance readies A and B. Both send an HTTP request. In the reference, the gateway routes the two requests to different endpoints sharing X. The X scheduler records one ready visit for each, totaling two visits, 1,200 input tokens and 200 output tokens. If the gateway rejects B before routing, its send still counts and X records only A’s visit, totaling 600 input and 100 output tokens from the two sends. If both route and B commits with 900 modeled input tokens, X totals two visits and 1,500 input tokens.</desc>
+<metadata>Approved receipt a2e62546468d4b7886bb17795cf4a29d. SHA-256 934842deeadf4294e529e858cec6d64fdd16bac52d89451f713139b846ace310.</metadata>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+.title { font-size: 32px; font-weight: 740; letter-spacing: -.6px; }
+.big { font-size: 24px; font-weight: 730; }
+.label { font-size: 22px; font-weight: 660; }
+.body { font-size: 21px; }
+.small { font-size: 19px; }
+.num { font-variant-numeric: tabular-nums; }
+.paper { fill: #ffffff; stroke: #aabbd0; }
+text { fill: #14243a; }
+.muted { fill: #405674; }
+.plain { fill: #f2f6fb; stroke: #aabbd0; }
+.grid { fill: none; stroke: #aabbd0; stroke-width: 1; }
+.link { fill: none; stroke: #405674; stroke-width: 2; stroke-linecap: round; }
+.blue-box { fill: #dceeff; stroke: #16549a; }
+.teal-box { fill: #d9f4eb; stroke: #13624e; }
+.violet-box { fill: #eee7ff; stroke: #59369d; }
+.amber-box { fill: #fff0d5; stroke: #84500b; }
+.rose-box { fill: #ffe6eb; stroke: #972d4d; }
+.teal { fill: #13624e; }
+.violet { fill: #59369d; }
+.blue { fill: #16549a; }
+.amber { fill: #84500b; }
+.rose { fill: #972d4d; }
+.wait { fill: none; stroke: #84500b; stroke-width: 3; stroke-dasharray: 6 5; }
+@media (prefers-color-scheme: dark) {
+.paper { fill: #0d1117; stroke: #506680; }
+text { fill: #edf4ff; }
+.muted { fill: #b6c9e4; }
+.plain { fill: #182435; stroke: #506680; }
+.grid { fill: none; stroke: #506680; stroke-width: 1; }
+.link { fill: none; stroke: #b6c9e4; stroke-width: 2; stroke-linecap: round; }
+.blue-box { fill: #173653; stroke: #a5d3ff; }
+.teal-box { fill: #12372f; stroke: #94e1c8; }
+.violet-box { fill: #30254d; stroke: #d7c0ff; }
+.amber-box { fill: #3c2d19; stroke: #ffcf85; }
+.rose-box { fill: #442434; stroke: #ffb7c9; }
+.teal { fill: #94e1c8; }
+.violet { fill: #d7c0ff; }
+.blue { fill: #a5d3ff; }
+.amber { fill: #ffcf85; }
+.rose { fill: #ffb7c9; }
+.wait { fill: none; stroke: #ffcf85; stroke-width: 3; stroke-dasharray: 6 5; }
+}
+</style>
+<rect x="1" y="1" width="638" height="795" rx="17" class="paper"/>
+<text x="28" y="48" class="title" text-anchor="start">Count visits where they become ready</text>
+<text x="28" y="79" class="body muted" text-anchor="start">One offered run · Modeled input and output tokens</text>
+<rect x="28" y="108" width="584" height="83" rx="10" class="blue-box"/>
+<text x="48" y="143" class="big blue" text-anchor="start">Pool P</text>
+<text x="48" y="171" class="body" text-anchor="start">Predecessor</text>
+<text x="585" y="144" class="label" text-anchor="end">1 ready visit</text>
+<text x="585" y="172" class="body num" text-anchor="end">200 input · 20 output</text>
+<path d="M 320 191 V 210 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<rect x="28" y="213" width="584" height="70" rx="10" class="violet-box"/>
+<text x="48" y="241" class="label violet" text-anchor="start">P releases at 10 s</text>
+<text x="48" y="268" class="body" text-anchor="start">Then runtime acceptance makes A and B ready</text>
+<path d="M 320 283 V 302 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<rect x="28" y="305" width="584" height="69" rx="10" class="plain"/>
+<text x="48" y="332" class="label" text-anchor="start">A and B each send one HTTP request</text>
+<text x="48" y="359" class="body" text-anchor="start">Gateway receives both requests</text>
+<path d="M 320 374 V 387 M 169 387 H 471" class="link"/>
+<path d="M 169 387 V 405 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<path d="M 471 387 V 405 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<rect x="28" y="408" width="282" height="77" rx="10" class="teal-box"/>
+<text x="44" y="438" class="label teal" text-anchor="start">Route both requests</text>
+<text x="44" y="467" class="body" text-anchor="start">Two endpoints share X</text>
+<path d="M 169 485 V 504 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<rect x="28" y="507" width="282" height="184" rx="10" class="blue-box"/>
+<text x="44" y="537" class="label blue" text-anchor="start">Ready visits at X</text>
+<text x="44" y="566" class="body num" text-anchor="start">A · 600 input · 100 output</text>
+<text x="44" y="593" class="body num" text-anchor="start">B · 600 input · 100 output</text>
+<line x1="44" y1="607" x2="294" y2="607" class="grid"/>
+<text x="44" y="636" class="label blue num" text-anchor="start">2 ready visits</text>
+<text x="44" y="665" class="body num" text-anchor="start">1,200 input · 200 output</text>
+<rect x="330" y="408" width="282" height="77" rx="10" class="rose-box"/>
+<text x="346" y="438" class="label rose" text-anchor="start">Reject B before routing</text>
+<text x="346" y="467" class="body" text-anchor="start">A still routes to X</text>
+<path d="M 471 485 V 504 m -5 -6 l 5 6 l 5 -6" class="link"/>
+<rect x="330" y="507" width="282" height="184" rx="10" class="blue-box"/>
+<text x="346" y="537" class="label blue" text-anchor="start">Ready visits at X</text>
+<text x="346" y="566" class="body num" text-anchor="start">A · 600 input · 100 output</text>
+<text x="346" y="593" class="body num" text-anchor="start">B · no X-ready visit</text>
+<line x1="346" y1="607" x2="596" y2="607" class="grid"/>
+<text x="346" y="636" class="label blue num" text-anchor="start">1 ready visit</text>
+<text x="346" y="665" class="body num" text-anchor="start">600 input · 100 output</text>
+<rect x="28" y="710" width="584" height="66" rx="10" class="violet-box"/>
+<text x="48" y="738" class="body violet" text-anchor="start">If B commits with 900 input tokens and both route</text>
+<text x="48" y="764" class="label num" text-anchor="start">X totals 2 ready visits and 1,500 input</text>
+</svg>
