@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="685"
+     viewBox="0 0 760 685" role="img" aria-labelledby="title desc">
+  <title id="title">Tool controls. One W, two release decisions</title>
+  <desc id="desc">The runtime durably assigns W before possible release. When the direct grant is withdrawn, the shared release gate charges the direct attempt and denies release. A delegate with live authority and sufficient work budget can release the same W. The owner decides the write later.</desc>
+  <!-- Approved page SHA-256 928236af2cb844b3b4ce6ddd5281bdddc130e408bb194db1c38da544419feada.
+       Sketch A: Assignment &gt; branch by actor grant &gt; aligned charged gate results.
+       Sketch B: One gate sequence annotated with two actor judgments at the release step.
+       Selection: A puts the one changed grant beside the corresponding gate result and preserves the shared W. -->
+  <style>
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+    .canvas, .surface, .rule { stroke-width:2; }
+    .rail { stroke-width:5; stroke-linecap:round; }
+    .blocked .surface { stroke-dasharray:8 6; }
+    .heading { font-size:38px; font-weight:720; letter-spacing:-.65px; }
+    .kicker { font-size:23px; font-weight:650; }
+    .deck { font-size:26px; }
+    .label { font-size:26px; font-weight:680; }
+    .body { font-size:25px; }
+    .note { font-size:23px; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:25px; }
+    .edge { stroke-width:2.5; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+    .dash { stroke-dasharray:5 7; }
+    text { fill:#1f2328; }
+    .canvas { fill:#fff; stroke:#d0d7de; }
+    .surface { fill:#f6f8fa; stroke:#d0d7de; }
+    .blocked .surface { stroke:#8b4b00; }
+    .kicker, .deck, .note { fill:#57606a; }
+    .rule { stroke:#d0d7de; }
+    .edge { stroke:#57606a; }
+    .tip { fill:#57606a; }
+    .neutral.label, .neutral .label { fill:#57606a; }
+    .neutral .rail { stroke:#57606a; }
+    .work.label, .work .label { fill:#0550ae; }
+    .work .rail { stroke:#0550ae; }
+    .information.label, .information .label { fill:#11634f; }
+    .information .rail { stroke:#11634f; }
+    .decision.label, .decision .label { fill:#6639ba; }
+    .decision .rail { stroke:#6639ba; }
+    .gate.label, .gate .label { fill:#8b4b00; }
+    .gate .rail { stroke:#8b4b00; }
+    .effect.label, .effect .label { fill:#a40e32; }
+    .effect .rail { stroke:#a40e32; }
+    @media (prefers-color-scheme: dark) {
+    text { fill:#e6edf3; }
+    .canvas { fill:#0d1117; stroke:#30363d; }
+    .surface { fill:#161b22; stroke:#30363d; }
+    .blocked .surface { stroke:#ffc579; }
+    .kicker, .deck, .note { fill:#aab8cb; }
+    .rule { stroke:#30363d; }
+    .edge { stroke:#aab8cb; }
+    .tip { fill:#aab8cb; }
+    .neutral.label, .neutral .label { fill:#aab8cb; }
+    .neutral .rail { stroke:#aab8cb; }
+    .work.label, .work .label { fill:#79c0ff; }
+    .work .rail { stroke:#79c0ff; }
+    .information.label, .information .label { fill:#7ae0c3; }
+    .information .rail { stroke:#7ae0c3; }
+    .decision.label, .decision .label { fill:#d2baff; }
+    .decision .rail { stroke:#d2baff; }
+    .gate.label, .gate .label { fill:#ffc579; }
+    .gate .rail { stroke:#ffc579; }
+    .effect.label, .effect .label { fill:#ffa6b5; }
+    .effect .rail { stroke:#ffa6b5; }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path class="tip" d="M0 0 8 4 0 8z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="683" rx="21" class="canvas"/>
+  <text x="32" y="46" class="kicker">Tool controls</text>
+  <text x="32" y="94" class="heading">One W, two release decisions</text>
+  <text x="32" y="133" class="deck">The direct grant is withdrawn after assignment.</text>
+  <g class="decision"><rect x="32" y="161" width="696" height="86" rx="13" class="surface"/><path d="M36 177v54" class="rail"/><text x="52" y="195" class="label">Runtime assigns W</text><text x="52" y="228" class="body">Exact intent bound before possible release</text></g><path class="edge" d="M380 248V266H203V292"/><path class="edge" d="M380 266H557V292"/><path class="edge" d="M203 285V292" marker-end="url(#tip)"/><path class="edge" d="M557 285V292" marker-end="url(#tip)"/><g class="gate blocked"><rect x="32" y="296" width="342" height="90" rx="13" class="surface"/><path d="M36 312v58" class="rail"/><text x="52" y="330" class="label">Direct actor</text><text x="52" y="363" class="body">Grant withdrawn</text></g><g class="gate"><rect x="386" y="296" width="342" height="90" rx="13" class="surface"/><path d="M390 312v58" class="rail"/><text x="406" y="330" class="label">Delegate</text><text x="406" y="363" class="body">Grant remains live</text></g><path class="edge" d="M203 387V439" marker-end="url(#tip)"/><path class="edge" d="M557 387V439" marker-end="url(#tip)"/><text x="380" y="421" class="note" text-anchor="middle">Shared gate</text><g class="gate blocked"><rect x="32" y="444" width="342" height="115" rx="13" class="surface"/><path d="M36 460v83" class="rail"/><text x="52" y="478" class="label">1 primitive slot spent</text><text x="52" y="511" class="body">Release denied</text><text x="52" y="540" class="body">No delivery from this step</text></g><g class="decision"><rect x="386" y="444" width="342" height="115" rx="13" class="surface"/><path d="M390 460v83" class="rail"/><text x="406" y="478" class="label">1 primitive slot spent</text><text x="406" y="511" class="body">May release the same W</text><text x="406" y="540" class="body">With work budget</text></g><path class="edge" d="M557 560V584" marker-end="url(#tip)"/><g class="effect"><rect x="386" y="589" width="342" height="69" rx="13" class="surface"/><path d="M390 605v37" class="rail"/><text x="406" y="623" class="label">Owner decides later</text></g>
+</svg>

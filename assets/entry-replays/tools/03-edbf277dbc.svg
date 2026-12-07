@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="739"
+     viewBox="0 0 760 739" role="img" aria-labelledby="title desc">
+  <title id="title">Choose the invocation boundary. Same write, one caller slot</title>
+  <desc id="desc">Both surfaces start with x at v7 and aim to write the linked candidate of 11. One caller slot buys only the read on the separate surface, leaving compute and write unavailable. The grouped surface admits the chain in one invocation and spends three primitive slots. Verification in either surface requires a matching receipt.</desc>
+  <!-- Approved page SHA-256 928236af2cb844b3b4ce6ddd5281bdddc130e408bb194db1c38da544419feada.
+       Sketch A: Separate and grouped as rows; read, compute and write in aligned columns.
+       Sketch B: Separate and grouped as two independently nested serial walks with each admission boundary outlined.
+       Selection: A aligns the same operation columns and puts the first blocked operation where it would have run. -->
+  <style>
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+    .canvas, .surface, .rule { stroke-width:2; }
+    .rail { stroke-width:5; stroke-linecap:round; }
+    .blocked .surface { stroke-dasharray:8 6; }
+    .heading { font-size:38px; font-weight:720; letter-spacing:-.65px; }
+    .kicker { font-size:23px; font-weight:650; }
+    .deck { font-size:26px; }
+    .label { font-size:26px; font-weight:680; }
+    .body { font-size:25px; }
+    .note { font-size:23px; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:25px; }
+    .edge { stroke-width:2.5; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+    .dash { stroke-dasharray:5 7; }
+    text { fill:#1f2328; }
+    .canvas { fill:#fff; stroke:#d0d7de; }
+    .surface { fill:#f6f8fa; stroke:#d0d7de; }
+    .blocked .surface { stroke:#8b4b00; }
+    .kicker, .deck, .note { fill:#57606a; }
+    .rule { stroke:#d0d7de; }
+    .edge { stroke:#57606a; }
+    .tip { fill:#57606a; }
+    .neutral.label, .neutral .label { fill:#57606a; }
+    .neutral .rail { stroke:#57606a; }
+    .work.label, .work .label { fill:#0550ae; }
+    .work .rail { stroke:#0550ae; }
+    .information.label, .information .label { fill:#11634f; }
+    .information .rail { stroke:#11634f; }
+    .decision.label, .decision .label { fill:#6639ba; }
+    .decision .rail { stroke:#6639ba; }
+    .gate.label, .gate .label { fill:#8b4b00; }
+    .gate .rail { stroke:#8b4b00; }
+    .effect.label, .effect .label { fill:#a40e32; }
+    .effect .rail { stroke:#a40e32; }
+    @media (prefers-color-scheme: dark) {
+    text { fill:#e6edf3; }
+    .canvas { fill:#0d1117; stroke:#30363d; }
+    .surface { fill:#161b22; stroke:#30363d; }
+    .blocked .surface { stroke:#ffc579; }
+    .kicker, .deck, .note { fill:#aab8cb; }
+    .rule { stroke:#30363d; }
+    .edge { stroke:#aab8cb; }
+    .tip { fill:#aab8cb; }
+    .neutral.label, .neutral .label { fill:#aab8cb; }
+    .neutral .rail { stroke:#aab8cb; }
+    .work.label, .work .label { fill:#79c0ff; }
+    .work .rail { stroke:#79c0ff; }
+    .information.label, .information .label { fill:#7ae0c3; }
+    .information .rail { stroke:#7ae0c3; }
+    .decision.label, .decision .label { fill:#d2baff; }
+    .decision .rail { stroke:#d2baff; }
+    .gate.label, .gate .label { fill:#ffc579; }
+    .gate .rail { stroke:#ffc579; }
+    .effect.label, .effect .label { fill:#ffa6b5; }
+    .effect .rail { stroke:#ffa6b5; }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path class="tip" d="M0 0 8 4 0 8z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="737" rx="21" class="canvas"/>
+  <text x="32" y="46" class="kicker">Choose the invocation boundary</text>
+  <text x="32" y="94" class="heading">Same write, one caller slot</text>
+  <text x="32" y="133" class="deck">Four primitive slots are available to either surface.</text>
+  <g class="neutral"><rect x="32" y="159" width="696" height="84" rx="13" class="surface"/><path d="M36 175v52" class="rail"/><text x="52" y="193" class="label">Shared goal</text><text x="52" y="226" class="body">Write 11 from snapshot v7 and verify W</text></g><text x="32" y="288" class="label neutral">Separate typed primitives</text><text x="728" y="288" class="note" text-anchor="end">1 caller slot used</text><g class="information"><rect x="32" y="305" width="212" height="96" rx="13" class="surface"/><path d="M36 321v64" class="rail"/><text x="52" y="339" class="label">r</text><text x="52" y="372" class="body">Snapshot v7</text></g><path class="edge dash" d="M245 351H270" marker-end="url(#tip)"/><g class="gate blocked"><rect x="274" y="305" width="212" height="96" rx="13" class="surface"/><path d="M278 321v64" class="rail"/><text x="294" y="339" class="label">c blocked</text><text x="294" y="372" class="body">Needs a call</text></g><g class="gate blocked"><rect x="516" y="305" width="212" height="96" rx="13" class="surface"/><path d="M520 321v64" class="rail"/><text x="536" y="339" class="label">w unreached</text></g><text x="32" y="440" class="body">1 primitive attempt  ·  Stops incomplete</text><line x1="32" y1="463" x2="728" y2="463" class="rule"/><text x="32" y="508" class="label neutral">Grouped chain</text><text x="728" y="508" class="note" text-anchor="end">1 caller slot used</text><g class="information"><rect x="32" y="525" width="212" height="96" rx="13" class="surface"/><path d="M36 541v64" class="rail"/><text x="52" y="559" class="label">r</text><text x="52" y="592" class="body">Snapshot v7</text></g><path class="edge" d="M245 571H270" marker-end="url(#tip)"/><g class="work"><rect x="274" y="525" width="212" height="96" rx="13" class="surface"/><path d="M278 541v64" class="rail"/><text x="294" y="559" class="label">c</text><text x="294" y="592" class="body">Linked 11</text></g><path class="edge" d="M487 571H512" marker-end="url(#tip)"/><g class="effect"><rect x="516" y="525" width="212" height="96" rx="13" class="surface"/><path d="M520 541v64" class="rail"/><text x="536" y="559" class="label">w</text><text x="536" y="592" class="body">Expected v7</text></g><text x="32" y="658" class="body">3 primitive attempts  ·  Chain fits</text><text x="32" y="704" class="note">Verifier accepts on the matching commit receipt.</text>
+</svg>

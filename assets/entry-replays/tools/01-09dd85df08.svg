@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1264"
+     viewBox="0 0 760 1264" role="img" aria-labelledby="title desc">
+  <title id="title">Reference case. From snapshot to verified write</title>
+  <desc id="desc">The read copies the v7 snapshot and the compute derives a linked candidate of 11. The conditional write W reaches pending at intake, then commits while v7 is current. A delivered matching receipt verifies W. If the outer response is lost, the controller records timeout and fences the execution. An authorized status lookup after the commit needs one caller slot and one primitive slot. With only one caller slot at the start of the grouped chain, the chain can release W but leaves no caller slot for the lookup. Verification then depends on an eligible receipt path that needs no new invocation.</desc>
+  <!-- Approved page SHA-256 928236af2cb844b3b4ce6ddd5281bdddc130e408bb194db1c38da544419feada.
+       Sketch A: Start &gt; read &gt; compute &gt; owner intake &gt; commit &gt; direct receipt or post-commit status.
+       Sketch B: Actor lanes for runtime, owner and verifier, with a separate return trip for status.
+       Budget sketch A adds an explicit status gate with two budget outcomes.
+       Budget sketch B labels the status edge with its cost and puts the exhausted case in a side note.
+       Selection: A puts the missing caller slot and its effect in the same graph as the authorized status route. -->
+  <style>
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+    .canvas, .surface, .rule { stroke-width:2; }
+    .rail { stroke-width:5; stroke-linecap:round; }
+    .blocked .surface { stroke-dasharray:8 6; }
+    .heading { font-size:38px; font-weight:720; letter-spacing:-.65px; }
+    .kicker { font-size:23px; font-weight:650; }
+    .deck { font-size:26px; }
+    .label { font-size:26px; font-weight:680; }
+    .body { font-size:25px; }
+    .note { font-size:23px; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:25px; }
+    .edge { stroke-width:2.5; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+    .dash { stroke-dasharray:5 7; }
+    text { fill:#1f2328; }
+    .canvas { fill:#fff; stroke:#d0d7de; }
+    .surface { fill:#f6f8fa; stroke:#d0d7de; }
+    .blocked .surface { stroke:#8b4b00; }
+    .kicker, .deck, .note { fill:#57606a; }
+    .rule { stroke:#d0d7de; }
+    .edge { stroke:#57606a; }
+    .tip { fill:#57606a; }
+    .neutral.label, .neutral .label { fill:#57606a; }
+    .neutral .rail { stroke:#57606a; }
+    .work.label, .work .label { fill:#0550ae; }
+    .work .rail { stroke:#0550ae; }
+    .information.label, .information .label { fill:#11634f; }
+    .information .rail { stroke:#11634f; }
+    .decision.label, .decision .label { fill:#6639ba; }
+    .decision .rail { stroke:#6639ba; }
+    .gate.label, .gate .label { fill:#8b4b00; }
+    .gate .rail { stroke:#8b4b00; }
+    .effect.label, .effect .label { fill:#a40e32; }
+    .effect .rail { stroke:#a40e32; }
+    @media (prefers-color-scheme: dark) {
+    text { fill:#e6edf3; }
+    .canvas { fill:#0d1117; stroke:#30363d; }
+    .surface { fill:#161b22; stroke:#30363d; }
+    .blocked .surface { stroke:#ffc579; }
+    .kicker, .deck, .note { fill:#aab8cb; }
+    .rule { stroke:#30363d; }
+    .edge { stroke:#aab8cb; }
+    .tip { fill:#aab8cb; }
+    .neutral.label, .neutral .label { fill:#aab8cb; }
+    .neutral .rail { stroke:#aab8cb; }
+    .work.label, .work .label { fill:#79c0ff; }
+    .work .rail { stroke:#79c0ff; }
+    .information.label, .information .label { fill:#7ae0c3; }
+    .information .rail { stroke:#7ae0c3; }
+    .decision.label, .decision .label { fill:#d2baff; }
+    .decision .rail { stroke:#d2baff; }
+    .gate.label, .gate .label { fill:#ffc579; }
+    .gate .rail { stroke:#ffc579; }
+    .effect.label, .effect .label { fill:#ffa6b5; }
+    .effect .rail { stroke:#ffa6b5; }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path class="tip" d="M0 0 8 4 0 8z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="1262" rx="21" class="canvas"/>
+  <text x="32" y="46" class="kicker">Reference case</text>
+  <text x="32" y="94" class="heading">From snapshot to verified write</text>
+  <text x="32" y="133" class="deck">The owner commits. The verifier needs the receipt.</text>
+  <g class="neutral"><rect x="32" y="161" width="696" height="86" rx="13" class="surface"/><path d="M36 177v54" class="rail"/><text x="52" y="195" class="label">Start at S₀</text><text x="52" y="228" class="mono">Owner holds (x, 10, v7)</text></g><path class="edge" d="M380 248V269" marker-end="url(#tip)"/><g class="information"><rect x="32" y="274" width="696" height="86" rx="13" class="surface"/><path d="M36 290v54" class="rail"/><text x="52" y="308" class="label">Read r</text><text x="52" y="341" class="mono">Copies snapshot (x, 10, v7)</text></g><path class="edge" d="M380 361V382" marker-end="url(#tip)"/><g class="work"><rect x="32" y="387" width="696" height="86" rx="13" class="surface"/><path d="M36 403v54" class="rail"/><text x="52" y="421" class="label">Pure compute c</text><text x="52" y="454" class="body">Derives 11 linked to that snapshot</text></g><path class="edge" d="M380 474V495" marker-end="url(#tip)"/><g class="decision"><rect x="32" y="500" width="696" height="86" rx="13" class="surface"/><path d="M36 516v54" class="rail"/><text x="52" y="534" class="label">Conditional write w  ·  W</text><text x="52" y="567" class="body">Releases intent for 11 with expected v7</text></g><path class="edge" d="M199 587V608" marker-end="url(#tip)"/><g class="effect"><rect x="32" y="613" width="334" height="112" rx="13" class="surface"/><path d="M36 629v80" class="rail"/><text x="52" y="647" class="label">Owner intake</text><text x="52" y="680" class="body">W becomes pending</text><text x="52" y="709" class="mono">x stays at (10, v7)</text></g><path class="edge" d="M368 669H390" marker-end="url(#tip)"/><g class="effect"><rect x="394" y="613" width="334" height="112" rx="13" class="surface"/><path d="M398 629v80" class="rail"/><text x="414" y="647" class="label">Owner application</text><text x="414" y="680" class="body">While v7 is current</text><text x="414" y="709" class="mono">Commit W at (11, v8)</text></g><path class="edge" d="M561 726V747H199V774" marker-end="url(#tip)"/><path class="edge dash" d="M693 587V599H743V757H561V774" marker-end="url(#tip)"/><g class="information"><rect x="32" y="779" width="334" height="112" rx="13" class="surface"/><path d="M36 795v80" class="rail"/><text x="52" y="813" class="label">Receipt arrives</text><text x="52" y="846" class="body">Matched commit for W</text><text x="52" y="875" class="body">Verifier accepts</text></g><g class="gate blocked"><rect x="394" y="779" width="334" height="112" rx="13" class="surface"/><path d="M398 795v80" class="rail"/><text x="414" y="813" class="label">Outer response lost</text><text x="414" y="846" class="body">Timeout and fence</text><text x="414" y="875" class="body">W unresolved at caller</text></g>
+  <text x="32" y="919" class="note">Dashed edge · lost response</text>
+  <path class="edge" d="M561 892V929" marker-end="url(#tip)"/>
+  <g class="gate">
+    <rect x="32" y="934" width="696" height="115" rx="13" class="surface"/>
+    <path d="M36 950v83" class="rail"/>
+    <text x="52" y="968" class="label">Status lookup after owner commit</text>
+    <text x="52" y="1001" class="body">Requires 1 caller slot + 1 primitive slot</text>
+    <text x="52" y="1030" class="body">Authorized status for W before the deadline</text>
+  </g>
+  <path class="edge" d="M380 1050V1068H199V1093" marker-end="url(#tip)"/>
+  <path class="edge" d="M380 1068H561V1093" marker-end="url(#tip)"/>
+  <g class="information">
+    <rect x="32" y="1098" width="334" height="137" rx="13" class="surface"/>
+    <path d="M36 1114v105" class="rail"/>
+    <text x="52" y="1132" class="label">Both slots available</text>
+    <text x="52" y="1165" class="body">Run status on W</text>
+    <text x="52" y="1194" class="body">Matched receipt verifies</text>
+  </g>
+  <g class="gate blocked">
+    <rect x="394" y="1098" width="334" height="137" rx="13" class="surface"/>
+    <path d="M398 1114v105" class="rail"/>
+    <text x="414" y="1132" class="label">0 caller slots left</text>
+    <text x="414" y="1165" class="body">New lookup blocked</text>
+    <text x="414" y="1194" class="body">Need a receipt path</text>
+    <text x="414" y="1223" class="body">without a new invocation</text>
+  </g>
+</svg>

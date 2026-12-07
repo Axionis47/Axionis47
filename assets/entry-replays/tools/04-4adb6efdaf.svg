@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="666"
+     viewBox="0 0 760 666" role="img" aria-labelledby="title desc">
+  <title id="title">JSON in workflow transitions. Binding depends on the view</title>
+  <desc id="desc">The adapter marks the model-facing read projection incomplete when the revision v7 and all eligible references to it are removed. The separate path lacks a required dependency. The grouped executor can bind from the eligible internal snapshot of the same read.</desc>
+  <!-- Approved page SHA-256 928236af2cb844b3b4ce6ddd5281bdddc130e408bb194db1c38da544419feada.
+       Sketch A: Read result forks into projected and internal views, then aligned binding results.
+       Sketch B: Three actor lanes capture projection and binding in order, with the binder outcome repeated for each view.
+       Selection: A lets the reader follow the missing prerequisite into its binder outcome and see the internal snapshot beside it. -->
+  <style>
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+    .canvas, .surface, .rule { stroke-width:2; }
+    .rail { stroke-width:5; stroke-linecap:round; }
+    .blocked .surface { stroke-dasharray:8 6; }
+    .heading { font-size:38px; font-weight:720; letter-spacing:-.65px; }
+    .kicker { font-size:23px; font-weight:650; }
+    .deck { font-size:26px; }
+    .label { font-size:26px; font-weight:680; }
+    .body { font-size:25px; }
+    .note { font-size:23px; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:25px; }
+    .edge { stroke-width:2.5; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+    .dash { stroke-dasharray:5 7; }
+    text { fill:#1f2328; }
+    .canvas { fill:#fff; stroke:#d0d7de; }
+    .surface { fill:#f6f8fa; stroke:#d0d7de; }
+    .blocked .surface { stroke:#8b4b00; }
+    .kicker, .deck, .note { fill:#57606a; }
+    .rule { stroke:#d0d7de; }
+    .edge { stroke:#57606a; }
+    .tip { fill:#57606a; }
+    .neutral.label, .neutral .label { fill:#57606a; }
+    .neutral .rail { stroke:#57606a; }
+    .work.label, .work .label { fill:#0550ae; }
+    .work .rail { stroke:#0550ae; }
+    .information.label, .information .label { fill:#11634f; }
+    .information .rail { stroke:#11634f; }
+    .decision.label, .decision .label { fill:#6639ba; }
+    .decision .rail { stroke:#6639ba; }
+    .gate.label, .gate .label { fill:#8b4b00; }
+    .gate .rail { stroke:#8b4b00; }
+    .effect.label, .effect .label { fill:#a40e32; }
+    .effect .rail { stroke:#a40e32; }
+    @media (prefers-color-scheme: dark) {
+    text { fill:#e6edf3; }
+    .canvas { fill:#0d1117; stroke:#30363d; }
+    .surface { fill:#161b22; stroke:#30363d; }
+    .blocked .surface { stroke:#ffc579; }
+    .kicker, .deck, .note { fill:#aab8cb; }
+    .rule { stroke:#30363d; }
+    .edge { stroke:#aab8cb; }
+    .tip { fill:#aab8cb; }
+    .neutral.label, .neutral .label { fill:#aab8cb; }
+    .neutral .rail { stroke:#aab8cb; }
+    .work.label, .work .label { fill:#79c0ff; }
+    .work .rail { stroke:#79c0ff; }
+    .information.label, .information .label { fill:#7ae0c3; }
+    .information .rail { stroke:#7ae0c3; }
+    .decision.label, .decision .label { fill:#d2baff; }
+    .decision .rail { stroke:#d2baff; }
+    .gate.label, .gate .label { fill:#ffc579; }
+    .gate .rail { stroke:#ffc579; }
+    .effect.label, .effect .label { fill:#ffa6b5; }
+    .effect .rail { stroke:#ffa6b5; }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="4" markerHeight="4" orient="auto">
+      <path class="tip" d="M0 0 8 4 0 8z"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="664" rx="21" class="canvas"/>
+  <text x="32" y="46" class="kicker">JSON in workflow transitions</text>
+  <text x="32" y="94" class="heading">Binding depends on the view</text>
+  <text x="32" y="133" class="deck">One read result, two dependency paths.</text>
+  <g class="information"><rect x="32" y="161" width="696" height="86" rx="13" class="surface"/><path d="M36 177v54" class="rail"/><text x="52" y="195" class="label">Read produces an eligible snapshot</text><text x="52" y="228" class="mono">(x, 10, v7)</text></g><path class="edge" d="M380 248V271H203V296"/><path class="edge" d="M380 271H557V296"/><path class="edge" d="M203 289V296" marker-end="url(#tip)"/><path class="edge" d="M557 289V296" marker-end="url(#tip)"/><g class="gate blocked"><rect x="32" y="301" width="342" height="123" rx="13" class="surface"/><path d="M36 317v91" class="rail"/><text x="52" y="335" class="label">Model-facing view</text><text x="52" y="368" class="body">v7 and its refs absent</text><text x="52" y="397" class="body">Projection incomplete</text></g><g class="information"><rect x="386" y="301" width="342" height="123" rx="13" class="surface"/><path d="M390 317v91" class="rail"/><text x="406" y="335" class="label">Executor’s view</text><text x="406" y="368" class="mono">(x, 10, v7)</text><text x="406" y="397" class="body">Internal snapshot eligible</text></g><path class="edge" d="M203 425V485" marker-end="url(#tip)"/><path class="edge" d="M557 425V485" marker-end="url(#tip)"/><text x="380" y="468" class="note" text-anchor="middle">Binding</text><g class="gate blocked"><rect x="32" y="490" width="342" height="123" rx="13" class="surface"/><path d="M36 506v91" class="rail"/><text x="52" y="524" class="label">Separate calls</text><text x="52" y="557" class="body">Required dependency</text><text x="52" y="586" class="body">is unavailable</text></g><g class="decision"><rect x="386" y="490" width="342" height="123" rx="13" class="surface"/><path d="M390 506v91" class="rail"/><text x="406" y="524" class="label">Grouped chain</text><text x="406" y="557" class="body">Can bind from the</text><text x="406" y="586" class="body">internal snapshot</text></g>
+</svg>

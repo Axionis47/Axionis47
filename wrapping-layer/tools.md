@@ -1,63 +1,114 @@
 # Tools
 
-A tool surface determines which actions the model can propose, how it binds dependencies, and what evidence it gets back. Compare surfaces over the same underlying capabilities and measure completed effects separately from the number of calls.
+Choose whether the loop should call read, compute, and write separately or compose them behind one call. The surface determines which sequences fit the run's limits and whether the loop can verify a write after its response is lost.
 
-## Reach a target state
+## Reference case
 
-- **Application state.** The authoritative target state S together with the resource scope used to judge the requested effect.
-- **Primitive.** A scoped read, computation, or write with specified arguments, prerequisites, effects, and evidence.
-- **Call surface.** The operations and argument forms offered to the model on this deciding turn.
-- **Reachability.** The set of states attainable from S₀ through legal sequences within the specified budget.
-- **Receipt.** Evidence from the effect owner tying an operation identity to its recorded disposition. A caller’s unknown status may exist without a receipt.
+- **Caller invocation.** One outer tool submission starts when the runtime receives it under an invocation ID and ends for the caller on a usable response, rejection, or recorded interruption. Admission registers an execution under that ID. Recovery can start a new invocation for an existing write identity.
+- **Deciding model call.** One effective request and its response are correlated by request and response IDs. The router links extracted proposals to their producing response. A dispatched request without a usable response gets a recorded disposition and yields no executable proposal.
+- **Delivered manifest.** One immutable record with its own manifest ID identifies the forms and input rules delivered with one effective request. Requests at the same catalog revision can carry different manifests.
+- **Executor execution.** One execution starts at durable registration under the invocation ID and owns its primitive attempts. Normal termination or an enforced fence ends its release authority. Its account becomes terminal once future releases are barred and all earlier possible releases are accounted for.
+- **Primitive attempt.** One release consideration for read `r`, pure computation `c`, conditional write `w`, or status starts at primitive debit and carries an invocation ID and attempt ID. It ends with a recorded result, denial, or interruption. A possible delivery can outlive the attempt.
+- **Snapshot.** One eligible read result or reference identifies the resource, observed value, and revision. Here `(x, 10, v7)` remains authentic history if `v7` ceases to be current.
+- **Candidate.** One computation result links its value to the exact source snapshot. Here `c` adds one to the observed value and carries that link with `11`.
+- **Write operation identity.** One `W` names an immutable conditional intent with task scope, target, candidate and provenance, and expected revision. The runtime assigns it before possible release. An eligible repeat uses the exact `W` and intent. Equal arguments under `W2` identify a separate intent.
+- **Owner disposition.** One owner record keyed by `W` binds the exact intent. It is absent until first owner acceptance creates a pending record, then settles at one commit or irreversible rejection. A lookup miss reports absence at its point in the owner's ordering.
+- **Receipt.** One authoritative report of a terminal owner disposition links `W` to the exact intent. A commit receipt gives the target, installed value, and resulting revision. A rejection receipt establishes final no-effect for `W`. The owner can hold a receipt before the verifier receives it.
+- **Reachability.** A state is reachable if a legal sequence within the run's limits can produce it. Verified reachability also requires a legal path for the matching receipt to reach the verifier.
 
-The runtime exposes an approved catalog for this turn and records its revision. Starting at S₀, suppose the goal is to install p at resource x. Read r returns x's current value e and revision v. Compute c derives p = f(e). Write w proposes setting x to p if its revision still equals v. The read and the pure computation preserve the designated application state. A read can still disclose a query or result, so account for disclosure at its boundary.
+At `S₀`, resource `x` holds `10` at revision `v7`. The run starts without a snapshot, candidate, invocation, or write identity. The resource owner controls the value, its never-reused revision, and the disposition for each `W`. The runtime controls admission, binding, and release. The controller retains scope, limits, request and response links, eligible dependencies, execution accounts, and evidence for each `W`.
 
-| Surface | Execution trace | What the model can inspect |
+The designer chooses the surface before the run. The first effective model request carries the task, acceptance rule, limits, and either the separate forms `r`, `c`, and `w` or one grouped chain form. The model chooses a proposal from the forms and evidence in its own request. In the separate path, the assembler delivers the snapshot with the next request for `c`, then the linked candidate and source with the request that enables `w`. In the grouped path, the executor binds those dependencies internally. In both paths `r` observes `(x, 10, v7)`, `c` derives `11`, and `w` takes the candidate and the observed revision as a live precondition.
+
+The baseline allows four caller slots and four primitive slots before a hard deadline. Owner intake and settlement consume neither. The goal is to install `11` from the `v7` snapshot while `v7` is current at application. The verifier accepts only on a receipt linking this run's `W` to the checked intent, target, installed value, and resulting revision. In the baseline, `v7` stays current through application and the receipt arrives in time. An independent writer can produce the same visible pair `(11, v8)`.
+
+For the lost-response case, lose the outer response to `w` in the separate path or to the whole chain in the grouped path. In both, the controller records a caller timeout, fences the write-bearing execution, and has a complete execution account showing possible delivery of `W`. The separate path has one caller slot left and the grouped path has three. Each has one primitive slot left. Before the hard deadline, a later effective request exposes status with an eligible reference to `W` and the remaining limits. An authorized lookup ordered after owner commit can use one slot of each kind and deliver the matching receipt in either path. With only one caller slot from the start, the grouped path can still release the write, but a new lookup is unavailable. Verification then depends on an eligible receipt path that needs no new invocation, such as independent delivery of the owner receipt.
+
+In a separate case, start the grouped program with one caller slot and four primitive slots. Interrupt only the primitive response after possible delivery of `W`. If the execution still has release authority and the owner's repeat contract covers handling, the admitted branch can spend the fourth primitive slot to repeat the exact `w` with the same `W` and intent under the original invocation. If the owner has already committed `W` when it checks the duplicate, it returns the stored commit receipt. Timely delivery of that receipt verifies the goal. If the owner still has `W` pending at the duplicate check, it returns pending and verification still requires a later commit receipt.
+
+The run closes on acceptance or closes incomplete at the hard deadline or when legal actions and eligible waits are exhausted. Closure bars new runtime admissions and releases. Prior possible deliveries can still reach the owner, and late evidence can reconcile retained accounts.
+
+
+![Read and compute produce a candidate of 11 linked to v7. Owner intake makes W pending, and application commits while v7 is current. After a lost response, an authorized lookup after commit can recover the matching receipt for one caller slot and one primitive slot. A grouped chain that starts with one caller slot can still release W. It exhausts the caller budget, so verification depends on an eligible receipt path that needs no new invocation.](../assets/entry-replays/tools/01-09dd85df08.svg)
+
+## Tool controls
+
+The controller opens the run when it accepts the task and records scope, limits, deadline, and acceptance rule. The request assembler records the exact delivered manifest, and the router correlates the response to that request. A full approved catalog works when it fits the request budget. A selected catalog works when a timely form, composite, discovery path, or later exposure still supplies the required execution and evidence routes.
+
+Hold catalog revision `R` fixed and omit `w` from the later request carrying the candidate. The delivered manifest changes first. If the resulting response proposes `w`, the gate denies it before registration and charges the available caller slot. The same rule applies if the originating request omits the recovery form. The request, response, manifest, and debit records establish the fork. A matching form permits admission when the remaining checks pass. Live release authorization is checked later.
+
+A submission that reaches open-run admission with a slot spends it even on denial. A step that reaches release consideration with a primitive slot spends it even on denial. The runtime registers an ordinary execution only after the proposal matches its originating manifest and clears admission. A denied submission registers no execution. A denied step releases no primitive. The denial record identifies the failed check, any debit, and the earlier release prefix so the controller can correct a proposal or reconcile earlier work.
+
+A fresh-capable execution receives exclusive single-use permission to assign a write identity. Fresh admission after earlier effect-capable work requires terminal execution accounting, final no-effect for all earlier intents, and continued task authority and limits. Once the binder resolves the intent, the shared gate durably assigns `W` and atomically consumes the permission before any possible release.
+
+Every release requires live authority for the resolved actor, action, and target. Every disclosure requires recipient eligibility. Read and pure computation preserve `x`. Account for incidental effects such as logging at their own boundaries. At write release consideration the gate charges the attempt, checks authority and the exact intent, and records denial or possible delivery under the invocation ID, attempt ID, and `W`. A delegate uses the same ordered gate and account. Withdraw the direct grant after assignment while the delegate's grant and owner authority stay live. The direct path records a charged release denial. The delegate can release the same `W` with sufficient work budget. The grant decision, debit, and release prefix establish the fork. Owner intake and settlement establish what followed any release. [Authority and effects](../evals-and-guardrails/guardrails.md#authority-and-effects)
+
+On first eligible arrival, including a covered replay, the owner atomically creates one pending record for the exact `W` and preserves `x`. When processing that record, the owner checks live effect authority, the exact intent and provenance, and whether `v7` is current. If the checks pass, the owner atomically installs `(11, v8)` and records a commit receipt for `W`. If a guard fails, the owner records terminal rejection, preserves `x`, and bars later application of `W`. A covered duplicate preserves the stored disposition and schedules no second effect decision.
+
+
+![After the runtime assigns W, withdrawing the direct grant causes a charged release denial. A delegate with live authority and sufficient work budget can release the same W. The owner decides the write later.](../assets/entry-replays/tools/02-2e7e1554a2.svg)
+
+## Choose the invocation boundary
+
+| Surface | What one invocation can express | Baseline caller slots / primitive attempts |
 | --- | --- | --- |
-| Narrow typed calls | Three outer invocations expose r, c, and w separately. After r, the model receives e and v. After c, it receives p. It then proposes w(x,p,v). | Intermediate output and the write disposition each return to the loop. |
-| Scoped plan | One outer invocation can specify r, then c(read.e), then w(x,compute.p,read.v). The executor binds internal results under the same primitive contracts. | A trace or result names r, c, w, their revision bindings, and the write disposition. |
+| Separate typed primitives | One operation with concrete arguments. The model chooses each next call. | 3 / 3 |
+| Grouped linear plan | A fixed chain with named dependencies. The executor resolves each next input. | 1 / 3 |
+| Scoped command program | The same chain plus admitted branches over validated results. The executor evaluates branch conditions. | 1 / 3 |
 
-The grouped path changes three outer invocations to one while doing the same three primitive operations. With an outer budget of one and no zero-cost path to p and v, only the grouped path can reach this goal. If an exposed narrow call performs the complete composite, the comparison has changed its call surface. A narrow call names expected argument fields and bounds them with types and allowed values, making the proposed operation and target easier for the runtime to inspect before admission. A shell-style surface accepts a program, so branching, intermediate state, and effects may be determined only when it runs. In either surface, the capabilities of the execution identity and the enforcement at each effect determine what can happen.
+Every surface uses the same primitive gates and receipt test. A charged, authorized `r(x)` returns the eligible snapshot. A charged `c` on that snapshot returns the linked candidate. The binder checks presence, type, eligibility, provenance, and target agreement, then supplies `x`, `11`, the source snapshot, and expected `v7` to the write path. The owner checks revision liveness at application.
 
-### Tool controls
+Reduce only the caller budget to one. The first admission registers a read in the separate path or the entire chain in a grouped path. The separate path stops incomplete after `r` because `c` needs another invocation. The group can finish in three primitive attempts. The caller debit, attempt records, and matched receipt or incomplete stop distinguish the paths. A typed form that already exposes the complete chain counts as grouped execution.
 
-The model proposes an action. Runtime resolves the name, validates the argument shape, and checks the action and target against its authority. The state owner checks the expected revision at commit. An accepted write receipt names the operation and resulting revision. The same rules apply to a grouped sequence. A description stating that a tool is read-only helps selection and does not enforce the property. [Authority and effects](../evals-and-guardrails/guardrails.md#authority-and-effects)
+Keep one caller slot and four primitive slots, and return a retryable error from the first read. The charged attempt records the error and leaves the snapshot dependency unbound. The linear plan ends there. A program with an admitted retry branch can spend a second read slot and still fit `c` and `w` if it obtains the eligible `v7` snapshot. Two read records, the compute and write records, and the receipt would close that trace. Use separate calls when the model needs intermediate judgment and the submissions and results fit. Group a known chain when caller slots constrain it. Use a scoped program when a necessary branch exceeds the plan grammar and every execution path can enforce the same authority, limits, and evidence rules.
 
-![Both paths read e and revision v, derive p, then condition the write on v. Separate tools use three outer calls and a grouped executor uses one, while both perform three primitive operations.](../assets/entry-replays/tools/01.gif)
 
-<details>
-<summary>Still frame</summary>
+![With one caller slot, separate primitives stop after the read. A grouped chain admits the same read, compute, and write in one invocation and fits in three primitive attempts. Verification still requires the matching commit receipt.](../assets/entry-replays/tools/03-edbf277dbc.svg)
 
-![Both paths read e and revision v, derive p, then condition the write on v. Separate tools use three outer calls and a grouped executor uses one, while both perform three primitive operations.](../assets/entry-replays/tools/01-still.png)
+## JSON in workflow transitions
 
-</details>
+For a JSON proposal, parse the message and validate required fields and types against the input schema before binding trusted context. A typed runtime validator can pass validated values to the binder. Let the model supply the target when choosing it is part of the task. When the task fixes `x`, the runtime can bind it from trusted state. A well-formed model-supplied `y` fails target agreement before `W` assignment. The runtime-bound path supplies `x` and can continue if its other checks pass. The argument sources and binding decision establish the fork. [JSON in workflows](json-in-workflows.md)
 
-## Carry evidence into the next decision
+The result adapter correlates the producer record with the attempt or `W` and delivers an eligible projection or marks it incomplete. Validated structured fields and text under a defined extraction and validation format both work when the consumer receives the required facts. Remove `v7` and every eligible reference to it from the model-facing read result. Delivery first marks the projection incomplete. The separate path then lacks a required dependency. A grouped executor can still bind from an eligible internal snapshot. The recipient views and binder decision establish the fork. Redelivery of the historical snapshot can restore the dependency. A new read at `v8` produces a different snapshot. Apply the same projection check to the receipt the verifier needs.
 
-A typed write still cannot verify an expected revision that the read response dropped. Outcome ergonomics should preserve the fields needed for the next action, including the relevant target and version. For structured inputs, runtime can bind context it owns, such as the authenticated principal. Avoid making the model retype trusted fields from free-form text. [JSON in workflows](json-in-workflows.md)
 
-| Recorded fact | Next decision |
+![When the model-facing projection loses v7 and every eligible reference to it, the separate path lacks a required dependency. A grouped executor can still bind from the eligible internal snapshot.](../assets/entry-replays/tools/04-4adb6efdaf.svg)
+
+## Recover the write outcome
+
+At the outer response deadline, the controller records caller timeout and retains the execution account and any known `W`. At a primitive response boundary, the adapter records an interrupted attempt and retains its earlier release evidence. After possible write delivery, interruption leaves `W` unresolved. An admitted inline repeat uses the same invocation and exact `W`, consumes another primitive slot, and requires live authority and owner repeat coverage through possible handling. Change the inline branch to request `W2`. The assignment gate denies fresh creation before primitive debit. If the branch presents `W2` directly at release consideration, the gate charges the attempt and denies release on identity mismatch. The assignment, debit, and release prefix distinguish those denials and preserve the original obligation.
+
+Expire the outer deadline just after the read or just after assignment before release. Both policies record caller timeout. An enforced response fence removes release authority for the next computation or write. Bounded continuation keeps that step eligible under the original invocation, admitted form, and remaining limits. The shared gate orders assignment and release, including delegated work, against termination, fences, and hard closure. A delivery recorded before a fence can still reach the owner. The controller reconciles the execution from its invocation-linked release prefix and any gaps. The account can remain continuing or unknown after caller timeout or owner settlement. Terminal accounting requires a bar on future releases and coverage of every prior possible release.
+
+An authorized status lookup charges one caller slot and one primitive slot and observes `W` in the owner's ordering. It preserves both `x` and the owner disposition. The controller evaluates the resulting evidence separately from execution accounting.
+
+| Evidence delivered | Controller decision |
 | --- | --- |
-| Runtime rejected the operation before dispatch. | Correct the proposal when the denial identifies a recoverable mismatch. |
-| State owner confirmed a committed effect and target revision. | Verify the resulting state or advance under the receipt. |
-| Transport failed after possible dispatch. | Reconcile the same operation identity. Keep the status unknown if the authoritative service cannot decide. |
+| Lookup miss before first owner acceptance | Keep `W` unresolved. A delayed delivery can still create pending. |
+| Pending after intake and before the effect decision | Keep `W` unresolved. Wait for settlement or use an eligible status or replay path. |
+| Matched terminal disposition from status, late delivery, attributed history, or covered replay | Settle `W` on the matching commit or irreversible rejection. A matching commit verifies the goal. |
+| Current read of `(11, v8)` | Keep attribution unresolved. An independent writer could have produced that pair. |
+| Complete accounting across all paths for `W` excludes prior possible release and permanently closes `W` against future admission and release | Settle `W` as never released. |
 
-A transport timeout carries no proof of execution or non-execution. For a correlated terminal rejection the caller may resubmit under the operation contract. For an unresolved operation accept a retry only with an explicit guarantee, such as defined idempotence or a duplicate check enforced by the effect owner. A structured tool error can describe a failure but still needs business-effect evidence for that decision.
+In the lost-response case, compare spending the remaining primitive slot on status with spending it on a current read after commit. The delivered evidence differs first. The matching receipt verifies the write, while the current value and revision leave attribution open. Before application, move first owner intake from just after the same lookup to just before it. The result changes from a miss to pending. The ordered intake and query records establish the fork. Both results preserve the obligation until terminal evidence arrives.
 
-Check tool exposure and call ergonomics separately from authorized reachability. Changing catalog visibility can increase omissions even when a route remains legal. Compare exposed definitions, successful argument binding, known-versus-unknown effect handling, and verified goal outcomes at fixed scope and task. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+With the original execution terminally accounted for, an inline-only policy denies a new replay submission. A restricted recovery policy can register a distinct invocation linked to `W` for one release consideration, with no fresh identity permission. Admission requires an open run with both kinds of slots, the form in the exact originating manifest, a terminal prefix showing possible release, and no execution with release authority for `W`. The gate orders admission against reconciliation and competing admissions. `W` must be unresolved and eligible, the exact intent must come from trusted state, and owner repeat coverage must extend through possible handling. At release consideration the gate rechecks unresolved status, eligibility, the exact intent, live authority, and coverage through possible handling.
 
-**Next question.** On the same primitive trace, omit the version from returned observations in one arm and compare mismatches, infeasible verify choices, and needed follow-up calls.
+Suppose the owner has rejected `W` and the receipt has yet to reach the controller. With the other checks satisfied, restricted recovery can register. Move reconciliation of the matching rejection ahead of admission. The first different decision is a charged admission denial before registration or primitive debit. Move reconciliation instead to after registration and before release, or let repeat coverage expire there. The first different decision is a charged release denial that preserves the earlier possible delivery. The receipt, invocation links, debits, and ordered gate records establish which boundary decided the fate of the repeat. With live coverage, the first eligible arrival creates pending. A covered duplicate reports pending or the stored terminal disposition according to owner order. The intake or duplicate record establishes which path occurred. A matched terminal result settles `W`.
 
-![Confirmed rejection establishes no dispatch. After a transport failure with possible dispatch, ask the state owner about the same operation identity. Advance on a committed receipt or hold if uncertain.](../assets/entry-replays/tools/02.gif)
+Let recovery win first intake and the original delivery arrive while `W` is pending. Move an independent writer's update to `11` from after the effect decision to just after the snapshot. The independent update advances `x` to `(11, v8)` before binding. The authentic historical snapshot still binds, intake still creates one pending record, and the duplicate still reports pending. The first different effect decision for `W` is terminal stale rejection in place of commit. The intake and duplicate records establish one effect decision. The matching rejection receipt settles `W`, and the run lacks its required commit evidence.
 
-<details>
-<summary>Still frame</summary>
+When the verifier accepts or the stop rule fires, the controller records receipt-linked acceptance or an incomplete stop with outstanding obligations. Late evidence can reconcile those retained records. The ordered gates, queued owner intake, and attributed receipts are premises of this reference contract. The counts and changed-case outcomes are derivations. A proposed evaluation would hold task, scope, model, and acceptance rule fixed and record delivered manifests, binding outcomes, both debit counts, unresolved dispositions, and verified goals per admitted task. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
 
-![Confirmed rejection establishes no dispatch. After a transport failure with possible dispatch, ask the state owner about the same operation identity. Advance on a committed receipt or hold if uncertain.](../assets/entry-replays/tools/02-still.png)
 
-</details>
+![After the response is lost and the original execution is fenced, status and a fresh read each require one caller slot and one primitive slot. After commit, authorized status can return W's matching receipt and verify the goal. A fresh read can return (11, v8) while attribution remains unresolved. With zero caller slots, both observations are blocked.](../assets/entry-replays/tools/05-3ca9a73d1b.svg)
 
 ## References
 
-- The tool protocol distinguishes definition discovery, input schemas, structured success content, and errors. [Model Context Protocol, 2025-11-25, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
-- HTTP semantics describe when retrying after a communication failure is appropriate for idempotent methods. [RFC 9110, §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
+- Tool listing and invocation, input and optional output schemas, structured content, and protocol and execution error categories. [Model Context Protocol, 2025-11-25, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- Cancellation notices can be ignored when processing has finished or the request cannot be cancelled. [Model Context Protocol, 2025-11-25, Cancellation, Behavior Requirements](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation#behavior-requirements)
+- Idempotence concerns the intended effect. A repeat can return a different response. The section also specifies the conditions for automatically retrying a non-idempotent request. [RFC 9110, §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
+- `If-Match` checks a live validator before the method and permits success for an apparently applied change. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
+- A mutation can succeed despite `DEADLINE_EXCEEDED`. The guidance under `FAILED_PRECONDITION` distinguishes retrying a call from restarting a read-modify-write sequence. [gRPC v1.75.1, Status codes and their use in gRPC](https://raw.githubusercontent.com/grpc/grpc/v1.75.1/doc/statuscodes.md)
+- Bash can branch on exit status and substitute earlier command output into an expression. [GNU Bash Reference Manual, Debian bash 5.3-4, §§3.2.5.2 and 3.5.4](https://sources.debian.org/src/bash/5.3-4/doc/bashref.texi)
+- Structural assertions for types and required object properties. [JSON Schema Validation, Draft 2020-12, §§6.1.1 and 6.5.3](https://json-schema.org/draft/2020-12/draft-bhutton-json-schema-validation-01)
