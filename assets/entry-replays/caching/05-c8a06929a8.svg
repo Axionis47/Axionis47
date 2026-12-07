@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="568" viewBox="0 0 760 568" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">A token moves to cutoff</title>
+  <desc id="description">The shared work window excludes its endpoint T. With cold work and accepted outcomes fixed, move one of 60 warm token completions from before T to exactly T. The warm window count falls to 59, raising cold minus warm by one token. The warm lifetime total remains 100 tokens.</desc>
+  <metadata>Compare warm, cold, and changed requests | Approved page b8171cdf3c291c8e198c175e1415a298eed4210c6b4ca27166922507e154add8 | Sketch comparison: A 60-versus-59 bar chart makes the one-token difference hard to see and omits the event boundary. B plots the moved completion before versus on the same cutoff and puts the derived counters beside it.</metadata>
+  <rect x="1" y="1" width="758" height="566" rx="22" fill="#f5f8fc" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="34" y="58" font-size="40" fill="#17253d" font-weight="720" text-anchor="start">A token moves to cutoff</text>
+  <text x="35" y="97" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">Warm token completions in a shared window</text>
+  <text x="35" y="127" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">Cold work and accepted outcomes held fixed</text>
+  <rect x="34" y="150" width="692" height="284" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <rect x="251" y="205" width="285" height="205" rx="0" fill="#e3efff"/>
+  <text x="278" y="184" font-size="25" fill="#184a87" font-weight="700" text-anchor="start">In the window</text>
+  <text x="559" y="184" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Outside</text>
+  <line x1="536" y1="199" x2="536" y2="419" stroke="#49358a" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="266" y1="260" x2="693" y2="260" stroke="#3a506c" stroke-width="2"/>
+  <line x1="266" y1="369" x2="693" y2="369" stroke="#3a506c" stroke-width="2"/>
+  <text x="51" y="250" font-size="25" fill="#3a506c" font-weight="650" text-anchor="start">Before move</text>
+  <text x="51" y="283" font-size="27" fill="#184a87" font-weight="700" text-anchor="start">60 in window</text>
+  <text x="51" y="359" font-size="25" fill="#3a506c" font-weight="650" text-anchor="start">After move</text>
+  <text x="51" y="392" font-size="27" fill="#184a87" font-weight="700" text-anchor="start">59 in window</text>
+  <text x="445" y="242" font-size="25" fill="#184a87" font-weight="700" text-anchor="middle">Before T</text>
+  <text x="553" y="351" font-size="25" fill="#49358a" font-weight="700" text-anchor="start">Exactly T</text>
+  <circle cx="445" cy="260" r="9" fill="#184a87" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="536" cy="369" r="9" fill="#49358a" stroke="#ffffff" stroke-width="2"/>
+  <text x="536" y="419" font-size="26" fill="#49358a" font-weight="700" text-anchor="middle">T</text>
+  <rect x="34" y="451" width="692" height="93" rx="13" fill="#ddf5ef"/>
+  <text x="49" y="488" font-size="27" fill="#125850" font-weight="700" text-anchor="start">Cold − warm rises by one token.</text>
+  <text x="49" y="523" font-size="25" fill="#125850" font-weight="500" text-anchor="start">Warm lifetime total stays at 100 tokens.</text>
+</svg>

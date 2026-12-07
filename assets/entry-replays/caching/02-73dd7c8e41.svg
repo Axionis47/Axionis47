@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="844" viewBox="0 0 760 844" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">What does the index find?</title>
+  <desc id="description">The handoff question stays fixed and r2 takes effect before key binding. Before invalidation is applied, consuming r2 for a versioned key privately misses in the empty r2 partition. If r2 evidence arrives late and r1 remains admissible, consuming r1 can find e1. For the same stable key K, lookup L1 privately hits the mapping to e1. The index then applies an invalidation that removes the mapping and advances the epoch. A fresh lookup L2 for K privately misses. L1's resolution and any retained e1 keep their identities. The controller can read a permitted projection at covered handoff. Pending or withheld handoff supplies no lookup-derived claim.</desc>
+  <metadata>Bind a key and control discovery | Approved page b8171cdf3c291c8e198c175e1415a298eed4210c6b4ca27166922507e154add8 | Sketch A puts all four key cases in one matrix, where the stable-key hit and miss read as independent alternatives. Sketch B keeps aligned versioned-key rows and connects two states of the same stable target with one ordered index event. B exposes the changed mapping and preserves the earlier lookup as a distinct record. Both checkpoints fit in one static view.</metadata>
+  <style>
+    .heading { fill: #17253d; font-size: 40px; font-weight: 720; }
+    .label { fill: #17253d; font-size: 25px; font-weight: 700; }
+    .detail { fill: #3a506c; font-size: 24px; font-weight: 500; }
+    .stage { fill: #3a506c; font-size: 25px; font-weight: 700; }
+    .card { fill: #fff; stroke: #bdc9d9; stroke-width: 1.5; }
+    .hit { fill: #125850; }
+    .miss { fill: #714408; }
+    .handoff { fill: #49358a; }
+    .arrow { fill: none; stroke: #3a506c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="758" height="842" rx="22" fill="#f5f8fc" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="34" y="56" class="heading">What does the index find?</text>
+  <text x="35" y="94" class="detail">Same question. r2 takes effect before key binding.</text>
+
+  <text x="35" y="138" class="stage">Versioned key before invalidation</text>
+  <text x="453" y="138" class="stage">Private resolution</text>
+  <rect x="34" y="152" width="350" height="74" rx="13" class="card"/>
+  <text x="48" y="182" class="label">Consume r2</text>
+  <text x="48" y="211" class="detail">Bind r2 partition</text>
+  <path d="M402 189h19m-7 -7 7 7 -7 7" class="arrow"/>
+  <rect x="439" y="152" width="287" height="74" rx="13" fill="#fff1d1"/>
+  <text x="453" y="182" class="label miss">Miss</text>
+  <text x="453" y="211" class="detail miss">r2 partition empty</text>
+
+  <rect x="34" y="237" width="350" height="99" rx="13" class="card"/>
+  <text x="48" y="266" class="label">Consume admissible r1</text>
+  <text x="48" y="296" class="detail">r2 evidence arrives late</text>
+  <text x="48" y="324" class="detail">Bind r1 partition</text>
+  <path d="M402 286h19m-7 -7 7 7 -7 7" class="arrow"/>
+  <rect x="439" y="237" width="287" height="99" rx="13" fill="#ddf5ef"/>
+  <text x="453" y="280" class="label hit">Hit</text>
+  <text x="453" y="310" class="detail hit">r1 partition maps e1</text>
+
+  <text x="35" y="378" class="stage">Same stable key K across invalidation</text>
+  <rect x="34" y="393" width="350" height="74" rx="13" class="card"/>
+  <text x="48" y="423" class="label">Before invalidation</text>
+  <text x="48" y="452" class="detail">K maps to e1 (r1)</text>
+  <path d="M402 430h19m-7 -7 7 7 -7 7" class="arrow"/>
+  <rect x="439" y="393" width="287" height="74" rx="13" fill="#ddf5ef"/>
+  <text x="453" y="423" class="label hit">L1 · private hit</text>
+  <text x="453" y="452" class="detail hit">Matches e1</text>
+
+  <path d="M54 481v64m-7 -7 7 7 7 -7" class="arrow"/>
+  <text x="77" y="505" class="label">Index applies invalidation</text>
+  <text x="77" y="535" class="detail">Removes K’s mapping and advances its epoch</text>
+
+  <rect x="34" y="559" width="350" height="74" rx="13" class="card"/>
+  <text x="48" y="589" class="label">After invalidation</text>
+  <text x="48" y="618" class="detail">K’s target is empty</text>
+  <path d="M402 596h19m-7 -7 7 7 -7 7" class="arrow"/>
+  <rect x="439" y="559" width="287" height="74" rx="13" fill="#fff1d1"/>
+  <text x="453" y="589" class="label miss">L2 · private miss</text>
+  <text x="453" y="618" class="detail miss">Fresh lookup for K</text>
+
+  <text x="35" y="668" class="detail">L1’s resolution and any retained e1 keep their identities.</text>
+  <rect x="34" y="693" width="692" height="118" rx="13" fill="#ebe9ff"/>
+  <text x="49" y="729" class="label handoff">Covered handoff makes the projection readable</text>
+  <text x="49" y="763" class="detail handoff">Pending or withheld handoff supplies</text>
+  <text x="49" y="793" class="detail handoff">no lookup-derived claim.</text>
+</svg>

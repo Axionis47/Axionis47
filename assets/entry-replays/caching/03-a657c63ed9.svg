@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="552" viewBox="0 0 760 552" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">Which acquisition can start P?</title>
+  <desc id="description">With compatible cached blocks and an allocation ready for P, its covered r1 acquisition can commit assisted start, transfer the allocation to execution and record first block use. An r1 receipt for Q fails the exact proposal check. If P can still obtain its pending acquisition before deadline, start can wait. While blocked, there is no first use or transfer, and the own-start slot remains unused.</desc>
+  <metadata>Carry the exact source to delivery | Approved page b8171cdf3c291c8e198c175e1415a298eed4210c6b4ca27166922507e154add8 | Sketch comparison: A guarded state graph hides the unchanged r1 value across branches. B aligns the two r1 receipts and gives the engine check and first-use disposition stable columns.</metadata>
+  <rect x="1" y="1" width="758" height="550" rx="22" fill="#f5f8fc" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="34" y="58" font-size="40" fill="#17253d" font-weight="720" text-anchor="start">Which acquisition can start P?</text>
+  <text x="35" y="97" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">P has compatible cached blocks</text>
+  <text x="35" y="127" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">and a scheduler allocation.</text>
+  <text x="48" y="172" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Origin receipt</text>
+  <text x="274" y="172" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Engine check</text>
+  <text x="519" y="172" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">First block use</text>
+  <rect x="34" y="189" width="194" height="80" rx="13" fill="#ddf5ef"/>
+  <text x="48" y="221" font-size="25" fill="#125850" font-weight="700" text-anchor="start">r1 for P</text>
+  <text x="48" y="253" font-size="24" fill="#125850" font-weight="500" text-anchor="start">Exact proposal</text>
+  <path d="M235 229h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="189" width="200" height="80" rx="13" fill="#ebe9ff"/>
+  <text x="274" y="221" font-size="25" fill="#49358a" font-weight="700" text-anchor="start">Start P</text>
+  <text x="274" y="253" font-size="24" fill="#49358a" font-weight="500" text-anchor="start">Exact receipt</text>
+  <path d="M474 229h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="189" width="221" height="80" rx="13" fill="#e3efff"/>
+  <text x="519" y="221" font-size="25" fill="#184a87" font-weight="700" text-anchor="start">Use P’s blocks</text>
+  <text x="519" y="253" font-size="24" fill="#184a87" font-weight="500" text-anchor="start">Transfer to engine</text>
+  <rect x="34" y="286" width="194" height="80" rx="13" fill="#fff1d1"/>
+  <text x="48" y="318" font-size="25" fill="#714408" font-weight="700" text-anchor="start">r1 for Q</text>
+  <text x="48" y="350" font-size="24" fill="#714408" font-weight="500" text-anchor="start">Other proposal</text>
+  <path d="M235 326h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="286" width="200" height="80" rx="13" fill="#ffe8ed"/>
+  <text x="274" y="318" font-size="25" fill="#872641" font-weight="700" text-anchor="start">Reject bundle</text>
+  <text x="274" y="350" font-size="24" fill="#872641" font-weight="500" text-anchor="start">Wrong proposal</text>
+  <path d="M474 326h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="286" width="221" height="80" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="519" y="318" font-size="25" fill="#17253d" font-weight="700" text-anchor="start">No first use</text>
+  <text x="519" y="350" font-size="24" fill="#17253d" font-weight="500" text-anchor="start">No transfer</text>
+  <rect x="34" y="388" width="692" height="142" rx="13" fill="#ebe9ff"/>
+  <text x="49" y="426" font-size="26" fill="#49358a" font-weight="700" text-anchor="start">P can wait for its own acquisition before deadline.</text>
+  <text x="49" y="468" font-size="25" fill="#49358a" font-weight="500" text-anchor="start">While blocked, the own start stays unused</text>
+  <text x="49" y="500" font-size="25" fill="#49358a" font-weight="500" text-anchor="start">and the scheduler keeps the allocation.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="542" viewBox="0 0 760 542" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">Where computation is skipped</title>
+  <desc id="description">Three arms answer the same handoff question. Replay adopts e1 and relays under coverage, skipping generation. Prefix reuse uses cached blocks under covered first use with actual r1 input and runs remaining prefill and decoding. Cold bypasses the cache and runs full computation. Acceptance names exact delivery of 09:00 with an r1 citation.</desc>
+  <metadata>From key match to eligible reuse | Approved page b8171cdf3c291c8e198c175e1415a298eed4210c6b4ca27166922507e154add8 | Sketch comparison: A hub with three outgoing arms groups the common question but scatters work outcomes. B aligns arm → source → computation and puts the shared acceptance condition below all three rows.</metadata>
+  <rect x="1" y="1" width="758" height="540" rx="22" fill="#f5f8fc" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="34" y="58" font-size="40" fill="#17253d" font-weight="720" text-anchor="start">Where computation is skipped</text>
+  <text x="35" y="97" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">The same handoff question and r1 acceptance rule</text>
+  <text x="48" y="151" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Arm</text>
+  <text x="274" y="151" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Source at use</text>
+  <text x="519" y="151" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Computation</text>
+  <rect x="34" y="166" width="194" height="80" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="48" y="198" font-size="25" fill="#17253d" font-weight="700" text-anchor="start">Replay</text>
+  <text x="48" y="230" font-size="24" fill="#17253d" font-weight="500" text-anchor="start">r1 generation e1</text>
+  <path d="M235 206h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="166" width="200" height="80" rx="13" fill="#ebe9ff"/>
+  <text x="274" y="198" font-size="25" fill="#49358a" font-weight="700" text-anchor="start">Adopt e1</text>
+  <text x="274" y="230" font-size="24" fill="#49358a" font-weight="500" text-anchor="start">Covered relay</text>
+  <path d="M474 206h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="166" width="221" height="80" rx="13" fill="#ddf5ef"/>
+  <text x="519" y="215" font-size="25" fill="#125850" font-weight="700" text-anchor="start">Skip generation</text>
+  <rect x="34" y="262" width="194" height="80" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="48" y="294" font-size="25" fill="#17253d" font-weight="700" text-anchor="start">Prefix</text>
+  <text x="48" y="326" font-size="24" fill="#17253d" font-weight="500" text-anchor="start">r1 input</text>
+  <path d="M235 302h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="262" width="200" height="80" rx="13" fill="#ebe9ff"/>
+  <text x="274" y="294" font-size="25" fill="#49358a" font-weight="700" text-anchor="start">Cached blocks</text>
+  <text x="274" y="326" font-size="23" fill="#49358a" font-weight="500" text-anchor="start">Covered first use</text>
+  <path d="M474 302h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="262" width="221" height="80" rx="13" fill="#e3efff"/>
+  <text x="519" y="294" font-size="25" fill="#184a87" font-weight="700" text-anchor="start">Run remaining</text>
+  <text x="519" y="326" font-size="24" fill="#184a87" font-weight="500" text-anchor="start">prefill + decoding</text>
+  <rect x="34" y="358" width="194" height="80" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="48" y="390" font-size="25" fill="#17253d" font-weight="700" text-anchor="start">Cold</text>
+  <text x="48" y="422" font-size="24" fill="#17253d" font-weight="500" text-anchor="start">Bypass cache</text>
+  <path d="M235 398h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="260" y="358" width="200" height="80" rx="13" fill="#ebe9ff"/>
+  <text x="274" y="407" font-size="25" fill="#49358a" font-weight="700" text-anchor="start">No reuse</text>
+  <path d="M474 398h17m-6 -6 6 6 -6 6" fill="none" stroke="#3a506c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="505" y="358" width="221" height="80" rx="13" fill="#e3efff"/>
+  <text x="519" y="390" font-size="25" fill="#184a87" font-weight="700" text-anchor="start">Run full</text>
+  <text x="519" y="422" font-size="24" fill="#184a87" font-weight="500" text-anchor="start">computation</text>
+  <rect x="34" y="459" width="692" height="59" rx="13" fill="#ddf5ef"/>
+  <text x="49" y="497" font-size="27" fill="#125850" font-weight="680" text-anchor="start">Exact accepted delivery · 09:00 with r1 citation</text>
+</svg>

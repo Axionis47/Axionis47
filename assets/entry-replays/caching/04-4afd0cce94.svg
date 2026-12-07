@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="581" viewBox="0 0 760 581" role="img" aria-labelledby="title description" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">Can this r1 fill publish?</title>
+  <desc id="description">For an empty current target with original guard g1, actual acquisition r1 and a continuing scoped writer grant, the index can commit with covered r1 and applied g1. Effective r2 with g1 withholds on revision mismatch even before invalidation applies. Effective r1 with applied g2 withholds on guard mismatch. Missing commit-time revision coverage leaves the attempt pending without an update.</desc>
+  <metadata>Publish a fill under its actual revision | Approved page b8171cdf3c291c8e198c175e1415a298eed4210c6b4ca27166922507e154add8 | Sketch comparison: A diverging timeline shows r2 ordering clearly but binds the epoch failure to that sequence. B uses an aligned predicate matrix so r2 and g2 can each change by themselves and missing proof has its own row.</metadata>
+  <rect x="1" y="1" width="758" height="579" rx="22" fill="#f5f8fc" stroke="#bdc9d9" stroke-width="1.5"/>
+  <text x="34" y="58" font-size="40" fill="#17253d" font-weight="720" text-anchor="start">Can this r1 fill publish?</text>
+  <text x="35" y="97" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">Empty current target · writer grant in force</text>
+  <text x="35" y="127" font-size="26" fill="#3a506c" font-weight="500" text-anchor="start">Actual acquisition r1 · original guard g1</text>
+  <text x="49" y="173" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Effective revision</text>
+  <text x="282" y="173" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Applied epoch</text>
+  <text x="478" y="173" font-size="25" fill="#3a506c" font-weight="700" text-anchor="start">Current update</text>
+  <rect x="34" y="190" width="692" height="72" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <rect x="464" y="191" width="261" height="70" rx="13" fill="#ddf5ef"/>
+  <line x1="264" y1="202" x2="264" y2="250" stroke="#bdc9d9" stroke-width="2"/>
+  <text x="49" y="235" font-size="28" fill="#17253d" font-weight="700" text-anchor="start">r1</text>
+  <text x="282" y="235" font-size="28" fill="#17253d" font-weight="700" text-anchor="start">g1</text>
+  <text x="478" y="220" font-size="25" fill="#125850" font-weight="700" text-anchor="start">Commit</text>
+  <text x="478" y="248" font-size="24" fill="#125850" font-weight="500" text-anchor="start">Both checks pass</text>
+  <rect x="34" y="273" width="692" height="72" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <rect x="464" y="274" width="261" height="70" rx="13" fill="#ffe8ed"/>
+  <line x1="264" y1="285" x2="264" y2="333" stroke="#bdc9d9" stroke-width="2"/>
+  <text x="49" y="318" font-size="28" fill="#714408" font-weight="700" text-anchor="start">r2</text>
+  <text x="282" y="318" font-size="28" fill="#17253d" font-weight="700" text-anchor="start">g1</text>
+  <text x="478" y="303" font-size="25" fill="#872641" font-weight="700" text-anchor="start">Withhold</text>
+  <text x="478" y="331" font-size="24" fill="#872641" font-weight="500" text-anchor="start">Revision mismatch</text>
+  <rect x="34" y="356" width="692" height="72" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <rect x="464" y="357" width="261" height="70" rx="13" fill="#ffe8ed"/>
+  <line x1="264" y1="368" x2="264" y2="416" stroke="#bdc9d9" stroke-width="2"/>
+  <text x="49" y="401" font-size="28" fill="#17253d" font-weight="700" text-anchor="start">r1</text>
+  <text x="282" y="401" font-size="28" fill="#714408" font-weight="700" text-anchor="start">g2</text>
+  <text x="478" y="386" font-size="25" fill="#872641" font-weight="700" text-anchor="start">Withhold</text>
+  <text x="478" y="414" font-size="24" fill="#872641" font-weight="500" text-anchor="start">Guard mismatch</text>
+  <rect x="34" y="439" width="692" height="72" rx="13" fill="#ffffff" stroke="#bdc9d9" stroke-width="1.5"/>
+  <rect x="464" y="440" width="261" height="70" rx="13" fill="#fff1d1"/>
+  <line x1="264" y1="451" x2="264" y2="499" stroke="#bdc9d9" stroke-width="2"/>
+  <text x="49" y="484" font-size="28" fill="#714408" font-weight="700" text-anchor="start">Unproved</text>
+  <text x="282" y="484" font-size="28" fill="#17253d" font-weight="700" text-anchor="start">g1</text>
+  <text x="478" y="469" font-size="25" fill="#714408" font-weight="700" text-anchor="start">Pending</text>
+  <text x="478" y="497" font-size="24" fill="#714408" font-weight="500" text-anchor="start">No mapping update</text>
+  <text x="35" y="556" font-size="26" fill="#3a506c" font-weight="650" text-anchor="start">The index checks both at the mapping update.</text>
+</svg>
