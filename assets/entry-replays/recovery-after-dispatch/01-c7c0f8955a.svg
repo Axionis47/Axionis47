@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="451" viewBox="0 0 760 451" role="img" aria-labelledby="title description" data-section="Resolve the original operation before moving on">
+<title id="title">A retained receipt can settle k</title>
+<desc id="description">For O17, checkpoint v7 has k pending and fulfillment held after first grant a1 was used. Inventory has committed reservation R and receipt s6. If matching s6 is retained in intake, the run store binds it against current v7 and v8 makes fulfillment eligible without a repeat. With the receipt inaccessible and k unresolved, the hold stays in place while the repeat conditions are checked.</desc>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect x="2" y="2" width="756" height="447" rx="17" fill="#ffffff" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="29" y="53" font-size="34" font-weight="720" fill="#1f2328" text-anchor="start">A retained receipt can settle k</text>
+<text x="30" y="88" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">Order O17 · First grant a1 used · Response lost</text>
+<rect x="29" y="111" width="336" height="83" rx="10" fill="#f5efff"/>
+<text x="44" y="141" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">Run store · v7</text>
+<text x="44" y="168" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">k pending · Fulfillment held</text>
+<rect x="395" y="111" width="336" height="83" rx="10" fill="#fceef4"/>
+<text x="410" y="141" font-size="24" font-weight="700" fill="#943150" text-anchor="start">Inventory · s6</text>
+<text x="410" y="168" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Committed R and its receipt</text>
+<text x="29" y="232" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">EVIDENCE AT RESTART</text>
+<text x="395" y="232" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">RUN-STORE DECISION</text>
+<rect x="29" y="246" width="336" height="78" rx="10" fill="#ebf8f2"/>
+<text x="44" y="276" font-size="24" font-weight="700" fill="#11634f" text-anchor="start">Matching s6 retained</text>
+<text x="44" y="303" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Recover it from intake</text>
+<path d="M371,285 L389,285" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,280 L389,285 L382,290" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="246" width="336" height="78" rx="10" fill="#f5efff"/>
+<text x="410" y="276" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">Bind at v7 → v8</text>
+<text x="410" y="303" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Fulfillment eligible · No repeat</text>
+<rect x="29" y="339" width="336" height="78" rx="10" fill="#fff5e5" stroke="#784400" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="44" y="369" font-size="24" font-weight="700" fill="#784400" text-anchor="start">Receipt inaccessible</text>
+<text x="44" y="396" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">k remains unresolved</text>
+<path d="M371,378 L389,378" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,373 L389,378 L382,383" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="339" width="336" height="78" rx="10" fill="#fff5e5"/>
+<text x="410" y="369" font-size="24" font-weight="700" fill="#784400" text-anchor="start">Keep k and the hold</text>
+<text x="410" y="396" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Check repeat prerequisites</text>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="571" viewBox="0 0 760 571" role="img" aria-labelledby="title description" data-section="Route cancellation and account for earlier effects">
+<title id="title">Fence order changes the correction</title>
+<desc id="description">With R confirmed, authority for reservation-only correction c fixed, and an earlier release delivery still possible, compare Fulfillment&#x27;s order. If the u1 fence precedes first enqueue and complete history shows no enqueue through that fence, r is finally excluded and the release blocker on c clears. If r enqueues first, its guarded receipt records a second effect and c is ineligible. The obligation q remains open if no authorized plan covers both effects.</desc>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect x="2" y="2" width="756" height="567" rx="17" fill="#ffffff" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="29" y="53" font-size="34" font-weight="720" fill="#1f2328" text-anchor="start">Fence order changes the correction</text>
+<text x="30" y="88" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">R confirmed · Authority covers reservation-only c</text>
+<text x="30" y="116" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">Local closure leaves an earlier release delivery possible.</text>
+<text x="29" y="154" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">FULFILLMENT ORDER</text>
+<text x="395" y="154" font-size="18" font-weight="710" fill="#4c5968" text-anchor="start">COMPLETE HISTORY THROUGH FENCE</text>
+<rect x="29" y="170" width="336" height="115" rx="10" fill="#fff5e5"/>
+<text x="44" y="200" font-size="24" font-weight="700" fill="#784400" text-anchor="start">u1 fence wins first</text>
+<text x="44" y="227" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Later first enqueue barred</text>
+<text x="44" y="252" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">even for earlier deliveries</text>
+<path d="M371,226 L389,226" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,221 L389,226 L382,231" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="170" width="336" height="115" rx="10" fill="#f5efff"/>
+<text x="410" y="200" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">r finally excluded</text>
+<text x="410" y="227" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">History shows no enqueue</text>
+<text x="410" y="252" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Release blocker on c clears</text>
+<rect x="29" y="303" width="336" height="115" rx="10" fill="#fceef4"/>
+<text x="44" y="333" font-size="24" font-weight="700" fill="#943150" text-anchor="start">r enqueues first</text>
+<text x="44" y="360" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Queue entry + guarded receipt</text>
+<text x="44" y="385" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">precede the u1 fence</text>
+<path d="M371,359 L389,359" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,354 L389,359 L382,364" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="303" width="336" height="115" rx="10" fill="#fff5e5"/>
+<text x="410" y="333" font-size="24" font-weight="700" fill="#784400" text-anchor="start">Second effect confirmed</text>
+<text x="410" y="360" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Reservation-only c is ineligible</text>
+<text x="410" y="385" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Plan must cover R and enqueue</text>
+<rect x="29" y="441" width="702" height="101" rx="10" fill="#f6f8fa" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="44" y="481" font-size="23" font-weight="700" fill="#1f2328" text-anchor="start">If both original effects are confirmed,</text>
+<text x="44" y="511" font-size="22" font-weight="500" fill="#4c5968" text-anchor="start">q stays open without an authorized plan for both.</text>
+</g>
+</svg>

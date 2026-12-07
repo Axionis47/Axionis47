@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="515" viewBox="0 0 760 515" role="img" aria-labelledby="title description" data-section="Guard fulfillment at enqueue">
+<title id="title">Fulfillment guards the first enqueue</title>
+<desc id="description">The v9 assignment r carries reservation R and release authority u1. At first enqueue Fulfillment checks R is active and the admitted u1 is still effective. Both true yields a queue entry and guarded receipt together. Earlier invalidation of R or earlier revocation of u1 yields refusal of this delivery, even with a newer authority version. A refusal leaves the assignment open until conclusive evidence accounts for the operation.</desc>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect x="2" y="2" width="756" height="511" rx="17" fill="#ffffff" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="29" y="53" font-size="34" font-weight="720" fill="#1f2328" text-anchor="start">Fulfillment guards the first enqueue</text>
+<text x="30" y="88" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">Assignment v9 · Release r carries reservation R and authority u1</text>
+<text x="29" y="142" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">FULFILLMENT CHECKS AT FIRST ENQUEUE</text>
+<text x="449" y="142" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">OWNER RESULT</text>
+<rect x="29" y="156" width="390" height="78" rx="10" fill="#ebf8f2"/>
+<text x="44" y="186" font-size="24" font-weight="700" fill="#11634f" text-anchor="start">R active + u1 effective</text>
+<text x="44" y="213" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Both prerequisites hold</text>
+<path d="M425,195 L443,195" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M436,190 L443,195 L436,200" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="449" y="156" width="282" height="78" rx="10" fill="#fceef4"/>
+<text x="464" y="186" font-size="24" font-weight="700" fill="#943150" text-anchor="start">Enqueue commits</text>
+<text x="464" y="213" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Entry + guarded receipt</text>
+<rect x="29" y="247" width="390" height="78" rx="10" fill="#fff5e5"/>
+<text x="44" y="277" font-size="24" font-weight="700" fill="#784400" text-anchor="start">R invalidated first</text>
+<text x="44" y="304" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">The invalidation takes effect first</text>
+<path d="M425,286 L443,286" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M436,281 L443,286 L436,291" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="449" y="247" width="282" height="78" rx="10" fill="#fff5e5"/>
+<text x="464" y="277" font-size="24" font-weight="700" fill="#784400" text-anchor="start">Delivery refused</text>
+<text x="464" y="304" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">R fails the guard</text>
+<rect x="29" y="338" width="390" height="78" rx="10" fill="#fff5e5"/>
+<text x="44" y="368" font-size="24" font-weight="700" fill="#784400" text-anchor="start">u1 revoked first · R active</text>
+<text x="44" y="395" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">A newer version may be effective</text>
+<path d="M425,377 L443,377" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M436,372 L443,377 L436,382" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="449" y="338" width="282" height="78" rx="10" fill="#fff5e5"/>
+<text x="464" y="368" font-size="24" font-weight="700" fill="#784400" text-anchor="start">Delivery refused</text>
+<text x="464" y="395" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">u1 fails the guard</text>
+<text x="30" y="460" font-size="22" font-weight="700" fill="#1f2328" text-anchor="start">A refusal accounts for one delivery.</text>
+<text x="30" y="486" font-size="22" font-weight="500" fill="#4c5968" text-anchor="start">Release r stays open until conclusive evidence accounts for it.</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="559" viewBox="0 0 760 559" role="img" aria-labelledby="title description" data-section="Respond to remaining uncertainty">
+<title id="title">Capture can precede or follow the wait</title>
+<desc id="description">Cancel and activation authority are held fixed, with k pending and a stale empty intake read. Early capture is retained when the exact wait and cutoff commit. With late capture the same wait initially has no qualifying item and is satisfied at capture. A post-registration recheck that sees both records can propose activation for the exact wait. Only winning ordered activation consumes the wake and opens an interval.</desc>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<rect x="2" y="2" width="756" height="555" rx="17" fill="#ffffff" stroke="#c5ced8" stroke-width="1.5"/>
+<text x="29" y="53" font-size="34" font-weight="720" fill="#1f2328" text-anchor="start">Capture can precede or follow the wait</text>
+<text x="30" y="88" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">Cancel · k pending · Prior intake read was empty</text>
+<text x="30" y="116" font-size="22" font-weight="560" fill="#4c5968" text-anchor="start">Cancel activation authority is fixed.</text>
+<text x="65" y="156" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">FIRST COMMIT</text>
+<text x="415" y="156" font-size="19" font-weight="710" fill="#4c5968" text-anchor="start">SECOND COMMIT</text>
+<rect x="29" y="171" width="336" height="75" rx="10" fill="#ebf8f2"/>
+<text x="44" y="201" font-size="24" font-weight="700" fill="#11634f" text-anchor="start">Intake captures s6</text>
+<text x="44" y="228" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Early capture</text>
+<path d="M371,208 L389,208" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,203 L389,208 L382,213" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="171" width="336" height="75" rx="10" fill="#f5efff"/>
+<text x="410" y="201" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">Wait + cutoff commit</text>
+<text x="410" y="228" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Matching item already retained</text>
+<rect x="29" y="261" width="336" height="75" rx="10" fill="#f5efff"/>
+<text x="44" y="291" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">Wait + cutoff commit</text>
+<text x="44" y="318" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Wait starts without s6</text>
+<path d="M371,298 L389,298" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M382,293 L389,298 L382,303" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="395" y="261" width="336" height="75" rx="10" fill="#ebf8f2"/>
+<text x="410" y="291" font-size="24" font-weight="700" fill="#11634f" text-anchor="start">Intake captures s6</text>
+<text x="410" y="318" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Late capture satisfies wait</text>
+<path d="M733,208 L746,208" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M733,298 L746,298" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M746,208 L746,410" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M746 410 H733 l6 -5 M733 410 l6 5" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="29" y="372" width="702" height="77" rx="10" fill="#ebf8f2"/>
+<text x="44" y="402" font-size="24" font-weight="700" fill="#11634f" text-anchor="start">Scheduler rechecks after registration</text>
+<text x="44" y="429" font-size="21" font-weight="500" fill="#1f2328" text-anchor="start">Seeing both records allows a proposal for the exact wait.</text>
+<path d="M380,455 L380,475" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round"/>
+<path d="M375,468 L380,475 L385,468" fill="none" stroke="#4c5968" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="29" y="482" width="702" height="61" rx="10" fill="#f5efff"/>
+<text x="44" y="512" font-size="24" font-weight="700" fill="#6639a8" text-anchor="start">Only winning ordered activation opens an interval</text>
+</g>
+</svg>
