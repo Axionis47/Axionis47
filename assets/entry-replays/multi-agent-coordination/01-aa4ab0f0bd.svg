@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="575" viewBox="0 0 600 575" role="img" aria-labelledby="title desc">
+<title id="title">Two local passes can fail the join</title>
+<desc id="desc">Two independent ready actions start on source s1 with B bound to X. A verifies employee scope for X and B verifies contractor scope for X. Both pass locally. The coordinator rejects the set on scope. With compatible current findings, the coordinator can bind one accepting receipt.</desc>
+<metadata>Approved page SHA-256 7c8705f866b763dc8c6fea38f51bb4124668b82e47646055af4000e352042317. Section Follow one task run.</metadata>
+<style>
+
+
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:#1f2328;}
+.heading{font-size:31px;font-weight:700;letter-spacing:-.45px;}
+.subheading{font-size:21px;fill:#4b5563;}
+.label{font-size:22px;font-weight:670;}
+.body{font-size:21px;}
+.note{font-size:19px;fill:#4b5563;}
+.axis{font-size:19px;fill:#4b5563;font-variant-numeric:tabular-nums;}
+.number{font-size:29px;font-weight:720;font-variant-numeric:tabular-nums;}
+.work{fill:#0550ae;}
+.info{fill:#11634f;}
+.decision{fill:#6639ba;}
+.guard{fill:#8b4b00;}
+.effect{fill:#a40e32;}
+
+@media(prefers-color-scheme:dark){
+svg [data-fill="bg"]{fill:#0d1117}
+svg [data-stroke="bg"]{stroke:#0d1117}
+svg [data-fill="panel"]{fill:#161b22}
+svg [data-stroke="panel"]{stroke:#161b22}
+svg [data-fill="text"]{fill:#e6edf3}
+svg [data-stroke="text"]{stroke:#e6edf3}
+svg [data-fill="muted"]{fill:#adb9c9}
+svg [data-stroke="muted"]{stroke:#adb9c9}
+svg [data-fill="line"]{fill:#454e5b}
+svg [data-stroke="line"]{stroke:#454e5b}
+svg [data-fill="grid"]{fill:#30363d}
+svg [data-stroke="grid"]{stroke:#30363d}
+svg [data-fill="work"]{fill:#79c0ff}
+svg [data-stroke="work"]{stroke:#79c0ff}
+svg [data-fill="info"]{fill:#7ae0c3}
+svg [data-stroke="info"]{stroke:#7ae0c3}
+svg [data-fill="decision"]{fill:#d2baff}
+svg [data-stroke="decision"]{stroke:#d2baff}
+svg [data-fill="guard"]{fill:#ffc579}
+svg [data-stroke="guard"]{stroke:#ffc579}
+svg [data-fill="effect"]{fill:#ffa6b5}
+svg [data-stroke="effect"]{stroke:#ffa6b5}
+svg [data-fill="workfill"]{fill:#152942}
+svg [data-stroke="workfill"]{stroke:#152942}
+svg [data-fill="infofill"]{fill:#142e29}
+svg [data-stroke="infofill"]{stroke:#142e29}
+svg [data-fill="decisionfill"]{fill:#282140}
+svg [data-stroke="decisionfill"]{stroke:#282140}
+svg [data-fill="guardfill"]{fill:#322718}
+svg [data-stroke="guardfill"]{stroke:#322718}
+svg [data-fill="effectfill"]{fill:#351f29}
+svg [data-stroke="effectfill"]{stroke:#351f29}
+svg text{fill:#e6edf3}
+svg .subheading{fill:#adb9c9}
+svg .note{fill:#adb9c9}
+svg .axis{fill:#adb9c9}
+svg .work{fill:#79c0ff}
+svg .info{fill:#7ae0c3}
+svg .decision{fill:#d2baff}
+svg .guard{fill:#ffc579}
+svg .effect{fill:#ffa6b5}
+}
+svg[data-theme="light"] [data-fill="bg"]{fill:#fff}
+svg[data-theme="light"] [data-stroke="bg"]{stroke:#fff}
+svg[data-theme="light"] [data-fill="panel"]{fill:#f6f8fa}
+svg[data-theme="light"] [data-stroke="panel"]{stroke:#f6f8fa}
+svg[data-theme="light"] [data-fill="text"]{fill:#1f2328}
+svg[data-theme="light"] [data-stroke="text"]{stroke:#1f2328}
+svg[data-theme="light"] [data-fill="muted"]{fill:#4b5563}
+svg[data-theme="light"] [data-stroke="muted"]{stroke:#4b5563}
+svg[data-theme="light"] [data-fill="line"]{fill:#c7cfd8}
+svg[data-theme="light"] [data-stroke="line"]{stroke:#c7cfd8}
+svg[data-theme="light"] [data-fill="grid"]{fill:#d8dee4}
+svg[data-theme="light"] [data-stroke="grid"]{stroke:#d8dee4}
+svg[data-theme="light"] [data-fill="work"]{fill:#0550ae}
+svg[data-theme="light"] [data-stroke="work"]{stroke:#0550ae}
+svg[data-theme="light"] [data-fill="info"]{fill:#11634f}
+svg[data-theme="light"] [data-stroke="info"]{stroke:#11634f}
+svg[data-theme="light"] [data-fill="decision"]{fill:#6639ba}
+svg[data-theme="light"] [data-stroke="decision"]{stroke:#6639ba}
+svg[data-theme="light"] [data-fill="guard"]{fill:#8b4b00}
+svg[data-theme="light"] [data-stroke="guard"]{stroke:#8b4b00}
+svg[data-theme="light"] [data-fill="effect"]{fill:#a40e32}
+svg[data-theme="light"] [data-stroke="effect"]{stroke:#a40e32}
+svg[data-theme="light"] [data-fill="workfill"]{fill:#e9f2ff}
+svg[data-theme="light"] [data-stroke="workfill"]{stroke:#e9f2ff}
+svg[data-theme="light"] [data-fill="infofill"]{fill:#e4f4ee}
+svg[data-theme="light"] [data-stroke="infofill"]{stroke:#e4f4ee}
+svg[data-theme="light"] [data-fill="decisionfill"]{fill:#f3edff}
+svg[data-theme="light"] [data-stroke="decisionfill"]{stroke:#f3edff}
+svg[data-theme="light"] [data-fill="guardfill"]{fill:#fff2db}
+svg[data-theme="light"] [data-stroke="guardfill"]{stroke:#fff2db}
+svg[data-theme="light"] [data-fill="effectfill"]{fill:#ffedf0}
+svg[data-theme="light"] [data-stroke="effectfill"]{stroke:#ffedf0}
+svg[data-theme="light"] text{fill:#1f2328}
+svg[data-theme="light"] .subheading{fill:#4b5563}
+svg[data-theme="light"] .note{fill:#4b5563}
+svg[data-theme="light"] .axis{fill:#4b5563}
+svg[data-theme="light"] .work{fill:#0550ae}
+svg[data-theme="light"] .info{fill:#11634f}
+svg[data-theme="light"] .decision{fill:#6639ba}
+svg[data-theme="light"] .guard{fill:#8b4b00}
+svg[data-theme="light"] .effect{fill:#a40e32}
+svg[data-theme="dark"] [data-fill="bg"]{fill:#0d1117}
+svg[data-theme="dark"] [data-stroke="bg"]{stroke:#0d1117}
+svg[data-theme="dark"] [data-fill="panel"]{fill:#161b22}
+svg[data-theme="dark"] [data-stroke="panel"]{stroke:#161b22}
+svg[data-theme="dark"] [data-fill="text"]{fill:#e6edf3}
+svg[data-theme="dark"] [data-stroke="text"]{stroke:#e6edf3}
+svg[data-theme="dark"] [data-fill="muted"]{fill:#adb9c9}
+svg[data-theme="dark"] [data-stroke="muted"]{stroke:#adb9c9}
+svg[data-theme="dark"] [data-fill="line"]{fill:#454e5b}
+svg[data-theme="dark"] [data-stroke="line"]{stroke:#454e5b}
+svg[data-theme="dark"] [data-fill="grid"]{fill:#30363d}
+svg[data-theme="dark"] [data-stroke="grid"]{stroke:#30363d}
+svg[data-theme="dark"] [data-fill="work"]{fill:#79c0ff}
+svg[data-theme="dark"] [data-stroke="work"]{stroke:#79c0ff}
+svg[data-theme="dark"] [data-fill="info"]{fill:#7ae0c3}
+svg[data-theme="dark"] [data-stroke="info"]{stroke:#7ae0c3}
+svg[data-theme="dark"] [data-fill="decision"]{fill:#d2baff}
+svg[data-theme="dark"] [data-stroke="decision"]{stroke:#d2baff}
+svg[data-theme="dark"] [data-fill="guard"]{fill:#ffc579}
+svg[data-theme="dark"] [data-stroke="guard"]{stroke:#ffc579}
+svg[data-theme="dark"] [data-fill="effect"]{fill:#ffa6b5}
+svg[data-theme="dark"] [data-stroke="effect"]{stroke:#ffa6b5}
+svg[data-theme="dark"] [data-fill="workfill"]{fill:#152942}
+svg[data-theme="dark"] [data-stroke="workfill"]{stroke:#152942}
+svg[data-theme="dark"] [data-fill="infofill"]{fill:#142e29}
+svg[data-theme="dark"] [data-stroke="infofill"]{stroke:#142e29}
+svg[data-theme="dark"] [data-fill="decisionfill"]{fill:#282140}
+svg[data-theme="dark"] [data-stroke="decisionfill"]{stroke:#282140}
+svg[data-theme="dark"] [data-fill="guardfill"]{fill:#322718}
+svg[data-theme="dark"] [data-stroke="guardfill"]{stroke:#322718}
+svg[data-theme="dark"] [data-fill="effectfill"]{fill:#351f29}
+svg[data-theme="dark"] [data-stroke="effectfill"]{stroke:#351f29}
+svg[data-theme="dark"] text{fill:#e6edf3}
+svg[data-theme="dark"] .subheading{fill:#adb9c9}
+svg[data-theme="dark"] .note{fill:#adb9c9}
+svg[data-theme="dark"] .axis{fill:#adb9c9}
+svg[data-theme="dark"] .work{fill:#79c0ff}
+svg[data-theme="dark"] .info{fill:#7ae0c3}
+svg[data-theme="dark"] .decision{fill:#d2baff}
+svg[data-theme="dark"] .guard{fill:#ffc579}
+svg[data-theme="dark"] .effect{fill:#ffa6b5}</style>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4b5563" data-fill="muted"/></marker>
+</defs>
+<rect class="canvas" x="1" y="1" width="598" height="573" rx="14" fill="#fff" data-fill="bg" stroke="#c7cfd8" data-stroke="line"/>
+<text x="24" y="46" class="heading" text-anchor="start" >Two local passes can fail the join</text><text x="24" y="77" class="subheading" text-anchor="start" >Run on s1  ·  B bound to X at admission</text><rect x="24" y="102" width="552" height="50" rx="10" fill="#f6f8fa" data-fill="panel" stroke="#c7cfd8" data-stroke="line" stroke-width="1.5"/><text x="300" y="134" class="label" text-anchor="middle" >A and B start ready independently</text><path d="M300 152V168H154V184" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><path d="M300 152V168H446V184" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><rect x="24" y="184" width="260" height="110" rx="10" fill="#e4f4ee" data-fill="infofill" stroke="#11634f" data-stroke="info" stroke-width="1.5"/><rect x="316" y="184" width="260" height="110" rx="10" fill="#e4f4ee" data-fill="infofill" stroke="#11634f" data-stroke="info" stroke-width="1.5"/><text x="42" y="217" class="label info" text-anchor="start" >A · Local pass</text><text x="42" y="249" class="body" text-anchor="start" >X · employee scope</text><text x="42" y="276" class="note" text-anchor="start" >Source s1</text><text x="334" y="217" class="label info" text-anchor="start" >B · Local pass</text><text x="334" y="249" class="body" text-anchor="start" >X · contractor scope</text><text x="334" y="276" class="note" text-anchor="start" >Source s1</text><path d="M154 294V327" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><path d="M446 294V327" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><rect x="24" y="327" width="552" height="92" rx="10" fill="#f3edff" data-fill="decisionfill" stroke="#6639ba" data-stroke="decision" stroke-width="1.5"/><text x="300" y="361" class="label decision" text-anchor="middle" >Coordinator join</text><text x="300" y="393" class="body" text-anchor="middle" >Both current findings must agree on scope</text><path d="M154 419V453" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><path d="M446 419V453" fill="none" stroke="#4b5563" data-stroke="muted" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" /><rect x="24" y="453" width="260" height="98" rx="10" fill="#fff2db" data-fill="guardfill" stroke="#8b4b00" data-stroke="guard" stroke-width="1.5"/><rect x="316" y="453" width="260" height="98" rx="10" fill="#ffedf0" data-fill="effectfill" stroke="#a40e32" data-stroke="effect" stroke-width="1.5"/><text x="42" y="485" class="label guard" text-anchor="start" >Scopes differ</text><text x="42" y="518" class="body" text-anchor="start" >Join rejects this set</text><text x="334" y="485" class="label effect" text-anchor="start" >Scopes match</text><text x="334" y="518" class="body" text-anchor="start" >Can bind one receipt</text>
+</svg>
