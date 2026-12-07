@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="838" viewBox="0 0 720 838" role="img" aria-labelledby="title description">
+<title id="title">Delivery at the preparation cutoff</title>
+<desc id="description">On two slots, A runs from 0 to 6 seconds. B runs from 0 to 4, then its usable receipt and released slot let preparation run from 4 to 6. Preparation service ends and its slot releases in both cases. At 6 seconds the controller processes deliveries already present in the input phase before closing it at cutoff. A matching candidate present in that phase makes preparation available. With both receipts usable and a compatible candidate, the verifier selects the short join at 6, accepts at 7, and records 13 slot-seconds. If the candidate is still absent as the phase closes, cutoff settles preparation as unavailable. The verifier selects the full join at 6, accepts at 8, and records 14 slot-seconds. Delivery after the phase closes leaves the selected path fixed. A full join without preparation accepts at 8 with 12 slot-seconds.</desc>
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark) {.fill-ink{fill:#f0f6ff}.fill-sub{fill:#b8c7d9}.fill-border{fill:#465971}.fill-paper{fill:#0d1117}.fill-panel{fill:#151e2a}.fill-rule{fill:#304156}.fill-blue{fill:#9dd2ff}.fill-bluefill{fill:#172d43}.fill-teal{fill:#91e3d2}.fill-tealfill{fill:#12352f}.fill-violet{fill:#d1bafe}.fill-violetfill{fill:#2d2346}.fill-amber{fill:#ffce89}.fill-amberfill{fill:#3d2b1c}.fill-rose{fill:#ffabc9}.fill-rosefill{fill:#3c2131}.stroke-ink{stroke:#f0f6ff}.stroke-sub{stroke:#b8c7d9}.stroke-border{stroke:#465971}.stroke-paper{stroke:#0d1117}.stroke-panel{stroke:#151e2a}.stroke-rule{stroke:#304156}.stroke-blue{stroke:#9dd2ff}.stroke-bluefill{stroke:#172d43}.stroke-teal{stroke:#91e3d2}.stroke-tealfill{stroke:#12352f}.stroke-violet{stroke:#d1bafe}.stroke-violetfill{stroke:#2d2346}.stroke-amber{stroke:#ffce89}.stroke-amberfill{stroke:#3d2b1c}.stroke-rose{stroke:#ffabc9}.stroke-rosefill{stroke:#3c2131}}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path class="fill-sub" d="M0 0 10 5 0 10Z" fill="#43566d"/>
+  </marker>
+</defs>
+
+<rect class="fill-paper stroke-border" x="7" y="7" width="706" height="824" rx="19" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="34" y="57" font-size="34" font-weight="740" fill="#172639">Delivery at the preparation cutoff</text>
+<text class="fill-sub" x="35" y="92" font-size="22" font-weight="500" fill="#43566d">Two slots · only candidate delivery moves.</text>
+
+<path class="stroke-rule" d="M124 119V228 M396 119V228 M532 119V228" fill="none" stroke="#dce4ed" stroke-width="1.5"/>
+<g class="fill-ink" fill="#172639" font-size="22" font-weight="680">
+  <text x="43" y="149">Slot 1</text>
+  <text x="43" y="203">Slot 2</text>
+</g>
+<g class="fill-bluefill stroke-blue" fill="#e3f0fb" stroke="#185687" stroke-width="1.5">
+  <rect x="124" y="121" width="408" height="40" rx="6"/>
+  <rect x="124" y="175" width="272" height="40" rx="6"/>
+  <rect x="396" y="175" width="136" height="40" rx="6"/>
+</g>
+<g class="fill-blue" fill="#185687" font-size="22" font-weight="700" text-anchor="middle">
+  <text x="328" y="148">A service</text>
+  <text x="260" y="202">B service</text>
+  <text x="464" y="202">Prepare</text>
+</g>
+<circle class="fill-teal stroke-paper" cx="396" cy="215" r="6" fill="#00635b" stroke="#ffffff" stroke-width="2"/>
+<circle class="fill-blue stroke-paper" cx="532" cy="215" r="6" fill="#185687" stroke="#ffffff" stroke-width="2"/>
+<g class="fill-sub" fill="#43566d" font-size="21" font-weight="600" text-anchor="middle">
+  <text x="124" y="244">0 s</text>
+  <text x="539" y="244">6 s</text>
+</g>
+<text class="fill-teal" x="377" y="244" font-size="21" font-weight="650" fill="#00635b" text-anchor="middle">4 s · B usable + slot free</text>
+<rect class="fill-bluefill stroke-blue" x="80" y="262" width="560" height="50" rx="9" fill="#e3f0fb" stroke="#185687" stroke-width="1.5"/>
+<g class="fill-blue" fill="#185687" font-size="22" font-weight="700">
+  <text x="110" y="294">Preparation service ends at 6 s</text>
+  <text x="496" y="294">Slot releases</text>
+</g>
+<path class="stroke-sub" d="M448 287H480" fill="none" stroke="#43566d" stroke-width="2" marker-end="url(#arrow)"/>
+
+<rect class="fill-panel stroke-border" x="38" y="334" width="644" height="165" rx="12" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="360" y="368" font-size="24" font-weight="740" fill="#172639" text-anchor="middle">6 s input phase</text>
+<text class="fill-sub" x="360" y="396" font-size="22" font-weight="550" fill="#43566d" text-anchor="middle">Controller processes deliveries already present</text>
+
+<g class="fill-paper stroke-border" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5">
+  <rect x="56" y="411" width="270" height="77" rx="8"/>
+  <rect x="394" y="411" width="270" height="77" rx="8"/>
+</g>
+<g font-size="23" font-weight="740" text-anchor="middle">
+  <text class="fill-teal" x="191" y="443" fill="#00635b">Candidate present</text>
+  <text class="fill-amber" x="529" y="443" fill="#7a4811">Candidate absent</text>
+</g>
+<g class="fill-ink" fill="#172639" font-size="21" font-weight="560" text-anchor="middle">
+  <text x="191" y="471">Matched and available</text>
+  <text x="529" y="471">Preparation pending</text>
+</g>
+<path class="stroke-sub" d="M191 489V573" fill="none" stroke="#43566d" stroke-width="2" marker-end="url(#arrow)"/>
+<path class="stroke-sub" d="M529 489V508" fill="none" stroke="#43566d" stroke-width="2" marker-end="url(#arrow)"/>
+<rect class="fill-amberfill stroke-amber" x="376" y="510" width="306" height="42" rx="8" fill="#fff0da" stroke="#7a4811" stroke-width="1.5"/>
+<text class="fill-amber" x="529" y="538" font-size="22" font-weight="740" fill="#7a4811" text-anchor="middle">Cutoff closes input phase</text>
+<path class="stroke-sub" d="M529 553V573" fill="none" stroke="#43566d" stroke-width="2" marker-end="url(#arrow)"/>
+<text class="fill-violet" x="360" y="593" font-size="23" font-weight="700" fill="#593f92" text-anchor="middle">Verifier selects with both receipts usable</text>
+<g class="fill-panel stroke-border" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5">
+  <rect x="38" y="609" width="306" height="137" rx="12"/>
+  <rect x="376" y="609" width="306" height="137" rx="12"/>
+</g>
+<g font-size="22" font-weight="740" text-anchor="middle">
+  <text class="fill-teal" x="191" y="639" fill="#00635b">Available and compatible</text>
+  <text class="fill-amber" x="529" y="639" fill="#7a4811">Unavailable at cutoff</text>
+</g>
+<g class="fill-violet" fill="#593f92" font-size="22" font-weight="690" text-anchor="middle">
+  <text x="191" y="665">Short join · 6–7 s</text>
+  <text x="529" y="665">Full join · 6–8 s</text>
+</g>
+<g class="fill-rose" fill="#89274f" font-size="24" font-weight="740" text-anchor="middle">
+  <text x="191" y="699">Accepted at 7 s</text>
+  <text x="529" y="699">Accepted at 8 s</text>
+</g>
+<g class="fill-sub" fill="#43566d" font-size="21" font-weight="590" text-anchor="middle">
+  <text x="191" y="727">13 slot-seconds</text>
+  <text x="529" y="727">14 slot-seconds</text>
+</g>
+<text class="fill-amber" x="529" y="774" font-size="21" font-weight="650" fill="#7a4811" text-anchor="middle">Late delivery leaves path fixed</text>
+<text class="fill-sub" x="360" y="809" font-size="21" font-weight="610" fill="#43566d" text-anchor="middle">Full join without preparation · 8 s · 12 slot-seconds</text>
+</svg>

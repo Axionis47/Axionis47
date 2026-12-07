@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="603" viewBox="0 0 720 603" role="img" aria-labelledby="title description">
+<title id="title">Same timestamps, different waits</title>
+<desc id="description">In the one-slot run B is ready at admission, but A holds the slot until 6 seconds. In a separate two-slot run B needs A’s receipt, becomes ready at 6 and is granted immediately. Compare the B readiness and grant evidence and A’s relevant release or usable receipt. Both runs close with J accepting at 12 and naming both receipt IDs. Quantify waits on one monotonic clock or with verified alignment and uncertainty bounds. If the records or bounds fit either explanation, leave the cause unresolved.</desc>
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark) {.fill-ink{fill:#f0f6ff}.fill-sub{fill:#b8c7d9}.fill-border{fill:#465971}.fill-paper{fill:#0d1117}.fill-panel{fill:#151e2a}.fill-rule{fill:#304156}.fill-blue{fill:#9dd2ff}.fill-bluefill{fill:#172d43}.fill-teal{fill:#91e3d2}.fill-tealfill{fill:#12352f}.fill-violet{fill:#d1bafe}.fill-violetfill{fill:#2d2346}.fill-amber{fill:#ffce89}.fill-amberfill{fill:#3d2b1c}.fill-rose{fill:#ffabc9}.fill-rosefill{fill:#3c2131}.stroke-ink{stroke:#f0f6ff}.stroke-sub{stroke:#b8c7d9}.stroke-border{stroke:#465971}.stroke-paper{stroke:#0d1117}.stroke-panel{stroke:#151e2a}.stroke-rule{stroke:#304156}.stroke-blue{stroke:#9dd2ff}.stroke-bluefill{stroke:#172d43}.stroke-teal{stroke:#91e3d2}.stroke-tealfill{stroke:#12352f}.stroke-violet{stroke:#d1bafe}.stroke-violetfill{stroke:#2d2346}.stroke-amber{stroke:#ffce89}.stroke-amberfill{stroke:#3d2b1c}.stroke-rose{stroke:#ffabc9}.stroke-rosefill{stroke:#3c2131}}
+</style>
+<defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-sub" d="M0 0 L10 5 L0 10Z" fill="#43566d"/></marker><marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-teal" d="M0 0 L10 5 L0 10Z" fill="#00635b"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-violet" d="M0 0 L10 5 L0 10Z" fill="#593f92"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-amber" d="M0 0 L10 5 L0 10Z" fill="#7a4811"/></marker></defs>
+<rect class="fill-paper stroke-border" x="7" y="7" width="706" height="589" rx="19" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="34" y="57" font-size="34" font-weight="740" fill="#172639" text-anchor="start">Same timestamps, different waits</text>
+<text class="fill-sub" x="35" y="92" font-size="21" font-weight="500" fill="#43566d" text-anchor="start">Both traces show B usable at 10 s and J accepted at 12 s.</text>
+<path class="stroke-rule" d="M76,171 L76,452" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="76" y="481" font-size="21" font-weight="630" fill="#43566d" text-anchor="middle">0 s</text>
+<path class="stroke-rule" d="M358,171 L358,452" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="358" y="481" font-size="21" font-weight="630" fill="#43566d" text-anchor="middle">6 s</text>
+<path class="stroke-rule" d="M546,171 L546,452" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="546" y="481" font-size="21" font-weight="630" fill="#43566d" text-anchor="middle">10 s</text>
+<path class="stroke-rule" d="M640,171 L640,452" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="640" y="481" font-size="21" font-weight="630" fill="#43566d" text-anchor="middle">12 s</text>
+<path class="stroke-sub" d="M76,452 L640,452" fill="none" stroke="#43566d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-ink" x="34" y="151" font-size="24" font-weight="735" fill="#172639" text-anchor="start">One slot · capacity block</text>
+<rect class="fill-amberfill stroke-amber" x="76" y="169" width="282" height="43" rx="7" fill="#fff1d5" stroke="#7a4811" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text class="fill-amber" x="217" y="197" font-size="22" font-weight="700" fill="#7a4811" text-anchor="middle">B ready · slot blocked</text>
+<path class="stroke-sub" d="M358,194 L640,194" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-blue" x="452" y="184" font-size="20" font-weight="660" fill="#185687" text-anchor="middle">B</text>
+<text class="fill-blue" x="593" y="184" font-size="21" font-weight="680" fill="#185687" text-anchor="middle">J</text>
+<circle class="fill-blue stroke-paper" cx="358" cy="194" r="6" fill="#185687" stroke="#ffffff" stroke-width="2"/>
+<circle class="fill-teal stroke-paper" cx="546" cy="194" r="6" fill="#00635b" stroke="#ffffff" stroke-width="2"/>
+<path class="fill-rose" d="M640,187 647,194 640,201 633,194 Z" fill="#89274f"/>
+<text class="fill-amber" x="358" y="244" font-size="20" font-weight="680" fill="#7a4811" text-anchor="middle">A releases at 6 s · B gets a grant</text>
+<text class="fill-teal" x="546" y="222" font-size="18" font-weight="670" fill="#00635b" text-anchor="middle">B usable</text>
+<path class="stroke-border" d="M34,273 L686,273" fill="none" stroke="#c6d1df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-ink" x="34" y="319" font-size="24" font-weight="735" fill="#172639" text-anchor="start">Two slots · B needs A’s receipt</text>
+<rect class="fill-tealfill stroke-teal" x="76" y="337" width="282" height="43" rx="7" fill="#dff5ef" stroke="#00635b" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text class="fill-teal" x="217" y="365" font-size="22" font-weight="700" fill="#00635b" text-anchor="middle">B awaiting A’s receipt</text>
+<path class="stroke-sub" d="M358,362 L640,362" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-blue" x="452" y="352" font-size="20" font-weight="660" fill="#185687" text-anchor="middle">B</text>
+<text class="fill-blue" x="593" y="352" font-size="21" font-weight="680" fill="#185687" text-anchor="middle">J</text>
+<circle class="fill-blue stroke-paper" cx="358" cy="362" r="6" fill="#185687" stroke="#ffffff" stroke-width="2"/>
+<circle class="fill-teal stroke-paper" cx="546" cy="362" r="6" fill="#00635b" stroke="#ffffff" stroke-width="2"/>
+<path class="fill-rose" d="M640,355 647,362 640,369 633,362 Z" fill="#89274f"/>
+<text class="fill-teal" x="358" y="412" font-size="20" font-weight="680" fill="#00635b" text-anchor="middle">A usable at 6 s · B ready and granted</text>
+<text class="fill-teal" x="546" y="390" font-size="18" font-weight="670" fill="#00635b" text-anchor="middle">B usable</text>
+<rect class="fill-panel stroke-border" x="34" y="505" width="652" height="70" rx="9" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="360" y="534" font-size="21" font-weight="700" fill="#172639" text-anchor="middle">Match readiness, grant or block, and receipt IDs.</text>
+<text class="fill-sub" x="360" y="560" font-size="20" font-weight="560" fill="#43566d" text-anchor="middle">One clock or verified alignment with uncertainty bounds.</text>
+</svg>

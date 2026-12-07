@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="697" viewBox="0 0 720 697" role="img" aria-labelledby="title description">
+<title id="title">Same work, different delivery times</title>
+<desc id="description">The common time axis aligns equal service bars. With two slots, A runs 0–6, B runs 0–4, and J runs 6–8. B has two seconds of slack. With one slot, B is ready but blocked from 0 to 6 until A releases. B then runs from 6 to 10 and J from 10 to 12. Both have 12 slot-seconds of work and an 8-second service span on A plus J. The extra four seconds arise from capacity.</desc>
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark) {.fill-ink{fill:#f0f6ff}.fill-sub{fill:#b8c7d9}.fill-border{fill:#465971}.fill-paper{fill:#0d1117}.fill-panel{fill:#151e2a}.fill-rule{fill:#304156}.fill-blue{fill:#9dd2ff}.fill-bluefill{fill:#172d43}.fill-teal{fill:#91e3d2}.fill-tealfill{fill:#12352f}.fill-violet{fill:#d1bafe}.fill-violetfill{fill:#2d2346}.fill-amber{fill:#ffce89}.fill-amberfill{fill:#3d2b1c}.fill-rose{fill:#ffabc9}.fill-rosefill{fill:#3c2131}.stroke-ink{stroke:#f0f6ff}.stroke-sub{stroke:#b8c7d9}.stroke-border{stroke:#465971}.stroke-paper{stroke:#0d1117}.stroke-panel{stroke:#151e2a}.stroke-rule{stroke:#304156}.stroke-blue{stroke:#9dd2ff}.stroke-bluefill{stroke:#172d43}.stroke-teal{stroke:#91e3d2}.stroke-tealfill{stroke:#12352f}.stroke-violet{stroke:#d1bafe}.stroke-violetfill{stroke:#2d2346}.stroke-amber{stroke:#ffce89}.stroke-amberfill{stroke:#3d2b1c}.stroke-rose{stroke:#ffabc9}.stroke-rosefill{stroke:#3c2131}}
+</style>
+<defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-sub" d="M0 0 L10 5 L0 10Z" fill="#43566d"/></marker><marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-teal" d="M0 0 L10 5 L0 10Z" fill="#00635b"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-violet" d="M0 0 L10 5 L0 10Z" fill="#593f92"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-amber" d="M0 0 L10 5 L0 10Z" fill="#7a4811"/></marker></defs>
+<rect class="fill-paper stroke-border" x="7" y="7" width="706" height="683" rx="19" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="34" y="57" font-size="34" font-weight="740" fill="#172639" text-anchor="start">Same work, different delivery times</text>
+<text class="fill-sub" x="35" y="92" font-size="21" font-weight="500" fill="#43566d" text-anchor="start">A and B are ready at 0 s. J needs both usable receipts.</text>
+<path class="stroke-rule" d="M120,164 L120,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="120" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">0</text>
+<path class="stroke-rule" d="M212,164 L212,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="212" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">2</text>
+<path class="stroke-rule" d="M304,164 L304,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="304" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">4</text>
+<path class="stroke-rule" d="M396,164 L396,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="396" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">6</text>
+<path class="stroke-rule" d="M488,164 L488,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="488" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">8</text>
+<path class="stroke-rule" d="M580,164 L580,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="580" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">10</text>
+<path class="stroke-rule" d="M672,164 L672,547" fill="none" stroke="#dce4ed" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="672" y="581" font-size="21" font-weight="590" fill="#43566d" text-anchor="middle">12</text>
+<path class="stroke-sub" d="M120,552 L672,552" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M120,552 L120,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M212,552 L212,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M304,552 L304,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M396,552 L396,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M488,552 L488,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M580,552 L580,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-sub" d="M672,552 L672,560" fill="none" stroke="#43566d" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-sub" x="34" y="581" font-size="19" font-weight="600" fill="#43566d" text-anchor="start">Time (s)</text>
+<text class="fill-ink" x="34" y="147" font-size="25" font-weight="730" fill="#172639" text-anchor="start">Two slots · overlap</text>
+<path class="fill-rose" d="M552,134 558,140 552,146 546,140 Z" fill="#89274f"/>
+<text class="fill-rose" x="567" y="147" font-size="21" font-weight="710" fill="#89274f" text-anchor="start">8 s accepted</text>
+<text class="fill-ink" x="62" y="194" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">A</text>
+<rect class="fill-bluefill stroke-blue" x="120" y="168" width="276" height="39" rx="6" fill="#e3f0fb" stroke="#185687" stroke-width="3"/>
+<text class="fill-blue" x="258" y="194" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">6 s</text>
+<text class="fill-ink" x="62" y="247" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">B</text>
+<rect class="fill-bluefill stroke-border" x="120" y="221" width="184" height="39" rx="6" fill="#e3f0fb" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-blue" x="212" y="247" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">4 s</text>
+<text class="fill-ink" x="62" y="300" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">J</text>
+<rect class="fill-bluefill stroke-blue" x="396" y="274" width="92" height="39" rx="6" fill="#e3f0fb" stroke="#185687" stroke-width="3"/>
+<text class="fill-blue" x="442" y="300" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">2 s</text>
+<path class="fill-rose" d="M488,286 495,293 488,300 481,293 Z" fill="#89274f"/>
+<path class="stroke-teal" d="M306,254 V264 H394 V254" fill="none" stroke="#00635b" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text class="fill-teal" x="350" y="237" font-size="18" font-weight="660" fill="#00635b" text-anchor="middle">2 s slack</text>
+<path class="stroke-border" d="M34,329 L686,329" fill="none" stroke="#c6d1df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-ink" x="34" y="368" font-size="25" font-weight="730" fill="#172639" text-anchor="start">One slot · serial</text>
+<path class="fill-rose" d="M552,355 558,361 552,367 546,361 Z" fill="#89274f"/>
+<text class="fill-rose" x="567" y="368" font-size="21" font-weight="710" fill="#89274f" text-anchor="start">12 s accepted</text>
+<text class="fill-ink" x="62" y="415" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">A</text>
+<rect class="fill-bluefill stroke-blue" x="120" y="389" width="276" height="39" rx="6" fill="#e3f0fb" stroke="#185687" stroke-width="3"/>
+<text class="fill-blue" x="258" y="415" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">6 s</text>
+<text class="fill-ink" x="62" y="468" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">B</text>
+<rect class="fill-bluefill stroke-border" x="396" y="442" width="184" height="39" rx="6" fill="#e3f0fb" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-blue" x="488" y="468" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">4 s</text>
+<text class="fill-ink" x="62" y="521" font-size="22" font-weight="680" fill="#172639" text-anchor="middle">J</text>
+<rect class="fill-bluefill stroke-blue" x="580" y="495" width="92" height="39" rx="6" fill="#e3f0fb" stroke="#185687" stroke-width="3"/>
+<text class="fill-blue" x="626" y="521" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">2 s</text>
+<path class="fill-rose" d="M672,507 679,514 672,521 665,514 Z" fill="#89274f"/>
+<rect class="fill-amberfill stroke-amber" x="120" y="442" width="276" height="39" rx="6" fill="#fff1d5" stroke="#7a4811" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text class="fill-amber" x="258" y="468" font-size="21" font-weight="690" fill="#7a4811" text-anchor="middle">Ready · blocked by A</text>
+<text class="fill-sub" x="396" y="540" font-size="18" font-weight="600" fill="#43566d" text-anchor="middle">A releases at 6 s</text>
+<rect class="fill-panel stroke-border" x="34" y="603" width="652" height="63" rx="10" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<rect class="fill-bluefill stroke-blue" x="54" y="622" width="27" height="24" rx="4" fill="#e3f0fb" stroke="#185687" stroke-width="3"/>
+<text class="fill-ink" x="93" y="641" font-size="21" font-weight="690" fill="#172639" text-anchor="start">Span path A + J = 8 s</text>
+<path class="stroke-border" d="M345,615 L345,656" fill="none" stroke="#c6d1df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-ink" x="365" y="641" font-size="21" font-weight="690" fill="#172639" text-anchor="start">Work = 12 slot-seconds each</text>
+<text class="fill-teal" x="384" y="301" font-size="19" font-weight="670" fill="#00635b" text-anchor="end">A + B usable</text>
+<text class="fill-teal" x="568" y="522" font-size="19" font-weight="670" fill="#00635b" text-anchor="end">A + B usable</text>
+</svg>

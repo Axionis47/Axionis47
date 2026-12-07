@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="566" viewBox="0 0 720 566" role="img" aria-labelledby="title description">
+<title id="title">What lets the join start?</title>
+<desc id="description">At admission (0 seconds), A and B are ready and start on separate slots. A runs for 6 seconds and B for 4. B’s usable receipt alone leaves J pending. Both usable receipts qualify J at 6 seconds. J serves from 6 to 8. The verifier records acceptance at 8 with the final attempt, both receipt IDs and passing validation.</desc>
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark) {.fill-ink{fill:#f0f6ff}.fill-sub{fill:#b8c7d9}.fill-border{fill:#465971}.fill-paper{fill:#0d1117}.fill-panel{fill:#151e2a}.fill-rule{fill:#304156}.fill-blue{fill:#9dd2ff}.fill-bluefill{fill:#172d43}.fill-teal{fill:#91e3d2}.fill-tealfill{fill:#12352f}.fill-violet{fill:#d1bafe}.fill-violetfill{fill:#2d2346}.fill-amber{fill:#ffce89}.fill-amberfill{fill:#3d2b1c}.fill-rose{fill:#ffabc9}.fill-rosefill{fill:#3c2131}.stroke-ink{stroke:#f0f6ff}.stroke-sub{stroke:#b8c7d9}.stroke-border{stroke:#465971}.stroke-paper{stroke:#0d1117}.stroke-panel{stroke:#151e2a}.stroke-rule{stroke:#304156}.stroke-blue{stroke:#9dd2ff}.stroke-bluefill{stroke:#172d43}.stroke-teal{stroke:#91e3d2}.stroke-tealfill{stroke:#12352f}.stroke-violet{stroke:#d1bafe}.stroke-violetfill{stroke:#2d2346}.stroke-amber{stroke:#ffce89}.stroke-amberfill{stroke:#3d2b1c}.stroke-rose{stroke:#ffabc9}.stroke-rosefill{stroke:#3c2131}}
+</style>
+<defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-sub" d="M0 0 L10 5 L0 10Z" fill="#43566d"/></marker><marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-teal" d="M0 0 L10 5 L0 10Z" fill="#00635b"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-violet" d="M0 0 L10 5 L0 10Z" fill="#593f92"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-amber" d="M0 0 L10 5 L0 10Z" fill="#7a4811"/></marker></defs>
+<rect class="fill-paper stroke-border" x="7" y="7" width="706" height="552" rx="19" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="34" y="57" font-size="34" font-weight="740" fill="#172639" text-anchor="start">What lets the join start?</text>
+<text class="fill-sub" x="35" y="92" font-size="21" font-weight="500" fill="#43566d" text-anchor="start">Reference run · two identical slots · controller clock</text>
+<rect class="fill-panel stroke-border" x="218" y="117" width="284" height="52" rx="9" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="360" y="151" font-size="23" font-weight="690" fill="#172639" text-anchor="middle">0 s · admit one run</text>
+<path class="stroke-sub" d="M360,169 V186 H192 V205" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sub)"/>
+<path class="stroke-sub" d="M360,169 V186 H528 V205" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sub)"/>
+<rect class="fill-bluefill stroke-blue" x="42" y="210" width="300" height="63" rx="9" fill="#e3f0fb" stroke="#185687" stroke-width="1.5"/>
+<rect class="fill-bluefill stroke-blue" x="378" y="210" width="300" height="63" rx="9" fill="#e3f0fb" stroke="#185687" stroke-width="1.5"/>
+<text class="fill-blue" x="192" y="249" font-size="24" font-weight="700" fill="#185687" text-anchor="middle">Branch A  ·  0–6 s</text>
+<text class="fill-blue" x="528" y="249" font-size="24" font-weight="700" fill="#185687" text-anchor="middle">Branch B  ·  0–4 s</text>
+<text class="fill-teal" x="192" y="306" font-size="22" font-weight="650" fill="#00635b" text-anchor="middle">A receipt usable at 6 s</text>
+<text class="fill-teal" x="528" y="306" font-size="22" font-weight="650" fill="#00635b" text-anchor="middle">B receipt usable at 4 s</text>
+<path class="stroke-teal" d="M192,317 V330 H278 V345" fill="none" stroke="#00635b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<path class="stroke-teal" d="M528,317 V330 H442 V345" fill="none" stroke="#00635b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-teal)"/>
+<rect class="fill-violetfill stroke-violet" x="130" y="354" width="460" height="89" rx="10" fill="#eee8fb" stroke="#593f92" stroke-width="2"/>
+<text class="fill-violet" x="360" y="388" font-size="24" font-weight="720" fill="#593f92" text-anchor="middle">J requires both usable receipts</text>
+<text class="fill-ink" x="360" y="419" font-size="20" font-weight="550" fill="#172639" text-anchor="middle">B alone leaves J pending · J serves 6–8 s</text>
+<path class="stroke-violet" d="M360,444 V466" fill="none" stroke="#593f92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-violet)"/>
+<rect class="fill-rosefill stroke-rose" x="102" y="475" width="516" height="68" rx="10" fill="#fae7ef" stroke="#89274f" stroke-width="2"/>
+<text class="fill-rose" x="360" y="504" font-size="24" font-weight="740" fill="#89274f" text-anchor="middle">8 s · verifier accepts</text>
+<text class="fill-ink" x="360" y="529" font-size="19" font-weight="540" fill="#172639" text-anchor="middle">Final attempt + A and B receipt IDs + passing validation</text>
+</svg>

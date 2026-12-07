@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="548" viewBox="0 0 720 548" role="img" aria-labelledby="title description">
+<title id="title">The start gate at 15 seconds</title>
+<desc id="description">At 14.9 seconds, the last receipt becomes usable and J gets reservation rJ. If J requests start now, start binds and rJ remains occupied until matching service end or confirmed cancellation. With only the start request moved to 15 seconds, expiry binds first, cancels and releases rJ once, then start is declined without service.</desc>
+<style>
+svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme: dark) {.fill-ink{fill:#f0f6ff}.fill-sub{fill:#b8c7d9}.fill-border{fill:#465971}.fill-paper{fill:#0d1117}.fill-panel{fill:#151e2a}.fill-rule{fill:#304156}.fill-blue{fill:#9dd2ff}.fill-bluefill{fill:#172d43}.fill-teal{fill:#91e3d2}.fill-tealfill{fill:#12352f}.fill-violet{fill:#d1bafe}.fill-violetfill{fill:#2d2346}.fill-amber{fill:#ffce89}.fill-amberfill{fill:#3d2b1c}.fill-rose{fill:#ffabc9}.fill-rosefill{fill:#3c2131}.stroke-ink{stroke:#f0f6ff}.stroke-sub{stroke:#b8c7d9}.stroke-border{stroke:#465971}.stroke-paper{stroke:#0d1117}.stroke-panel{stroke:#151e2a}.stroke-rule{stroke:#304156}.stroke-blue{stroke:#9dd2ff}.stroke-bluefill{stroke:#172d43}.stroke-teal{stroke:#91e3d2}.stroke-tealfill{stroke:#12352f}.stroke-violet{stroke:#d1bafe}.stroke-violetfill{stroke:#2d2346}.stroke-amber{stroke:#ffce89}.stroke-amberfill{stroke:#3d2b1c}.stroke-rose{stroke:#ffabc9}.stroke-rosefill{stroke:#3c2131}}
+</style>
+<defs><marker id="a-sub" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-sub" d="M0 0 L10 5 L0 10Z" fill="#43566d"/></marker><marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-teal" d="M0 0 L10 5 L0 10Z" fill="#00635b"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-violet" d="M0 0 L10 5 L0 10Z" fill="#593f92"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="fill-amber" d="M0 0 L10 5 L0 10Z" fill="#7a4811"/></marker></defs>
+<rect class="fill-paper stroke-border" x="7" y="7" width="706" height="534" rx="19" fill="#ffffff" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="34" y="57" font-size="34" font-weight="740" fill="#172639" text-anchor="start">The start gate at 15 seconds</text>
+<text class="fill-sub" x="35" y="92" font-size="21" font-weight="500" fill="#43566d" text-anchor="start">Same receipt and grant · authority checks the clock.</text>
+<rect class="fill-panel stroke-border" x="113" y="119" width="494" height="58" rx="10" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-ink" x="360" y="155" font-size="23" font-weight="690" fill="#172639" text-anchor="middle">14.9 s · last receipt usable · grant rJ</text>
+<path class="stroke-sub" d="M360,177 V195 H191 V213" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sub)"/>
+<path class="stroke-sub" d="M360,177 V195 H529 V213" fill="none" stroke="#43566d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-sub)"/>
+<rect class="fill-panel stroke-border" x="38" y="221" width="306" height="276" rx="12" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<rect class="fill-panel stroke-border" x="376" y="221" width="306" height="276" rx="12" fill="#f3f6fa" stroke="#c6d1df" stroke-width="1.5"/>
+<text class="fill-violet" x="191" y="257" font-size="23" font-weight="730" fill="#593f92" text-anchor="middle">Start request at 14.9 s</text>
+<text class="fill-amber" x="529" y="257" font-size="23" font-weight="730" fill="#7a4811" text-anchor="middle">Start request at 15 s</text>
+<path class="stroke-border" d="M62,274 L320,274" fill="none" stroke="#c6d1df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="stroke-border" d="M400,274 L658,274" fill="none" stroke="#c6d1df" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="fill-violet" x="191" y="312" font-size="25" font-weight="735" fill="#593f92" text-anchor="middle">Start binds</text>
+<text class="fill-ink" x="191" y="342" font-size="22" font-weight="580" fill="#172639" text-anchor="middle">Service opens</text>
+<path class="stroke-violet" d="M191,355 V373" fill="none" stroke="#593f92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-violet)"/>
+<rect class="fill-bluefill stroke-blue" x="54" y="382" width="274" height="94" rx="8" fill="#e3f0fb" stroke="#185687" stroke-width="1.5"/>
+<text class="fill-blue" x="191" y="409" font-size="22" font-weight="700" fill="#185687" text-anchor="middle">rJ stays occupied</text>
+<text class="fill-ink" x="191" y="438" font-size="20" font-weight="530" fill="#172639" text-anchor="middle">Until matching end or</text>
+<text class="fill-ink" x="191" y="463" font-size="20" font-weight="530" fill="#172639" text-anchor="middle">confirmed cancellation</text>
+<text class="fill-amber" x="529" y="312" font-size="25" font-weight="735" fill="#7a4811" text-anchor="middle">Expiry binds first</text>
+<text class="fill-ink" x="529" y="342" font-size="20" font-weight="650" fill="#172639" text-anchor="middle">Cancel unused rJ</text>
+<text class="fill-ink" x="529" y="365" font-size="20" font-weight="650" fill="#172639" text-anchor="middle">Release it once</text>
+<path class="stroke-amber" d="M529,370 V376" fill="none" stroke="#7a4811" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a-amber)"/>
+<rect class="fill-rosefill stroke-rose" x="392" y="382" width="274" height="94" rx="8" fill="#fae7ef" stroke="#89274f" stroke-width="1.5"/>
+<text class="fill-rose" x="529" y="418" font-size="22" font-weight="700" fill="#89274f" text-anchor="middle">Start declined</text>
+<text class="fill-ink" x="529" y="449" font-size="20" font-weight="550" fill="#172639" text-anchor="middle">No service interval</text>
+<text class="fill-sub" x="360" y="523" font-size="20" font-weight="570" fill="#43566d" text-anchor="middle">rJ identifies the same reservation throughout each case.</text>
+</svg>
