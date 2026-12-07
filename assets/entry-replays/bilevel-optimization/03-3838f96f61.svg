@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="751" viewBox="0 0 600 751" data-section="Turn inner outcomes into one nomination" role="img" aria-labelledby="title desc">
+<title id="title">The tie rule changes the nominee</title>
+<desc id="desc">A ties on inner loss at y₀ and y₁, both with loss 2. B has development loss 6 in both cases. Canonical order seals A at y₀ with development loss 7, so B wins. If deployment can realize the development selector and the work allowance covers its members, A seals a selection-scoped set. Both current member receipts, F 7 and F 5, are required to bind A at y₁. A then wins with F 5. A replay of the pending first member adds zero charges. If either required member receipt is withdrawn, including the losing y₀ receipt, the selector cannot support a nomination.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536173"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="2" y="2" width="596" height="747" rx="19" fill="#fff" stroke="#cfd7e1" stroke-width="2"/>
+<rect x="23" y="22" width="554" height="80" rx="11" fill="#edf5ff" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="54" font-size="26" font-weight="700" text-anchor="middle" fill="#0550ae">A ties at y₀ and y₁ · both have f = 2</text>
+<text x="300" y="83" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Same B pair in both cases · F = 6</text>
+<path d="M300 102V116H156V132" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 116H444V132" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="136" width="266" height="119" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="156" y="168" font-size="24" font-weight="700" text-anchor="middle" fill="#6639ba">Canonical order</text>
+<text x="156" y="198" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">First tied setting</text>
+<text x="156" y="228" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Single-pair seal y₀</text>
+<path d="M156 255V277" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="311" y="136" width="266" height="119" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="444" y="168" font-size="24" font-weight="700" text-anchor="middle" fill="#6639ba">Development selector</text>
+<text x="444" y="198" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Selection seal {y₀, y₁}</text>
+<text x="444" y="223" font-size="20" font-weight="400" text-anchor="middle" fill="#1f2328">Deployable choice</text>
+<text x="444" y="245" font-size="20" font-weight="400" text-anchor="middle" fill="#1f2328">Allowance for both scores</text>
+<path d="M444 255V277" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="281" width="266" height="197" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="156" y="316" font-size="24" font-weight="700" text-anchor="middle" fill="#11634f">Score A’s sealed pair</text>
+<text x="156" y="367" font-size="27" font-weight="700" text-anchor="middle" fill="#1f2328">y₀   F = 7</text>
+<text x="156" y="424" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2328">A enters with y₀</text>
+<rect x="311" y="281" width="266" height="197" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="444" y="316" font-size="23" font-weight="700" text-anchor="middle" fill="#11634f">Both current receipts</text>
+<text x="444" y="351" font-size="25" font-weight="400" text-anchor="middle" fill="#1f2328">y₀   F = 7</text>
+<text x="444" y="381" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328">y₁   F = 5</text>
+<text x="444" y="417" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2328">Owner binds y₁</text>
+<text x="444" y="450" font-size="21" font-weight="400" text-anchor="middle" fill="#1f2328">2 evals for A · 1 for B</text>
+<path d="M156 478V502" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M444 478V502" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="506" width="266" height="83" rx="11" fill="#fdf0f3" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="156" y="540" font-size="26" font-weight="700" text-anchor="middle" fill="#a40e32">Nominate B</text>
+<text x="156" y="570" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">F   6 vs 7</text>
+<rect x="311" y="506" width="266" height="83" rx="11" fill="#fdf0f3" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="444" y="540" font-size="26" font-weight="700" text-anchor="middle" fill="#a40e32">Nominate (A, y₁)</text>
+<text x="444" y="570" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">F   5 vs 6</text>
+<rect x="311" y="611" width="266" height="94" rx="11" fill="#fff5e7" stroke="#8b4b00" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="444" y="646" font-size="23" font-weight="700" text-anchor="middle" fill="#8b4b00">y₀ receipt withdrawn</text>
+<text x="444" y="678" font-size="24" font-weight="700" text-anchor="middle" fill="#8b4b00">Binding ineligible</text>
+<text x="300" y="733" font-size="22" font-weight="400" text-anchor="middle" fill="#1f2328">f = inner loss   ·   F = development loss</text>
+</svg>

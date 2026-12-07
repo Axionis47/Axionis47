@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="607" viewBox="0 0 600 607" data-section="Compare designs under the intended search budget" role="img" aria-labelledby="title desc">
+<title id="title">A third charged dispatch reverses the development ranking</title>
+<desc id="desc">In linked comparisons, keep the enumeration rule and other controls fixed and give A and B the same cap. Both comparisons dispatch y₀ then y₁ in each arm. At two, A seals y₀ with development loss 5 and B seals y₁ with development loss 6, so A wins. At three, both charge an additional y₂ dispatch. The best observed inner loss drops from 2 to 1 for A and from 1 to 0 for B. Both seal y₂. A's development loss rises to 7 and B wins with 3.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536173"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="2" y="2" width="596" height="603" rx="19" fill="#fff" stroke="#cfd7e1" stroke-width="2"/>
+<rect x="23" y="22" width="554" height="103" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="53" font-size="29" font-weight="700" text-anchor="middle" fill="#6639ba">Same cap for both arms</text>
+<text x="300" y="82" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Pinned feasible sets, order and scoring</text>
+<text x="300" y="109" font-size="22" font-weight="400" text-anchor="middle" fill="#1f2328">Linked comparisons with seals for each cap</text>
+<rect x="23" y="153" width="554" height="74" rx="11" fill="#edf5ff" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="184" font-size="25" font-weight="700" text-anchor="middle" fill="#0550ae">Same first two dispatches in each arm</text>
+<text x="300" y="212" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">y₀ then y₁</text>
+<path d="M300 227V246H156M300 246H444" fill="none" stroke="#536173" stroke-width="2.1"/>
+<path d="M156 246V270" fill="none" stroke="#536173" stroke-width="2.1" marker-end="url(#arrow)"/>
+<path d="M444 246V270" fill="none" stroke="#536173" stroke-width="2.1" marker-end="url(#arrow)"/>
+<rect x="23" y="274" width="266" height="280" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.5"/>
+<text x="156" y="307" font-size="29" font-weight="700" text-anchor="middle" fill="#11634f">Cap 2</text>
+<rect x="34" y="322" width="244" height="105" rx="11" fill="#f5f7fa" stroke="#cfd7e1" stroke-width="1.5"/>
+<text x="156" y="366" font-size="24" font-weight="700" text-anchor="middle" fill="#465363">Stop at the cap</text>
+<text x="156" y="395" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">2 charges per arm</text>
+<text x="156" y="459" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2328">A seals y₀ · F = 5</text>
+<text x="156" y="490" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">B seals y₁ · F = 6</text>
+<text x="156" y="531" font-size="28" font-weight="700" text-anchor="middle" fill="#11634f">A wins</text>
+<rect x="311" y="274" width="266" height="280" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.5"/>
+<text x="444" y="307" font-size="29" font-weight="700" text-anchor="middle" fill="#11634f">Cap 3</text>
+<rect x="322" y="322" width="244" height="105" rx="11" fill="#edf5ff" stroke="#0550ae" stroke-width="1.5"/>
+<text x="444" y="354" font-size="24" font-weight="700" text-anchor="middle" fill="#0550ae">Charge y₂ in both</text>
+<text x="444" y="381" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">A’s best f drops 2 → 1</text>
+<text x="444" y="409" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">B’s best f drops 1 → 0</text>
+<text x="444" y="459" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">A seals y₂ · F = 7</text>
+<text x="444" y="490" font-size="24" font-weight="700" text-anchor="middle" fill="#1f2328">B seals y₂ · F = 3</text>
+<text x="444" y="531" font-size="28" font-weight="700" text-anchor="middle" fill="#11634f">B wins</text>
+<text x="300" y="587" font-size="22" font-weight="400" text-anchor="middle" fill="#1f2328">f = inner loss   ·   F = development loss</text>
+</svg>

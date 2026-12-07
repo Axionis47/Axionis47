@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="768" viewBox="0 0 600 768" data-section="Define the comparison before running it" role="img" aria-labelledby="title desc">
+<title id="title">Two searches feed one nomination and one independent test</title>
+<desc id="desc">The owner binds a common two-dispatch procedure. The runner visits y₀ then y₁ separately for A and B and seals A at y₀ and B at y₁ by lower inner loss. The common development scorer gives those pairs 5 and 6. The owner freezes A at y₀ against R. One independent paired test gives acceptance losses 5 and 6. The journal commits replacement with timely admission, current ranking evidence, live verified custody and all hard constraints passing.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536173"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="2" y="2" width="596" height="764" rx="19" fill="#fff" stroke="#cfd7e1" stroke-width="2"/>
+<rect x="23" y="22" width="554" height="104" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="53" font-size="27" font-weight="700" text-anchor="middle" fill="#6639ba">Owner binds the comparison manifest</text>
+<text x="300" y="83" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Both arms admit y₀, y₁, y₂</text>
+<text x="300" y="110" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Two slots per arm · order y₀, y₁, y₂</text>
+<path d="M300 126V143H156V158" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M300 143H444V158" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="162" width="266" height="140" rx="11" fill="#edf5ff" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="156" y="193" font-size="27" font-weight="700" text-anchor="middle" fill="#0550ae">Search A</text>
+<text x="156" y="225" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">y₀  f = 2  →  y₁  f = 3</text>
+<text x="156" y="254" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328">Seal (A, y₀)</text>
+<text x="156" y="282" font-size="22" font-weight="400" text-anchor="middle" fill="#465363">Lower inner loss f</text>
+<path d="M156 302V330" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="311" y="162" width="266" height="140" rx="11" fill="#edf5ff" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="444" y="193" font-size="27" font-weight="700" text-anchor="middle" fill="#0550ae">Search B</text>
+<text x="444" y="225" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">y₀  f = 4  →  y₁  f = 1</text>
+<text x="444" y="254" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328">Seal (B, y₁)</text>
+<text x="444" y="282" font-size="22" font-weight="400" text-anchor="middle" fill="#465363">Lower inner loss f</text>
+<path d="M444 302V330" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="334" width="554" height="107" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="365" font-size="27" font-weight="700" text-anchor="middle" fill="#11634f">Common development scorer</text>
+<text x="156" y="399" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328">(A, y₀)   F = 5</text>
+<text x="444" y="399" font-size="25" font-weight="700" text-anchor="middle" fill="#1f2328">(B, y₁)   F = 6</text>
+<text x="300" y="426" font-size="22" font-weight="400" text-anchor="middle" fill="#465363">One evaluation per arm</text>
+<path d="M300 441V464" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="468" width="554" height="53" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="502" font-size="27" font-weight="700" text-anchor="middle" fill="#6639ba">Owner freezes (A, y₀) against R</text>
+<path d="M300 521V544" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="548" width="554" height="84" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="579" font-size="25" font-weight="700" text-anchor="middle" fill="#11634f">Independent evaluator · one paired test</text>
+<text x="300" y="610" font-size="24" font-weight="400" text-anchor="middle" fill="#1f2328">Acceptance loss   (A, y₀) = 5   ·   R = 6</text>
+<path d="M300 632V654" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="658" width="554" height="89" rx="11" fill="#fdf0f3" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="687" font-size="25" font-weight="700" text-anchor="middle" fill="#a40e32">Journal accepts with a one-point win</text>
+<text x="300" y="714" font-size="22" font-weight="400" text-anchor="middle" fill="#1f2328">Hard constraints pass. Admission before D.</text>
+<text x="300" y="738" font-size="20" font-weight="400" text-anchor="middle" fill="#1f2328">Freeze and ranking current. Live custody verified.</text>
+</svg>

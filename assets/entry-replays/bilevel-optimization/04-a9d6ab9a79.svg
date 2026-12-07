@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="756" viewBox="0 0 600 756" data-section="Use independent evidence to decide whether to replace R" role="img" aria-labelledby="title desc">
+<title id="title">At the admission cutoff, evidence and scores answer different questions</title>
+<desc id="desc">In each case an independent paired test produces the canonical settlement. The journal first admits the receipt at time t before the exclusive cutoff D, with current freeze and ranking evidence and live verified custody for the same scope. The journal rechecks eligibility at closure. For an eligible receipt, acceptance requires an improvement of at least one loss point and all hard constraints passing. At D, the reference gain of one point yields acceptance. The half-point gain remains eligible and yields rejection. If the gain stays at one point but a required ranking receipt is withdrawn after admission, the evidence becomes ineligible. If the gap persists at D, the journal closes incomplete and retains R.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#536173"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="2" y="2" width="596" height="752" rx="19" fill="#fff" stroke="#cfd7e1" stroke-width="2"/>
+<rect x="23" y="22" width="554" height="88" rx="11" fill="#edf8f4" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="55" font-size="28" font-weight="700" text-anchor="middle" fill="#11634f">Independent evaluator settles once</text>
+<text x="300" y="87" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">All hard constraints pass</text>
+<path d="M300 110V131" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="135" width="554" height="150" rx="11" fill="#f4effe" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="169" font-size="28" font-weight="700" text-anchor="middle" fill="#6639ba">Journal first admits at t &lt; D</text>
+<text x="300" y="199" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Receipt matches the canonical settlement</text>
+<text x="300" y="226" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Current freeze and ranking evidence</text>
+<text x="300" y="253" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Live verified custody for the same scope</text>
+<path d="M300 285V305" fill="none" stroke="#536173" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="23" y="309" width="554" height="101" rx="11" fill="#fff5e7" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="300" y="341" font-size="28" font-weight="700" text-anchor="middle" fill="#8b4b00">Journal closure at D</text>
+<text x="300" y="371" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Recheck freeze, ranking and live custody</text>
+<text x="300" y="397" font-size="23" font-weight="400" text-anchor="middle" fill="#1f2328">Accept if eligible, gain ≥ 1 and constraints pass</text>
+<g transform="translate(0 56)">
+<text x="37" y="392" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Paired result</text>
+<text x="211" y="392" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Evidence at D</text>
+<text x="409" y="392" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Disposition</text>
+<rect x="23" y="407" width="554" height="73" rx="11" fill="#f5f7fa" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="37" y="436" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Margin passes</text>
+<text x="37" y="464" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Gain 1</text>
+<text x="211" y="436" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Current</text>
+<text x="211" y="464" font-size="22" font-weight="400" text-anchor="start" fill="#465363">Eligible</text>
+<text x="409" y="436" font-size="24" font-weight="700" text-anchor="start" fill="#a40e32">Accept</text>
+<text x="409" y="464" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Replace R</text>
+<rect x="23" y="494" width="554" height="73" rx="11" fill="#f5f7fa" stroke="#cfd7e1" stroke-width="1.25"/>
+<text x="37" y="523" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Margin fails</text>
+<text x="37" y="551" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Gain 0.5</text>
+<text x="211" y="523" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Current</text>
+<text x="211" y="551" font-size="22" font-weight="400" text-anchor="start" fill="#465363">Eligible</text>
+<text x="409" y="523" font-size="24" font-weight="700" text-anchor="start" fill="#a40e32">Reject</text>
+<text x="409" y="551" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Retain R</text>
+<rect x="23" y="581" width="554" height="73" rx="11" fill="#fff5e7" stroke="#8b4b00" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="37" y="610" font-size="22" font-weight="700" text-anchor="start" fill="#1f2328">Margin passes</text>
+<text x="37" y="638" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Gain 1</text>
+<text x="211" y="610" font-size="22" font-weight="700" text-anchor="start" fill="#8b4b00">Ranking receipt</text>
+<text x="211" y="638" font-size="22" font-weight="400" text-anchor="start" fill="#8b4b00">withdrawn</text>
+<text x="409" y="610" font-size="24" font-weight="700" text-anchor="start" fill="#a40e32">Incomplete</text>
+<text x="409" y="638" font-size="22" font-weight="400" text-anchor="start" fill="#1f2328">Retain R</text>
+<text x="300" y="682" font-size="20" font-weight="400" text-anchor="middle" fill="#465363">Dashed row · a required receipt is missing at closure</text>
+</g>
+</svg>
