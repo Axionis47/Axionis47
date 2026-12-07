@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1010" viewBox="0 0 720 1010" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">One command evaluation</title>
+<desc id="figure-description">The controller reserves slot one in one admitted run, delivers the revision 7 snapshot, admits a code proposal with labels absent, binds and checkpoints operation k, and releases its first attempt. The owner checks revision and authority and commits billing at revision 8 with labels preserved. By the deadline, an authenticated receipt matching k, C17 and the bound write closes the slot and confirms the run. If receipt evidence stays missing at the deadline, the slot closes incomplete and the run closes with k unresolved. The controller retains the checkpoint.</desc>
+<style>
+text {font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;}
+.title {font-size:34px;font-weight:720;letter-spacing:-.55px;}
+.lead {font-size:23px;}
+.heading {font-size:26px;font-weight:690;}
+.body {font-size:24px;}
+.small {font-size:21px;}
+.kicker {font-size:19px;font-weight:720;letter-spacing:.65px;}
+.strong {font-weight:690;}
+.mono {font-family:ui-monospace,'SF Mono',Consolas,monospace;letter-spacing:-.6px;}
+.frame,.panel,.card,.divider {stroke-width:1.5;}
+.dashed {stroke-dasharray:7 5;}
+.edge {fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+text {fill:#1f2328;}
+.lead, .muted {fill:#48515b;}
+.frame {fill:#fff;stroke:#d0d7de;}
+.panel {fill:#f6f8fa;stroke:#d0d7de;}
+.divider {stroke:#d0d7de;}
+.edge {stroke:#48515b;}
+.work .card {fill:#edf5ff;stroke:#0550ae;}
+.work .accent {fill:#0550ae;}
+.info .card {fill:#edf8f3;stroke:#11634f;}
+.info .accent {fill:#11634f;}
+.decision .card {fill:#f7f1ff;stroke:#6639ba;}
+.decision .accent {fill:#6639ba;}
+.gate .card {fill:#fff5e6;stroke:#8b4b00;}
+.gate .accent {fill:#8b4b00;}
+.effect .card {fill:#fff0f3;stroke:#a40e32;}
+.effect .accent {fill:#a40e32;}
+@media (prefers-color-scheme:dark) {
+text {fill:#e6edf3;}
+.lead, .muted {fill:#aab8cb;}
+.frame {fill:#0d1117;stroke:#444e5b;}
+.panel {fill:#161b22;stroke:#444e5b;}
+.divider {stroke:#444e5b;}
+.edge {stroke:#aab8cb;}
+.work .card {fill:#14263a;stroke:#79c0ff;}
+.work .accent {fill:#79c0ff;}
+.info .card {fill:#122b25;stroke:#7ae0c3;}
+.info .accent {fill:#7ae0c3;}
+.decision .card {fill:#261e3c;stroke:#d2baff;}
+.decision .accent {fill:#d2baff;}
+.gate .card {fill:#322615;stroke:#ffc579;}
+.gate .accent {fill:#ffc579;}
+.effect .card {fill:#361d27;stroke:#ffa6b5;}
+.effect .accent {fill:#ffa6b5;}
+}</style>
+<defs><marker id="head" viewBox="0 0 9 9" refX="7.5" refY="4.5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1L8 4.5L1 8" class="edge" stroke-width="1.3"/></marker></defs>
+<text x="26" y="46" class="title" data-bounds="20 700">One slot from reservation to closure</text>
+<text x="27" y="79" class="lead" data-bounds="20 700">Queue-only request for C17 · snapshot at revision &quot;7&quot;</text>
+<rect x="26" y="101" width="668" height="860" rx="15" class="frame"/>
+<text x="48" y="133" class="kicker muted" data-bounds="20 700">ONE ADMITTED RUN · ONE DEADLINE</text>
+<rect x="40" y="150" width="640" height="742" rx="13" class="panel"/>
+<text x="57" y="182" class="kicker muted" data-bounds="20 700">SLOT 1 · RESERVED WITH NO EFFECT PENDING</text>
+<g class="info">
+<rect x="56" y="200" width="608" height="75" rx="11" class="card"/>
+<text x="72" y="230" class="heading" data-bounds="66 654">Delivered task and snapshot</text>
+<text x="72" y="257" class="small" data-bounds="66 654">billing requested · triage · labels [&quot;customer&quot;]</text>
+</g>
+<path d="M360 276V296" class="edge" marker-end="url(#head)"/>
+<g class="work">
+<rect x="56" y="298" width="608" height="94" rx="11" class="card"/>
+<text x="72" y="326" class="heading" data-bounds="66 654">Code selects billing</text>
+<text x="72" y="358" class="small mono" data-bounds="66 654">{&quot;version&quot;:&quot;v1&quot;,&quot;queue&quot;:&quot;billing&quot;}</text>
+</g>
+<path d="M360 393V413" class="edge" marker-end="url(#head)"/>
+<g class="decision">
+<rect x="56" y="415" width="608" height="76" rx="11" class="card"/>
+<text x="72" y="446" class="heading" data-bounds="66 654">Intake admits v1 with labels absent</text>
+<text x="72" y="473" class="small" data-bounds="66 654">Bind C17 at expected revision &quot;7&quot; · preserve labels</text>
+</g>
+<path d="M360 492V512" class="edge" marker-end="url(#head)"/>
+<g class="work">
+<rect x="56" y="514" width="608" height="74" rx="11" class="card"/>
+<text x="72" y="545" class="heading" data-bounds="66 654">Controller checkpoints k</text>
+<text x="72" y="571" class="small" data-bounds="66 654">Releases the first effect attempt for k</text>
+</g>
+<path d="M360 589V609" class="edge" marker-end="url(#head)"/>
+<g class="effect">
+<rect x="56" y="611" width="608" height="77" rx="11" class="card"/>
+<text x="72" y="642" class="heading" data-bounds="66 654">Owner checks live revision and authority</text>
+<text x="72" y="670" class="small" data-bounds="66 654">Commits billing at revision &quot;8&quot; · labels preserved</text>
+</g>
+<path d="M360 689V710H208V732" class="edge" marker-end="url(#head)"/>
+<path d="M360 710H512V732" class="edge" marker-end="url(#head)"/>
+<g class="info">
+<rect x="56" y="734" width="295" height="142" rx="11" class="card"/>
+<text x="72" y="763" class="small strong" data-bounds="66 341">Authenticated receipt</text>
+<text x="72" y="790" class="small" data-bounds="66 341">Matches k, C17 and the</text>
+<text x="72" y="816" class="small" data-bounds="66 341">bound write by deadline</text>
+<text x="72" y="851" class="small strong accent" data-bounds="66 341">Slot closes</text>
+</g>
+<g class="gate">
+<rect x="369" y="734" width="295" height="142" rx="11" class="card dashed"/>
+<text x="385" y="763" class="small strong" data-bounds="379 654">Receipt evidence missing</text>
+<text x="385" y="790" class="small" data-bounds="379 654">At the deadline, keep the</text>
+<text x="385" y="816" class="small" data-bounds="379 654">checkpoint for unresolved k</text>
+<text x="385" y="851" class="small strong accent" data-bounds="379 654">Slot closes incomplete</text>
+</g>
+<path d="M208 877V906" class="edge" marker-end="url(#head)"/>
+<path d="M512 877V906" class="edge" marker-end="url(#head)"/>
+<g class="info">
+<rect x="56" y="908" width="295" height="38" rx="9" class="card"/>
+<text x="72" y="935" class="small strong accent" data-bounds="66 341">Run confirmed</text>
+</g>
+<g class="gate">
+<rect x="369" y="908" width="295" height="38" rx="9" class="card"/>
+<text x="385" y="935" class="small strong accent" data-bounds="379 654">Run closes at deadline</text>
+</g>
+<text x="45" y="993" class="small muted" data-bounds="20 700">Arrows show order. A dashed box marks missing evidence.</text>
+</svg>
