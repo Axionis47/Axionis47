@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="790" viewBox="0 0 720 790" role="img" aria-labelledby="title description">
+<title id="title">One missing span, two rates</title>
+<desc id="description">Fix the admission window, follow-up and ingestion cutoff. The deduplicated eligible roster contains N decisions. T have a visible qualifying decision span. E have a retrievable terminal record and required evidence or explicit unresolved prerequisite. When r loses its last qualifying span, T becomes T minus one. E and N stay fixed. The two rates change by minus one over N and zero respectively.</desc>
+<style>
+svg{color-scheme:light dark}
+.canvas{fill:#fff;stroke:#d0d7de}.surface{fill:#f6f8fa;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f2328}
+.muted{fill:#475569}.edge{stroke:#475569;fill:none}.tip{fill:#475569}
+.work{fill:#eff6ff;stroke:#2059a3}.info{fill:#eaf7f4;stroke:#176555}
+.decision{fill:#f5efff;stroke:#6639a6}.gate{fill:#fff4df;stroke:#8b510a}
+.effect{fill:#fff0f2;stroke:#9f2042}.optional{stroke-dasharray:7 6}
+.overlay{fill:none;stroke:#2059a3;stroke-dasharray:2 6;stroke-linecap:round}
+.overlay-text{fill:#2059a3}
+@media(prefers-color-scheme:dark){
+.canvas{fill:#0d1117;stroke:#3d4653}.surface{fill:#161b22;stroke:#3d4653}
+text{fill:#e6edf3}.muted{fill:#b4c0d1}.edge{stroke:#aab8cb}.tip{fill:#aab8cb}
+.work{fill:#132743;stroke:#79c0ff}.info{fill:#132c28;stroke:#7ae0c3}
+.decision{fill:#271e3d;stroke:#d2baff}.gate{fill:#352817;stroke:#ffc579}
+.effect{fill:#351e2b;stroke:#ffa6b5}.overlay{stroke:#79c0ff}.overlay-text{fill:#79c0ff}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" x="1" y="1" width="718" height="788" rx="22" stroke-width="2"/>
+<text class="" x="30" y="50" font-size="38" font-weight="700" text-anchor="start">One missing span, two rates</text>
+<g id="roster">
+<rect class="surface" x="30" y="76" width="660" height="138" rx="12" stroke-width="2"/>
+<text class="" x="46" y="110" font-size="29" font-weight="670" text-anchor="start">Fixed roster · N eligible decisions</text>
+<text class="muted" x="46" y="142" font-size="26" font-weight="400" text-anchor="start">Deduplicated decision instances, N &gt; 0</text>
+<text class="muted" x="46" y="171" font-size="26" font-weight="400" text-anchor="start">Fixed admission window, follow-up and ingestion cutoff</text>
+</g>
+<path class="edge " d="M360 214V232" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="edge " d="M360 232H190V251" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M360 232H530V251" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="span-matches">
+<rect class="work" x="30" y="252" width="320" height="169" rx="12" stroke-width="2"/>
+<text class="" x="46" y="286" font-size="29" font-weight="670" text-anchor="start">Trace matches · T</text>
+<text class="muted" x="46" y="318" font-size="26" font-weight="400" text-anchor="start">Visible qualifying</text>
+<text class="muted" x="46" y="347" font-size="26" font-weight="400" text-anchor="start">decision span</text>
+</g>
+<g id="evidence-matches">
+<rect class="info" x="370" y="252" width="320" height="169" rx="12" stroke-width="2"/>
+<text class="" x="386" y="286" font-size="29" font-weight="670" text-anchor="start">Evidence match · E</text>
+<text class="muted" x="386" y="318" font-size="26" font-weight="400" text-anchor="start">Retrievable terminal</text>
+<text class="muted" x="386" y="347" font-size="26" font-weight="400" text-anchor="start">record + required</text>
+<text class="muted" x="386" y="376" font-size="26" font-weight="400" text-anchor="start">evidence or explicit</text>
+<text class="muted" x="386" y="405" font-size="26" font-weight="400" text-anchor="start">unresolved prerequisite</text>
+</g>
+<g id="span-loss">
+<rect class="gate" x="30" y="450" width="660" height="81" rx="12" stroke-width="2"/>
+<text class="" x="46" y="484" font-size="29" font-weight="670" text-anchor="start">r loses its last qualifying span</text>
+<text class="muted" x="46" y="516" font-size="26" font-weight="400" text-anchor="start">The roster and durable decision evidence stay fixed</text>
+</g>
+<path class="edge " d="M360 531V548" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="edge " d="M360 548H190V565" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M360 548H530V565" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="trace-rate">
+<rect class="work" x="30" y="566" width="320" height="130" rx="12" stroke-width="2"/>
+<text class="" x="46" y="600" font-size="29" font-weight="670" text-anchor="start">Trace coverage</text>
+<text class="muted" x="46" y="632" font-size="26" font-weight="400" text-anchor="start">T/N → (T − 1)/N</text>
+<text class="muted" x="46" y="661" font-size="26" font-weight="400" text-anchor="start">Falls by 1/N</text>
+</g>
+<g id="evidence-rate">
+<rect class="info" x="370" y="566" width="320" height="130" rx="12" stroke-width="2"/>
+<text class="" x="386" y="600" font-size="29" font-weight="670" text-anchor="start">Evidence coverage</text>
+<text class="muted" x="386" y="632" font-size="26" font-weight="400" text-anchor="start">E/N → E/N</text>
+<text class="muted" x="386" y="661" font-size="26" font-weight="400" text-anchor="start">Stays fixed</text>
+</g>
+<text class="muted" x="30" y="749" font-size="25" font-weight="400" text-anchor="start">T and E count matched decision IDs on the same roster.</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="967" viewBox="0 0 720 967" role="img" aria-labelledby="title description">
+<title id="title">Trace the dependency used by g3</title>
+<desc id="description">Dotted tags show example span correlation. Two histories keep reported times, statuses, and collector order fixed. In the reference A owns the later reported commit, B owns the earlier rejection. In the swap A owns the earlier rejection, B owns the later reported commit. Follow the required dependency upward from the verdict through admission and the authenticated receipt to invocation, release, and the call.</desc>
+<style>
+svg{color-scheme:light dark}
+.canvas{fill:#fff;stroke:#d0d7de}.surface{fill:#f6f8fa;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f2328}
+.muted{fill:#475569}.edge{stroke:#475569;fill:none}.tip{fill:#475569}
+.work{fill:#eff6ff;stroke:#2059a3}.info{fill:#eaf7f4;stroke:#176555}
+.decision{fill:#f5efff;stroke:#6639a6}.gate{fill:#fff4df;stroke:#8b510a}
+.effect{fill:#fff0f2;stroke:#9f2042}.optional{stroke-dasharray:7 6}
+.overlay{fill:none;stroke:#2059a3;stroke-dasharray:2 6;stroke-linecap:round}
+.overlay-text{fill:#2059a3}
+@media(prefers-color-scheme:dark){
+.canvas{fill:#0d1117;stroke:#3d4653}.surface{fill:#161b22;stroke:#3d4653}
+text{fill:#e6edf3}.muted{fill:#b4c0d1}.edge{stroke:#aab8cb}.tip{fill:#aab8cb}
+.work{fill:#132743;stroke:#79c0ff}.info{fill:#132c28;stroke:#7ae0c3}
+.decision{fill:#271e3d;stroke:#d2baff}.gate{fill:#352817;stroke:#ffc579}
+.effect{fill:#351e2b;stroke:#ffa6b5}.overlay{stroke:#79c0ff}.overlay-text{fill:#79c0ff}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" x="1" y="1" width="718" height="965" rx="22" stroke-width="2"/>
+<text class="" x="30" y="50" font-size="38" font-weight="700" text-anchor="start">Trace the dependency used by g3</text>
+<g id="request">
+<rect class="info" x="30" y="76" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="110" font-size="29" font-weight="670" text-anchor="start">Call c and action records</text>
+<text class="muted" x="46" y="142" font-size="26" font-weight="400" text-anchor="start">Originating action and call handoff</text>
+</g>
+<rect class="overlay" x="500" y="90" width="173" height="39" rx="8" stroke-width="2"/>
+<text class="overlay-text" x="586.5" y="117" font-size="24" font-weight="600" text-anchor="middle">Call span</text>
+<path id="to-request" class="edge " d="M360 179V159" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="sender">
+<rect class="work" x="30" y="180" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="214" font-size="29" font-weight="670" text-anchor="start">Release and sender invocation</text>
+<text class="muted" x="46" y="246" font-size="26" font-weight="400" text-anchor="start">Attempt links to the bound operation</text>
+</g>
+<rect class="overlay" x="500" y="194" width="173" height="39" rx="8" stroke-width="2"/>
+<text class="overlay-text" x="586.5" y="221" font-size="24" font-weight="600" text-anchor="middle">Attempt span</text>
+<g id="reported">
+<rect class="surface" x="30" y="288" width="660" height="138" rx="12" stroke-width="2"/>
+<text class="" x="46" y="322" font-size="29" font-weight="670" text-anchor="start">Same statuses and order</text>
+<text class="muted" x="46" y="354" font-size="26" font-weight="400" text-anchor="start">Reported time   ·   rejection earlier than commit</text>
+<text class="muted" x="46" y="383" font-size="26" font-weight="400" text-anchor="start">Collector order   ·   commit encountered first</text>
+<text class="muted" x="46" y="412" font-size="26" font-weight="400" text-anchor="start">Dotted tags show example span correlation</text>
+</g>
+<text class="" x="30" y="473" font-size="30" font-weight="680" text-anchor="start">Reference</text>
+<text class="" x="370" y="473" font-size="30" font-weight="680" text-anchor="start">Swap outcome owners</text>
+<g id="ref-owner">
+<rect class="effect" x="30" y="491" width="320" height="115" rx="12" stroke-width="2"/>
+<text class="" x="46" y="525" font-size="29" font-weight="670" text-anchor="start">A · kA commit</text>
+<text class="muted" x="46" y="557" font-size="26" font-weight="400" text-anchor="start">Authenticated receipt</text>
+<text class="muted" x="46" y="586" font-size="26" font-weight="400" text-anchor="start">B · Rejection, diagnostic</text>
+</g>
+<g id="swap-owner">
+<rect class="effect" x="370" y="491" width="320" height="115" rx="12" stroke-width="2"/>
+<text class="" x="386" y="525" font-size="29" font-weight="670" text-anchor="start">A · kA rejection</text>
+<text class="muted" x="386" y="557" font-size="26" font-weight="400" text-anchor="start">Authenticated receipt</text>
+<text class="muted" x="386" y="586" font-size="26" font-weight="400" text-anchor="start">B · Commit, diagnostic</text>
+</g>
+<path id="ref-to-sender" class="edge " d="M30 522H17V238H30" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="swap-to-sender" class="edge " d="M690 522H703V238H690" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="ref-to-owner" class="edge " d="M190 632V608" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="swap-to-owner" class="edge " d="M530 632V608" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="ref-admit">
+<rect class="decision" x="30" y="633" width="320" height="109" rx="12" stroke-width="2"/>
+<text class="" x="46" y="667" font-size="29" font-weight="670" text-anchor="start">Admit A’s commit</text>
+<text class="muted" x="46" y="699" font-size="26" font-weight="400" text-anchor="start">Validate exact binding</text>
+<text class="muted" x="46" y="728" font-size="26" font-weight="400" text-anchor="start">and admit before D</text>
+</g>
+<g id="swap-admit">
+<rect class="decision" x="370" y="633" width="320" height="109" rx="12" stroke-width="2"/>
+<text class="" x="386" y="667" font-size="29" font-weight="670" text-anchor="start">Admit A’s rejection</text>
+<text class="muted" x="386" y="699" font-size="26" font-weight="400" text-anchor="start">Validate exact binding</text>
+<text class="muted" x="386" y="728" font-size="26" font-weight="400" text-anchor="start">and admit before D</text>
+</g>
+<path id="ref-to-admit" class="edge " d="M190 767V744" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="swap-to-admit" class="edge " d="M530 767V744" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="ref-seal">
+<rect class="decision" x="30" y="768" width="320" height="112" rx="12" stroke-width="2"/>
+<text class="" x="46" y="802" font-size="29" font-weight="670" text-anchor="start">g3 accepts</text>
+<text class="muted" x="46" y="834" font-size="26" font-weight="400" text-anchor="start">Terminal record cites</text>
+<text class="muted" x="46" y="863" font-size="26" font-weight="400" text-anchor="start">A’s commit admission</text>
+</g>
+<g id="swap-seal">
+<rect class="decision" x="370" y="768" width="320" height="112" rx="12" stroke-width="2"/>
+<text class="" x="386" y="802" font-size="29" font-weight="670" text-anchor="start">g3 fails</text>
+<text class="muted" x="386" y="834" font-size="26" font-weight="400" text-anchor="start">Terminal record cites</text>
+<text class="muted" x="386" y="863" font-size="26" font-weight="400" text-anchor="start">A’s rejection admission</text>
+</g>
+<path class="edge " d="M30 928H78" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text class="muted" x="94" y="937" font-size="25" font-weight="400" text-anchor="start">Arrow points to the record the verdict depends on</text>
+</svg>

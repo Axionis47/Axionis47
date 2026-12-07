@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="954" viewBox="0 0 720 954" role="img" aria-labelledby="title description">
+<title id="title">What closes the decision?</title>
+<desc id="description">Run r opens required A and optional B. The request capture links to call c at handoff. The usable response supplies actions, which the harness allows and invokes. The owner commits kA and the verifier admits the matching receipt before D. Rule g3 consumes that admission. B&#x27;s rejection is diagnostic. If A is still pending at D, g3 closes incomplete.</desc>
+<style>
+svg{color-scheme:light dark}
+.canvas{fill:#fff;stroke:#d0d7de}.surface{fill:#f6f8fa;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f2328}
+.muted{fill:#475569}.edge{stroke:#475569;fill:none}.tip{fill:#475569}
+.work{fill:#eff6ff;stroke:#2059a3}.info{fill:#eaf7f4;stroke:#176555}
+.decision{fill:#f5efff;stroke:#6639a6}.gate{fill:#fff4df;stroke:#8b510a}
+.effect{fill:#fff0f2;stroke:#9f2042}.optional{stroke-dasharray:7 6}
+.overlay{fill:none;stroke:#2059a3;stroke-dasharray:2 6;stroke-linecap:round}
+.overlay-text{fill:#2059a3}
+@media(prefers-color-scheme:dark){
+.canvas{fill:#0d1117;stroke:#3d4653}.surface{fill:#161b22;stroke:#3d4653}
+text{fill:#e6edf3}.muted{fill:#b4c0d1}.edge{stroke:#aab8cb}.tip{fill:#aab8cb}
+.work{fill:#132743;stroke:#79c0ff}.info{fill:#132c28;stroke:#7ae0c3}
+.decision{fill:#271e3d;stroke:#d2baff}.gate{fill:#352817;stroke:#ffc579}
+.effect{fill:#351e2b;stroke:#ffa6b5}.overlay{stroke:#79c0ff}.overlay-text{fill:#79c0ff}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" x="1" y="1" width="718" height="952" rx="22" stroke-width="2"/>
+<text class="" x="30" y="50" font-size="38" font-weight="700" text-anchor="start">What closes the decision?</text>
+<g id="admission">
+<rect class="decision" x="30" y="76" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="110" font-size="29" font-weight="670" text-anchor="start">Run r opens at checkpoint s0</text>
+<text class="muted" x="46" y="142" font-size="26" font-weight="400" text-anchor="start">Rule g3 • policy p4 • cutoff D</text>
+</g>
+<path class="edge " d="M360 158V181" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="handoff">
+<rect class="info" x="30" y="182" width="660" height="112" rx="12" stroke-width="2"/>
+<text class="" x="46" y="216" font-size="29" font-weight="670" text-anchor="start">Adapter hands off call c</text>
+<text class="muted" x="46" y="248" font-size="26" font-weight="400" text-anchor="start">Ordered inputs i3 → u1 → e7</text>
+<text class="muted" x="46" y="277" font-size="26" font-weight="400" text-anchor="start">Capture links to the transport attempt</text>
+</g>
+<path class="edge " d="M360 294V317" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="actions">
+<rect class="work" x="30" y="318" width="660" height="111" rx="12" stroke-width="2"/>
+<text class="" x="46" y="352" font-size="29" font-weight="670" text-anchor="start">Harness uses the two proposed actions</text>
+<text class="muted" x="46" y="384" font-size="26" font-weight="400" text-anchor="start">The gate allows both actions</text>
+<text class="muted" x="46" y="413" font-size="26" font-weight="400" text-anchor="start">The dispatcher invokes both operations</text>
+</g>
+<path class="edge " d="M360 429V444" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="edge " d="M360 444H190V459" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M360 444H530V459" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="owner-a">
+<rect class="effect" x="30" y="460" width="320" height="140" rx="12" stroke-width="2"/>
+<text class="" x="46" y="494" font-size="29" font-weight="670" text-anchor="start">A · Required</text>
+<text class="muted" x="46" y="526" font-size="26" font-weight="400" text-anchor="start">Staging owner commits</text>
+<text class="muted" x="46" y="555" font-size="26" font-weight="400" text-anchor="start">kA stages D7</text>
+<text class="muted" x="46" y="584" font-size="26" font-weight="400" text-anchor="start">Expected revision v0</text>
+</g>
+<g id="owner-b">
+<rect class="effect" x="370" y="460" width="320" height="140" rx="12" stroke-width="2"/>
+<text class="" x="386" y="494" font-size="29" font-weight="670" text-anchor="start">B · Optional</text>
+<text class="muted" x="386" y="526" font-size="26" font-weight="400" text-anchor="start">Diagnostic owner</text>
+<text class="muted" x="386" y="555" font-size="26" font-weight="400" text-anchor="start">rejects its operation</text>
+</g>
+<path class="edge " d="M190 600V624" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge optional" d="M530 600V624" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="settled-a">
+<rect class="decision" x="30" y="625" width="320" height="114" rx="12" stroke-width="2"/>
+<text class="" x="46" y="659" font-size="29" font-weight="670" text-anchor="start">Verifier settles A</text>
+<text class="muted" x="46" y="691" font-size="26" font-weight="400" text-anchor="start">Matching receipt</text>
+<text class="muted" x="46" y="720" font-size="26" font-weight="400" text-anchor="start">admitted before D</text>
+</g>
+<g id="diagnostic-b">
+<rect class="surface optional" x="370" y="625" width="320" height="114" rx="12" stroke-width="2"/>
+<text class="" x="386" y="659" font-size="29" font-weight="670" text-anchor="start">Diagnostic result</text>
+<text class="muted" x="386" y="691" font-size="26" font-weight="400" text-anchor="start">B is optional</text>
+</g>
+<path class="edge " d="M190 739V766" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="terminal">
+<rect class="decision" x="30" y="767" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="801" font-size="29" font-weight="670" text-anchor="start">g3 accepts</text>
+<text class="muted" x="46" y="833" font-size="26" font-weight="400" text-anchor="start">The terminal record names A’s admission</text>
+</g>
+<g id="pending">
+<rect class="gate" x="30" y="871" width="660" height="63" rx="12" stroke-width="2"/>
+<text class="" x="46" y="905" font-size="29" font-weight="670" text-anchor="start">A pending at D → g3 closes incomplete</text>
+</g>
+</svg>

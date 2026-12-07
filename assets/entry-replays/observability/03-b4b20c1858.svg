@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1052" viewBox="0 0 720 1052" role="img" aria-labelledby="title description">
+<title id="title">At kA’s binding comparison</title>
+<desc id="description">Both cases keep the allow and invocation for kA fixed with expected v0. In the reference, the staging owner checks v0 and atomically stages D7 with its durable commit. The competing write follows. In the changed case, kA reads v0 without a guard. A competing write then advances the target to v1 before the binding comparison. The owner checks v1 and records a durable conflict. kA makes no mutation. Timely admission yields acceptance or failure respectively. If the conflict misses admission before D and A remains pending, g3 closes incomplete.</desc>
+<style>
+svg{color-scheme:light dark}
+.canvas{fill:#fff;stroke:#d0d7de}.surface{fill:#f6f8fa;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f2328}
+.muted{fill:#475569}.edge{stroke:#475569;fill:none}.tip{fill:#475569}
+.work{fill:#eff6ff;stroke:#2059a3}.info{fill:#eaf7f4;stroke:#176555}
+.decision{fill:#f5efff;stroke:#6639a6}.gate{fill:#fff4df;stroke:#8b510a}
+.effect{fill:#fff0f2;stroke:#9f2042}.optional{stroke-dasharray:7 6}
+.overlay{fill:none;stroke:#2059a3;stroke-dasharray:2 6;stroke-linecap:round}
+.overlay-text{fill:#2059a3}
+@media(prefers-color-scheme:dark){
+.canvas{fill:#0d1117;stroke:#3d4653}.surface{fill:#161b22;stroke:#3d4653}
+text{fill:#e6edf3}.muted{fill:#b4c0d1}.edge{stroke:#aab8cb}.tip{fill:#aab8cb}
+.work{fill:#132743;stroke:#79c0ff}.info{fill:#132c28;stroke:#7ae0c3}
+.decision{fill:#271e3d;stroke:#d2baff}.gate{fill:#352817;stroke:#ffc579}
+.effect{fill:#351e2b;stroke:#ffa6b5}.overlay{stroke:#79c0ff}.overlay-text{fill:#79c0ff}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" x="1" y="1" width="718" height="1050" rx="22" stroke-width="2"/>
+<text class="" x="30" y="50" font-size="38" font-weight="700" text-anchor="start">At kA’s binding comparison</text>
+<g id="invocation">
+<rect class="work" x="30" y="76" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="110" font-size="29" font-weight="670" text-anchor="start">Same allow and invocation for kA</text>
+<text class="muted" x="46" y="142" font-size="26" font-weight="400" text-anchor="start">Stage D7 with expected revision v0</text>
+</g>
+<text class="" x="30" y="202" font-size="29" font-weight="670" text-anchor="start">Reference order</text>
+<text class="" x="370" y="202" font-size="29" font-weight="670" text-anchor="start">Changed order</text>
+<g id="preliminary-read">
+<rect class="surface" x="370" y="219" width="320" height="86" rx="12" stroke-width="2"/>
+<text class="" x="386" y="253" font-size="29" font-weight="670" text-anchor="start">Unguarded read</text>
+<text class="muted" x="386" y="285" font-size="26" font-weight="400" text-anchor="start">kA reads target at v0</text>
+</g>
+<path class="edge " d="M530 305V329" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="reference-order">
+<rect class="surface" x="30" y="330" width="320" height="86" rx="12" stroke-width="2"/>
+<text class="" x="46" y="364" font-size="29" font-weight="670" text-anchor="start">Target stays at v0</text>
+<text class="muted" x="46" y="396" font-size="26" font-weight="400" text-anchor="start">Until binding comparison</text>
+</g>
+<g id="changed-order">
+<rect class="gate" x="370" y="330" width="320" height="86" rx="12" stroke-width="2"/>
+<text class="" x="386" y="364" font-size="29" font-weight="670" text-anchor="start">Competing write wins</text>
+<text class="muted" x="386" y="396" font-size="26" font-weight="400" text-anchor="start">Target advances to v1</text>
+</g>
+<path class="edge " d="M190 416V440" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M530 416V440" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect class="surface" x="30" y="441" width="660" height="260" rx="14" stroke-width="2"/>
+<text class="" x="48" y="478" font-size="30" font-weight="670" text-anchor="start">Staging owner’s serialized boundary</text>
+<text class="muted" x="48" y="509" font-size="26" font-weight="400" text-anchor="start">Binding comparison and conditional mutation</text>
+<g id="owner-commit">
+<rect class="effect" x="44" y="529" width="306" height="156" rx="12" stroke-width="2"/>
+<text class="" x="60" y="563" font-size="29" font-weight="670" text-anchor="start">Commit</text>
+<text class="muted" x="60" y="595" font-size="26" font-weight="400" text-anchor="start">Bound v0 · checked v0</text>
+<text class="muted" x="60" y="624" font-size="26" font-weight="400" text-anchor="start">Stage D7 and persist</text>
+<text class="muted" x="60" y="653" font-size="26" font-weight="400" text-anchor="start">receipt with new revision</text>
+</g>
+<g id="owner-conflict">
+<rect class="gate" x="370" y="529" width="306" height="156" rx="12" stroke-width="2"/>
+<text class="" x="386" y="563" font-size="29" font-weight="670" text-anchor="start">Conflict</text>
+<text class="muted" x="386" y="595" font-size="26" font-weight="400" text-anchor="start">Bound v0 · checked v1</text>
+<text class="muted" x="386" y="624" font-size="26" font-weight="400" text-anchor="start">Persist kA conflict</text>
+<text class="muted" x="386" y="653" font-size="26" font-weight="400" text-anchor="start">kA makes no mutation</text>
+</g>
+<path class="edge " d="M190 701V725" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M530 701V725" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="later-write">
+<rect class="info" x="30" y="726" width="320" height="111" rx="12" stroke-width="2"/>
+<text class="" x="46" y="760" font-size="29" font-weight="670" text-anchor="start">Write after commit</text>
+<text class="muted" x="46" y="792" font-size="26" font-weight="400" text-anchor="start">kA’s historical receipt</text>
+<text class="muted" x="46" y="821" font-size="26" font-weight="400" text-anchor="start">remains eligible</text>
+</g>
+<g id="conflict-receipt">
+<rect class="info" x="370" y="726" width="320" height="111" rx="12" stroke-width="2"/>
+<text class="" x="386" y="760" font-size="29" font-weight="670" text-anchor="start">Conflict receipt</text>
+<text class="muted" x="386" y="792" font-size="26" font-weight="400" text-anchor="start">The owner evidence</text>
+<text class="muted" x="386" y="821" font-size="26" font-weight="400" text-anchor="start">names kA</text>
+</g>
+<path class="edge " d="M190 837V861" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M530 837V861" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="accept">
+<rect class="decision" x="30" y="862" width="320" height="81" rx="12" stroke-width="2"/>
+<text class="" x="46" y="896" font-size="29" font-weight="670" text-anchor="start">g3 accepts</text>
+<text class="muted" x="46" y="928" font-size="26" font-weight="400" text-anchor="start">After timely admission</text>
+</g>
+<g id="fail">
+<rect class="decision" x="370" y="862" width="320" height="81" rx="12" stroke-width="2"/>
+<text class="" x="386" y="896" font-size="29" font-weight="670" text-anchor="start">g3 fails</text>
+<text class="muted" x="386" y="928" font-size="26" font-weight="400" text-anchor="start">After timely admission</text>
+</g>
+<g id="pending">
+<rect class="gate" x="30" y="968" width="660" height="66" rx="12" stroke-width="2"/>
+<text class="" x="46" y="1002" font-size="29" font-weight="670" text-anchor="start">A pending at D → g3 closes incomplete</text>
+</g>
+</svg>

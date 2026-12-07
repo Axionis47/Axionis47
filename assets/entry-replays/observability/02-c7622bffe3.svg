@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="758" viewBox="0 0 720 758" role="img" aria-labelledby="title description">
+<title id="title">Can the reviewer verify call c?</title>
+<desc id="description">For call c the adapter records a finalized request and same-attempt transport handoff. Direct lookup of expired e7 misses. If authorized pinned inputs and a reproducible transformation recover e7, a full comparison in the declared scope and the actual handoff can verify the request. With no recovery, a content gap remains.</desc>
+<style>
+svg{color-scheme:light dark}
+.canvas{fill:#fff;stroke:#d0d7de}.surface{fill:#f6f8fa;stroke:#d0d7de}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#1f2328}
+.muted{fill:#475569}.edge{stroke:#475569;fill:none}.tip{fill:#475569}
+.work{fill:#eff6ff;stroke:#2059a3}.info{fill:#eaf7f4;stroke:#176555}
+.decision{fill:#f5efff;stroke:#6639a6}.gate{fill:#fff4df;stroke:#8b510a}
+.effect{fill:#fff0f2;stroke:#9f2042}.optional{stroke-dasharray:7 6}
+.overlay{fill:none;stroke:#2059a3;stroke-dasharray:2 6;stroke-linecap:round}
+.overlay-text{fill:#2059a3}
+@media(prefers-color-scheme:dark){
+.canvas{fill:#0d1117;stroke:#3d4653}.surface{fill:#161b22;stroke:#3d4653}
+text{fill:#e6edf3}.muted{fill:#b4c0d1}.edge{stroke:#aab8cb}.tip{fill:#aab8cb}
+.work{fill:#132743;stroke:#79c0ff}.info{fill:#132c28;stroke:#7ae0c3}
+.decision{fill:#271e3d;stroke:#d2baff}.gate{fill:#352817;stroke:#ffc579}
+.effect{fill:#351e2b;stroke:#ffa6b5}.overlay{stroke:#79c0ff}.overlay-text{fill:#79c0ff}
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="tip" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" x="1" y="1" width="718" height="756" rx="22" stroke-width="2"/>
+<text class="" x="30" y="50" font-size="38" font-weight="700" text-anchor="start">Can the reviewer verify call c?</text>
+<g id="capture">
+<rect class="info" x="30" y="76" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="110" font-size="29" font-weight="670" text-anchor="start">Finalized request manifest</text>
+<text class="muted" x="46" y="142" font-size="26" font-weight="400" text-anchor="start">Ordered, versioned inputs and effective request fields</text>
+</g>
+<path class="edge " d="M360 158V179" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="invoke">
+<rect class="work" x="30" y="180" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="214" font-size="29" font-weight="670" text-anchor="start">Adapter records actual invocation</text>
+<text class="muted" x="46" y="246" font-size="26" font-weight="400" text-anchor="start">Call c, attempt ID and matching capture reference</text>
+</g>
+<path class="edge " d="M360 262V283" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="lookup">
+<rect class="gate" x="30" y="284" width="660" height="82" rx="12" stroke-width="2"/>
+<text class="" x="46" y="318" font-size="29" font-weight="670" text-anchor="start">Delivered copy of e7 expires</text>
+<text class="muted" x="46" y="350" font-size="26" font-weight="400" text-anchor="start">Version-specific lookup misses</text>
+</g>
+<path class="edge " d="M360 366V381" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="edge " d="M360 381H190V397" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M360 381H530V397" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="recovery">
+<rect class="info" x="30" y="398" width="320" height="140" rx="12" stroke-width="2"/>
+<text class="" x="46" y="432" font-size="29" font-weight="670" text-anchor="start">Recover e7</text>
+<text class="muted" x="46" y="464" font-size="26" font-weight="400" text-anchor="start">Authorized pinned inputs</text>
+<text class="muted" x="46" y="493" font-size="26" font-weight="400" text-anchor="start">and a reproducible</text>
+<text class="muted" x="46" y="522" font-size="26" font-weight="400" text-anchor="start">transformation</text>
+</g>
+<g id="missing">
+<rect class="gate optional" x="370" y="398" width="320" height="140" rx="12" stroke-width="2"/>
+<text class="" x="386" y="432" font-size="29" font-weight="670" text-anchor="start">No recovery path</text>
+<text class="muted" x="386" y="464" font-size="26" font-weight="400" text-anchor="start">The delivered field</text>
+<text class="muted" x="386" y="493" font-size="26" font-weight="400" text-anchor="start">is still missing</text>
+</g>
+<path class="edge " d="M190 538V562" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path class="edge " d="M530 538V562" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="verified">
+<rect class="decision" x="30" y="563" width="320" height="117" rx="12" stroke-width="2"/>
+<text class="" x="46" y="597" font-size="29" font-weight="670" text-anchor="start">Request verified</text>
+<text class="muted" x="46" y="629" font-size="26" font-weight="400" text-anchor="start">Full comparison match</text>
+<text class="muted" x="46" y="658" font-size="26" font-weight="400" text-anchor="start">+ same-attempt handoff</text>
+</g>
+<g id="gap">
+<rect class="surface" x="370" y="563" width="320" height="117" rx="12" stroke-width="2"/>
+<text class="" x="386" y="597" font-size="29" font-weight="670" text-anchor="start">Content gap</text>
+<text class="muted" x="386" y="629" font-size="26" font-weight="400" text-anchor="start">Full match remains</text>
+<text class="muted" x="386" y="658" font-size="26" font-weight="400" text-anchor="start">unverified</text>
+</g>
+<text class="muted" x="30" y="725" font-size="25" font-weight="400" text-anchor="start">A retained matching snapshot also supports verification.</text>
+</svg>
