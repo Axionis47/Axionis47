@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1455" viewBox="0 0 640 1164" role="img" aria-labelledby="title description">
+  <title id="title">One read, two routing choices</title>
+  <desc id="description">Two runs begin with pending status, the same archive cue for export e0, one fresh read, and no proof. The programmed selector proposes check_status and the model that interprets the cue proposes fetch_receipt. The runtime binds trusted arguments and separately admits and releases each read, spending its run's one read. In a separate comparison with fetch_receipt fixed, the canonical mapping is removed before delivery while an authorized alias remains. Registry-only lookup misses, leaving no bound candidate. If the selector suggests that alias, the runtime validates it and produces a bound candidate. Binding creates no release or debit. The status read returns pending and the callback brings no proof, so the runtime commits incomplete at cutoff. Timely acceptance of the matching archive receipt leads the runtime to commit verified success. With typed receipt_ready, both selectors can propose fetch_receipt.</desc>
+  <style>
+    text {
+      fill: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 20px;
+    }
+    .title { font-size: 36px; font-weight: 720; letter-spacing: -.6px; }
+    .label { font-size: 20px; font-weight: 680; }
+    .heading { font-size: 24px; font-weight: 700; letter-spacing: -.35px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .quiet { fill: #4f5965; }
+    .frame { fill: #ffffff; stroke: #bfcbd6; }
+    .box { fill: #f6f8fa; stroke: #bfcbd6; }
+    .data { fill: #edf8f4; stroke: #11634f; }
+    .proposal { fill: #eef5ff; stroke: #0550ae; }
+    .binding { fill: #f7f2ff; stroke: #6538a6; }
+    .warning { fill: #fff6e8; stroke: #804700; }
+    .data-ink { fill: #11634f; }
+    .work-ink { fill: #0550ae; }
+    .binding-ink { fill: #6538a6; }
+    .warning-ink { fill: #804700; }
+    .line, .cut, .rule {
+      fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .line { stroke: #656f7d; }
+    .cut { stroke: #6538a6; }
+    .rule { stroke: #bfcbd6; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3; }
+      .quiet { fill: #b4bfcc; }
+      .frame { fill: #0d1117; stroke: #485464; }
+      .box { fill: #161b22; stroke: #485464; }
+      .data { fill: #11251f; stroke: #8ae2c9; }
+      .proposal { fill: #121f31; stroke: #91c9ff; }
+      .binding { fill: #221a32; stroke: #d2baff; }
+      .warning { fill: #2b2216; stroke: #ffca86; }
+      .data-ink { fill: #8ae2c9; }
+      .work-ink { fill: #91c9ff; }
+      .binding-ink { fill: #d2baff; }
+      .warning-ink { fill: #ffca86; }
+      .line { stroke: #9da8b7; }
+      .cut { stroke: #d2baff; }
+      .rule { stroke: #485464; }
+    }
+  </style>
+  <rect class="frame" x="1" y="1" width="638" height="1162" rx="20"/>
+  <text class="title" x="24" y="57">One read, two routing choices</text>
+
+  <g id="observation">
+    <rect class="data" x="24" y="80" width="592" height="134" rx="12"/>
+    <text class="label data-ink" x="44" y="112">Same delivered observation <tspan class="code">O</tspan> in both runs</text>
+    <text x="44" y="142">Typed status <tspan class="code">pending</tspan> · “Receipt filed in archive”</text>
+    <text x="44" y="172">Export <tspan class="code">e0</tspan> · job <tspan class="code">J</tspan> · revision <tspan class="code">r7</tspan></text>
+    <text class="quiet" x="44" y="199">Runtime starts with 1 fresh read and no proof</text>
+  </g>
+
+  <path class="line" d="M320 214v18H166v17m154-17h154v17m-314-7 6 7 6-7m296 0 6 7 6-7"/>
+
+  <g id="proposals">
+    <rect class="proposal" x="24" y="253" width="284" height="110" rx="12"/>
+    <rect class="proposal" x="332" y="253" width="284" height="110" rx="12"/>
+    <text class="heading" x="42" y="285">Programmed selector</text>
+    <text class="quiet" x="42" y="315">Uses typed status</text>
+    <text class="work-ink label" x="42" y="345">Proposes <tspan class="code">check_status</tspan></text>
+    <text class="heading" x="350" y="285">Cue-aware model</text>
+    <text class="quiet" x="350" y="315">Uses the archive cue</text>
+    <text class="work-ink label" x="350" y="345">Proposes <tspan class="code">fetch_receipt</tspan></text>
+  </g>
+
+  <path class="line" d="M166 363v13H44v22m430-35v13h122v22M39 391l5 7 5-7m542 0 5 7 5-7"/>
+
+  <g id="argument-binding">
+    <rect class="binding" x="24" y="403" width="592" height="351" rx="12"/>
+    <path class="line" d="M44 403v351m552-351v351"/>
+    <text class="heading binding-ink" x="320" y="435" text-anchor="middle">Runtime binder sets the arguments</text>
+    <text x="320" y="465" text-anchor="middle">Looks up a canonical locator or validates an alias</text>
+    <text x="320" y="492" text-anchor="middle">Binds principal, scope and export identity</text>
+    <text class="quiet" x="320" y="517" text-anchor="middle">from runtime state</text>
+
+    <g id="locator-comparison">
+      <rect class="frame" x="59" y="535" width="522" height="205" rx="10"/>
+      <text class="label" x="320" y="562" text-anchor="middle">Locator comparison for <tspan class="code">fetch_receipt</tspan></text>
+      <text x="320" y="588" text-anchor="middle">Canonical mapping removed before delivery</text>
+      <text class="quiet" x="320" y="613" text-anchor="middle">Authorized alias remains</text>
+
+      <rect class="warning" x="71" y="627" width="243" height="79" rx="8"/>
+      <text class="label" x="192.5" y="650" text-anchor="middle">Registry only</text>
+      <text x="192.5" y="673" text-anchor="middle">Runtime lookup misses</text>
+      <text class="warning-ink" x="192.5" y="696" text-anchor="middle">No bound candidate</text>
+
+      <rect class="data" x="326" y="627" width="243" height="79" rx="8"/>
+      <text class="label" x="447.5" y="650" text-anchor="middle">Selector suggests alias</text>
+      <text x="447.5" y="673" text-anchor="middle">Runtime validates alias</text>
+      <text class="data-ink" x="447.5" y="696" text-anchor="middle">Bound candidate</text>
+
+      <text class="quiet" x="320" y="728" text-anchor="middle">Binding creates 0 dispatches and 0 debits</text>
+    </g>
+  </g>
+
+  <g transform="translate(0 228)">
+    <path class="line" d="M44 526v20m552-20v20M39 539l5 7 5-7m542 0 5 7 5-7"/>
+
+    <g id="admission-release">
+      <rect class="binding" x="24" y="551" width="592" height="148" rx="12"/>
+      <path class="line" d="M44 551v148m552-148v148"/>
+      <text class="heading binding-ink" x="320" y="583" text-anchor="middle">Runtime admits and releases each read</text>
+      <text x="320" y="612" text-anchor="middle">Active run, no proof, before cutoff, read left</text>
+      <text x="320" y="638" text-anchor="middle">Current binding, grant, timely source, first release</text>
+      <rect class="frame" x="149" y="652" width="342" height="34" rx="17"/>
+      <text class="label" x="320" y="676" text-anchor="middle">1 → 0 fresh reads · 1 dispatch each</text>
+    </g>
+
+    <path class="line" d="M44 699v17h122v19m430-36v17H474v19m-314-7 6 7 6-7m296 0 6 7 6-7"/>
+
+    <g id="results">
+      <rect class="warning" x="24" y="740" width="284" height="133" rx="12"/>
+      <rect class="data" x="332" y="740" width="284" height="133" rx="12"/>
+      <text class="label" x="42" y="771">Status returns pending</text>
+      <text class="quiet" x="42" y="799">Callback brings no proof</text>
+      <text class="heading warning-ink" x="42" y="833">Incomplete at cutoff</text>
+      <text x="42" y="860">Missing receipt for <tspan class="code">e0</tspan></text>
+      <text class="label" x="350" y="771">Archive returns receipt</text>
+      <text class="quiet" x="350" y="799">Timely proof accepted</text>
+      <text class="heading data-ink" x="350" y="833">Verified success</text>
+      <text x="350" y="860">Runtime commits</text>
+    </g>
+
+    <text id="typed-control" class="quiet" x="320" y="909" text-anchor="middle">With <tspan class="code">receipt_ready</tspan>, both can propose <tspan class="code">fetch_receipt</tspan>.</text>
+  </g>
+</svg>
