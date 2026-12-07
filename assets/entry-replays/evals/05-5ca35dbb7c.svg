@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="749" viewBox="0 0 720 749" role="img" aria-labelledby="title desc">
+<title id="title">Can a 10/10 snapshot lose eligibility?</title>
+<desc id="desc">The candidate keeps effective qualification with 0 of 29 paired false passes and a covered live pass through cutoff. The named snapshot freezes 10 of 10 acceptance and coverage, and the release owner submits it with the policy and observed eligibility revision. Without a dependency change, the controller can authorize an eligible snapshot if all gates pass. In the proposed changed case, withdrawing a relied-on counted review vote before commitment defeats current grant and snapshot eligibility. The frozen calibration rows, live disposition and snapshot counts persist. The verified release receipt records a hold at the effective revision.</desc>
+<metadata>Sketch A: shared freeze and handoff cards, followed by aligned branches for eligibility at release commitment. Sketch B: release state graph keyed by eligibility and gate status. A chosen because it puts the unchanged 10/10 counts above the branch and locates the withdrawal between handoff and commitment. B could imply a changed report is needed to move release to hold. Metric ledger: 0/29 paired false passes from frozen qualification; joint acceptance and joint grade coverage each count 10 out of 10 pinned candidate slots in the frozen snapshot.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60798E"/></marker></defs>
+<rect x="8" y="8" width="704" height="733" rx="23" fill="#FFFFFF" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="34" y="49" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="22" font-weight="650" fill="#4C5D76" text-anchor="start">Regression and rollout</text>
+<text x="34" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="34" font-weight="760" fill="#15223A" text-anchor="start">Can a 10/10 snapshot lose eligibility?</text>
+<rect x="34" y="117" width="652" height="111" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Eligible snapshot at handoff</text>
+<text x="50" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Effective 0 / 29 qualification and covered live pass.</text>
+<text x="50" y="201" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">10 / 10 joint acceptance and 10 / 10 grade coverage.</text>
+<path d="M360 228 V252" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="252" width="652" height="86" rx="13" fill="#EAF2FF" stroke="#A3BDF3" stroke-width="1.5"/>
+<text x="50" y="283" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#194792" text-anchor="start">Release owner submits the named snapshot and policy</text>
+<text x="50" y="311" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">The request carries the observed eligibility revision.</text>
+<path d="M360 338 V355.5 H190 V373" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 355.5 H530 V373" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="373" width="312" height="109" rx="13" fill="#F2F5F9" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="50" y="404" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#43536C" text-anchor="start">No dependency change</text>
+<text x="50" y="432" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Snapshot stays eligible.</text>
+<text x="50" y="457" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">All required gates pass.</text>
+<rect x="374" y="373" width="312" height="109" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="390" y="404" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#754A0D" text-anchor="start">Counted vote withdrawn</text>
+<text x="390" y="432" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Withdrawal defeats current</text>
+<text x="390" y="457" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">grant and snapshot eligibility.</text>
+<path d="M34 512 H255 M465 512 H686" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="360" y="519" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" font-weight="720" fill="#4C5D76" text-anchor="middle">Commitment check</text>
+<path d="M190 533 V555" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 533 V555" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="555" width="312" height="64" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="190.0" y="585" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#075B56" text-anchor="middle">Authorize</text>
+<text x="190.0" y="608" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#075B56" text-anchor="middle">Eligible snapshot, gates passed</text>
+<rect x="374" y="555" width="312" height="64" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5"/>
+<text x="530.0" y="585" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#754A0D" text-anchor="middle">Hold</text>
+<text x="530.0" y="608" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#754A0D" text-anchor="middle">Snapshot currently ineligible</text>
+<rect x="34" y="638" width="652" height="86" rx="13" fill="#F2F5F9" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="50" y="669" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#43536C" text-anchor="start">Frozen evidence persists</text>
+<path d="M190 482 V555" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="190" cy="512" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+<path d="M530 482 V555" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="530" cy="512" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+<text x="50" y="697" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A">Same calibration rows, live disposition and 10 / 10 counts.</text>
+</svg>

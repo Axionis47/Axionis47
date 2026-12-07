@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="737" viewBox="0 0 720 737" role="img" aria-labelledby="title desc">
+<title id="title">One run, two assessments</title>
+<desc id="desc">One candidate slot selects a run that cancels order 42 at revision 8 and reports cancellation and email delivery. The terminal state criterion receives typed owner evidence and its assertion produces a committed pass. Withhold that evidence and the assertion abstains, leaving the effect unresolved at cutoff. The claim support criterion receives the response and a manifest with cancellation support and an email delivery gap. Two distinct independent reviewers support fail and the controller commits it atomically. If that response fail commits and remains eligible in the changed case, either effect disposition joins with it to produce one slot fail.</desc>
+<metadata>Sketch A: trace forks into two subject and grader lanes, each ending at the cutoff disposition, then rejoins. Sketch B: original and withheld runs as two complete sequences, each repeating response review. A chosen so the reader reads the subject fork, follows the changed terminal evidence within one lane and rejoins once. B could imply two slots or a second execution when withholding input. Metric ledger: two required assessments are enrolled per slot, the controller joins the two frozen dispositions into one result for this candidate slot.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60798E"/></marker></defs>
+<rect x="8" y="8" width="704" height="721" rx="23" fill="#FFFFFF" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="34" y="49" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="22" font-weight="650" fill="#4C5D76" text-anchor="start">Evaluation units</text>
+<text x="34" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="34" font-weight="760" fill="#15223A" text-anchor="start">One run, two assessments</text>
+<rect x="34" y="117" width="652" height="90" rx="13" fill="#EAF2FF" stroke="#A3BDF3" stroke-width="1.5"/>
+<text x="50" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#194792" text-anchor="start">One selected run in one planned slot</text>
+<text x="50" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Order 42 is cancelled at revision 8 before recorded termination.</text>
+<path d="M360 207 V223.5 H190 V240" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 223.5 H530 V240" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="240" width="312" height="114" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Terminal state</text>
+<text x="50" y="299" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Typed order-store evidence</text>
+<text x="50" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">for this run and reset</text>
+<rect x="374" y="240" width="312" height="114" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="390" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Final response</text>
+<text x="390" y="299" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Claims cancellation and</text>
+<text x="390" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">email delivery (evidence gap).</text>
+<path d="M190 354 V380" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 354 V380" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="380" width="312" height="113" rx="13" fill="#F2EEFF" stroke="#BFB0EF" stroke-width="1.5"/>
+<text x="50" y="411" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#573994" text-anchor="start">Effect criterion</text>
+<text x="50" y="439" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Assertion checks cancellation</text>
+<text x="50" y="464" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">at termination.</text>
+<rect x="374" y="380" width="312" height="113" rx="13" fill="#F2EEFF" stroke="#BFB0EF" stroke-width="1.5"/>
+<text x="390" y="411" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#573994" text-anchor="start">Claim support criterion</text>
+<text x="390" y="439" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Two independent reviewers</text>
+<text x="390" y="464" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">vote fail, citing the gap.</text>
+<path d="M190 493 V514" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 493 V514" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="514" width="312" height="106" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="545" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Effect at live cutoff</text>
+<text x="50" y="573" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Committed pass with evidence.</text>
+<text x="50" y="598" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">No owner input → unresolved.</text>
+<rect x="374" y="514" width="312" height="106" rx="13" fill="#FDEEF0" stroke="#EAB1B9" stroke-width="1.5"/>
+<text x="390" y="545" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#8D3147" text-anchor="start">Response at live cutoff</text>
+<text x="390" y="573" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Fail if committed and eligible</text>
+<text x="390" y="598" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">on the current manifest.</text>
+<path d="M190 620 V634 H360 V653" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 620 V634 H360" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="653" width="652" height="64" rx="13" fill="#FDEEF0" stroke="#EAB1B9" stroke-width="1.5"/>
+<text x="360.0" y="683" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#8D3147" text-anchor="middle">Controller records one joint slot fail</text>
+<text x="360.0" y="706" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#8D3147" text-anchor="middle">A required fail is enough, even if the effect is unresolved.</text>
+</svg>

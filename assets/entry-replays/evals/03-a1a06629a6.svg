@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="764" viewBox="0 0 720 764" role="img" aria-labelledby="title desc">
+<title id="title">A locked grade can stop counting</title>
+<desc id="desc">Proposed qualification check over 100 held-out assessments, with 28 effective fail/fail pairs among the other 99. The highlighted assessment has a locked substantive fail from A1 and an independent fail reference. If A1 keeps effective required provenance, coverage is 100 of 100 on each side and the one-sided 95 percent upper false-pass limit is 9.81 percent for 0 of 29, below the 10 percent ceiling. Withdraw that attestation before close and the lock and reference persist. Output coverage becomes 99 of 100, the denominator of paired failures drops to 28, and the 10.15 percent upper limit leads to denial at verified close.</desc>
+<metadata>Sketch A: aligned calibration-close rows with coverage, paired counts and upper limit directly below each row. Sketch B: a threshold plot of 9.81% and 10.15%, with scope conditions below the axis. A chosen because the reader can follow which side was lost and derive the changed denominator before reaching the threshold. B could make a small change look like measurement variation. Metric ledger: coverage counts each effective side over 100 eligible held-out assessments at the close prefix; paired counts divide grader passes by exact effective output and fail-reference pairs; percentages at the bottom are illustrative one-sided 95% upper limits, not observed rates.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60798E"/></marker></defs>
+<rect x="8" y="8" width="704" height="748" rx="23" fill="#FFFFFF" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="34" y="49" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="22" font-weight="650" fill="#4C5D76" text-anchor="start">Grader qualification</text>
+<text x="34" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="34" font-weight="760" fill="#15223A" text-anchor="start">A locked grade can stop counting</text>
+<rect x="34" y="117" width="652" height="88" rx="13" fill="#EAF2FF" stroke="#A3BDF3" stroke-width="1.5"/>
+<text x="50" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#194792" text-anchor="start">A1 locked · Independent fail reference</text>
+<text x="50" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">The other 99 rows are effective, including 28 fail/fail pairs.</text>
+<path d="M360 205 V222.5 H190 V240" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 222.5 H530 V240" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="240" width="312" height="89" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Attestation stays effective</text>
+<text x="50" y="299" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Substantive fail stays eligible.</text>
+<rect x="374" y="240" width="312" height="89" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="390" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#754A0D" text-anchor="start">Attestation is withdrawn</text>
+<text x="390" y="299" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">A1 loses eligibility. Lock stays.</text>
+<path d="M34 359 H255 M465 359 H686" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="360" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" font-weight="720" fill="#4C5D76" text-anchor="middle">Calibration close</text>
+<rect x="34" y="386" width="312" height="139" rx="13" fill="#F2F5F9" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="50" y="417" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#43536C" text-anchor="start">Controller records row</text>
+<text x="50" y="445" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Output fail  ·  Reference fail</text>
+<text x="50" y="470" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Output coverage       100/100</text>
+<text x="50" y="495" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Reference coverage   100/100</text>
+<rect x="374" y="386" width="312" height="139" rx="13" fill="#F2F5F9" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="390" y="417" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#43536C" text-anchor="start">Controller records row</text>
+<text x="390" y="445" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Output gap  ·  Reference fail</text>
+<text x="390" y="470" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Output coverage          99/100</text>
+<text x="390" y="495" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Reference coverage   100/100</text>
+<path d="M190 525 V548" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M530 525 V548" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="548" width="312" height="92" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="579" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">0 / 29 paired false passes</text>
+<text x="50" y="607" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">9.81% upper limit ≤ 10%</text>
+<rect x="374" y="548" width="312" height="92" rx="13" fill="#FDEEF0" stroke="#EAB1B9" stroke-width="1.5"/>
+<text x="390" y="579" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#8D3147" text-anchor="start">0 / 28 paired false passes</text>
+<text x="390" y="607" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">10.15% upper limit &gt; 10%</text>
+<rect x="34" y="665" width="312" height="44" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="190.0" y="695" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#075B56" text-anchor="middle">Can support a grant</text>
+<rect x="374" y="665" width="312" height="44" rx="13" fill="#FDEEF0" stroke="#EAB1B9" stroke-width="1.5"/>
+<text x="530.0" y="695" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#8D3147" text-anchor="middle">Verified close denies</text>
+<text x="360" y="736" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#4C5D76" text-anchor="middle">One-sided 95% upper limits in the proposed check</text>
+<path d="M190 329 V386" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="190" cy="359" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+<path d="M530 329 V386" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="530" cy="359" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+<path d="M190 640 V665" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M530 640 V665" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

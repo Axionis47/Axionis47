@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="691" viewBox="0 0 720 691" role="img" aria-labelledby="title desc">
+<title id="title">Does the review settle in time?</title>
+<desc id="desc">Opposite eligible votes have opened the mandatory dispute, suspending ordinary binding. For the same assessment and manifest, two independent reviewers produce an effective supported fail pair and all live guards are met. Atomic settlement commits the fail in the settlement write. Staged settlement records only a designation. With the fresh authorized bind delayed beyond cutoff, the controller freezes fail on the atomic side and unresolved on the staged side.</desc>
+<metadata>Sketch A: two settlement lanes straddling one live cutoff line, with the late staged bind beyond it. Sketch B: a state graph with a commit path and a designation path looping back to binding. A chosen because both writes and cutoff positions can be compared without tracing a loop. B could hide the ordering between designation, cutoff and the delayed bind. No clock duration is claimed.</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60798E"/></marker></defs>
+<rect x="8" y="8" width="704" height="675" rx="23" fill="#FFFFFF" stroke="#C9D3E0" stroke-width="1.5"/>
+<text x="34" y="49" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="22" font-weight="650" fill="#4C5D76" text-anchor="start">Live grading and settlement</text>
+<text x="34" y="94" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="34" font-weight="760" fill="#15223A" text-anchor="start">Does the review settle in time?</text>
+<rect x="34" y="117" width="652" height="87" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5"/>
+<text x="50" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#754A0D" text-anchor="start">Mandatory dispute is open</text>
+<text x="50" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Ordinary binding is suspended for this assessment and manifest.</text>
+<path d="M360 204 V227" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="227" width="652" height="87" rx="13" fill="#E6F7F4" stroke="#84CBC4" stroke-width="1.5"/>
+<text x="50" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#075B56" text-anchor="start">Two independent reviewers support fail</text>
+<text x="50" y="286" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">The pair is effective and all live guards are met.</text>
+<path d="M360 314 V332.5 H190 V351" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M360 332.5 H530 V351" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="34" y="351" width="312" height="89" rx="13" fill="#F2EEFF" stroke="#BFB0EF" stroke-width="1.5"/>
+<text x="50" y="382" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#573994" text-anchor="start">Atomic settlement</text>
+<text x="50" y="410" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Controller commits fail now.</text>
+<rect x="374" y="351" width="312" height="89" rx="13" fill="#F2EEFF" stroke="#BFB0EF" stroke-width="1.5"/>
+<text x="390" y="382" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#573994" text-anchor="start">Staged settlement</text>
+<text x="390" y="410" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500" fill="#15223A" text-anchor="start">Controller records designation.</text>
+<path d="M34 473 H255 M465 473 H686" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="360" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="20" font-weight="720" fill="#4C5D76" text-anchor="middle">Live cutoff</text>
+<rect x="34" y="516" width="312" height="64" rx="13" fill="#FDEEF0" stroke="#EAB1B9" stroke-width="1.5"/>
+<text x="190.0" y="546" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#8D3147" text-anchor="middle">Freezes fail</text>
+<text x="190.0" y="569" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#8D3147" text-anchor="middle">Eligible commitment</text>
+<rect x="374" y="516" width="312" height="64" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5"/>
+<text x="530.0" y="546" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="24" font-weight="740" fill="#754A0D" text-anchor="middle">Freezes unresolved</text>
+<text x="530.0" y="569" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="19" font-weight="550" fill="#754A0D" text-anchor="middle">No eligible commitment</text>
+<path d="M530 580 V608" fill="none" stroke="#60798E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="374" y="608" width="312" height="60" rx="13" fill="#FFF4DC" stroke="#DFBD70" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="390" y="639" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="23" font-weight="730" fill="#754A0D" text-anchor="start">Fresh bind misses cutoff</text>
+<path d="M190 440 V516" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="190" cy="473" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+<path d="M530 440 V516" fill="none" stroke="#60798E" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="530" cy="473" r="3.5" fill="#FFFFFF" stroke="#60798E" stroke-width="2"/>
+</svg>
