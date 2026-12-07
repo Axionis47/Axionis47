@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="871" viewBox="0 0 720 871" role="img" aria-labelledby="title desc">
+  <title id="title">A cohort hold changes handoff</title>
+  <desc id="desc">In base-reserve mode, H asks for three credits against a one-credit reservation and twelve-credit ceilings. In one binding decision at 2.02 seconds, current run and cohort funding projections of 11 and 12 pass and H-only denial binds transfer refusal. The enabled branch selects fresh M. With its own checks passing, M converts one credit to one at 2.05 and accepts at 3.05. If another run binds a two-credit hold at 2.01, the run and cohort projections at the same binding point are 11 and 14. Funding refusal governs despite the same H-only denial, with zero verifier releases, holds or reconsiderations. Budget-blocked closure releases the unused reservation, leaving 11 cohort credits committed before later settlement.</desc>
+  <metadata>{&quot;section&quot;: &quot;Bind verification against current funding and authority&quot;, &quot;approved_page_sha256&quot;: &quot;1805eb0b28f3e8b7fa73126090139245a25a7e030d81f660f5808e0b79a77a68&quot;, &quot;sketch_comparison&quot;: [&quot;Sequential cards show the funding arithmetic and disposition, but the connector can imply two binding events.&quot;, &quot;One outline per ordering encloses current projections and the bound disposition. Connectors cross the boundary only before or after the decision.&quot;], &quot;text_basis&quot;: [{&quot;passage&quot;: &quot;At disposition the handoff gateway and ledger check funding first.&quot;, &quot;representation&quot;: &quot;Funding first appears inside each outlined binding decision.&quot;}, {&quot;passage&quot;: &quot;Funding requires `C − B + b ≤ L` in every scope.&quot;, &quot;representation&quot;: &quot;Shared projection arithmetic and per-scope comparisons.&quot;}, {&quot;passage&quot;: &quot;For a derived funding race, use base-reserve mode, which can fund an exact bound above B. Both ceilings are twelve. The target run has nine credits committed including B of one, and the cohort has ten committed. H&#x27;s exact bound is three, and only H&#x27;s candidate loses transfer permission.&quot;, &quot;representation&quot;: &quot;Shared H-only denial, mode, bounds and ceilings underlying the two projected views.&quot;}, {&quot;passage&quot;: &quot;If live positions still project 11 and 12 at 2.02, the first binding disposition is transfer refusal. The enabled branch can select correct M, convert one credit to one at 2.05 and accept at 3.05.&quot;, &quot;representation&quot;: &quot;The left outline binds transfer refusal with the current passing projections. The downstream M selection shows the separate conversion and acceptance.&quot;}, {&quot;passage&quot;: &quot;M must pass its own binding checks.&quot;, &quot;representation&quot;: &quot;Left lower box requires separate live checks on M.&quot;}, {&quot;passage&quot;: &quot;Now order another run&#x27;s legal two-credit hold at 2.01, with H&#x27;s denial fixed. The first different successor is funding refusal at projections of 11 and 14.&quot;, &quot;representation&quot;: &quot;Top right hold changes only the cohort projection at binding, which now causes funding refusal.&quot;}, {&quot;passage&quot;: &quot;The selection is consumed with zero releases, verifier holds or reconsiderations. Budget-blocked closure releases B, leaving eleven cohort credits committed before later settlements.&quot;, &quot;representation&quot;: &quot;Funding refusal produces zero new verifier effects and closes budget-blocked, releasing the unused reservation.&quot;}, {&quot;passage&quot;: &quot;The runtime consumes it and authorizes a fresh exact M selection under the pinned verifier and evidence.&quot;, &quot;representation&quot;: &quot;New M selection belongs to the path authorized by H-only refusal with funding pass.&quot;}, {&quot;passage&quot;: &quot;Bind transfer refusal with the current funding pass at the same decision.&quot;, &quot;representation&quot;: &quot;The left outline encloses both the current funding pass and binding transfer refusal at 2.02 s.&quot;}, {&quot;passage&quot;: &quot;Funding failure governs even if transfer is denied or unresolved.&quot;, &quot;representation&quot;: &quot;The right outline binds funding refusal with the failed cohort check despite the fixed H-only denial.&quot;}, {&quot;passage&quot;: &quot;Pending checks and both refusals preserve B.&quot;, &quot;representation&quot;: &quot;Reservation stays intact at transfer refusal and the budget-blocked branch releases it only during closure.&quot;}]}</metadata>
+  <style>
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+.heading { font-size: 34px; font-weight: 720; }
+.sub { font-size: 23px; fill: #424a53; }
+.label { font-size: 24px; font-weight: 700; }
+.body { font-size: 23px; }
+.small { font-size: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+.surface { fill: #ffffff; stroke: #b7c3ce; }
+.neutral { fill: #f6f8fa; stroke: #bcc9d5; }
+.info { fill: #e6f6f4; stroke: #6caeab; }
+.work { fill: #eaf3ff; stroke: #7ca6cc; }
+.bind { fill: #f3eeff; stroke: #9b84c2; }
+.guard { fill: #fff3d9; stroke: #c89641; }
+.effect { fill: #faedf2; stroke: #be859c; }
+.edge { fill: none; stroke: #57636f; stroke-width: 2.3px; stroke-linecap: round; stroke-linejoin: round; }
+.rule { stroke: #c4cdd5; stroke-width: 1.3px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; }
+  .sub { fill: #c0cbd6; }
+  .surface { fill: #0d1117; stroke: #647386; }
+  .neutral { fill: #171e28; stroke: #647386; }
+  .info { fill: #132e31; stroke: #6caeab; }
+  .work { fill: #152b43; stroke: #7ca6cc; }
+  .bind { fill: #29223f; stroke: #9b84c2; }
+  .guard { fill: #352813; stroke: #c89641; }
+  .effect { fill: #36232f; stroke: #be859c; }
+  .edge { stroke: #b2c1d2; }
+  .rule { stroke: #647386; }
+}</style>
+  <rect class="surface" x="6" y="6" width="708" height="859" rx="20" stroke-width="1.5"/>
+  <text class="heading" x="28" y="54">A cohort hold changes handoff</text>
+  <text class="sub" x="28" y="89">Same H-only denial and enabled M reconsideration</text>
+  <rect class="info" x="28" y="110" width="664" height="142" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="140">Base reserve • run and cohort ceilings of 12</text>
+  <text class="body" x="42" y="168">H bound 3. Existing reservation 1 credit.</text>
+  <text class="body" x="42" y="196">Projection = current commitments − reserve + bound.</text>
+  <text class="body" x="42" y="224">Starting commitments are 9 for the run and 10 for the cohort.</text>
+  <path class="edge" d="M360 252 v12 H190 V286 m-5 -6 l5 6 5 -6 M360 264 H530 V286 m-5 -6 l5 6 5 -6"/>
+  <rect class="neutral" x="28" y="290" width="324" height="47" rx="12" stroke-width="1.5"/>
+  <text class="label num" x="42" y="321">No new cohort hold</text>
+  <path class="edge" d="M190 338 V357 m-5 -6 l5 6 5 -6"/>
+  <rect class="neutral" x="368" y="290" width="324" height="47" rx="12" stroke-width="1.5"/>
+  <text class="label num" x="382" y="321">+2 cohort hold at 2.01 s</text>
+  <path class="edge" d="M530 338 V357 m-5 -6 l5 6 5 -6"/>
+  <rect class="bind" x="28" y="360" width="324" height="247" rx="12" stroke-width="2.6"/>
+  <text class="label num" x="42" y="390">One H decision at 2.02 s</text>
+  <text class="body" x="42" y="422">Funding first</text>
+  <text class="body num" x="42" y="450">Run 11 ≤ 12 · Cohort 12 ≤ 12</text>
+  <text class="body" x="42" y="478">Both pass.</text>
+  <line class="rule" x1="42" x2="338" y1="494" y2="494"/>
+  <text class="label" x="42" y="528">Bind transfer refusal</text>
+  <text class="body" x="42" y="556">H-only transfer denied.</text>
+  <text class="body" x="42" y="584">Reservation stays intact.</text>
+  <rect class="bind" x="368" y="360" width="324" height="247" rx="12" stroke-width="2.6"/>
+  <text class="label num" x="382" y="390">One H decision at 2.02 s</text>
+  <text class="body" x="382" y="422">Funding first</text>
+  <text class="body num" x="382" y="450">Run 11 ≤ 12 · Cohort 14 &gt; 12</text>
+  <text class="body" x="382" y="478">Cohort fails.</text>
+  <line class="rule" x1="382" x2="678" y1="494" y2="494"/>
+  <text class="label" x="382" y="528">Bind funding refusal</text>
+  <text class="body" x="382" y="556">0 verifier releases or holds</text>
+  <text class="body" x="382" y="584">and 0 reconsiderations.</text>
+  <path class="edge" d="M190 608 V631 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M530 608 V631 m-5 -6 l5 6 5 -6"/>
+  <rect class="info" x="28" y="634" width="324" height="148" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="664">Fresh M selection</text>
+  <text class="body" x="42" y="692">M passes its own checks.</text>
+  <text class="body num" x="42" y="720">2.05 s  Convert 1 to 1</text>
+  <text class="body num" x="42" y="748">3.05 s  Accept</text>
+  <rect class="effect" x="368" y="634" width="324" height="148" rx="12" stroke-width="1.5"/>
+  <text class="label" x="382" y="664">Close budget-blocked</text>
+  <text class="body" x="382" y="692">Release unused reserve.</text>
+  <text class="body num" x="382" y="720">Cohort at 11 before</text>
+  <text class="body" x="382" y="748">later settlements.</text>
+  <text class="small" x="28" y="835">All amounts are credits. Times are seconds from intake.</text>
+</svg>

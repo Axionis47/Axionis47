@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="823" viewBox="0 0 720 823" role="img" aria-labelledby="title desc">
+  <title id="title">What clears M’s slot after timeout</title>
+  <desc id="desc">At 1.10 seconds the eligible M timeout consumes the result wait and opens one recovery wait in the same decision. M still owns the slot and its unsettled hold persists. Matching stop proof admitted through recovery at 1.11 clears M&#x27;s slot once. A separate legal H release at 1.11 can lead to acceptance at 3.11. Proof first admissible at 3.00 loses to cutoff, so recovery expires, M&#x27;s slot stays held and the run closes incomplete with zero H releases. Recovery opening, proof admission through recovery and effective failure-fallback H release all bind strictly before 3.00. Ordinary result waits for M or already released H can continue past 3.00.</desc>
+  <metadata>{&quot;section&quot;: &quot;Use the first result to decide whether to continue&quot;, &quot;approved_page_sha256&quot;: &quot;1805eb0b28f3e8b7fa73126090139245a25a7e030d81f660f5808e0b79a77a68&quot;, &quot;sketch_comparison&quot;: [&quot;Scaled timing bars crowd the 1.10 timeout and 1.11 proof, and a line through all lanes can imply that 3.00 ends all work.&quot;, &quot;Paired state transitions give each event its own checkpoint. The cutoff card names the governed events and preserves ordinary result waits.&quot;], &quot;text_basis&quot;: [{&quot;passage&quot;: &quot;When an eligible initial-M timeout wins, consuming the result wait and opening its sole recovery wait occur in the same ordered decision.&quot;, &quot;representation&quot;: &quot;Top card combines timeout and one recovery wait as a single runtime transition.&quot;}, {&quot;passage&quot;: &quot;A local timeout consumes the wait and preserves slot ownership.&quot;, &quot;representation&quot;: &quot;M still owns the slot at timeout.&quot;}, {&quot;passage&quot;: &quot;If the timeout binds at 1.10, enabling recovery first adds the matching wait to that commit. Matching stop proof admitted through active recovery at 1.11 consumes the wait and clears M&#x27;s slot once. The original timeout and unsettled hold persist.&quot;, &quot;representation&quot;: &quot;Shared 1.10 s start, early proof admission at 1.11 s, and precise before and after slot states.&quot;}, {&quot;passage&quot;: &quot;Cascade H requires an authorized predecessor from effectively released initial M and a clear serial slot.&quot;, &quot;representation&quot;: &quot;The branch keeps the H release separate from admission of the proof.&quot;}, {&quot;passage&quot;: &quot;A legal immediate H release, one second to a usable result and immediate submission give acceptance at 3.11.&quot;, &quot;representation&quot;: &quot;Left terminal time assumes a legal immediate H release, result, and submission.&quot;}, {&quot;passage&quot;: &quot;At 3.00 the runtime bars recovery opening, proof admission through recovery and effective failure-fallback H release. Proof first admissible at 3.00 loses to cutoff. Active recovery expires incomplete.&quot;, &quot;representation&quot;: &quot;Right branch applies strict cutoff, preserves M slot ownership without admission, and closes incomplete with no H release. The cutoff card names each of the three events that must bind strictly before 3.00 s.&quot;}, {&quot;passage&quot;: &quot;Ordinary result waits for M or already released H survive 3.00.&quot;, &quot;representation&quot;: &quot;The cutoff card explicitly preserves ordinary result waits for M or already released H.&quot;}]}</metadata>
+  <style>
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+.heading { font-size: 34px; font-weight: 720; }
+.sub { font-size: 23px; fill: #424a53; }
+.label { font-size: 24px; font-weight: 700; }
+.body { font-size: 23px; }
+.small { font-size: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+.surface { fill: #ffffff; stroke: #b7c3ce; }
+.neutral { fill: #f6f8fa; stroke: #bcc9d5; }
+.info { fill: #e6f6f4; stroke: #6caeab; }
+.work { fill: #eaf3ff; stroke: #7ca6cc; }
+.bind { fill: #f3eeff; stroke: #9b84c2; }
+.guard { fill: #fff3d9; stroke: #c89641; }
+.effect { fill: #faedf2; stroke: #be859c; }
+.edge { fill: none; stroke: #57636f; stroke-width: 2.3px; stroke-linecap: round; stroke-linejoin: round; }
+.rule { stroke: #c4cdd5; stroke-width: 1.3px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; }
+  .sub { fill: #c0cbd6; }
+  .surface { fill: #0d1117; stroke: #647386; }
+  .neutral { fill: #171e28; stroke: #647386; }
+  .info { fill: #132e31; stroke: #6caeab; }
+  .work { fill: #152b43; stroke: #7ca6cc; }
+  .bind { fill: #29223f; stroke: #9b84c2; }
+  .guard { fill: #352813; stroke: #c89641; }
+  .effect { fill: #36232f; stroke: #be859c; }
+  .edge { stroke: #b2c1d2; }
+  .rule { stroke: #647386; }
+}</style>
+  <rect class="surface" x="6" y="6" width="708" height="811" rx="20" stroke-width="1.5"/>
+  <text class="heading" x="28" y="54">What clears M’s slot after timeout</text>
+  <text class="sub" x="28" y="89">Initial cascade M owns the slot. Recovery is enabled.</text>
+  <rect class="bind" x="28" y="111" width="664" height="116" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="141">1.10 s  Runtime binds eligible M timeout</text>
+  <text class="body" x="42" y="169">Result wait ends and one recovery wait opens.</text>
+  <text class="body" x="42" y="197">M still owns the slot. Its unsettled hold persists.</text>
+  <path class="edge" d="M360 227 v12 H190 V260 m-5 -6 l5 6 5 -6 M360 239 H530 V260 m-5 -6 l5 6 5 -6"/>
+  <rect class="info" x="28" y="264" width="324" height="110" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="294">Proof admitted at 1.11 s</text>
+  <text class="body" x="42" y="322">Runtime matches stop proof</text>
+  <text class="body" x="42" y="350">through active recovery.</text>
+  <rect class="guard" x="368" y="264" width="324" height="110" rx="12" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="label" x="382" y="294">Proof ready at 3.00 s</text>
+  <text class="body" x="382" y="322">First admissible at cutoff.</text>
+  <text class="body" x="382" y="350">Proof loses to cutoff.</text>
+  <path class="edge" d="M190 375 V398 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M530 375 V398 m-5 -6 l5 6 5 -6"/>
+  <rect class="bind" x="28" y="401" width="324" height="90" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="431">Recovery consumed</text>
+  <text class="body" x="42" y="459">M slot clears once.</text>
+  <rect class="guard" x="368" y="401" width="324" height="90" rx="12" stroke-width="1.5"/>
+  <text class="label" x="382" y="431">Recovery expires</text>
+  <text class="body" x="382" y="459">M slot stays held.</text>
+  <path class="edge" d="M190 492 V515 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M530 492 V515 m-5 -6 l5 6 5 -6"/>
+  <rect class="work" x="28" y="518" width="324" height="140" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="548">Separate legal H release</text>
+  <text class="body" x="42" y="576">1.11 s  H takes the clear slot.</text>
+  <text class="body" x="42" y="604">H result → submit</text>
+  <text class="label" x="42" y="632">3.11 s  Accept</text>
+  <rect class="effect" x="368" y="518" width="324" height="140" rx="12" stroke-width="1.5"/>
+  <text class="label" x="382" y="548">0 H releases</text>
+  <text class="body" x="382" y="576">3.00 s  Incomplete</text>
+  <rect class="neutral" x="28" y="680" width="664" height="120" rx="12" stroke-width="1.5"/>
+  <text class="label num" x="42" y="710">Strict 3.00 s cutoff (times from intake)</text>
+  <text class="small" x="42" y="739">Open recovery, admit proof through recovery and release</text>
+  <text class="small" x="42" y="765">failure-fallback H before cutoff. Ordinary result waits</text>
+  <text class="small" x="42" y="791">for M or already released H can continue.</text>
+</svg>

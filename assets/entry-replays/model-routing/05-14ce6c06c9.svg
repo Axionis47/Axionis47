@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="670" viewBox="0 0 720 670" role="img" aria-labelledby="title desc">
+  <title id="title">What changes the cascade outcome</title>
+  <desc id="desc">A 0.79 score admitted at 1.20 seconds under the strict 0.80 cutoff authorizes H consideration, with acceptance at 3.00 for eight credits in the reference trace. Lowering the cutoff to 0.78 selects M and rejects at 2.20 for two. At exactly 0.80, the reference threshold also selects M, with zero H proposals and the same rejection and cost. If the 0.79 score is first ready at 1.25, it resolves missing, then selects M and rejects at 2.25 for two. Adoption uses full matched policy runs.</desc>
+  <metadata>{&quot;section&quot;: &quot;Close the run and compare matched outcomes&quot;, &quot;approved_page_sha256&quot;: &quot;1805eb0b28f3e8b7fa73126090139245a25a7e030d81f660f5808e0b79a77a68&quot;, &quot;sketch_comparison&quot;: [&quot;A score number line [0.78 | 0.79 | 0.80] exposed the strict score inequality but needed a detached panel for the independent admission deadline.&quot;, &quot;Chosen four-row threshold table gives the score, admission boundary, first successor, verdict time and spend a stable position.&quot;], &quot;text_basis&quot;: [{&quot;passage&quot;: &quot;At a timely 0.79, lowering the strict cutoff from 0.80 to 0.78 changes H consideration to immediate M selection.&quot;, &quot;representation&quot;: &quot;Top two rows isolate the threshold change against a fixed score and binding time.&quot;}, {&quot;passage&quot;: &quot;With the reference candidate, the lower cutoff rejects at 2.20 for two credits. The original cutoff yields acceptance at 3.00 for eight.&quot;, &quot;representation&quot;: &quot;Matched verdict times and spend for the top two rows.&quot;}, {&quot;passage&quot;: &quot;At exactly 0.80 with the same 1.20 admission time, the reference rule selects M with zero H proposals and rejects at 2.20 for two credits.&quot;, &quot;representation&quot;: &quot;Equality row applies the strict cutoff and shows zero H proposals, matched rejection and spend.&quot;}, {&quot;passage&quot;: &quot;If the 0.79 score first reaches durable admission at 1.25, the first successor is a missing disposition, followed by M selection under the pinned rule. Immediate submission at 1.25 yields rejection at 2.25 for two credits.&quot;, &quot;representation&quot;: &quot;The last row tests strict score admission, including missing as the first successor, retained M selection, rejection time and spend.&quot;}, {&quot;passage&quot;: &quot;Use matched prefixes to diagnose calibration near the threshold and full matched policy runs to decide adoption.&quot;, &quot;representation&quot;: &quot;The footer places the derived prefix comparison in the context of full matched evaluation.&quot;}]}</metadata>
+  <style>
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+.heading { font-size: 34px; font-weight: 720; }
+.sub { font-size: 23px; fill: #424a53; }
+.label { font-size: 24px; font-weight: 700; }
+.body { font-size: 23px; }
+.small { font-size: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+.surface { fill: #ffffff; stroke: #b7c3ce; }
+.neutral { fill: #f6f8fa; stroke: #bcc9d5; }
+.info { fill: #e6f6f4; stroke: #6caeab; }
+.work { fill: #eaf3ff; stroke: #7ca6cc; }
+.bind { fill: #f3eeff; stroke: #9b84c2; }
+.guard { fill: #fff3d9; stroke: #c89641; }
+.effect { fill: #faedf2; stroke: #be859c; }
+.edge { fill: none; stroke: #57636f; stroke-width: 2.3px; stroke-linecap: round; stroke-linejoin: round; }
+.rule { stroke: #c4cdd5; stroke-width: 1.3px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; }
+  .sub { fill: #c0cbd6; }
+  .surface { fill: #0d1117; stroke: #647386; }
+  .neutral { fill: #171e28; stroke: #647386; }
+  .info { fill: #132e31; stroke: #6caeab; }
+  .work { fill: #152b43; stroke: #7ca6cc; }
+  .bind { fill: #29223f; stroke: #9b84c2; }
+  .guard { fill: #352813; stroke: #c89641; }
+  .effect { fill: #36232f; stroke: #be859c; }
+  .edge { stroke: #b2c1d2; }
+  .rule { stroke: #647386; }
+}</style>
+  <rect class="surface" x="6" y="6" width="708" height="658" rx="20" stroke-width="1.5"/>
+  <text class="heading" x="28" y="54">What changes the cascade outcome</text>
+  <text class="sub" x="28" y="89">Same retained M candidate and pinned missing-score rule</text>
+  <rect class="info" x="28" y="111" width="664" height="79" rx="12" stroke-width="1.5"/>
+  <text class="body" x="42" y="141">Score must bind before 1.25 s.</text>
+  <text class="body" x="42" y="169">This policy considers H on a timely score below cutoff.</text>
+  <text class="label" x="43" y="226">Input at binding</text>
+  <text class="label" x="272" y="226">First successor</text>
+  <text class="label" x="507" y="226">Matched verdict</text>
+  <rect class="neutral" x="28" y="239" width="664" height="81" rx="12" stroke-width="1.5"/>
+  <rect class="info" x="491" y="246" width="189" height="67" rx="8" stroke-width="1.5"/>
+  <line class="rule" x1="253" y1="249" x2="253" y2="310"/>
+  <text class="body num" x="43" y="270">0.79 at 1.20 s</text>
+  <text class="body num" x="43" y="298">Cutoff 0.80</text>
+  <text class="body" x="272" y="270">Consider H</text>
+  <text class="label num" x="507" y="270">3.00 s  Accept</text>
+  <text class="label num" x="507" y="297">8 credits</text>
+  <rect class="neutral" x="28" y="332" width="664" height="81" rx="12" stroke-width="1.5"/>
+  <rect class="effect" x="491" y="339" width="189" height="67" rx="8" stroke-width="1.5"/>
+  <line class="rule" x1="253" y1="342" x2="253" y2="403"/>
+  <text class="body num" x="43" y="363">0.79 at 1.20 s</text>
+  <text class="body num" x="43" y="391">Cutoff 0.78</text>
+  <text class="body" x="272" y="363">Select M</text>
+  <text class="label num" x="507" y="363">2.20 s  Reject</text>
+  <text class="label num" x="507" y="390">2 credits</text>
+  <rect class="neutral" x="28" y="425" width="664" height="81" rx="12" stroke-width="1.5"/>
+  <rect class="effect" x="491" y="432" width="189" height="67" rx="8" stroke-width="1.5"/>
+  <line class="rule" x1="253" y1="435" x2="253" y2="496"/>
+  <text class="body num" x="43" y="456">0.80 at 1.20 s</text>
+  <text class="body num" x="43" y="484">Cutoff 0.80</text>
+  <text class="body" x="272" y="456">Select M</text>
+  <text class="body" x="272" y="484">0 H proposals</text>
+  <text class="label num" x="507" y="456">2.20 s  Reject</text>
+  <text class="label num" x="507" y="483">2 credits</text>
+  <rect class="neutral" x="28" y="518" width="664" height="81" rx="12" stroke-width="1.5"/>
+  <rect class="effect" x="491" y="525" width="189" height="67" rx="8" stroke-width="1.5"/>
+  <line class="rule" x1="253" y1="528" x2="253" y2="589"/>
+  <text class="body num" x="43" y="549">0.79 ready at 1.25 s</text>
+  <text class="body num" x="43" y="577">Cutoff 0.80</text>
+  <text class="body" x="272" y="549">Score missing</text>
+  <text class="body" x="272" y="577">Then select M</text>
+  <text class="label num" x="507" y="549">2.25 s  Reject</text>
+  <text class="label num" x="507" y="576">2 credits</text>
+  <text class="small" x="28" y="641">Adoption compares full policy runs on matched offers.</text>
+</svg>

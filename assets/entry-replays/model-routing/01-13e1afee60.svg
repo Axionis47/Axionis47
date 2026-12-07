@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="949" viewBox="0 0 720 949" role="img" aria-labelledby="title desc">
+  <title id="title">Where the model choice happens</title>
+  <desc id="desc">One credit-line invoice with pinned evidence starts with M and H eligible for strict JSON Schema. Fixed M submits the wrong total at 1.00 seconds and rejects at 2.00 for two credits. The request router uses the credit line to choose H at intake. With live checks passing, H submits the right total at 0.80 and accepts at 1.80 for six credits. The cascade releases M at intake. At 1.00, the runtime admits matching authenticated stop evidence and a usable final envelope, creates the M candidate and clears the slot. If only the payload arrives, the wait stays active, M owns the slot and there is no candidate to score. Otherwise the runtime admits the M score of 0.79 at 1.20 and the below-0.80 result leads to an H proposal. Passing the live gate releases H at 1.20, leading to submission at 2.00 and acceptance at 3.00 for eight credits. Losing schema mode after proposal yields a veto and zero H releases. With handoff checks passing, retained M submits at 1.20 and rejects at 2.20 for two credits.</desc>
+  <metadata>{&quot;section&quot;: &quot;One offered invoice, one routing run&quot;, &quot;approved_page_sha256&quot;: &quot;1805eb0b28f3e8b7fa73126090139245a25a7e030d81f660f5808e0b79a77a68&quot;, &quot;sketch_comparison&quot;: [&quot;Four aligned policy rows with an added admission checkpoint repeat the cascade prefix and crowd the timing, evidence and slot labels.&quot;, &quot;Aligned fixed and request routes above a shared cascade fork make payload arrival and the admitted candidate distinct, and the live gate splits only the scored path.&quot;], &quot;text_basis&quot;: [{&quot;passage&quot;: &quot;The offer asks for an invoice total from pinned evidence in strict JSON Schema. Base configuration M and higher-cost H both qualify.&quot;, &quot;representation&quot;: &quot;The shared intake card fixes the invoice evidence, response mode and two initial qualifiers.&quot;}, {&quot;passage&quot;: &quot;A permitted feature prepared at intake records that this invoice contains a credit line.&quot;, &quot;representation&quot;: &quot;Shared credit-line feature at the top of the figure.&quot;}, {&quot;passage&quot;: &quot;The verifier receives the exact candidate and pinned evidence and checks the schema and invoice total.&quot;, &quot;representation&quot;: &quot;Common acceptance test for all matched verdict cells.&quot;}, {&quot;passage&quot;: &quot;Fixed M and the reference cascade both propose and release M at intake.&quot;, &quot;representation&quot;: &quot;M release in the fixed and both cascade traces.&quot;}, {&quot;passage&quot;: &quot;It consumes M&#x27;s result wait, creates the candidate and clears the serial slot. The total is wrong.&quot;, &quot;representation&quot;: &quot;The admitted-result branch creates the candidate and clears the slot. The fixed path shows the wrong total.&quot;}, {&quot;passage&quot;: &quot;Fixed M selects and submits its candidate immediately at 1.00. The verifier rejects it at 2.00 for two reconciled credits.&quot;, &quot;representation&quot;: &quot;Fixed row submission, rejection time and reconciled cost.&quot;}, {&quot;passage&quot;: &quot;The prepared feature therefore makes its first proposal H at intake. If H passes the live generation gate and has the same correct result and 0.80-second generation interval stipulated for the cascade, it can submit at 0.80 if both handoff checks pass. The matched acceptance then closes at 1.80 for six credits.&quot;, &quot;representation&quot;: &quot;The credit-line rule picks H up front, with conditional release and handoff leading to the timed acceptance.&quot;}, {&quot;passage&quot;: &quot;For a usable M candidate, the reference cascade considers H when a timely score is below 0.80.&quot;, &quot;representation&quot;: &quot;Strict comparison directly above escalation release.&quot;}, {&quot;passage&quot;: &quot;In the cascade, the runtime admits the exact M candidate&#x27;s score of 0.79 at 1.20.&quot;, &quot;representation&quot;: &quot;Time and value in the cascade score cell.&quot;}, {&quot;passage&quot;: &quot;H qualifies for escalation and passes the live gate at 1.20.&quot;, &quot;representation&quot;: &quot;Live gate must pass before the second model release.&quot;}, {&quot;passage&quot;: &quot;With both checks passing in the same decision, the runtime commits the sole submission and converts the reservation at 2.00. The matching acceptance closes the run at 3.00 for eight reconciled credits.&quot;, &quot;representation&quot;: &quot;Cascade H submission followed by acceptance and reconciled cost.&quot;}, {&quot;passage&quot;: &quot;Withdraw H&#x27;s strict JSON Schema mode after its cascade proposal and before release at 1.20. The live gateway first vetoes the proposal with zero H attempts or holds.&quot;, &quot;representation&quot;: &quot;The lower-right branch withdraws schema mode after the shared H proposal and shows the live veto with zero H releases.&quot;}, {&quot;passage&quot;: &quot;If M&#x27;s exact funding and transfer checks pass at 1.20, the matched rejection closes the run at 2.20 for two credits.&quot;, &quot;representation&quot;: &quot;The veto branch submits retained M if the handoff checks pass and shows the matched rejection and reconciled cost.&quot;}, {&quot;passage&quot;: &quot;At 1.00 the runtime admits matched authenticated evidence that M stopped and its final envelope contains a usable, schema-valid result. It consumes M&#x27;s result wait, creates the candidate and clears the serial slot.&quot;, &quot;representation&quot;: &quot;The left branch shows matched authenticated stop evidence and the usable final envelope, then candidate creation and slot clearance before scoring.&quot;}, {&quot;passage&quot;: &quot;If M&#x27;s payload arrives by itself at 1.00, its wait and slot stay active and there is no candidate to score at 1.20.&quot;, &quot;representation&quot;: &quot;Dashed payload-only branch leaves the wait active and M owning the slot, with no candidate available to score.&quot;}, {&quot;passage&quot;: &quot;It takes the serial slot at release and owns it until matching stopped-execution evidence is admitted through the applicable wait.&quot;, &quot;representation&quot;: &quot;Cascade M takes the slot at release. The diagram shows the slot clear only on the matched admission branch.&quot;}, {&quot;passage&quot;: &quot;All times are seconds from intake.&quot;, &quot;representation&quot;: &quot;Shared time origin for every branch.&quot;}]}</metadata>
+  <style>
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+.heading { font-size: 34px; font-weight: 720; }
+.sub { font-size: 23px; fill: #424a53; }
+.label { font-size: 24px; font-weight: 700; }
+.body { font-size: 23px; }
+.small { font-size: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+.surface { fill: #ffffff; stroke: #b7c3ce; }
+.neutral { fill: #f6f8fa; stroke: #bcc9d5; }
+.info { fill: #e6f6f4; stroke: #6caeab; }
+.work { fill: #eaf3ff; stroke: #7ca6cc; }
+.bind { fill: #f3eeff; stroke: #9b84c2; }
+.guard { fill: #fff3d9; stroke: #c89641; }
+.effect { fill: #faedf2; stroke: #be859c; }
+.edge { fill: none; stroke: #57636f; stroke-width: 2.3px; stroke-linecap: round; stroke-linejoin: round; }
+.rule { stroke: #c4cdd5; stroke-width: 1.3px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; }
+  .sub { fill: #c0cbd6; }
+  .surface { fill: #0d1117; stroke: #647386; }
+  .neutral { fill: #171e28; stroke: #647386; }
+  .info { fill: #132e31; stroke: #6caeab; }
+  .work { fill: #152b43; stroke: #7ca6cc; }
+  .bind { fill: #29223f; stroke: #9b84c2; }
+  .guard { fill: #352813; stroke: #c89641; }
+  .effect { fill: #36232f; stroke: #be859c; }
+  .edge { stroke: #b2c1d2; }
+  .rule { stroke: #647386; }
+}</style>
+  <rect class="surface" x="6" y="6" width="708" height="937" rx="20" stroke-width="1.5"/>
+  <text class="heading" x="28" y="54">Where the model choice happens</text>
+  <text class="sub" x="28" y="89">One invoice offer with a credit line and pinned evidence</text>
+  <rect class="info" x="28" y="111" width="664" height="76" rx="12" stroke-width="1.5"/>
+  <text class="body" x="43" y="141">M and H qualify at intake for strict JSON Schema.</text>
+  <text class="body" x="43" y="169">The independent verifier checks the schema and total.</text>
+  <rect class="neutral" x="28" y="204" width="324" height="148" rx="12" stroke-width="1.5"/>
+  <rect class="neutral" x="368" y="204" width="324" height="148" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="234">Fixed M</text>
+  <text class="body num" x="42" y="262">0.00 s  Release M</text>
+  <text class="small num" x="42" y="290">1.00 s  Submit M (wrong total)</text>
+  <text class="label" x="382" y="234">Request router</text>
+  <text class="small num" x="382" y="262">0.00 s  Credit line → release H</text>
+  <text class="small num" x="382" y="290">0.80 s  Submit H (correct total)</text>
+  <rect class="effect" x="40" y="306" width="300" height="34" rx="7" stroke-width="1.4"/>
+  <rect class="info" x="380" y="306" width="300" height="34" rx="7" stroke-width="1.4"/>
+  <text class="label num" x="49" y="331">2.00 s  Reject · 2 credits</text>
+  <text class="label num" x="389" y="331">1.80 s  Accept · 6 credits</text>
+  <rect class="work" x="28" y="372" width="664" height="55" rx="12" stroke-width="1.5"/>
+  <text class="label num" x="43" y="407">Cascade · 0.00 s  Release M. M takes the slot.</text>
+  <path class="edge" d="M360 427 V441 H236 V454 m-5 -6 l5 6 5 -6 M360 441 H576 V454 m-5 -6 l5 6 5 -6"/>
+  <rect class="info" x="28" y="458" width="416" height="220" rx="12" stroke-width="1.5"/>
+  <text class="label num" x="42" y="488">1.00 s  Runtime admits M’s result</text>
+  <text class="small" x="42" y="516">Matched, authenticated stop evidence</text>
+  <text class="small" x="42" y="544">and a usable final envelope.</text>
+  <text class="body" x="42" y="572">M candidate created. Slot clears.</text>
+  <line class="rule" x1="42" x2="430" y1="587" y2="587"/>
+  <text class="label num" x="42" y="620">1.20 s  Admit M candidate score</text>
+  <text class="body num" x="42" y="650">0.79 &lt; 0.80  →  Propose H</text>
+  <rect class="guard" x="460" y="458" width="232" height="220" rx="12" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="label" x="474" y="488">Payload only</text>
+  <text class="small num" x="474" y="516">1.00 s  Wait active</text>
+  <text class="small" x="474" y="544">M still owns the slot.</text>
+  <line class="rule" x1="474" x2="678" y1="587" y2="587"/>
+  <text class="body" x="474" y="620">No candidate</text>
+  <text class="body num" x="474" y="650">to score at 1.20 s.</text>
+  <path class="edge" d="M236 678 V695 H190 V710 m-5 -6 l5 6 5 -6 M236 695 H530 V710 m-5 -6 l5 6 5 -6"/>
+  <rect class="work" x="28" y="714" width="324" height="152" rx="12" stroke-width="1.5"/>
+  <rect class="guard" x="368" y="714" width="324" height="152" rx="12" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="label" x="42" y="744">H passes the live gate</text>
+  <text class="body num" x="42" y="772">1.20 s  Release H</text>
+  <text class="body num" x="42" y="800">2.00 s  Submit H</text>
+  <text class="label" x="382" y="744">H loses mode pre-release</text>
+  <text class="body num" x="382" y="772">1.20 s  Veto H proposal</text>
+  <text class="body" x="382" y="800">0 H releases. Submit M.</text>
+  <rect class="info" x="40" y="817" width="300" height="36" rx="7" stroke-width="1.4"/>
+  <rect class="effect" x="380" y="817" width="300" height="36" rx="7" stroke-width="1.4"/>
+  <text class="label num" x="49" y="843">3.00 s  Accept · 8 credits</text>
+  <text class="label num" x="389" y="843">2.20 s  Reject · 2 credits</text>
+  <text class="small" x="28" y="899">Releases and submissions shown assume their live checks pass.</text>
+  <text class="small" x="28" y="926">Times are from intake. Spend is reconciled.</text>
+</svg>

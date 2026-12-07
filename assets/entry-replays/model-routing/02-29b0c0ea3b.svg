@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="673" viewBox="0 0 720 673" role="img" aria-labelledby="title desc">
+  <title id="title">When H loses eligibility</title>
+  <desc id="desc">A one-release request router has a prepared feature favoring H and both models in the permitted pool. Losing H’s strict JSON Schema mode before filtering excludes H from ranking, so there is no H proposal. Losing it after proposal results in a live generation veto with zero H attempts or holds. An enabled fresh M check requires an open run, zero releases and an unused reconsideration.</desc>
+  <metadata>{&quot;section&quot;: &quot;Filter and release the first assignment&quot;, &quot;approved_page_sha256&quot;: &quot;1805eb0b28f3e8b7fa73126090139245a25a7e030d81f660f5808e0b79a77a68&quot;, &quot;sketch_comparison&quot;: [&quot;Branching decision tree [filter? → propose? → gateway?] made the timing of mode withdrawal easy to miss at the leaves.&quot;, &quot;Chosen paired checkpoints [withdrawal time | filter and proposal | release disposition] show the earliest changed record in each branch.&quot;], &quot;text_basis&quot;: [{&quot;passage&quot;: &quot;With both models eligible and a prepared feature favoring H, the request rule&#x27;s first proposal is H.&quot;, &quot;representation&quot;: &quot;Common ranking input and the right-hand H proposal while H still qualifies.&quot;}, {&quot;passage&quot;: &quot;Record qualifications and exclusions by purpose and authority revision using the exact tool, response-mode and grant predicates. Rank only qualifiers.&quot;, &quot;representation&quot;: &quot;The filter boundary precedes the ranking or proposal of H.&quot;}, {&quot;passage&quot;: &quot;Withdrawing its strict JSON Schema mode before the filter excludes it.&quot;, &quot;representation&quot;: &quot;Left path ends with H excluded from ranking and without an H proposal.&quot;}, {&quot;passage&quot;: &quot;Withdrawing that mode after proposal yields a live veto with zero attempts and holds.&quot;, &quot;representation&quot;: &quot;Right path preserves the earlier H proposal and ends at the live gateway with zero H attempts or holds.&quot;}, {&quot;passage&quot;: &quot;An original pre-release H veto can close blocked or authorize one fresh M check. The exception requires an open one-release run with zero releases and an unused reconsideration.&quot;, &quot;representation&quot;: &quot;Footer gives the eligibility conditions for the optional fresh M check after the right-hand veto.&quot;}]}</metadata>
+  <style>
+text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2328; }
+.heading { font-size: 34px; font-weight: 720; }
+.sub { font-size: 23px; fill: #424a53; }
+.label { font-size: 24px; font-weight: 700; }
+.body { font-size: 23px; }
+.small { font-size: 22px; }
+.num { font-variant-numeric: tabular-nums; }
+.surface { fill: #ffffff; stroke: #b7c3ce; }
+.neutral { fill: #f6f8fa; stroke: #bcc9d5; }
+.info { fill: #e6f6f4; stroke: #6caeab; }
+.work { fill: #eaf3ff; stroke: #7ca6cc; }
+.bind { fill: #f3eeff; stroke: #9b84c2; }
+.guard { fill: #fff3d9; stroke: #c89641; }
+.effect { fill: #faedf2; stroke: #be859c; }
+.edge { fill: none; stroke: #57636f; stroke-width: 2.3px; stroke-linecap: round; stroke-linejoin: round; }
+.rule { stroke: #c4cdd5; stroke-width: 1.3px; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; }
+  .sub { fill: #c0cbd6; }
+  .surface { fill: #0d1117; stroke: #647386; }
+  .neutral { fill: #171e28; stroke: #647386; }
+  .info { fill: #132e31; stroke: #6caeab; }
+  .work { fill: #152b43; stroke: #7ca6cc; }
+  .bind { fill: #29223f; stroke: #9b84c2; }
+  .guard { fill: #352813; stroke: #c89641; }
+  .effect { fill: #36232f; stroke: #be859c; }
+  .edge { stroke: #b2c1d2; }
+  .rule { stroke: #647386; }
+}</style>
+  <rect class="surface" x="6" y="6" width="708" height="661" rx="20" stroke-width="1.5"/>
+  <text class="heading" x="28" y="54">When H loses eligibility</text>
+  <text class="sub" x="28" y="89">One-release router with a prepared feature favoring H</text>
+  <rect class="info" x="28" y="111" width="664" height="83" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="141">Requires strict JSON Schema</text>
+  <text class="body" x="42" y="169">M and H in the permitted pool</text>
+  <text class="label" x="42" y="230">Early withdrawal</text>
+  <text class="label" x="382" y="230">Late withdrawal</text>
+  <path class="edge" d="M360 194 V201 H190 V207 M360 201 H530 V207"/>
+  <path class="edge" d="M190 334 v18 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M190 439 v18 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M530 334 v18 m-5 -6 l5 6 5 -6"/>
+  <path class="edge" d="M530 439 v18 m-5 -6 l5 6 5 -6"/>
+  <rect class="guard" x="28" y="266" width="324" height="67" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="296">Mode withdrawn</text>
+  <text class="body" x="42" y="324">Before eligibility filtering</text>
+  <rect class="bind" x="368" y="266" width="324" height="67" rx="12" stroke-width="1.5"/>
+  <text class="label" x="382" y="296">Filter → H proposal</text>
+  <text class="body" x="382" y="324">H qualifies at filtering</text>
+  <rect class="bind" x="28" y="355" width="324" height="83" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="385">Eligibility filter</text>
+  <text class="body" x="42" y="413">H excluded from ranking</text>
+  <rect class="guard" x="368" y="355" width="324" height="83" rx="12" stroke-width="1.5"/>
+  <text class="label" x="382" y="385">Mode withdrawn</text>
+  <text class="body" x="382" y="413">Before live release</text>
+  <rect class="neutral" x="28" y="460" width="324" height="83" rx="12" stroke-width="1.5"/>
+  <text class="label" x="42" y="490">No H proposal</text>
+  <text class="body" x="42" y="518">H never reaches the gate</text>
+  <rect class="guard" x="368" y="460" width="324" height="83" rx="12" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text class="label" x="382" y="490">Live gateway veto</text>
+  <text class="body" x="382" y="518">0 H attempts or holds</text>
+  <rect class="neutral" x="28" y="565" width="664" height="82" rx="12" stroke-width="1.5"/>
+  <text class="small" x="42" y="596">An enabled M recheck after H veto requires an open run,</text>
+  <text class="small" x="42" y="623">zero releases and an unused reconsideration.</text>
+</svg>
