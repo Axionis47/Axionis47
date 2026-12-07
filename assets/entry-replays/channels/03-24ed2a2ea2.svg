@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1573" viewBox="0 0 480 1573" role="img" aria-labelledby="title desc" data-section="Release the request and authorize the effect">
+<title id="title">Release and effect gates</title><desc id="desc">In two alternative traces H prepares q and delays the send past D. Binding acceptance under the current transport grant before D spends one release. Private staging spends zero. Both runs close incomplete at D. H withholds privately staged q; only released q can reach E under the original release contract. First eligible acceptance gives q one execution owner. At the guarded effect gate E compares assessed policy and resource revisions with current revisions. A sample locked before assessment gives deny; matching revisions lead to refusal with no refresh. After an initial allow, a changed revision causes a mismatch and makes one refresh due. The same owner refreshes. While the refresh is unfinished, q stays pending. At refresh completion, a current deny or absence of current authoritative evidence causes refusal. Current allow permits one more comparison. If its revisions match, E writes the label and terminal record atomically. Another mismatch produces a refusal. Refusal leaves the sample unlabeled. An eligible receipt may settle released q under registered recovery.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="1571" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Release and effect gates</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H prepares fixed q for E. Network send</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">is delayed past the run cutoff D.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="137" class="label" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">DURABLE ACCEPTANCE</text>
+<text x="246" y="137" class="label" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">PRIVATE STAGING</text>
+<g data-step="0">
+<rect x="24" y="153" width="210" height="68" rx="9" fill="var(--surface)" stroke="var(--work)" stroke-width="1.35"/>
+<text x="36" y="178" class="head" fill="var(--work)" style="fill:var(--work)" text-anchor="start">H prepares q</text>
+<text x="36" y="202" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Releases spent  0</text>
+<rect x="246" y="153" width="210" height="68" rx="9" fill="var(--surface)" stroke="var(--work)" stroke-width="1.35"/>
+<text x="258" y="178" class="head" fill="var(--work)" style="fill:var(--work)" text-anchor="start">H prepares q</text>
+<text x="258" y="202" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Releases spent  0</text>
+</g>
+<g data-step="1">
+<path d="M129 222V247" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M351 222V247" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="253" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="278" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H → transport owner</text>
+<text x="36" y="302" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Release of fixed q.</text>
+<text x="36" y="325" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Binding acceptance</text>
+<text x="36" y="348" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">under current grant.</text>
+<text x="36" y="371" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Releases spent  1</text>
+<rect x="246" y="253" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="278" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">H stages q</text>
+<text x="258" y="302" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">q stays private.</text>
+<text x="258" y="325" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">No acceptance</text>
+<text x="258" y="348" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">before D.</text>
+<text x="258" y="371" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Releases spent  0</text>
+</g>
+<g data-step="2">
+<path d="M24 420H456" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="126" y="407" width="228" height="28" rx="5" fill="var(--canvas)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="240" y="427" class="label" fill="var(--gate)" style="fill:var(--gate)" text-anchor="middle">D • both runs incomplete</text>
+<rect x="24" y="452" width="210" height="91" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="477" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">q stays released</text>
+<text x="36" y="501" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Transport owns</text>
+<text x="36" y="524" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">delivery.</text>
+<rect x="246" y="452" width="210" height="91" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="258" y="477" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">H withholds q</text>
+<text x="258" y="501" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">q never crosses</text>
+<text x="258" y="524" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">the release boundary.</text>
+</g>
+<g data-step="3">
+<path d="M129 544V571" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="24" y="578" width="210" height="119" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="36" y="603" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Transport owner → E</text>
+<text x="36" y="627" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Delivery of fixed q</text>
+<text x="36" y="650" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">under original release.</text>
+<text x="36" y="673" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Contract permits it.</text>
+<rect x="246" y="578" width="210" height="119" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="603" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">q stays withheld</text>
+<text x="258" y="627" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">No delivery pending.</text>
+<text x="258" y="650" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">No effect attempt.</text>
+</g>
+<g data-step="4">
+<path d="M129 697V722" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="24" y="728" width="432" height="119" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="753" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">E accepts q under the original release</text>
+<text x="36" y="777" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">First eligible acceptance gives q one owner.</text>
+<text x="36" y="800" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Guarded gate checks assessed policy and</text>
+<text x="36" y="823" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">resource revisions against current ones.</text>
+</g>
+<g data-step="5">
+<path d="M240 847V855H129V884" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M240 855H351V884" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="155" y="856" width="170" height="26" rx="3" fill="var(--canvas)" stroke="var(--canvas)" stroke-width="1.35"/>
+<text x="240" y="875" class="label" fill="var(--muted)" style="fill:var(--muted)" text-anchor="middle">Two alternative cases</text>
+<rect x="24" y="889" width="210" height="111" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="36" y="914" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Sample locked first</text>
+<text x="36" y="938" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Initial deny.</text>
+<text x="36" y="961" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Revisions match.</text>
+<text x="36" y="984" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Refresh unused.</text>
+<rect x="246" y="889" width="210" height="111" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="258" y="914" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Guard changes</text>
+<text x="258" y="938" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">After an initial allow.</text>
+<text x="258" y="961" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Revision mismatch.</text>
+<text x="258" y="984" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">One refresh is due.</text>
+</g>
+<g data-step="6">
+<path d="M129 1000V1025" fill="none" stroke="var(--effect)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#effect-arrow)"/>
+<path d="M351 1000V1025" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="24" y="1031" width="210" height="92" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="36" y="1056" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">E records refusal</text>
+<text x="36" y="1080" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Terminal receipt.</text>
+<text x="36" y="1103" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Sample unlabeled.</text>
+<rect x="246" y="1031" width="210" height="92" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="258" y="1056" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">E refreshes once</text>
+<text x="258" y="1080" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Same owner.</text>
+<text x="258" y="1103" class="label" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Unfinished → pending.</text>
+</g>
+<g data-step="7">
+<path d="M351 1123V1146" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="246" y="1152" width="210" height="160" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="258" y="1177" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">Refresh completes</text>
+<text x="258" y="1201" class="small" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Current deny → refuse.</text>
+<text x="258" y="1225" class="small" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">No current authoritative</text>
+<text x="258" y="1245" class="small" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">evidence → refuse.</text>
+<text x="258" y="1273" class="small" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">Current allow</text>
+<text x="258" y="1294" class="small" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">→ final comparison.</text>
+</g>
+<g data-step="8">
+<path d="M351 1312V1330H129V1359" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M351 1330V1359" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="158" y="1332" width="164" height="24" rx="3" fill="var(--canvas)" stroke="var(--canvas)" stroke-width="1.35"/>
+<text x="240" y="1349" class="label" fill="var(--muted)" style="fill:var(--muted)" text-anchor="middle">Second comparison</text>
+<rect x="24" y="1365" width="210" height="113" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="36" y="1390" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Current allow, match</text>
+<text x="36" y="1414" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">E writes the label and</text>
+<text x="36" y="1437" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">terminal record in one</text>
+<text x="36" y="1460" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">atomic update.</text>
+<rect x="246" y="1365" width="210" height="113" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="258" y="1390" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Another mismatch</text>
+<text x="258" y="1414" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">E records refusal.</text>
+<text x="258" y="1437" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Terminal receipt.</text>
+<text x="258" y="1460" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Sample unlabeled.</text>
+<text x="24" y="1517" class="small" fill="var(--muted)" style="fill:var(--muted)" text-anchor="start">Late acknowledgment can follow binding acceptance.</text>
+<text x="24" y="1538" class="small" fill="var(--muted)" style="fill:var(--muted)" text-anchor="start">Eligible registered late use can settle released q.</text>
+</g>
+</svg>

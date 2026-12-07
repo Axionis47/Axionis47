@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="709" viewBox="0 0 480 709" role="img" aria-labelledby="title desc" data-section="Which claims survive a handoff?">
+<title id="title">What does the delivery prove?</title><desc id="desc">A permitted adapter delivers X’s report and E’s independently proven receipt in one bundle without X’s assent. H can admit O under either contract. Independent receipt use can advance R on E’s proof, an eligible carrier and exact match. Gated receipt use defers if assent is recoverable or rejects otherwise. Assent must bind the actual report identity to exact R for q and H. A different report identity fails even with the same bytes and key.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="707" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">What does the delivery prove?</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Exact slot proof is available before D.</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H receives O and R in one permitted delivery.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="122" width="432" height="183" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="38" y="149" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Adapter → H • permitted delivery</text>
+<text x="38" y="178" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">O • report proof from authorized reporter X</text>
+<text x="38" y="202" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">R • outcome proof from expected executor E</text>
+<path d="M38 215H442" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="239" class="small" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Assembly proves co-delivery.</text>
+<text x="38" y="261" class="small" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">X has supplied no assent to the pair.</text>
+<text x="38" y="286" class="label" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H can admit O under either contract.</text>
+<text x="240" y="345" class="label" fill="var(--decision)" style="fill:var(--decision)" text-anchor="middle">H checks receipt use under its pinned rule</text>
+<path d="M240 305V322" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M240 353V371H129V388" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M240 371H351V388" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="24" y="392" width="210" height="148" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="36" y="417" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Independent</text>
+<text x="36" y="441" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H can admit R.</text>
+<text x="36" y="464" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">E’s proof + eligible</text>
+<text x="36" y="487" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">carrier + exact match.</text>
+<text x="36" y="510" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">R can advance.</text>
+<rect x="246" y="392" width="210" height="148" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="417" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Endorsement gated</text>
+<text x="258" y="441" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H needs X’s assent.</text>
+<text x="258" y="464" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Defers if assent</text>
+<text x="258" y="487" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">can still arrive.</text>
+<text x="258" y="510" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Rejects otherwise.</text>
+<path d="M351 540V562" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="567" width="432" height="114" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="36" y="592" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">X → H • verified assent, if supplied</text>
+<text x="36" y="616" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Actual report + exact R for q and H</text>
+<text x="36" y="639" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H can admit R under the gated rule.</text>
+<text x="36" y="662" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">A different report identity fails the check.</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="785" viewBox="0 0 480 785" role="img" aria-labelledby="title desc" data-section="Match returns to pending operations">
+<title id="title">Slot 2 arrives first</title><desc id="desc">With slot 1 missing, H holds receipt R in slot 2 for q2. Accepted exact mapping and eligible application strictly before D settle q2 and close the run. If the mapping arrives after D, the run closes incomplete and q2 stays unresolved at cutoff. Registered direct late use can settle eligible q2 while slot 2 stays held, and an eligible ordered replay then records a duplicate.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="783" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Slot 2 arrives first</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Both runs are open. Slot 1 for q1 is missing.</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H uses ordered ordinary matching for q2.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="122" width="432" height="87" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="38" y="148" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Permitted carrier → H • R for q2</text>
+<text x="38" y="173" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">E’s receipt proof. Slot (E, e1, 2) held.</text>
+<text x="38" y="194" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Wrong-epoch proof leaves the hold in place.</text>
+<path d="M240 209V227H129V242" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<path d="M240 227H351V242" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="248" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="36" y="273" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Mapping before D</text>
+<text x="36" y="297" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Exact slot, full key</text>
+<text x="36" y="320" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">and request match.</text>
+<text x="36" y="343" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H admits R under</text>
+<text x="36" y="366" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">ordinary use.</text>
+<rect x="246" y="248" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="273" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Mapping delayed</text>
+<text x="258" y="297" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Slot 2 still held.</text>
+<text x="258" y="320" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">No exact match for</text>
+<text x="258" y="343" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">ordinary R before D.</text>
+<path d="M129 384V411" fill="none" stroke="var(--effect)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#effect-arrow)"/>
+<path d="M351 384V411" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="417" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="36" y="442" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Apply before D</text>
+<text x="36" y="466" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H rechecks eligibility</text>
+<text x="36" y="489" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">and applies R once.</text>
+<text x="36" y="512" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">q2 settles and the run</text>
+<text x="36" y="535" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">closes in one update.</text>
+<rect x="246" y="417" width="210" height="136" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="258" y="442" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">At D</text>
+<text x="258" y="466" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H closes the run</text>
+<text x="258" y="489" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">incomplete. Released</text>
+<text x="258" y="512" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">q2 stays unresolved.</text>
+<text x="258" y="535" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Cutoff wins ties.</text>
+<path d="M351 553V582" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="24" y="588" width="432" height="149" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="613" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">If direct late use is registered</text>
+<text x="36" y="637" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H separately admits and applies R if eligible.</text>
+<text x="36" y="660" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">q2 settles once. The run stays incomplete.</text>
+<text x="36" y="683" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Slot 2 stays held. An eligible ordered replay</text>
+<text x="36" y="706" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">records a duplicate.</text>
+<text x="24" y="761" class="small" fill="var(--muted)" style="fill:var(--muted)" text-anchor="start">Ordered-only recovery still needs exact slot proof.</text>
+</svg>

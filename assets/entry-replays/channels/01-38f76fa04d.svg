@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="844" viewBox="0 0 480 844" role="img" aria-labelledby="title desc" data-section="What may the receiver do with a message?">
+<title id="title">One delivery, two decisions</title><desc id="desc">X uses its scoped grant to instruct H to label sample 7. H uses the instruction in a bound call and prepares q for E. H sends fixed q to the transport owner, whose binding acceptance under the current transport grant and contract spends the release before D. A permitted adapter delivers X’s report O and E’s receipt R. H admits O and holds R because slot 1 is missing. E supplies accepted exact mapping for slot 2 to q. H applies R while eligible before D and closes the run.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="842" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">One delivery, two decisions</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H = harness, X = sender, E = executor.</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Read down for order. Arrows carry messages.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="140" class="head" fill="var(--ink)" style="fill:var(--ink)" text-anchor="middle">X</text>
+<path d="M45 151V778" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="111" y="140" class="head" fill="var(--ink)" style="fill:var(--ink)" text-anchor="middle">E</text>
+<path d="M111 151V778" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="196" y="140" class="head" fill="var(--ink)" style="fill:var(--ink)" text-anchor="middle">Adapter</text>
+<path d="M196 151V778" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="307" y="140" class="head" fill="var(--ink)" style="fill:var(--ink)" text-anchor="middle">Transport</text>
+<path d="M307 151V778" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="429" y="140" class="head" fill="var(--ink)" style="fill:var(--ink)" text-anchor="middle">H</text>
+<path d="M429 151V778" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M45 206H429" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="76" y="155" width="315" height="44" rx="3" fill="var(--canvas)" stroke="var(--canvas)" stroke-width="1.35"/>
+<text x="85" y="172" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">I • instruction from X to H</text>
+<text x="85" y="192" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">X has a scoped instruction grant</text>
+<rect x="150" y="223" width="308" height="84" rx="9" fill="var(--surface)" stroke="var(--work)" stroke-width="1.35"/>
+<text x="162" y="248" class="head" fill="var(--work)" style="fill:var(--work)" text-anchor="start">H prepares q for E</text>
+<text x="162" y="272" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Bound call yields candidate A.</text>
+<text x="162" y="295" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H fixes the key and request.</text>
+<rect x="88" y="317" width="370" height="85" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="102" y="339" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H → transport owner • release of q</text>
+<text x="102" y="362" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Binding under current grant and contract.</text>
+<text x="102" y="383" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Acceptance before D spends H’s release.</text>
+<path d="M429 411H307" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<rect x="24" y="427" width="434" height="120" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="38" y="450" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Adapter → H • permitted carrier</text>
+<text x="38" y="475" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">O • report from X under report grant</text>
+<text x="38" y="495" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">R • terminal receipt from expected executor E</text>
+<text x="38" y="515" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Assembly proves co-delivery.</text>
+<path d="M196 535H429" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="24" y="560" width="204" height="68" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="585" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H admits O</text>
+<text x="36" y="609" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Report use</text>
+<rect x="244" y="560" width="214" height="68" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="256" y="585" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">H holds R</text>
+<text x="256" y="609" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Slot 1 missing</text>
+<rect x="116" y="642" width="300" height="55" rx="3" fill="var(--canvas)" stroke="var(--canvas)" stroke-width="1.35"/>
+<text x="126" y="660" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">E → H • authenticated mapping</text>
+<text x="126" y="682" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Accepted exact match for slot 2 and q</text>
+<path d="M111 697H429" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="125" y="713" width="333" height="84" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="137" y="738" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">H applies R and closes the run</text>
+<text x="137" y="762" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Eligible and strictly before D.</text>
+<text x="137" y="785" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">One ledger update for released q.</text>
+<text x="24" y="824" class="small" fill="var(--muted)" style="fill:var(--muted)" text-anchor="start">Dashed box = waiting for a prerequisite.</text>
+</svg>

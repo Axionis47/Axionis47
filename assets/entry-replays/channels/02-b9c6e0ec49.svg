@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="618" viewBox="0 0 480 618" role="img" aria-labelledby="title desc" data-section="Hold the bytes fixed">
+<title id="title">Same report, different proof</title><desc id="desc">X sends report O to H about q. Remove per-message role proof while keeping the bytes and reporting grant. The dedicated route can admit O if authenticated route context binds the actual part and revision. The shared route defers if it can recover the missing proof and rejects otherwise. A withdrawn reporting grant causes both routes to reject report use.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="616" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Same report, different proof</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">O carries “Label sample 7.” X’s report grant</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">stays in force for the first comparison.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="122" width="432" height="82" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="38" y="147" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">X → H • observation O about q</text>
+<text x="38" y="173" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Remove per-message role proof.</text>
+<text x="38" y="193" class="small" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Keep the payload and reporting grant.</text>
+<path d="M240 204V218H129V230" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<path d="M240 218H351V230" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#info-arrow)"/>
+<rect x="24" y="233" width="210" height="112" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="36" y="258" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Dedicated route</text>
+<text x="36" y="282" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Authenticated route</text>
+<text x="36" y="305" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">binds actual part,</text>
+<text x="36" y="328" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">role and revision.</text>
+<rect x="246" y="233" width="210" height="112" rx="9" fill="var(--surface)" stroke="var(--info)" stroke-width="1.35"/>
+<text x="258" y="258" class="head" fill="var(--info)" style="fill:var(--info)" text-anchor="start">Shared route</text>
+<text x="258" y="282" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Verified envelope</text>
+<text x="258" y="305" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">needs proof for</text>
+<text x="258" y="328" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">this part.</text>
+<path d="M129 345V367" fill="none" stroke="var(--decision)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#decision-arrow)"/>
+<path d="M351 345V367" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="371" width="210" height="111" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="396" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H admits report</text>
+<text x="36" y="420" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Bound route context</text>
+<text x="36" y="443" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">supplies role proof.</text>
+<rect x="246" y="371" width="210" height="111" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="396" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">H needs proof</text>
+<text x="258" y="420" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Defers if recoverable.</text>
+<text x="258" y="443" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Rejects otherwise.</text>
+<path d="M24 507H456" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="526" width="432" height="68" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35"/>
+<text x="36" y="551" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">If X’s reporting grant is withdrawn</text>
+<text x="36" y="575" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H rejects report use on both routes.</text>
+</svg>

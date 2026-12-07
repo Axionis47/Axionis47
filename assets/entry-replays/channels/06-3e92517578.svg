@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="675" viewBox="0 0 480 675" role="img" aria-labelledby="title desc" data-section="Inspect a binding decision">
+<title id="title">Find the owner’s record</title><desc id="desc">Starting with the durable run ID, an operator can find H’s decisions even if an admission is omitted from the diagnostic export. The release links to transport acceptance or withholding; a terminal effect or refusal links to E’s record. A broken executor link leaves H’s decision visible without its effect basis. With only a trace ID and no trace-to-key mapping, lookup stops earlier.</desc>
+<style>:root{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}}svg[data-theme="light"]{--ink:#1f2328;--muted:#57606a;--canvas:#ffffff;--surface:#f6f8fa;--line:#b8c2ce;--work:#0550ae;--info:#11634f;--decision:#6639ba;--gate:#8b4b00;--effect:#a40e32;}svg[data-theme="dark"]{--ink:#e6edf3;--muted:#aab8cb;--canvas:#0d1117;--surface:#161b22;--line:#515e6e;--work:#79c0ff;--info:#7ae0c3;--decision:#d2baff;--gate:#ffc579;--effect:#ffa6b5;}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:450;fill:var(--ink)}.title{font-size:29px;font-weight:750;letter-spacing:-.45px}.lead{font-size:18px;fill:var(--muted)}.head{font-size:19px;font-weight:720}.body{font-size:19px}.small{font-size:17px}.label{font-size:17px;font-weight:700}.mono{font-family:ui-monospace,SFMono-Regular,monospace}</style>
+<defs><marker id="work-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--work)"/></marker><marker id="info-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--info)"/></marker><marker id="decision-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--decision)"/></marker><marker id="gate-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--gate)"/></marker><marker id="effect-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--effect)"/></marker></defs>
+<rect x="1" y="1" width="478" height="673" rx="15" fill="var(--canvas)" stroke="var(--line)" stroke-width="1.35"/>
+<text x="22" y="40" class="title" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Find the owner’s record</text>
+<text x="22" y="68" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Diagnostic export omits an admission.</text>
+<text x="22" y="91" class="lead" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Arrows show lookup by durable link.</text>
+<path d="M22 106H458" fill="none" stroke="var(--line)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="122" width="210" height="90" rx="9" fill="var(--surface)" stroke="var(--work)" stroke-width="1.35"/>
+<text x="36" y="147" class="head" fill="var(--work)" style="fill:var(--work)" text-anchor="start">Start with run ID</text>
+<text x="36" y="171" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Resolve durable</text>
+<text x="36" y="194" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">links to H’s records.</text>
+<rect x="246" y="122" width="210" height="90" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="147" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">Start with trace ID</text>
+<text x="258" y="171" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">No trace-to-key map.</text>
+<text x="258" y="194" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Lookup stops here.</text>
+<path d="M129 212V239" fill="none" stroke="var(--work)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#work-arrow)"/>
+<rect x="24" y="245" width="432" height="108" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="270" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">H’s binding decisions</text>
+<text x="36" y="294" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Find the admission, release, cutoff and</text>
+<text x="36" y="317" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">late application through durable records.</text>
+<path d="M240 353V369H129V386" fill="none" stroke="var(--work)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#work-arrow)"/>
+<path d="M240 369H351V386" fill="none" stroke="var(--work)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#work-arrow)"/>
+<rect x="24" y="392" width="210" height="105" rx="9" fill="var(--surface)" stroke="var(--decision)" stroke-width="1.35"/>
+<text x="36" y="417" class="head" fill="var(--decision)" style="fill:var(--decision)" text-anchor="start">Release basis</text>
+<text x="36" y="441" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Binding acceptance</text>
+<text x="36" y="464" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">or recorded</text>
+<text x="36" y="487" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">withholding.</text>
+<rect x="246" y="392" width="210" height="105" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="258" y="417" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Effect basis</text>
+<text x="258" y="441" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Resolve the link to</text>
+<text x="258" y="464" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">executor E’s record.</text>
+<path d="M351 497V515H129V534" fill="none" stroke="var(--effect)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#effect-arrow)"/>
+<path d="M351 515V534" fill="none" stroke="var(--gate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gate-arrow)" stroke-dasharray="5 4"/>
+<rect x="24" y="540" width="210" height="109" rx="9" fill="var(--surface)" stroke="var(--effect)" stroke-width="1.35"/>
+<text x="36" y="565" class="head" fill="var(--effect)" style="fill:var(--effect)" text-anchor="start">Link intact</text>
+<text x="36" y="589" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Find E’s terminal</text>
+<text x="36" y="612" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">effect or refusal.</text>
+<rect x="246" y="540" width="210" height="109" rx="9" fill="var(--surface)" stroke="var(--gate)" stroke-width="1.35" stroke-dasharray="5 4"/>
+<text x="258" y="565" class="head" fill="var(--gate)" style="fill:var(--gate)" text-anchor="start">E’s link broken</text>
+<text x="258" y="589" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">H’s decision remains.</text>
+<text x="258" y="612" class="body" fill="var(--ink)" style="fill:var(--ink)" text-anchor="start">Effect basis missing.</text>
+</svg>
