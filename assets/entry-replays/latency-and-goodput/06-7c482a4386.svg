@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" width="640" height="474" role="img" aria-labelledby="title desc">
+<title id="title">The highest tested passing rate</title>
+<desc id="desc">With the same policy and workload, ten offers per minute qualifies. At twenty offers per minute the engine cut at 90 seconds shows one residual admission against a zero limit, so that rate fails even with the 150-second engine cut missing. If the admission at twenty is released by each planned cut and all limits pass, twenty qualifies.</desc>
+<style>
+text{font:500 21px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.title{font-size:34px;font-weight:750;letter-spacing:-.55px}.lead{font-size:24px;font-weight:700}
+.small{font-size:20px}.strong{font-weight:750}
+text{fill:#1f2328}.fill-bg{fill:#ffffff}.stroke-bg{stroke:#ffffff}.fill-panel{fill:#f6f8fa}.stroke-panel{stroke:#f6f8fa}.fill-rule{fill:#c6cfd8}.stroke-rule{stroke:#c6cfd8}.fill-ink{fill:#1f2328}.stroke-ink{stroke:#1f2328}.fill-muted{fill:#465568}.stroke-muted{stroke:#465568}.fill-work{fill:#0550ae}.stroke-work{stroke:#0550ae}.fill-info{fill:#11634f}.stroke-info{stroke:#11634f}.fill-decision{fill:#6639ba}.stroke-decision{stroke:#6639ba}.fill-gate{fill:#8b4b00}.stroke-gate{stroke:#8b4b00}.fill-effect{fill:#a40e32}.stroke-effect{stroke:#a40e32}.fill-work-bg{fill:#e8f2ff}.stroke-work-bg{stroke:#e8f2ff}.fill-info-bg{fill:#e5f6ee}.stroke-info-bg{stroke:#e5f6ee}.fill-decision-bg{fill:#f0e9fc}.stroke-decision-bg{stroke:#f0e9fc}.fill-gate-bg{fill:#fff1d6}.stroke-gate-bg{stroke:#fff1d6}.fill-effect-bg{fill:#fce9ee}.stroke-effect-bg{stroke:#fce9ee}@media(prefers-color-scheme:dark){text{fill:#e6edf3}.fill-bg{fill:#0d1117}.stroke-bg{stroke:#0d1117}.fill-panel{fill:#161b22}.stroke-panel{stroke:#161b22}.fill-rule{fill:#495665}.stroke-rule{stroke:#495665}.fill-ink{fill:#e6edf3}.stroke-ink{stroke:#e6edf3}.fill-muted{fill:#b0bdce}.stroke-muted{stroke:#b0bdce}.fill-work{fill:#79c0ff}.stroke-work{stroke:#79c0ff}.fill-info{fill:#7ae0c3}.stroke-info{stroke:#7ae0c3}.fill-decision{fill:#d2baff}.stroke-decision{stroke:#d2baff}.fill-gate{fill:#ffc579}.stroke-gate{stroke:#ffc579}.fill-effect{fill:#ffa6b5}.stroke-effect{stroke:#ffa6b5}.fill-work-bg{fill:#142539}.stroke-work-bg{stroke:#142539}.fill-info-bg{fill:#132c2a}.stroke-info-bg{stroke:#132c2a}.fill-decision-bg{fill:#281f3e}.stroke-decision-bg{stroke:#281f3e}.fill-gate-bg{fill:#342719}.stroke-gate-bg{stroke:#342719}.fill-effect-bg{fill:#371d28}.stroke-effect-bg{stroke:#371d28}}</style>
+<rect x="1" y="1" width="638" height="472" rx="19" class="fill-bg stroke-rule"/>
+<text x="24" y="47" text-anchor="start" class="title">The highest tested passing rate</text>
+<text x="24" y="79" text-anchor="start" class="small muted fill-muted">Same policy and workload  ·  Residual engine limit = 0</text>
+<rect x="24" y="101" width="592" height="65" rx="10" class="fill-info-bg stroke-info"/>
+<text x="40" y="128" text-anchor="start" class="lead fill-info">10 offers/min</text>
+<text x="40" y="153" text-anchor="start" class="small">Outcome and stability limits pass</text>
+<text x="599" y="138" text-anchor="end" class="small strong fill-info">QUALIFIES</text>
+<rect x="24" y="179" width="592" height="158" rx="10" class="fill-panel stroke-rule"/>
+<text x="40" y="208" text-anchor="start" class="lead">20 offers/min</text>
+<text x="599" y="208" text-anchor="end" class="small strong fill-effect">FAILS</text>
+<line x1="40" y1="220" x2="600" y2="220" stroke-width="1" class="stroke-rule"/>
+<text x="40" y="247" text-anchor="start" class="strong">90 s covered cut</text>
+<text x="355" y="247" text-anchor="start" class="strong">150 s engine cut</text>
+<text x="40" y="277" text-anchor="start" class="lead fill-effect">1 residual &gt; 0 limit</text>
+<text x="355" y="277" text-anchor="start" class="small fill-gate">Evidence withheld</text>
+<text x="40" y="313" text-anchor="start" class="small">Run closed at 40 s. Admission at 41 s still charged.</text>
+<rect x="24" y="352" width="592" height="99" rx="10" class="fill-info-bg stroke-info"/>
+<text x="40" y="381" text-anchor="start" class="lead fill-info">20 offers/min with release by each cut</text>
+<text x="40" y="410" text-anchor="start" class="small">0 residual at 90, 150 and 210 s</text>
+<text x="40" y="436" text-anchor="start" class="small strong">Qualifies if every other limit passes</text>
+</svg>

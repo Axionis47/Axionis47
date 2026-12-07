@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-labelledby="title desc">
+<title id="title">A charge lasts until release</title>
+<desc id="desc">A timeout closes the run at 40 seconds. At 40.5 the admitted-only stop finds no match, while retention records a pending intent. Both arms admit at 41 after closure. Without a later stop or release, the unmatched arm has one residual charge at 90. With retention, matched removal and release at 42 leave zero at 90. Delaying the release to 46 while keeping removal at 42 leaves one charge at 44 and zero at 47.</desc>
+<style>
+text{font:500 21px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.title{font-size:34px;font-weight:750;letter-spacing:-.55px}.lead{font-size:24px;font-weight:700}
+.small{font-size:20px}.strong{font-weight:750}
+text{fill:#1f2328}.fill-bg{fill:#ffffff}.stroke-bg{stroke:#ffffff}.fill-panel{fill:#f6f8fa}.stroke-panel{stroke:#f6f8fa}.fill-rule{fill:#c6cfd8}.stroke-rule{stroke:#c6cfd8}.fill-ink{fill:#1f2328}.stroke-ink{stroke:#1f2328}.fill-muted{fill:#465568}.stroke-muted{stroke:#465568}.fill-work{fill:#0550ae}.stroke-work{stroke:#0550ae}.fill-info{fill:#11634f}.stroke-info{stroke:#11634f}.fill-decision{fill:#6639ba}.stroke-decision{stroke:#6639ba}.fill-gate{fill:#8b4b00}.stroke-gate{stroke:#8b4b00}.fill-effect{fill:#a40e32}.stroke-effect{stroke:#a40e32}.fill-work-bg{fill:#e8f2ff}.stroke-work-bg{stroke:#e8f2ff}.fill-info-bg{fill:#e5f6ee}.stroke-info-bg{stroke:#e5f6ee}.fill-decision-bg{fill:#f0e9fc}.stroke-decision-bg{stroke:#f0e9fc}.fill-gate-bg{fill:#fff1d6}.stroke-gate-bg{stroke:#fff1d6}.fill-effect-bg{fill:#fce9ee}.stroke-effect-bg{stroke:#fce9ee}@media(prefers-color-scheme:dark){text{fill:#e6edf3}.fill-bg{fill:#0d1117}.stroke-bg{stroke:#0d1117}.fill-panel{fill:#161b22}.stroke-panel{stroke:#161b22}.fill-rule{fill:#495665}.stroke-rule{stroke:#495665}.fill-ink{fill:#e6edf3}.stroke-ink{stroke:#e6edf3}.fill-muted{fill:#b0bdce}.stroke-muted{stroke:#b0bdce}.fill-work{fill:#79c0ff}.stroke-work{stroke:#79c0ff}.fill-info{fill:#7ae0c3}.stroke-info{stroke:#7ae0c3}.fill-decision{fill:#d2baff}.stroke-decision{stroke:#d2baff}.fill-gate{fill:#ffc579}.stroke-gate{stroke:#ffc579}.fill-effect{fill:#ffa6b5}.stroke-effect{stroke:#ffa6b5}.fill-work-bg{fill:#142539}.stroke-work-bg{stroke:#142539}.fill-info-bg{fill:#132c2a}.stroke-info-bg{stroke:#132c2a}.fill-decision-bg{fill:#281f3e}.stroke-decision-bg{stroke:#281f3e}.fill-gate-bg{fill:#342719}.stroke-gate-bg{stroke:#342719}.fill-effect-bg{fill:#371d28}.stroke-effect-bg{stroke:#371d28}}</style>
+<rect x="1" y="1" width="638" height="438" rx="19" class="fill-bg stroke-rule"/>
+<text x="24" y="47" text-anchor="start" class="title">A charge lasts until release</text>
+<text x="24" y="79" text-anchor="start" class="small muted fill-muted">Run closes at 40 s  ·  Sole stop arrives at 40.5 s</text>
+<text x="25" y="117" text-anchor="start" class="small strong">Stop handling</text>
+<text x="384" y="117" text-anchor="middle" class="small strong">Engine lifetime, seconds</text>
+<text x="586" y="117" text-anchor="middle" class="small strong">90 s cut</text>
+<text x="247" y="147" text-anchor="middle" class="small strong">41</text>
+<line x1="247" y1="157" x2="247" y2="355" stroke-width="1.1" class="stroke-rule" stroke-dasharray="4 5"/>
+<text x="293" y="147" text-anchor="middle" class="small strong">42</text>
+<line x1="293" y1="157" x2="293" y2="355" stroke-width="1.1" class="stroke-rule" stroke-dasharray="4 5"/>
+<text x="385" y="147" text-anchor="middle" class="small strong">44</text>
+<line x1="385" y1="157" x2="385" y2="355" stroke-width="1.1" class="stroke-rule" stroke-dasharray="4 5"/>
+<text x="477" y="147" text-anchor="middle" class="small strong">46</text>
+<line x1="477" y1="157" x2="477" y2="355" stroke-width="1.1" class="stroke-rule" stroke-dasharray="4 5"/>
+<text x="523" y="147" text-anchor="middle" class="small strong">47</text>
+<line x1="523" y1="157" x2="523" y2="355" stroke-width="1.1" class="stroke-rule" stroke-dasharray="4 5"/>
+<line x1="554" y1="105" x2="554" y2="338" stroke-width="1" class="stroke-rule"/>
+<text x="25" y="187" text-anchor="start" class="strong">Admitted only</text>
+<text x="25" y="212" text-anchor="start" class="small muted fill-muted">Unmatched</text>
+<text x="25" y="254" text-anchor="start" class="strong">Retained</text>
+<text x="25" y="279" text-anchor="start" class="small muted fill-muted">Pending intent</text>
+<text x="25" y="321" text-anchor="start" class="strong">Retained</text>
+<text x="25" y="346" text-anchor="start" class="small muted fill-muted">Release delayed</text>
+<rect x="247" y="172" width="293" height="16" rx="2" class="fill-effect-bg stroke-effect"/>
+<circle cx="247" cy="180" r="6" class="fill-work"/>
+<rect x="247" y="239" width="46" height="16" rx="2" class="fill-work-bg stroke-work"/>
+<circle cx="247" cy="247" r="6" class="fill-work"/>
+<rect x="247" y="306" width="230" height="16" rx="2" class="fill-work-bg stroke-work"/>
+<circle cx="247" cy="314" r="6" class="fill-work"/>
+<path d="M 540 171 L 551 180 L 540 189 Z" class="fill-effect"/>
+<text x="337" y="210" text-anchor="start" class="small fill-effect">No later release</text>
+<text x="586" y="190" text-anchor="middle" class="title fill-effect">1</text>
+<text x="586" y="257" text-anchor="middle" class="title fill-info">0</text>
+<text x="310" y="254" text-anchor="start" class="small fill-work">Remove + release</text>
+<path d="M 293 306 l 8 8 -8 8 -8 -8 Z" class="fill-gate"/>
+<text x="293" y="346" text-anchor="middle" class="small fill-gate">Remove</text>
+<text x="389" y="346" text-anchor="middle" class="small strong fill-effect">1 at cut</text>
+<text x="523" y="346" text-anchor="middle" class="small strong fill-info">0 at cut</text>
+<line x1="477" y1="303" x2="477" y2="325" stroke-width="3" class="stroke-work"/>
+<text x="477" y="294" text-anchor="middle" class="small fill-work">Release</text>
+<line x1="25" y1="368" x2="615" y2="368" stroke-width="1" class="stroke-rule"/>
+<text x="25" y="397" text-anchor="start" class="small">Admit at 41 s after closure. Every bar is residual work.</text>
+<text x="25" y="425" text-anchor="start" class="small strong">A removal can leave the charge outstanding.</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 436" width="640" height="436" role="img" aria-labelledby="title desc">
+<title id="title">One cohort, two reads</title>
+<desc id="desc">Policy P fixes ten eligible offers in the interval from zero inclusive to sixty seconds exclusive. At 72 seconds there are seven timely, one miss and two unresolved. At 90 seconds the offer at 50 seconds has accepted at 75 by its deadline of 80. The offer at 54 has accepted at 89 after its deadline of 84. The same cohort ends with eight timely and two misses.</desc>
+<style>
+text{font:500 21px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.title{font-size:34px;font-weight:750;letter-spacing:-.55px}.lead{font-size:24px;font-weight:700}
+.small{font-size:20px}.strong{font-weight:750}
+text{fill:#1f2328}.fill-bg{fill:#ffffff}.stroke-bg{stroke:#ffffff}.fill-panel{fill:#f6f8fa}.stroke-panel{stroke:#f6f8fa}.fill-rule{fill:#c6cfd8}.stroke-rule{stroke:#c6cfd8}.fill-ink{fill:#1f2328}.stroke-ink{stroke:#1f2328}.fill-muted{fill:#465568}.stroke-muted{stroke:#465568}.fill-work{fill:#0550ae}.stroke-work{stroke:#0550ae}.fill-info{fill:#11634f}.stroke-info{stroke:#11634f}.fill-decision{fill:#6639ba}.stroke-decision{stroke:#6639ba}.fill-gate{fill:#8b4b00}.stroke-gate{stroke:#8b4b00}.fill-effect{fill:#a40e32}.stroke-effect{stroke:#a40e32}.fill-work-bg{fill:#e8f2ff}.stroke-work-bg{stroke:#e8f2ff}.fill-info-bg{fill:#e5f6ee}.stroke-info-bg{stroke:#e5f6ee}.fill-decision-bg{fill:#f0e9fc}.stroke-decision-bg{stroke:#f0e9fc}.fill-gate-bg{fill:#fff1d6}.stroke-gate-bg{stroke:#fff1d6}.fill-effect-bg{fill:#fce9ee}.stroke-effect-bg{stroke:#fce9ee}@media(prefers-color-scheme:dark){text{fill:#e6edf3}.fill-bg{fill:#0d1117}.stroke-bg{stroke:#0d1117}.fill-panel{fill:#161b22}.stroke-panel{stroke:#161b22}.fill-rule{fill:#495665}.stroke-rule{stroke:#495665}.fill-ink{fill:#e6edf3}.stroke-ink{stroke:#e6edf3}.fill-muted{fill:#b0bdce}.stroke-muted{stroke:#b0bdce}.fill-work{fill:#79c0ff}.stroke-work{stroke:#79c0ff}.fill-info{fill:#7ae0c3}.stroke-info{stroke:#7ae0c3}.fill-decision{fill:#d2baff}.stroke-decision{stroke:#d2baff}.fill-gate{fill:#ffc579}.stroke-gate{stroke:#ffc579}.fill-effect{fill:#ffa6b5}.stroke-effect{stroke:#ffa6b5}.fill-work-bg{fill:#142539}.stroke-work-bg{stroke:#142539}.fill-info-bg{fill:#132c2a}.stroke-info-bg{stroke:#132c2a}.fill-decision-bg{fill:#281f3e}.stroke-decision-bg{stroke:#281f3e}.fill-gate-bg{fill:#342719}.stroke-gate-bg{stroke:#342719}.fill-effect-bg{fill:#371d28}.stroke-effect-bg{stroke:#371d28}}</style>
+<rect x="1" y="1" width="638" height="434" rx="19" class="fill-bg stroke-rule"/>
+<text x="24" y="47" text-anchor="start" class="title">One cohort, two reads</text>
+<text x="24" y="79" text-anchor="start" class="small muted fill-muted">Policy P  ·  10 eligible offers in [0, 60) s  ·  30 s allowance</text>
+<rect x="24" y="103" width="592" height="172" rx="12" class="fill-panel stroke-rule"/>
+<text x="44" y="131" text-anchor="start" class="strong">Same ten offers at each read</text>
+<text x="519" y="131" text-anchor="middle" class="small strong">50 s</text>
+<text x="561" y="131" text-anchor="middle" class="small strong">54 s</text>
+<text x="44" y="173" text-anchor="start" class="lead">72 s</text>
+<rect x="165" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="183" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="207" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="225" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="249" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="267" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="291" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="309" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="333" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="351" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="375" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="393" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="417" y="147" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="435" y="173" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="459" y="147" width="36" height="36" rx="7" class="fill-effect-bg stroke-effect"/>
+<text x="477" y="173" text-anchor="middle" class="lead fill-effect">×</text>
+<rect x="501" y="147" width="36" height="36" rx="7" class="fill-gate-bg stroke-gate"/>
+<text x="519" y="173" text-anchor="middle" class="lead fill-gate">?</text>
+<rect x="543" y="147" width="36" height="36" rx="7" class="fill-gate-bg stroke-gate"/>
+<text x="561" y="173" text-anchor="middle" class="lead fill-gate">?</text>
+<text x="44" y="227" text-anchor="start" class="lead">90 s</text>
+<rect x="165" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="183" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="207" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="225" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="249" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="267" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="291" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="309" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="333" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="351" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="375" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="393" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="417" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="435" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="459" y="201" width="36" height="36" rx="7" class="fill-effect-bg stroke-effect"/>
+<text x="477" y="227" text-anchor="middle" class="lead fill-effect">×</text>
+<rect x="501" y="201" width="36" height="36" rx="7" class="fill-info-bg stroke-info"/>
+<text x="519" y="227" text-anchor="middle" class="lead fill-info">✓</text>
+<rect x="543" y="201" width="36" height="36" rx="7" class="fill-effect-bg stroke-effect"/>
+<text x="561" y="227" text-anchor="middle" class="lead fill-effect">×</text>
+<line x1="519" y1="183" x2="519" y2="201" stroke-width="1.5" class="stroke-muted"/>
+<line x1="561" y1="183" x2="561" y2="201" stroke-width="1.5" class="stroke-muted"/>
+<text x="44" y="260" text-anchor="start" class="small fill-info">✓ Timely</text>
+<text x="184" y="260" text-anchor="start" class="small fill-effect">× Miss</text>
+<text x="300" y="260" text-anchor="start" class="small fill-gate">? Unresolved</text>
+<text x="25" y="311" text-anchor="start" class="strong">Offer 50 s</text>
+<text x="166" y="311" text-anchor="start" class=" fill-info">Accept 75 s ≤ deadline 80 s</text>
+<text x="25" y="349" text-anchor="start" class="strong">Offer 54 s</text>
+<text x="166" y="349" text-anchor="start" class=" fill-effect">Accept 89 s &gt; deadline 84 s</text>
+<line x1="24" y1="370" x2="616" y2="370" stroke-width="1" class="stroke-rule"/>
+<text x="25" y="404" text-anchor="start" class="strong">At 90 s</text>
+<text x="139" y="404" text-anchor="start" class="lead fill-info">8 timely / 60 s = 8 timely runs/min</text>
+</svg>
