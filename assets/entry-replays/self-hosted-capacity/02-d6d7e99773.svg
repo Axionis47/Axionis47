@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448" role="img" aria-labelledby="title description">
+<title id="title">Only an assignable slot changes fit</title>
+<desc id="description">At R&#x27;s 20 millisecond visit on replica A the same 32 positions need two slots. The reference has one qualified slot, and adding a protected slot outside the qualified supply leaves that count at one. Adding an assignable slot increases supply to two. The allocator can fit positions 0 through 31, and R moves from waiting to running.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.title {font-size:32px;font-weight:750;letter-spacing:-.4px}
+.body {font-size:25px;font-weight:550}
+.label {font-size:25px;font-weight:700}
+.small {font-size:24px;font-weight:560}
+.mono {font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage {isolation:isolate}
+text {fill:#14213a}
+.fill-paper {fill:#ffffff}
+.stroke-paper {stroke:#ffffff}
+.fill-ink {fill:#14213a}
+.stroke-ink {stroke:#14213a}
+.fill-muted {fill:#43546a}
+.stroke-muted {stroke:#43546a}
+.fill-rule {fill:#c3cdda}
+.stroke-rule {stroke:#c3cdda}
+.fill-soft {fill:#f2f5f9}
+.stroke-soft {stroke:#f2f5f9}
+.fill-blue {fill:#155486}
+.stroke-blue {stroke:#155486}
+.fill-blue-pale {fill:#e4f1fb}
+.stroke-blue-pale {stroke:#e4f1fb}
+.fill-green {fill:#00675c}
+.stroke-green {stroke:#00675c}
+.fill-green-pale {fill:#e0f3ee}
+.stroke-green-pale {stroke:#e0f3ee}
+.fill-purple {fill:#633b91}
+.stroke-purple {stroke:#633b91}
+.fill-purple-pale {fill:#f2e9fc}
+.stroke-purple-pale {stroke:#f2e9fc}
+.fill-amber {fill:#805007}
+.stroke-amber {stroke:#805007}
+.fill-amber-pale {fill:#fdf0d9}
+.stroke-amber-pale {stroke:#fdf0d9}
+@media (prefers-color-scheme: dark) {
+text {fill:#e9eff6}
+.fill-paper {fill:#0d1117}
+.stroke-paper {stroke:#0d1117}
+.fill-ink {fill:#e9eff6}
+.stroke-ink {stroke:#e9eff6}
+.fill-muted {fill:#b4c3d4}
+.stroke-muted {stroke:#b4c3d4}
+.fill-rule {fill:#435265}
+.stroke-rule {stroke:#435265}
+.fill-soft {fill:#171f2a}
+.stroke-soft {stroke:#171f2a}
+.fill-blue {fill:#92cbf5}
+.stroke-blue {stroke:#92cbf5}
+.fill-blue-pale {fill:#142d44}
+.stroke-blue-pale {stroke:#142d44}
+.fill-green {fill:#7dddca}
+.stroke-green {stroke:#7dddca}
+.fill-green-pale {fill:#13352f}
+.stroke-green-pale {stroke:#13352f}
+.fill-purple {fill:#d5b6f8}
+.stroke-purple {stroke:#d5b6f8}
+.fill-purple-pale {fill:#302142}
+.stroke-purple-pale {stroke:#302142}
+.fill-amber {fill:#ffcb7f}
+.stroke-amber {stroke:#ffcb7f}
+.fill-amber-pale {fill:#392b19}
+.stroke-amber-pale {stroke:#392b19}
+}</style>
+<rect x="1" y="1" width="758" height="446" rx="16" fill="none" class="fill-paper stroke-rule" stroke-width="1.4"/>
+<text x="25" y="42" class="title" text-anchor="start">Only an assignable slot changes fit</text>
+<text x="26" y="72" class="small fill-muted" text-anchor="start">R’s 20 ms visit on A · two 16-position KV slots needed</text>
+<line x1="25" y1="89" x2="735" y2="89" class="stroke-rule" stroke-width="1.4"/>
+<text x="42" y="123" class="small fill-muted" text-anchor="start">At the same visit</text>
+<text x="333" y="123" class="small fill-muted" text-anchor="middle">Supply F</text>
+<text x="461" y="123" class="small fill-muted" text-anchor="middle">Need</text>
+<text x="523" y="123" class="small fill-muted" text-anchor="start">Outcome</text>
+<rect x="25" y="140" width="710" height="60" rx="9" fill="none" class="fill-soft" stroke="none"/>
+<text x="42" y="176" class="label" text-anchor="start">Reference</text>
+<rect x="284" y="159" width="23" height="23" rx="4" fill="none" class="fill-blue-pale stroke-blue" stroke-width="1.4"/>
+<text x="373" y="177" class="mono" text-anchor="end">1</text>
+<text x="461" y="177" class="mono" text-anchor="middle">2</text>
+<text x="523" y="177" class="label fill-amber" text-anchor="start">Waits</text>
+<rect x="25" y="211" width="710" height="60" rx="9" fill="none" class="fill-soft" stroke="none"/>
+<text x="42" y="247" class="label" text-anchor="start">+1 protected slot</text>
+<rect x="284" y="230" width="23" height="23" rx="4" fill="none" class="fill-blue-pale stroke-blue" stroke-width="1.4"/>
+<rect x="313" y="230" width="23" height="23" rx="4" fill="none" class="stroke-amber" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="373" y="248" class="mono" text-anchor="end">1</text>
+<text x="461" y="248" class="mono" text-anchor="middle">2</text>
+<text x="523" y="248" class="label fill-amber" text-anchor="start">Waits</text>
+<rect x="25" y="282" width="710" height="60" rx="9" fill="none" class="fill-green-pale" stroke="none"/>
+<text x="42" y="318" class="label" text-anchor="start">+1 assignable slot</text>
+<rect x="284" y="301" width="23" height="23" rx="4" fill="none" class="fill-blue-pale stroke-blue" stroke-width="1.4"/>
+<rect x="313" y="301" width="23" height="23" rx="4" fill="none" class="fill-blue-pale stroke-blue" stroke-width="1.4"/>
+<text x="373" y="319" class="mono" text-anchor="end">2</text>
+<text x="461" y="319" class="mono" text-anchor="middle">2</text>
+<text x="523" y="319" class="label fill-green" text-anchor="start">Selects 0–31</text>
+<rect x="26" y="365" width="21" height="21" rx="4" fill="none" class="fill-blue-pale stroke-blue" stroke-width="1.4"/>
+<text x="55" y="382" class="small" text-anchor="start">Assignable</text>
+<rect x="230" y="365" width="21" height="21" rx="4" fill="none" class="stroke-amber" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="259" y="382" class="small" text-anchor="start">Protected · outside supply F</text>
+<text x="26" y="423" class="label fill-green" text-anchor="start">Selection moves R from waiting to running.</text>
+</svg>

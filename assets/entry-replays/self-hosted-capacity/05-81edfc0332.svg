@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="title description">
+<title id="title">When does a slower READ delay the caller?</title>
+<desc id="description">All rows use the same elapsed millisecond scale. D enters waiting at 10 and starts READ at 20. With reach available, report at 40 or 60 moves selection from 45 to 65, residence from 35 to 55, and caller parse from 58 to 78. READ overlaps residence. If a running cap prevents reach until 70, both variants select at 70 and parse at 83.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.title {font-size:32px;font-weight:750;letter-spacing:-.4px}
+.body {font-size:25px;font-weight:550}
+.label {font-size:25px;font-weight:700}
+.small {font-size:24px;font-weight:560}
+.mono {font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage {isolation:isolate}
+text {fill:#14213a}
+.fill-paper {fill:#ffffff}
+.stroke-paper {stroke:#ffffff}
+.fill-ink {fill:#14213a}
+.stroke-ink {stroke:#14213a}
+.fill-muted {fill:#43546a}
+.stroke-muted {stroke:#43546a}
+.fill-rule {fill:#c3cdda}
+.stroke-rule {stroke:#c3cdda}
+.fill-soft {fill:#f2f5f9}
+.stroke-soft {stroke:#f2f5f9}
+.fill-blue {fill:#155486}
+.stroke-blue {stroke:#155486}
+.fill-blue-pale {fill:#e4f1fb}
+.stroke-blue-pale {stroke:#e4f1fb}
+.fill-green {fill:#00675c}
+.stroke-green {stroke:#00675c}
+.fill-green-pale {fill:#e0f3ee}
+.stroke-green-pale {stroke:#e0f3ee}
+.fill-purple {fill:#633b91}
+.stroke-purple {stroke:#633b91}
+.fill-purple-pale {fill:#f2e9fc}
+.stroke-purple-pale {stroke:#f2e9fc}
+.fill-amber {fill:#805007}
+.stroke-amber {stroke:#805007}
+.fill-amber-pale {fill:#fdf0d9}
+.stroke-amber-pale {stroke:#fdf0d9}
+@media (prefers-color-scheme: dark) {
+text {fill:#e9eff6}
+.fill-paper {fill:#0d1117}
+.stroke-paper {stroke:#0d1117}
+.fill-ink {fill:#e9eff6}
+.stroke-ink {stroke:#e9eff6}
+.fill-muted {fill:#b4c3d4}
+.stroke-muted {stroke:#b4c3d4}
+.fill-rule {fill:#435265}
+.stroke-rule {stroke:#435265}
+.fill-soft {fill:#171f2a}
+.stroke-soft {stroke:#171f2a}
+.fill-blue {fill:#92cbf5}
+.stroke-blue {stroke:#92cbf5}
+.fill-blue-pale {fill:#142d44}
+.stroke-blue-pale {stroke:#142d44}
+.fill-green {fill:#7dddca}
+.stroke-green {stroke:#7dddca}
+.fill-green-pale {fill:#13352f}
+.stroke-green-pale {stroke:#13352f}
+.fill-purple {fill:#d5b6f8}
+.stroke-purple {stroke:#d5b6f8}
+.fill-purple-pale {fill:#302142}
+.stroke-purple-pale {stroke:#302142}
+.fill-amber {fill:#ffcb7f}
+.stroke-amber {stroke:#ffcb7f}
+.fill-amber-pale {fill:#392b19}
+.stroke-amber-pale {stroke:#392b19}
+}</style>
+<rect x="1" y="1" width="758" height="498" rx="16" fill="none" class="fill-paper stroke-rule" stroke-width="1.4"/>
+<text x="25" y="42" class="title" text-anchor="start">When does a slower READ delay the caller?</text>
+<text x="26" y="72" class="small fill-muted" text-anchor="start">One clock in ms · 10 ms forward · then 3 ms to parse</text>
+<line x1="25" y1="89" x2="735" y2="89" class="stroke-rule" stroke-width="1.4"/>
+<text x="155.0" y="151" class="small fill-muted" text-anchor="middle">10</text>
+<line x1="155.0" y1="159" x2="155.0" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="155.0" y1="304" x2="155.0" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="225.8" y="151" class="small fill-muted" text-anchor="middle">20</text>
+<line x1="225.8" y1="159" x2="225.8" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="225.8" y1="304" x2="225.8" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="367.4" y="151" class="small fill-muted" text-anchor="middle">40</text>
+<line x1="367.4" y1="159" x2="367.4" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="367.4" y1="304" x2="367.4" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="402.8" y="151" class="small fill-muted" text-anchor="middle">45</text>
+<line x1="402.8" y1="159" x2="402.8" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="402.8" y1="304" x2="402.8" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="509.0" y="151" class="small fill-muted" text-anchor="middle">60</text>
+<line x1="509.0" y1="159" x2="509.0" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="509.0" y1="304" x2="509.0" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="544.4" y="151" class="small fill-muted" text-anchor="middle">65</text>
+<line x1="544.4" y1="159" x2="544.4" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="544.4" y1="304" x2="544.4" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="579.8" y="151" class="small fill-muted" text-anchor="middle">70</text>
+<line x1="579.8" y1="159" x2="579.8" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="579.8" y1="304" x2="579.8" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="671.84" y="151" class="small fill-muted" text-anchor="middle">83</text>
+<line x1="671.84" y1="159" x2="671.84" y2="252" class="stroke-rule" stroke-width="1.4"/>
+<line x1="671.84" y1="304" x2="671.84" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<text x="26" y="117" class="label" text-anchor="start">Reach available</text>
+<text x="734" y="117" class="label fill-amber" text-anchor="end">Parse delay +20 ms</text>
+<text x="26" y="291" class="label" text-anchor="start">Running cap holds reach until 70 ms</text>
+<text x="734" y="291" class="label fill-green" text-anchor="end">Parse delay +0 ms</text>
+<text x="26" y="190" class="small" text-anchor="start">Faster</text>
+<rect x="155.0" y="171" width="247.8" height="24" rx="4" fill="none" class="stroke-blue" stroke-width="1.4"/>
+<rect x="225.8" y="176" width="141.59999999999997" height="14" rx="3" fill="none" class="fill-blue" stroke="none"/>
+<rect x="402.8" y="176" width="70.8" height="14" rx="2" fill="none" class="fill-green" stroke="none"/>
+<line x1="473.6" y1="183" x2="494.84000000000003" y2="183" class="stroke-green" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M402.8,177 408.8,183 402.8,189 396.8,183Z" class="fill-purple"/>
+<circle cx="494.84000000000003" cy="183" r="5" class="fill-green"/>
+<text x="506.84000000000003" y="190" class="mono fill-green" text-anchor="start">58</text>
+<text x="26" y="237" class="small" text-anchor="start">Slower</text>
+<rect x="155.0" y="218" width="389.4" height="24" rx="4" fill="none" class="stroke-blue" stroke-width="1.4"/>
+<rect x="225.8" y="223" width="283.2" height="14" rx="3" fill="none" class="fill-blue" stroke="none"/>
+<rect x="544.4" y="223" width="70.8" height="14" rx="2" fill="none" class="fill-green" stroke="none"/>
+<line x1="615.2" y1="230" x2="636.44" y2="230" class="stroke-green" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M544.4,224 550.4,230 544.4,236 538.4,230Z" class="fill-purple"/>
+<circle cx="636.44" cy="230" r="5" class="fill-green"/>
+<text x="648.44" y="237" class="mono fill-green" text-anchor="start">78</text>
+<text x="26" y="334" class="small" text-anchor="start">Faster</text>
+<rect x="155.0" y="315" width="424.79999999999995" height="24" rx="4" fill="none" class="stroke-blue" stroke-width="1.4"/>
+<rect x="225.8" y="320" width="141.59999999999997" height="14" rx="3" fill="none" class="fill-blue" stroke="none"/>
+<rect x="579.8" y="320" width="70.8" height="14" rx="2" fill="none" class="fill-green" stroke="none"/>
+<line x1="650.6" y1="327" x2="671.84" y2="327" class="stroke-green" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M579.8,321 585.8,327 579.8,333 573.8,327Z" class="fill-purple"/>
+<circle cx="671.84" cy="327" r="5" class="fill-green"/>
+<text x="683.84" y="334" class="mono fill-green" text-anchor="start">83</text>
+<text x="26" y="381" class="small" text-anchor="start">Slower</text>
+<rect x="155.0" y="362" width="424.79999999999995" height="24" rx="4" fill="none" class="stroke-blue" stroke-width="1.4"/>
+<rect x="225.8" y="367" width="283.2" height="14" rx="3" fill="none" class="fill-blue" stroke="none"/>
+<rect x="579.8" y="367" width="70.8" height="14" rx="2" fill="none" class="fill-green" stroke="none"/>
+<line x1="650.6" y1="374" x2="671.84" y2="374" class="stroke-green" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M579.8,368 585.8,374 579.8,380 573.8,374Z" class="fill-purple"/>
+<circle cx="671.84" cy="374" r="5" class="fill-green"/>
+<text x="683.84" y="381" class="mono fill-green" text-anchor="start">83</text>
+<line x1="25" y1="410" x2="735" y2="410" class="stroke-rule" stroke-width="1.4"/>
+<rect x="26" y="430" width="25" height="17" rx="3" fill="none" class="stroke-blue" stroke-width="1.4"/>
+<text x="62" y="445" class="small" text-anchor="start">Residence</text>
+<rect x="234" y="433" width="23" height="12" rx="2" fill="none" class="fill-blue" stroke="none"/>
+<text x="269" y="445" class="small" text-anchor="start">READ to report</text>
+<path d="M501,432 508,439 501,446 494,439Z" class="fill-purple"/>
+<text x="518" y="445" class="small" text-anchor="start">Select</text>
+<rect x="26" y="465" width="25" height="12" rx="2" fill="none" class="fill-green" stroke="none"/>
+<text x="62" y="479" class="small" text-anchor="start">Forward</text>
+<circle cx="246" cy="471" r="6" class="fill-green"/>
+<text x="269" y="479" class="small" text-anchor="start">Caller parse</text>
+</svg>

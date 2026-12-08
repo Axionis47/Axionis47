@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="497" viewBox="0 0 760 497" role="img" aria-labelledby="title description">
+<title id="title">Split service adds a READ deadline</title>
+<desc id="description">At the same accelerator budget, colocation can mix prompt and generated input on one replica. Split service adds source and destination queues, a KV receive and retained source capacity. With setup committed and the other entry guards satisfied, certified native READ entry time must be less than 200 milliseconds. At 199 the READ can launch. At exactly 200 and at 201 it is blocked. A fence at 205 does not change the result.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.title {font-size:32px;font-weight:750;letter-spacing:-.4px}
+.body {font-size:25px;font-weight:550}
+.label {font-size:25px;font-weight:700}
+.small {font-size:24px;font-weight:560}
+.mono {font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage {isolation:isolate}
+text {fill:#14213a}
+.fill-paper {fill:#ffffff}
+.stroke-paper {stroke:#ffffff}
+.fill-ink {fill:#14213a}
+.stroke-ink {stroke:#14213a}
+.fill-muted {fill:#43546a}
+.stroke-muted {stroke:#43546a}
+.fill-rule {fill:#c3cdda}
+.stroke-rule {stroke:#c3cdda}
+.fill-soft {fill:#f2f5f9}
+.stroke-soft {stroke:#f2f5f9}
+.fill-blue {fill:#155486}
+.stroke-blue {stroke:#155486}
+.fill-blue-pale {fill:#e4f1fb}
+.stroke-blue-pale {stroke:#e4f1fb}
+.fill-green {fill:#00675c}
+.stroke-green {stroke:#00675c}
+.fill-green-pale {fill:#e0f3ee}
+.stroke-green-pale {stroke:#e0f3ee}
+.fill-purple {fill:#633b91}
+.stroke-purple {stroke:#633b91}
+.fill-purple-pale {fill:#f2e9fc}
+.stroke-purple-pale {stroke:#f2e9fc}
+.fill-amber {fill:#805007}
+.stroke-amber {stroke:#805007}
+.fill-amber-pale {fill:#fdf0d9}
+.stroke-amber-pale {stroke:#fdf0d9}
+@media (prefers-color-scheme: dark) {
+text {fill:#e9eff6}
+.fill-paper {fill:#0d1117}
+.stroke-paper {stroke:#0d1117}
+.fill-ink {fill:#e9eff6}
+.stroke-ink {stroke:#e9eff6}
+.fill-muted {fill:#b4c3d4}
+.stroke-muted {stroke:#b4c3d4}
+.fill-rule {fill:#435265}
+.stroke-rule {stroke:#435265}
+.fill-soft {fill:#171f2a}
+.stroke-soft {stroke:#171f2a}
+.fill-blue {fill:#92cbf5}
+.stroke-blue {stroke:#92cbf5}
+.fill-blue-pale {fill:#142d44}
+.stroke-blue-pale {stroke:#142d44}
+.fill-green {fill:#7dddca}
+.stroke-green {stroke:#7dddca}
+.fill-green-pale {fill:#13352f}
+.stroke-green-pale {stroke:#13352f}
+.fill-purple {fill:#d5b6f8}
+.stroke-purple {stroke:#d5b6f8}
+.fill-purple-pale {fill:#302142}
+.stroke-purple-pale {stroke:#302142}
+.fill-amber {fill:#ffcb7f}
+.stroke-amber {stroke:#ffcb7f}
+.fill-amber-pale {fill:#392b19}
+.stroke-amber-pale {stroke:#392b19}
+}</style>
+<rect x="1" y="1" width="758" height="495" rx="16" fill="none" class="fill-paper stroke-rule" stroke-width="1.4"/>
+<text x="25" y="42" class="title" text-anchor="start">Split service adds a READ deadline</text>
+<text x="26" y="72" class="small fill-muted" text-anchor="start">Compare service paths at the same accelerator budget</text>
+<line x1="25" y1="89" x2="735" y2="89" class="stroke-rule" stroke-width="1.4"/>
+<text x="26" y="135" class="label" text-anchor="start">Colocated</text>
+<rect x="173" y="104" width="561" height="46" rx="9" fill="none" class="fill-green-pale" stroke="none"/>
+<text x="191" y="135" class="small" text-anchor="start">Mix prompt and generated input on one replica</text>
+<text x="26" y="193" class="label" text-anchor="start">Split</text>
+<rect x="173" y="161" width="181" height="52" rx="9" fill="none" class="fill-blue-pale" stroke="none"/>
+<text x="263" y="194" class="small fill-blue" text-anchor="middle">Source queue</text>
+<line x1="360" y1="187" x2="377" y2="187" class="stroke-muted" stroke-width="1.8"/>
+<path d="M371,183 377,187 371,191" fill="none" class="stroke-muted" stroke-width="1.8"/>
+<rect x="384" y="161" width="350" height="84" rx="9" fill="none" class="fill-blue-pale" stroke="none"/>
+<text x="402" y="193" class="small fill-blue" text-anchor="start">Destination queue</text>
+<rect x="402" y="202" width="158" height="33" rx="6" fill="none" class="fill-purple-pale stroke-purple" stroke-width="1.4"/>
+<text x="481" y="227" class="small fill-purple" text-anchor="middle">KV receive</text>
+<text x="26" y="277" class="small fill-muted" text-anchor="start">Source capacity can remain held through access closure.</text>
+<line x1="25" y1="292" x2="735" y2="292" class="stroke-rule" stroke-width="1.4"/>
+<text x="26" y="324" class="label" text-anchor="start">Native READ · setup committed, other guards pass</text>
+<text x="26" y="357" class="label fill-purple" text-anchor="start">Certified entry time must be &lt; 200 ms</text>
+<line x1="142" y1="414" x2="610" y2="414" class="stroke-rule" stroke-width="2"/>
+<circle cx="142" cy="414" r="7" class="fill-green"/>
+<path d="M376,406 384,414 376,422 368,414Z" class="fill-purple"/>
+<circle cx="610" cy="414" r="7" class="fill-amber"/>
+<text x="142" y="400" class="mono fill-green" text-anchor="middle">199 ms</text>
+<text x="376" y="400" class="mono fill-purple" text-anchor="middle">200 ms</text>
+<text x="610" y="400" class="mono fill-amber" text-anchor="middle">201 ms</text>
+<text x="142" y="443" class="label fill-green" text-anchor="middle">Can launch</text>
+<text x="376" y="443" class="label fill-amber" text-anchor="middle">Blocked at cutoff</text>
+<text x="610" y="443" class="label fill-amber" text-anchor="middle">Blocked</text>
+<text x="26" y="480" class="small" text-anchor="start">A fence at 205 ms still leaves the 201 ms READ blocked.</text>
+</svg>

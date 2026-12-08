@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="522" viewBox="0 0 760 522" role="img" aria-labelledby="title description">
+<title id="title">Equal attainment can hide growing stock</title>
+<desc id="description">Both arms offer 100 requests in each 10-second cohort, with 95 timely verifications, so they attain 95 percent. At the delayed arm&#x27;s first three pre-boundary cuts, post-membership held split slots measure 0, 1 and 2. The cut before 10 seconds proves growth above the allowed zero and fails the arm. If only a 0 to 1 bound is known at that cut and no other breach is proved, qualification is pending.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.title {font-size:32px;font-weight:750;letter-spacing:-.4px}
+.body {font-size:25px;font-weight:550}
+.label {font-size:25px;font-weight:700}
+.small {font-size:24px;font-weight:560}
+.mono {font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage {isolation:isolate}
+text {fill:#14213a}
+.fill-paper {fill:#ffffff}
+.stroke-paper {stroke:#ffffff}
+.fill-ink {fill:#14213a}
+.stroke-ink {stroke:#14213a}
+.fill-muted {fill:#43546a}
+.stroke-muted {stroke:#43546a}
+.fill-rule {fill:#c3cdda}
+.stroke-rule {stroke:#c3cdda}
+.fill-soft {fill:#f2f5f9}
+.stroke-soft {stroke:#f2f5f9}
+.fill-blue {fill:#155486}
+.stroke-blue {stroke:#155486}
+.fill-blue-pale {fill:#e4f1fb}
+.stroke-blue-pale {stroke:#e4f1fb}
+.fill-green {fill:#00675c}
+.stroke-green {stroke:#00675c}
+.fill-green-pale {fill:#e0f3ee}
+.stroke-green-pale {stroke:#e0f3ee}
+.fill-purple {fill:#633b91}
+.stroke-purple {stroke:#633b91}
+.fill-purple-pale {fill:#f2e9fc}
+.stroke-purple-pale {stroke:#f2e9fc}
+.fill-amber {fill:#805007}
+.stroke-amber {stroke:#805007}
+.fill-amber-pale {fill:#fdf0d9}
+.stroke-amber-pale {stroke:#fdf0d9}
+@media (prefers-color-scheme: dark) {
+text {fill:#e9eff6}
+.fill-paper {fill:#0d1117}
+.stroke-paper {stroke:#0d1117}
+.fill-ink {fill:#e9eff6}
+.stroke-ink {stroke:#e9eff6}
+.fill-muted {fill:#b4c3d4}
+.stroke-muted {stroke:#b4c3d4}
+.fill-rule {fill:#435265}
+.stroke-rule {stroke:#435265}
+.fill-soft {fill:#171f2a}
+.stroke-soft {stroke:#171f2a}
+.fill-blue {fill:#92cbf5}
+.stroke-blue {stroke:#92cbf5}
+.fill-blue-pale {fill:#142d44}
+.stroke-blue-pale {stroke:#142d44}
+.fill-green {fill:#7dddca}
+.stroke-green {stroke:#7dddca}
+.fill-green-pale {fill:#13352f}
+.stroke-green-pale {stroke:#13352f}
+.fill-purple {fill:#d5b6f8}
+.stroke-purple {stroke:#d5b6f8}
+.fill-purple-pale {fill:#302142}
+.stroke-purple-pale {stroke:#302142}
+.fill-amber {fill:#ffcb7f}
+.stroke-amber {stroke:#ffcb7f}
+.fill-amber-pale {fill:#392b19}
+.stroke-amber-pale {stroke:#392b19}
+}</style>
+<rect x="1" y="1" width="758" height="520" rx="16" fill="none" class="fill-paper stroke-rule" stroke-width="1.4"/>
+<text x="25" y="42" class="title" text-anchor="start">Equal attainment can hide growing stock</text>
+<text x="26" y="72" class="small fill-muted" text-anchor="start">Each 10 s cohort has 100 offers and 95 timely verifications</text>
+<line x1="25" y1="89" x2="735" y2="89" class="stroke-rule" stroke-width="1.4"/>
+<rect x="25" y="103" width="710" height="42" rx="9" fill="none" class="fill-green-pale" stroke="none"/>
+<text x="42" y="130" class="label fill-green" text-anchor="start">Both arms · 10 offered/s · 9.5 verified/s · 95% attainment</text>
+<text x="26" y="177" class="label" text-anchor="start">Held KV slots after membership ends</text>
+<text x="26" y="207" class="small fill-muted" text-anchor="start">Delayed-release arm</text>
+<line x1="190" y1="349" x2="690" y2="349" class="stroke-purple" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="190" y1="300" x2="690" y2="300" class="stroke-rule" stroke-width="1.5"/>
+<line x1="190" y1="251" x2="690" y2="251" class="stroke-rule" stroke-width="1.5"/>
+<text x="27" y="358" class="small fill-purple" text-anchor="start">Zero growth</text>
+<circle cx="231" cy="349" r="6" class="fill-purple"/>
+<text x="231" y="337" class="mono fill-purple" text-anchor="middle">0</text>
+<text x="231" y="384" class="small" text-anchor="middle">Opening cut</text>
+<rect x="400" y="300" width="28" height="49" rx="3" fill="none" class="fill-amber-pale stroke-amber" stroke-width="1.4"/>
+<circle cx="414" cy="300" r="6" class="fill-amber"/>
+<text x="414" y="288" class="mono fill-amber" text-anchor="middle">1</text>
+<text x="414" y="384" class="small" text-anchor="middle">Before 10 s</text>
+<rect x="583" y="251" width="28" height="98" rx="3" fill="none" class="fill-amber-pale stroke-amber" stroke-width="1.4"/>
+<circle cx="597" cy="251" r="6" class="fill-amber"/>
+<text x="597" y="239" class="mono fill-amber" text-anchor="middle">2</text>
+<text x="597" y="384" class="small" text-anchor="middle">Before 20 s</text>
+<text x="414" y="415" class="label fill-amber" text-anchor="middle">First failed cut</text>
+<rect x="25" y="435" width="710" height="66" rx="9" fill="none" class="fill-purple-pale" stroke="none"/>
+<text x="42" y="463" class="label fill-purple" text-anchor="start">Middle growth bound [0, 1] → pending</text>
+<text x="42" y="493" class="small fill-purple" text-anchor="start">if no other breach is proved.</text>
+</svg>

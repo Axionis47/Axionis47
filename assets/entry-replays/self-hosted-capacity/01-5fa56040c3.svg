@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="501" viewBox="0 0 760 501" role="img" aria-labelledby="title description">
+<title id="title">KV supply stops R at the 20 ms visit</title>
+<desc id="description">Ingress records R at 0 milliseconds. Replica A inserts its attempt at 5, and ingress receives the bind at 6. The reached check at 20 sees 15 milliseconds of residence, running room and 32 iteration tokens. R needs two 16-position KV slots. Only one qualifies, since X is still referenced by P-old and Q. The scan stops without a smaller retry. R is still waiting and no model invocation occurs.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.title {font-size:32px;font-weight:750;letter-spacing:-.4px}
+.body {font-size:25px;font-weight:550}
+.label {font-size:25px;font-weight:700}
+.small {font-size:24px;font-weight:560}
+.mono {font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.stage {isolation:isolate}
+text {fill:#14213a}
+.fill-paper {fill:#ffffff}
+.stroke-paper {stroke:#ffffff}
+.fill-ink {fill:#14213a}
+.stroke-ink {stroke:#14213a}
+.fill-muted {fill:#43546a}
+.stroke-muted {stroke:#43546a}
+.fill-rule {fill:#c3cdda}
+.stroke-rule {stroke:#c3cdda}
+.fill-soft {fill:#f2f5f9}
+.stroke-soft {stroke:#f2f5f9}
+.fill-blue {fill:#155486}
+.stroke-blue {stroke:#155486}
+.fill-blue-pale {fill:#e4f1fb}
+.stroke-blue-pale {stroke:#e4f1fb}
+.fill-green {fill:#00675c}
+.stroke-green {stroke:#00675c}
+.fill-green-pale {fill:#e0f3ee}
+.stroke-green-pale {stroke:#e0f3ee}
+.fill-purple {fill:#633b91}
+.stroke-purple {stroke:#633b91}
+.fill-purple-pale {fill:#f2e9fc}
+.stroke-purple-pale {stroke:#f2e9fc}
+.fill-amber {fill:#805007}
+.stroke-amber {stroke:#805007}
+.fill-amber-pale {fill:#fdf0d9}
+.stroke-amber-pale {stroke:#fdf0d9}
+@media (prefers-color-scheme: dark) {
+text {fill:#e9eff6}
+.fill-paper {fill:#0d1117}
+.stroke-paper {stroke:#0d1117}
+.fill-ink {fill:#e9eff6}
+.stroke-ink {stroke:#e9eff6}
+.fill-muted {fill:#b4c3d4}
+.stroke-muted {stroke:#b4c3d4}
+.fill-rule {fill:#435265}
+.stroke-rule {stroke:#435265}
+.fill-soft {fill:#171f2a}
+.stroke-soft {stroke:#171f2a}
+.fill-blue {fill:#92cbf5}
+.stroke-blue {stroke:#92cbf5}
+.fill-blue-pale {fill:#142d44}
+.stroke-blue-pale {stroke:#142d44}
+.fill-green {fill:#7dddca}
+.stroke-green {stroke:#7dddca}
+.fill-green-pale {fill:#13352f}
+.stroke-green-pale {stroke:#13352f}
+.fill-purple {fill:#d5b6f8}
+.stroke-purple {stroke:#d5b6f8}
+.fill-purple-pale {fill:#302142}
+.stroke-purple-pale {stroke:#302142}
+.fill-amber {fill:#ffcb7f}
+.stroke-amber {stroke:#ffcb7f}
+.fill-amber-pale {fill:#392b19}
+.stroke-amber-pale {stroke:#392b19}
+}</style>
+<rect x="1" y="1" width="758" height="499" rx="16" fill="none" class="fill-paper stroke-rule" stroke-width="1.4"/>
+<text x="25" y="42" class="title" text-anchor="start">KV supply stops R at the 20 ms visit</text>
+<text x="26" y="72" class="small fill-muted" text-anchor="start">Offer R on replica A · elapsed time from ingress</text>
+<line x1="25" y1="89" x2="735" y2="89" class="stroke-rule" stroke-width="1.4"/>
+<rect x="511" y="98" width="223" height="31" rx="9" fill="none" class="fill-soft" stroke="none"/>
+<text x="622" y="121" class="small fill-muted" text-anchor="middle">200 ms deadline</text>
+<line x1="92" y1="171" x2="583" y2="171" class="stroke-rule" stroke-width="2"/>
+<g id="stage-offer" class="stage">
+<circle cx="92" cy="171" r="5" class="fill-blue"/>
+<text x="92" y="157" class="mono" text-anchor="middle">0 ms</text>
+<text x="26" y="198" class="small" text-anchor="start">Offer recorded</text>
+</g>
+<g id="stage-insert" class="stage">
+<circle cx="215" cy="171" r="5" class="fill-blue"/>
+<text x="215" y="157" class="mono" text-anchor="middle">5 ms</text>
+<line x1="215" y1="176" x2="228" y2="190" class="stroke-blue" stroke-width="1.4"/>
+<text x="237" y="198" class="small" text-anchor="start">Queue insert</text>
+</g>
+<g id="stage-receipt" class="stage">
+<circle cx="239" cy="171" r="4" class="fill-blue"/>
+<line x1="239" y1="171" x2="267" y2="132" class="stroke-blue" stroke-width="1.4"/>
+<text x="277" y="127" class="small fill-blue" text-anchor="start">6 ms  Bind received</text>
+</g>
+<g id="stage-visit" class="stage">
+<path d="M583,163 591,171 583,179 575,171Z" class="fill-purple"/>
+<text x="583" y="157" class="mono fill-purple" text-anchor="middle">20 ms</text>
+<text x="583" y="198" class="small fill-purple" text-anchor="middle">Scan reaches R</text>
+<rect x="25" y="210" width="710" height="45" rx="9" fill="none" class="fill-soft stroke-rule" stroke-width="1.4"/>
+<text x="41" y="239" class="label" text-anchor="start">Queue</text>
+<text x="199" y="239" class="body" text-anchor="start">R has waited 15 ms</text>
+<rect x="25" y="260" width="710" height="45" rx="9" fill="none" class="fill-green-pale" stroke="none"/>
+<text x="41" y="289" class="label" text-anchor="start">Compute</text>
+<text x="199" y="289" class="body" text-anchor="start">Running room · 32 iteration tokens</text>
+<rect x="25" y="310" width="710" height="101" rx="9" fill="none" class="fill-amber-pale stroke-amber" stroke-width="1.4"/>
+<text x="41" y="340" class="label" text-anchor="start">KV memory</text>
+<text x="199" y="340" class="label fill-amber" text-anchor="start">1 assignable slot · R needs 2</text>
+<text x="199" y="370" class="small" text-anchor="start">16 positions per slot</text>
+<text x="199" y="400" class="small" text-anchor="start">P-old and Q still pin X</text>
+</g>
+<g id="stage-stop" class="stage">
+<text x="26" y="445" class="label fill-amber" text-anchor="start">Scan stops without a shorter retry</text>
+<text x="26" y="475" class="body" text-anchor="start">R stays waiting · no model invocation</text>
+</g>
+</svg>
