@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="744" viewBox="0 0 760 744" role="img" aria-labelledby="hosting-threshold-title hosting-threshold-desc">
+<title id="hosting-threshold-title">Which eligible placement reaches the eight-run target?</title>
+<desc id="hosting-threshold-desc">The same nine offers must produce eight timely verifications. Each route allows eight requests, and each admission spends one request and 100 tokens. The aligned shared 1,000-token pool leaves A blocked at offer six and five verify. Raising it to 1,600 lets offer six pass, then eight pairs use all 1,600 tokens and both eight-request caps. With 1,599 tokens, seven pairs spend 1,400. The eighth A spends 100, leaving 99 for B, one token short. Preassigning B outside the shared scope keeps A on the original 1,000-token allowance and gives B its own eligible external allowance. A passes offer six, releases B at 35.1 seconds and eight verify on the immediate path.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">Relieve the meter that blocks A</text>
+<text x="30" y="87" class="muted">Same nine offers · target 8 timely verifications</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<text x="30" y="141" class="medium mono">100 tokens per admission · 8 requests per route</text>
+<rect x="30" y="160" width="700" height="133" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="194" class="lead">Aligned shared pool</text>
+<text x="712" y="194" class="medium mono gate" text-anchor="end">5/9 verified</text>
+<text x="47" y="234" class="medium mono">A + B draw from 1,000 tokens</text>
+<text x="47" y="268" class="muted">Pool empty after 5 pairs</text>
+<path d="M401 241 L420 241" class="decision-edge" stroke-width="2.7"/>
+<path d="M412 236 L420 241 L412 246" class="decision-edge" stroke-width="2.7"/>
+<rect x="427" y="214" width="285" height="62" rx="11" class="gate-bg" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="569" y="252" class="medium gate mono" text-anchor="middle">Offer 6 A held · 35 s</text>
+<rect x="30" y="306" width="700" height="133" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="340" class="lead">Raise the shared allowance</text>
+<text x="712" y="340" class="medium mono info" text-anchor="end">8/9 verified</text>
+<text x="47" y="380" class="medium mono">A + B draw from 1,600 tokens</text>
+<text x="47" y="414" class="muted">8 pairs exhaust request caps</text>
+<path d="M401 387 L420 387" class="decision-edge" stroke-width="2.7"/>
+<path d="M412 382 L420 387 L412 392" class="decision-edge" stroke-width="2.7"/>
+<rect x="427" y="360" width="285" height="62" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="569" y="398" class="medium info mono" text-anchor="middle">Offer 6 A passes · 35 s</text>
+<rect x="30" y="452" width="700" height="133" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="486" class="lead">Preassign B to an independent route</text>
+<text x="712" y="486" class="medium mono info" text-anchor="end">8/9 verified</text>
+<text x="47" y="526" class="medium mono">A keeps its 1,000 tokens</text>
+<text x="47" y="560" class="muted">B gets 8 requests + 1,000 tokens</text>
+<path d="M401 533 L420 533" class="decision-edge" stroke-width="2.7"/>
+<path d="M412 528 L420 533 L412 538" class="decision-edge" stroke-width="2.7"/>
+<rect x="427" y="506" width="285" height="62" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="569" y="532" class="medium info mono" text-anchor="middle">Offer 6 A passes · 35 s</text>
+<text x="569" y="558" class="info mono" text-anchor="middle">Releases B at 35.1 s</text>
+<rect x="30" y="605" width="700" height="114" rx="11" class="gate-bg" stroke-width="1.6"/>
+<text x="47" y="637" class="medium gate mono">At 1,599 shared tokens, offer 8 B is one short.</text>
+<text x="47" y="668" class="gate mono">Seven pairs spend 1,400. Offer 8 A spends 100.</text>
+<text x="47" y="699" class="gate mono">99 shared tokens remain. B needs 100.</text>
+</svg>

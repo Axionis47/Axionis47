@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="598" viewBox="0 0 760 598" role="img" aria-labelledby="protected-retry-title protected-retry-desc">
+<title id="protected-retry-title">Which submission wins when predecessor commit timing changes?</title>
+<desc id="protected-retry-desc">Original P and retry R are distinct IDs for one operation with qualifying native admissions. At R’s 36.70-second claim P is pending. R’s projected commit is 36.75 to 36.90 seconds before its exclusive expiry at 36.95. With a shared atomic outcome guard and passing protections, P applying at 36.80 makes R deduplicate at 36.85. When only P’s possible commit changes to 37.05, R applies at 36.85 and the still-eligible P deduplicates. Both paths preserve one effect.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">The first guarded commit wins</text>
+<text x="30" y="87" class="muted">One operation · P and R have distinct native admissions</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<rect x="30" y="126" width="700" height="102" rx="11" class="surface" stroke-width="1.6"/>
+<text x="48" y="158" class="medium mono">R claims at 36.70 s while P is pending.</text>
+<text x="48" y="194" class="muted mono">R’s range is 36.75–36.90 s · exclusive expiry 36.95 s.</text>
+<text x="380" y="270" class="medium decision" text-anchor="middle">Shared atomic outcome guard · event order →</text>
+<text x="30" y="310" class="lead">P commits before R</text>
+<rect x="30" y="326" width="211" height="84" rx="11" class="decision-bg" stroke-width="1.6"/>
+<text x="135.5" y="358" class="medium decision mono" text-anchor="middle">36.80 s · P</text>
+<text x="135.5" y="389" class="decision" text-anchor="middle">Applies</text>
+<path d="M245 368 L269 368" class="decision-edge" stroke-width="2.7"/>
+<path d="M261 363 L269 368 L261 373" class="decision-edge" stroke-width="2.7"/>
+<rect x="274" y="326" width="211" height="84" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="379.5" y="358" class="medium info mono" text-anchor="middle">36.85 s · R</text>
+<text x="379.5" y="389" class="info" text-anchor="middle">Deduplicates</text>
+<path d="M489 368 L513 368" class="decision-edge" stroke-width="2.7"/>
+<path d="M505 363 L513 368 L505 373" class="decision-edge" stroke-width="2.7"/>
+<rect x="518" y="326" width="211" height="84" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="623.5" y="358" class="medium info mono" text-anchor="middle">Winner P</text>
+<text x="623.5" y="389" class="info" text-anchor="middle">One effect</text>
+<text x="30" y="451" class="lead">P commits after R</text>
+<rect x="30" y="468" width="211" height="84" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="135.5" y="500" class="medium info mono" text-anchor="middle">P still pending</text>
+<text x="135.5" y="531" class="info" text-anchor="middle">Outcome empty</text>
+<path d="M245 510 L269 510" class="decision-edge" stroke-width="2.7"/>
+<path d="M261 505 L269 510 L261 515" class="decision-edge" stroke-width="2.7"/>
+<rect x="274" y="468" width="211" height="84" rx="11" class="decision-bg" stroke-width="1.6"/>
+<text x="379.5" y="500" class="medium decision mono" text-anchor="middle">36.85 s · R</text>
+<text x="379.5" y="531" class="decision" text-anchor="middle">Applies</text>
+<path d="M489 510 L513 510" class="decision-edge" stroke-width="2.7"/>
+<path d="M505 505 L513 510 L505 515" class="decision-edge" stroke-width="2.7"/>
+<rect x="518" y="468" width="211" height="84" rx="11" class="info-bg" stroke-width="1.6"/>
+<text x="623.5" y="500" class="medium info mono" text-anchor="middle">37.05 s · P</text>
+<text x="623.5" y="531" class="info" text-anchor="middle">Deduplicates</text>
+<text x="30" y="584" class="muted">One effect in either order · winner P above, R below.</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="646" viewBox="0 0 760 646" role="img" aria-labelledby="quota-scopes-title quota-scopes-desc">
+<title id="quota-scopes-title">Which quota meters does each native admission debit?</title>
+<desc id="quota-scopes-desc">Nine offers in the intake minute [0, 60). Each qualifying admission spends one request and 100 tokens. Delivery of A’s native admission at +0.1 seconds releases B. In the separate layout A and B each debit their own eight-request meter and 1,000-token meter. In the shared layout the request meters stay independent and both admissions debit the same 1,000-token meter.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">Follow each admission to its meters</text>
+<text x="30" y="87" class="muted">9 offers in [0, 60 s) · 1 request + 100 tokens per admission</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<rect x="30" y="126" width="194" height="60" rx="11" class="work-bg" stroke-width="1.6"/>
+<text x="127" y="164" class="medium work" text-anchor="middle">A admission</text>
+<path d="M232 168 L527 168" class="info-edge" stroke-width="2.7"/>
+<path d="M519 163 L527 168 L519 173" class="info-edge" stroke-width="2.7"/>
+<text x="379" y="154" class="info" text-anchor="middle">Delivered at start + 0.1 s</text>
+<rect x="536" y="126" width="194" height="60" rx="11" class="work-bg" stroke-width="1.6"/>
+<text x="633" y="164" class="medium work" text-anchor="middle">B can start</text>
+<text x="30" y="225" class="lead">Separate token pools</text>
+<rect x="30" y="242" width="339" height="125" rx="11" class="surface" stroke-width="1.6"/>
+<rect x="391" y="242" width="339" height="125" rx="11" class="surface" stroke-width="1.6"/>
+<text x="199" y="275" class="medium work" text-anchor="middle">A debits</text>
+<path d="M199 284 L199 303" class="work-edge" stroke-width="2.7"/>
+<path d="M194 295 L199 303 L204 295" class="work-edge" stroke-width="2.7"/>
+<text x="199" y="331" class="medium mono" text-anchor="middle">8 requests · 1,000 tokens</text>
+<text x="560" y="275" class="medium work" text-anchor="middle">B debits</text>
+<path d="M560 284 L560 303" class="work-edge" stroke-width="2.7"/>
+<path d="M555 295 L560 303 L565 295" class="work-edge" stroke-width="2.7"/>
+<text x="560" y="331" class="medium mono" text-anchor="middle">8 requests · 1,000 tokens</text>
+<text x="30" y="414" class="lead">Shared token pool</text>
+<text x="199" y="450" class="medium work" text-anchor="middle">A debits</text>
+<path d="M199 460 L199 478" class="work-edge" stroke-width="2.7"/>
+<path d="M194 470 L199 478 L204 470" class="work-edge" stroke-width="2.7"/>
+<rect x="30" y="484" width="338" height="52" rx="11" class="surface" stroke-width="1.6"/>
+<text x="199" y="518" class="medium mono" text-anchor="middle">A · 8 requests</text>
+<text x="560" y="450" class="medium work" text-anchor="middle">B debits</text>
+<path d="M560 460 L560 478" class="work-edge" stroke-width="2.7"/>
+<path d="M555 470 L560 478 L565 470" class="work-edge" stroke-width="2.7"/>
+<rect x="391" y="484" width="338" height="52" rx="11" class="surface" stroke-width="1.6"/>
+<text x="560" y="518" class="medium mono" text-anchor="middle">B · 8 requests</text>
+<path d="M199 459 H19 V575 H208 M560 459 H741 V575 H552" class="work-edge" stroke-width="2.7"/>
+<path d="M208 575 L218 575" class="work-edge" stroke-width="2.7"/>
+<path d="M210 570 L218 575 L210 580" class="work-edge" stroke-width="2.7"/>
+<path d="M552 575 L542 575" class="work-edge" stroke-width="2.7"/>
+<path d="M550 570 L542 575 L550 580" class="work-edge" stroke-width="2.7"/>
+<rect x="222" y="548" width="316" height="55" rx="11" class="decision-bg" stroke-width="1.6"/>
+<text x="380" y="583" class="medium decision mono" text-anchor="middle">1,000 tokens total</text>
+<text x="30" y="631" class="muted">Arrows in the scope maps show which meters are debited.</text>
+</svg>

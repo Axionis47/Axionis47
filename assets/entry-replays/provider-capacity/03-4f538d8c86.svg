@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="696" viewBox="0 0 760 696" role="img" aria-labelledby="offer-comparison-title offer-comparison-desc">
+<title id="offer-comparison-title">When does changing the token scope or reset move the first withholding?</title>
+<desc id="offer-comparison-desc">Nine offers arrive at 0, 7, 14, 21, 28, 35, 42, 49 and 56 seconds. With separate token pools, A’s request cap withholds offer nine and eight verify. With the aligned shared pool, five offers verify and the empty token pool first withholds offer six at 35 seconds, with three requests per route left. A shared token reset at 34 seconds restores 1,000 tokens before offer six. Eight verify and A’s request cap again withholds offer nine, with 400 shared tokens left.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">Watch the binding meter change</text>
+<text x="30" y="87" class="muted">Same nine offers · 100 tokens per call · 8 requests per route</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<text x="30" y="140" class="medium">Offer number</text>
+<text x="730" y="140" class="muted" text-anchor="end">Intake time in seconds</text>
+<text x="55" y="174" class="medium mono" text-anchor="middle">1</text>
+<text x="55" y="205" class="muted mono" text-anchor="middle">0</text>
+<text x="136" y="174" class="medium mono" text-anchor="middle">2</text>
+<text x="136" y="205" class="muted mono" text-anchor="middle">7</text>
+<text x="217" y="174" class="medium mono" text-anchor="middle">3</text>
+<text x="217" y="205" class="muted mono" text-anchor="middle">14</text>
+<text x="298" y="174" class="medium mono" text-anchor="middle">4</text>
+<text x="298" y="205" class="muted mono" text-anchor="middle">21</text>
+<text x="379" y="174" class="medium mono" text-anchor="middle">5</text>
+<text x="379" y="205" class="muted mono" text-anchor="middle">28</text>
+<text x="460" y="174" class="medium mono" text-anchor="middle">6</text>
+<text x="460" y="205" class="muted mono" text-anchor="middle">35</text>
+<text x="541" y="174" class="medium mono" text-anchor="middle">7</text>
+<text x="541" y="205" class="muted mono" text-anchor="middle">42</text>
+<text x="622" y="174" class="medium mono" text-anchor="middle">8</text>
+<text x="622" y="205" class="muted mono" text-anchor="middle">49</text>
+<text x="703" y="174" class="medium mono" text-anchor="middle">9</text>
+<text x="703" y="205" class="muted mono" text-anchor="middle">56</text>
+<rect x="30" y="224" width="700" height="123" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="257" class="lead">Separate pools · reset at 60 s</text>
+<text x="710" y="257" class="medium info mono" text-anchor="end">8/9 verified</text>
+<circle cx="55" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M50 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="136" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M131 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="217" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M212 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="298" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M293 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="379" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M374 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="460" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M455 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="541" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M536 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="622" cy="289" r="12" class="info-bg" stroke-width="2"/>
+<path d="M617 289 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="703" cy="289" r="13" class="gate-bg" stroke-width="2"/>
+<path d="M698 284 l10 10 M708 284 l-10 10" class="gate-edge" stroke-width="2.4"/>
+<text x="47" y="333" class="medium gate mono">Offer 9 held · A has 0 requests and 200 tokens</text>
+<rect x="30" y="356" width="700" height="123" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="389" class="lead">Shared pool · reset at 60 s</text>
+<text x="710" y="389" class="medium info mono" text-anchor="end">5/9 verified</text>
+<circle cx="55" cy="421" r="12" class="info-bg" stroke-width="2"/>
+<path d="M50 421 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="136" cy="421" r="12" class="info-bg" stroke-width="2"/>
+<path d="M131 421 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="217" cy="421" r="12" class="info-bg" stroke-width="2"/>
+<path d="M212 421 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="298" cy="421" r="12" class="info-bg" stroke-width="2"/>
+<path d="M293 421 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="379" cy="421" r="12" class="info-bg" stroke-width="2"/>
+<path d="M374 421 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="460" cy="421" r="13" class="gate-bg" stroke-width="2"/>
+<path d="M455 416 l10 10 M465 416 l-10 10" class="gate-edge" stroke-width="2.4"/>
+<circle cx="541" cy="421" r="11" class="outline" stroke-width="2"/>
+<circle cx="622" cy="421" r="11" class="outline" stroke-width="2"/>
+<circle cx="703" cy="421" r="11" class="outline" stroke-width="2"/>
+<text x="47" y="465" class="medium gate mono">Offer 6 held · 0 tokens, 3 requests per route</text>
+<rect x="30" y="488" width="700" height="123" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="521" class="lead">Shared tokens reset at 34 s</text>
+<text x="710" y="521" class="medium info mono" text-anchor="end">8/9 verified</text>
+<circle cx="55" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M50 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="136" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M131 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="217" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M212 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="298" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M293 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="379" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M374 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="460" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M455 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="541" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M536 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="622" cy="553" r="12" class="info-bg" stroke-width="2"/>
+<path d="M617 553 l4 4 l7 -8" class="info-edge" stroke-width="2.3"/>
+<circle cx="703" cy="553" r="13" class="gate-bg" stroke-width="2"/>
+<path d="M698 548 l10 10 M708 548 l-10 10" class="gate-edge" stroke-width="2.4"/>
+<path d="M448.42857142857144 535 V543 M448.42857142857144 563 V573" class="decision-edge" stroke-width="2.7" stroke-dasharray="3 4"/>
+<text x="47" y="597" class="medium gate mono">Offer 9 held · A has 0 requests, pool has 400 tokens</text>
+<path d="M33 634 H57" class="decision-edge" stroke-width="2.7" stroke-dasharray="3 4"/>
+<text x="68" y="642" class="decision medium">Reset restores 1,000 tokens. Requests reset at 60 s.</text>
+<text x="30" y="676" class="muted">Check = verified · cross = first hold · open = later miss</text>
+</svg>

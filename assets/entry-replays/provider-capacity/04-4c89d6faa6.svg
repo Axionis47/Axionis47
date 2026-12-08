@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="814" viewBox="0 0 760 814" role="img" aria-labelledby="grant-revalidation-title grant-revalidation-desc">
+<title id="grant-revalidation-title">How does a new requirement change exposure under the same unused grant?</title>
+<desc id="grant-revalidation-desc">At 35.8 seconds the dispatcher spends one slot and records 100 uncovered exposure against 150 native units. At 35.9 seconds it applies a rule that raises demand to 120, with the recorded exposure still at 100 and recorded headroom at 50. Revalidation excludes the old exposure in the fit check and atomically replaces it with 120, leaving 30 units for others. With remaining guards satisfied, the transport binds one destination ID at first use at 36 seconds. The native gate decides its own disposition.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">Revalidate the same unused grant</text>
+<text x="30" y="87" class="muted">One basis · 150 native units · no other commitments</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<path d="M45 159 V697" class="decision-edge" stroke-width="2.8"/>
+<circle cx="45" cy="160" r="8" class="decision-bg" stroke-width="2"/>
+<rect x="68" y="130" width="662" height="145" rx="11" class="surface" stroke-width="1.6"/>
+<text x="88" y="168" class="lead mono">35.8 s · Dispatcher owns</text>
+<text x="88" y="199" class="muted">One slot spent · grant unused</text>
+<rect x="88" y="218" width="612" height="40" rx="7" class="info-bg" stroke-width="1.6"/>
+<rect x="88" y="218" width="408.0" height="40" rx="7" class="decision-bg" stroke-width="1.6"/>
+<text x="100" y="246" class="medium decision mono">100 exposure</text>
+<text x="687" y="246" class="medium info mono" text-anchor="end">50 free</text>
+<circle cx="45" cy="320" r="8" class="decision-bg" stroke-width="2"/>
+<rect x="68" y="290" width="662" height="145" rx="11" class="surface" stroke-width="1.6"/>
+<text x="88" y="328" class="lead mono">35.9 s · Dispatcher applies the new rule</text>
+<text x="88" y="359" class="muted">Requirement rises to 120. Recorded exposure stays.</text>
+<rect x="88" y="378" width="612" height="40" rx="7" class="info-bg" stroke-width="1.6"/>
+<rect x="88" y="378" width="408.0" height="40" rx="7" class="decision-bg" stroke-width="1.6"/>
+<text x="100" y="406" class="medium decision mono">100 exposure</text>
+<text x="687" y="406" class="medium info mono" text-anchor="end">50 free</text>
+<circle cx="45" cy="480" r="8" class="decision-bg" stroke-width="2"/>
+<rect x="68" y="450" width="662" height="145" rx="11" class="surface" stroke-width="1.6"/>
+<text x="88" y="488" class="lead mono">Dispatcher revalidates and replaces exposure</text>
+<text x="88" y="519" class="muted">120 fits after excluding the old exposure.</text>
+<rect x="88" y="538" width="612" height="40" rx="7" class="info-bg" stroke-width="1.6"/>
+<rect x="88" y="538" width="489.6" height="40" rx="7" class="decision-bg" stroke-width="1.6"/>
+<text x="100" y="566" class="medium decision mono">120 exposure</text>
+<text x="687" y="566" class="medium info mono" text-anchor="end">30 free</text>
+<circle cx="45" cy="697" r="8" class="decision-bg" stroke-width="2"/>
+<rect x="68" y="667" width="662" height="100" rx="11" class="surface" stroke-width="1.6"/>
+<text x="88" y="705" class="lead mono">36 s · Transport makes first use</text>
+<text x="88" y="736" class="muted">Same grant binds one ID when guards pass.</text>
+<text x="88" y="634" class="medium decision">Same unused grant · original slot spend</text>
+<text x="68" y="798" class="medium work">The provider still decides native disposition.</text>
+</svg>

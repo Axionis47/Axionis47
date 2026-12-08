@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="653" viewBox="0 0 760 653" role="img" aria-labelledby="common-units-title common-units-desc">
+<title id="common-units-title">Which quota rate is smallest and when does the gate first block?</title>
+<desc id="common-units-desc">Convert recurring allowance and occupied slots to rates over the same counted population. An added A allowance of 12,000 units per hour at 100 units per pair adds a ceiling of two pairs per minute. At eight A admissions per minute and 100 hourly units per admission, hourly credit is 2,400 before 720 seconds and zero at 900 seconds, when the hourly gate first withholds an otherwise minute-eligible A.</desc>
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #f6f8fa; --line: #c1cad4;
+  --ink: #1f2328; --muted: #46566a;
+  --work: #0550ae; --work-bg: #eaf4ff;
+  --info: #11634f; --info-bg: #e5f5ef;
+  --decision: #6639ba; --decision-bg: #f1ebfc;
+  --gate: #8b4b00; --gate-bg: #fff3da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #161b22; --line: #465268;
+    --ink: #e6edf3; --muted: #b2bfd0;
+    --work: #79c0ff; --work-bg: #142642;
+    --info: #7ae0c3; --info-bg: #122d28;
+    --decision: #d2baff; --decision-bg: #2a2142;
+    --gate: #ffc579; --gate-bg: #38291a;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); font-size: 25px; }
+.title { font-size: 37px; font-weight: 720; letter-spacing: -0.9px; }
+.lead { font-size: 27px; font-weight: 670; }
+.medium { font-weight: 650; }
+.value { font-size: 35px; font-weight: 730; letter-spacing: -0.55px; }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { fill: var(--muted); }
+.work { fill: var(--work); }
+.info { fill: var(--info); }
+.decision { fill: var(--decision); }
+.gate { fill: var(--gate); }
+.surface { fill: var(--surface); stroke: var(--line); }
+.work-bg { fill: var(--work-bg); stroke: var(--work); }
+.info-bg { fill: var(--info-bg); stroke: var(--info); }
+.decision-bg { fill: var(--decision-bg); stroke: var(--decision); }
+.gate-bg { fill: var(--gate-bg); stroke: var(--gate); }
+.edge { stroke: var(--line); }
+.work-edge { stroke: var(--work); }
+.info-edge { stroke: var(--info); }
+.decision-edge { stroke: var(--decision); }
+.gate-edge { stroke: var(--gate); }
+.outline { fill: none; stroke: var(--line); }
+.edge, .work-edge, .info-edge, .decision-edge, .gate-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<text x="28" y="50" class="title">Compare rates, then check the gate</text>
+<text x="30" y="87" class="muted">Use the same counted cohort to compare allowance and slots.</text>
+<path d="M30 109 H730" class="edge" stroke-width="1.5"/>
+<rect x="30" y="126" width="341" height="144" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="158" class="lead">Allowance ceiling</text>
+<text x="47" y="198" class="medium">Allowance ÷</text>
+<text x="47" y="238" class="muted">(minutes × usage per pair)</text>
+<rect x="388" y="126" width="342" height="144" rx="11" class="surface" stroke-width="1.6"/>
+<text x="405" y="158" class="lead">Occupancy ceiling</text>
+<text x="405" y="198" class="medium">Slots ÷ (occupied</text>
+<text x="405" y="238" class="muted">slot-minutes per pair)</text>
+<text x="380" y="305" class="medium decision" text-anchor="middle">Smallest enforced rate sets the consumption ceiling</text>
+<rect x="30" y="331" width="700" height="100" rx="11" class="decision-bg" stroke-width="1.6"/>
+<text x="48" y="366" class="medium decision">Add A’s hourly meter to the recurring minute workload</text>
+<text x="48" y="407" class="value decision mono">12,000 ÷ (60 × 100) = 2 pairs/min</text>
+<text x="30" y="468" class="lead">Check credit before the debit at each gate.</text>
+<text x="30" y="503" class="medium mono">8 A admissions/min × 100 units each = 800 units/min</text>
+<rect x="30" y="523" width="327" height="108" rx="11" class="surface" stroke-width="1.6"/>
+<text x="47" y="554" class="medium mono">Before t = 720 s</text>
+<text x="47" y="584" class="muted">12 minutes of debits</text>
+<text x="47" y="614" class="medium mono">2,400 hourly units left</text>
+<path d="M367 576 L391 576" class="decision-edge" stroke-width="2.7" stroke-dasharray="3 5"/>
+<path d="M383 571 L391 576 L383 581" class="decision-edge" stroke-width="2.7"/>
+<rect x="401" y="523" width="329" height="108" rx="11" class="gate-bg" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="420" y="554" class="medium gate mono">At t = 900 s</text>
+<text x="420" y="584" class="medium gate mono">0 hourly units left</text>
+<text x="420" y="614" class="gate">First minute-eligible A held</text>
+</svg>
