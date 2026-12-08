@@ -69,6 +69,21 @@ The harness assembles the context, exposes available tools, validates model outp
 | [Autonomy](wrapping-layer/autonomy.md) | Who chooses the next step and decides when to stop? |
 | [Memory](wrapping-layer/memory.md) | What should survive across runs, and when should it expire? |
 
+## How ontology shapes tool choices
+
+Purchase order `PO-42` is waiting for release. Finance lists vendor `V-17`. The supplier registry shows that supplier `S-58` is cleared. The user asks the agent to release this purchase and grants it permission to do so once the supplier is verified.
+
+1. **OWL defines how the records connect.** A verified company mapping links `V-17` to `S-58`. The OWL reasoner follows that mapping and derives that `S-58` supplies `PO-42`. [OWL property chains](https://www.w3.org/TR/owl2-primer/#Property_Chains)
+2. **SHACL checks the evidence.** The validator checks that the data contains exactly one resolved supplier for the purchase and records clearance for that same supplier. [SHACL validation](https://www.w3.org/TR/shacl/#validation)
+3. **The harness uses the result to choose tools.** With this evidence and permission, a release goal makes **Release purchase** available for `PO-42`. A review-only goal limits the agent to inspection.
+
+Suppose the vendor mapping is missing. The harness can handle that gap in two ways.
+
+- **Filter before the model call.** Offer **Look up supplier** and **Request review**. The agent chooses how to investigate or when to ask for help. Filter up front when the current state already rules out a tool.
+- **Check after a proposal.** Offer a broader tool list. If the agent proposes release, return “Supplier mapping missing” so it can try a lookup next. This costs an extra attempt for a known gap. Feedback is useful when a check depends on the specific record or arguments the agent proposes.
+
+In both designs, the harness checks that a proposed release matches the active goal and purchase. The purchase service checks the current purchase state, supplier clearance, and caller permission as part of applying the release. This helps with long-tail cases because the agent can try different ways to resolve an unfamiliar vendor ID under the same release rule. If the evidence stays unresolved, it can request review.
+
 ---
 
 # EVALS AND GUARDRAILS
