@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="figure-root" width="720" height="1093" viewBox="0 0 720 1093" role="img" aria-labelledby="effect-proof-title" aria-describedby="effect-proof-desc">
+<title id="effect-proof-title">A queue cut must cover a prior claim through final commit</title>
+<desc id="effect-proof-desc">Operation k has one issued claim p and its outcome is unknown. An arrival-only cut leaves admitted p able to commit, so redispatch holds. A verified no-commit cut covering p and replays through final commit can support recovery. With a₀ bound to h₀ and scope F selecting q, the controller rechecks live dependencies at issuance under the same control revision. If h₁ binds first, it durably denies q and keeps membership {p} with one spent issuance. If q issues first under the other guards, it retains a₀. Membership becomes {p, q} with two spent issuances before send. The queue still checks live dependencies at final commit.</desc>
+<style>
+svg.figure-root { color-scheme: light dark; --paper:#fff; --ink:#1f2328; --sub:#485665; --line:#cbd4de;
+  --neutral:#f6f8fa; --teal:#11634f; --teal-pale:#eaf7f2; --blue:#0550ae; --blue-pale:#eef5ff;
+  --violet:#6639ba; --violet-pale:#f3edfd; --amber:#8b4b00; --amber-pale:#fff5e3;
+  --rose:#a40e32; --rose-pale:#fff0f3; }
+svg.figure-root[data-theme="dark"] { --paper:#0d1117; --ink:#e6edf3; --sub:#b4c0ce; --line:#3d4956; --neutral:#161b22;
+  --teal:#7ae0c3; --teal-pale:#102b26; --blue:#93caff; --blue-pale:#132740;
+  --violet:#d2baff; --violet-pale:#271b3c; --amber:#ffc579; --amber-pale:#302311;
+  --rose:#ffa6b5; --rose-pale:#361c27; }
+@media (prefers-color-scheme: dark) {
+ svg.figure-root:not([data-theme="light"]) { --paper:#0d1117; --ink:#e6edf3; --sub:#b4c0ce; --line:#3d4956; --neutral:#161b22;
+  --teal:#7ae0c3; --teal-pale:#102b26; --blue:#93caff; --blue-pale:#132740;
+  --violet:#d2baff; --violet-pale:#271b3c; --amber:#ffc579; --amber-pale:#302311;
+  --rose:#ffa6b5; --rose-pale:#361c27; }
+}
+text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.title {font-size:34px;font-weight:710;letter-spacing:-.65px}
+.kicker {font-size:19px;font-weight:700;letter-spacing:1.8px;fill:var(--sub)}
+.label {font-size:27px;font-weight:700;letter-spacing:-.25px}
+.copy {font-size:24px;font-weight:510}
+.dense {font-size:22px;font-weight:510}
+.small {font-size:20px;font-weight:650}
+.muted {fill:var(--sub)}
+.neutral {--stroke:var(--line);--fill:var(--neutral);--accent:var(--ink)}
+.teal {--stroke:var(--teal);--fill:var(--teal-pale);--accent:var(--teal)}
+.blue {--stroke:var(--blue);--fill:var(--blue-pale);--accent:var(--blue)}
+.violet {--stroke:var(--violet);--fill:var(--violet-pale);--accent:var(--violet)}
+.amber {--stroke:var(--amber);--fill:var(--amber-pale);--accent:var(--amber)}
+.rose {--stroke:var(--rose);--fill:var(--rose-pale);--accent:var(--rose)}
+.accent {fill:var(--accent,var(--ink))}
+.box {fill:var(--fill);stroke:var(--stroke);stroke-width:1.45}
+.blocked {stroke-dasharray:7 5}
+.wire {fill:none;stroke:var(--accent,var(--sub));stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.arrow {fill:var(--accent,var(--sub))}
+.mark {fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.legend-line {stroke:var(--line);stroke-width:1.5}
+</style>
+<rect x="6" y="6" width="708" height="1081" rx="17" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="20" y="39" class="kicker">QUEUE FENCE FOR k</text><text x="20" y="83" class="title">How far does the queue cut reach?</text><g class="neutral" data-stage="1"><rect x="20" y="111" width="680" height="88" rx="12" class="box"/><text x="38" y="143" class="label accent">Operation k · outcome unknown</text><text x="38" y="173" class="copy">Issued membership {p} · 1 claim issuance spent</text></g><g data-stage="2"><path d="M360 200 V222 H185 V245" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(185 245) rotate(0)"/><path d="M360 222 H535 V245" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(535 245) rotate(0)"/><g class="amber"><rect x="20" y="250" width="330" height="215" rx="12" class="box"/></g><text x="38" y="282" class="copy accent amber">Arrival-only cut</text><text x="62" y="326" class="dense">Arrival gate</text><text x="62" y="382" class="dense">p already admitted</text><text x="62" y="435" class="dense">Final commit</text><path d="M43 318 V427" class="wire "/><rect x="36" y="311" width="14" height="14" rx="1.5" class="mark blue"/><circle cx="43" cy="374" r="8" class="mark blue"/><path d="M43 418 l9 9 -9 9 -9 -9 Z" class="mark rose"/><path d="M310 308 H323 V322 H310" class="wire amber blocked"/><path d="M199 426 H306" class="wire amber"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow amber" transform="translate(306 426) rotate(-90)"/><g class="violet"><rect x="370" y="250" width="330" height="215" rx="12" class="box"/></g><text x="388" y="282" class="copy accent violet">Fence through final commit</text><text x="412" y="326" class="dense">Arrival gate</text><text x="412" y="382" class="dense">p already admitted</text><text x="412" y="435" class="dense">Final commit</text><path d="M393 318 V427" class="wire "/><rect x="386" y="311" width="14" height="14" rx="1.5" class="mark blue"/><circle cx="393" cy="374" r="8" class="mark blue"/><path d="M393 418 l9 9 -9 9 -9 -9 Z" class="mark rose"/><path d="M660 308 H673 V432 H660" class="wire violet"/><path d="M549 426 H656" class="wire violet"/><path d="M615 416 l15 20 M630 416 l-15 20" class="wire violet"/></g><g data-stage="3"><path d="M185 466 V490" class="wire amber"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow amber" transform="translate(185 490) rotate(0)"/><path d="M535 466 V490" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(535 490) rotate(0)"/></g><g class="amber" data-stage="3"><rect x="20" y="495" width="330" height="122" rx="12" class="box blocked"/><text x="38" y="527" class="copy accent">Hold redispatch</text><text x="38" y="557" class="dense">Admitted p can still commit.</text><text x="38" y="583" class="dense">Membership {p} · 1 spent</text></g><g class="violet" data-stage="3"><rect x="370" y="495" width="330" height="122" rx="12" class="box"/><text x="388" y="527" class="copy accent">Covering proof verified</text><text x="388" y="557" class="dense">No commit, with p and</text><text x="388" y="583" class="dense">its replays fenced.</text></g><g data-stage="4"><path d="M535 618 V650" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(535 650) rotate(0)"/></g><g class="violet" data-stage="4"><rect x="20" y="655" width="680" height="138" rx="12" class="box"/><text x="38" y="687" class="label accent">Controller rechecks before issuing q for k</text><text x="38" y="717" class="copy">Scope F selects q using admission a₀ under h₀.</text><text x="38" y="743" class="copy">Check live dependencies plus the other issuance guards.</text><text x="38" y="769" class="copy">Same control revision in both orders.</text></g><g data-stage="5"><path d="M360 794 V819 H185 V838" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(185 838) rotate(0)"/><path d="M360 819 H535 V838" class="wire amber blocked"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow amber" transform="translate(535 838) rotate(0)"/></g><g class="violet" data-stage="5"><rect x="20" y="843" width="330" height="143" rx="12" class="box"/><text x="38" y="875" class="copy accent">q issues before h₁</text><text x="38" y="905" class="dense">Retain a₀. Record before send.</text><text x="38" y="931" class="dense">Membership {p, q} · 2 spent</text><text x="38" y="957" class="dense">Queue still checks at commit.</text></g><g class="amber" data-stage="5"><rect x="370" y="843" width="330" height="143" rx="12" class="box blocked"/><text x="388" y="875" class="copy accent">h₁ binds before issuance</text><text x="388" y="905" class="dense">a₀ is stale. Durably deny q.</text><text x="388" y="931" class="dense">Membership {p} · 1 spent</text><text x="388" y="957" class="dense">F stays current and unspent.</text></g><path d="M20 1026 H700" class="legend-line"/><rect x="22" y="1042" width="14" height="14" rx="1.5" class="mark blue"/><text x="45" y="1056" class="small muted">Arrival</text><circle cx="197" cy="1049" r="8" class="mark blue"/><text x="213" y="1056" class="small muted">Admitted path</text><path d="M435 1040 l9 9 -9 9 -9 -9 Z" class="mark rose"/><text x="451" y="1056" class="small muted">Final-commit gate</text>
+</svg>

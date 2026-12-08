@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="figure-root" width="720" height="831" viewBox="0 0 720 831" role="img" aria-labelledby="compatible-request-title" aria-describedby="compatible-request-desc">
+<title id="compatible-request-title">Capability loss before take under two egress policies</title>
+<desc id="compatible-request-desc">One confirmed charge freezes invocation I and its required mode, route, adapter and grant. The last eligible path is lost before take and there is no covering reservation. With other guards satisfied, strict egress seals the unused opportunity. After exact exclusion proof it is final unused with one charge, zero takes and an empty stop field. Production-only egress may take, spending the opportunity and recording one take. Intake and serving still have to attest to actual delivered input, settings and compatible production for output to be usable.</desc>
+<style>
+svg.figure-root { color-scheme: light dark; --paper:#fff; --ink:#1f2328; --sub:#485665; --line:#cbd4de;
+  --neutral:#f6f8fa; --teal:#11634f; --teal-pale:#eaf7f2; --blue:#0550ae; --blue-pale:#eef5ff;
+  --violet:#6639ba; --violet-pale:#f3edfd; --amber:#8b4b00; --amber-pale:#fff5e3;
+  --rose:#a40e32; --rose-pale:#fff0f3; }
+svg.figure-root[data-theme="dark"] { --paper:#0d1117; --ink:#e6edf3; --sub:#b4c0ce; --line:#3d4956; --neutral:#161b22;
+  --teal:#7ae0c3; --teal-pale:#102b26; --blue:#93caff; --blue-pale:#132740;
+  --violet:#d2baff; --violet-pale:#271b3c; --amber:#ffc579; --amber-pale:#302311;
+  --rose:#ffa6b5; --rose-pale:#361c27; }
+@media (prefers-color-scheme: dark) {
+ svg.figure-root:not([data-theme="light"]) { --paper:#0d1117; --ink:#e6edf3; --sub:#b4c0ce; --line:#3d4956; --neutral:#161b22;
+  --teal:#7ae0c3; --teal-pale:#102b26; --blue:#93caff; --blue-pale:#132740;
+  --violet:#d2baff; --violet-pale:#271b3c; --amber:#ffc579; --amber-pale:#302311;
+  --rose:#ffa6b5; --rose-pale:#361c27; }
+}
+text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.title {font-size:34px;font-weight:710;letter-spacing:-.65px}
+.kicker {font-size:19px;font-weight:700;letter-spacing:1.8px;fill:var(--sub)}
+.label {font-size:27px;font-weight:700;letter-spacing:-.25px}
+.copy {font-size:24px;font-weight:510}
+.dense {font-size:22px;font-weight:510}
+.small {font-size:20px;font-weight:650}
+.muted {fill:var(--sub)}
+.neutral {--stroke:var(--line);--fill:var(--neutral);--accent:var(--ink)}
+.teal {--stroke:var(--teal);--fill:var(--teal-pale);--accent:var(--teal)}
+.blue {--stroke:var(--blue);--fill:var(--blue-pale);--accent:var(--blue)}
+.violet {--stroke:var(--violet);--fill:var(--violet-pale);--accent:var(--violet)}
+.amber {--stroke:var(--amber);--fill:var(--amber-pale);--accent:var(--amber)}
+.rose {--stroke:var(--rose);--fill:var(--rose-pale);--accent:var(--rose)}
+.accent {fill:var(--accent,var(--ink))}
+.box {fill:var(--fill);stroke:var(--stroke);stroke-width:1.45}
+.blocked {stroke-dasharray:7 5}
+.wire {fill:none;stroke:var(--accent,var(--sub));stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.arrow {fill:var(--accent,var(--sub))}
+.mark {fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.legend-line {stroke:var(--line);stroke-width:1.5}
+</style>
+<rect x="6" y="6" width="708" height="819" rx="17" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="20" y="39" class="kicker">FROZEN INVOCATION</text><text x="20" y="83" class="title">The required mode is lost before take</text><g class="violet" data-stage="1"><rect x="20" y="112" width="680" height="119" rx="12" class="box"/><text x="38" y="144" class="label accent">Controller charges invocation I</text><text x="38" y="174" class="copy">Freeze required mode, route, adapter and grant.</text><text x="38" y="200" class="copy">Native-only or versioned translation, as C allows.</text></g><g transform="translate(0 32)"><g data-stage="2"><path d="M360 200 V225" class="wire amber"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow amber" transform="translate(360 225) rotate(0)"/></g><g class="amber" data-stage="2"><rect x="20" y="230" width="680" height="112" rx="12" class="box"/><text x="38" y="262" class="label accent">Last eligible path disappears</text><text x="38" y="292" class="copy">No covering reservation. Other take guards pass.</text><text x="38" y="318" class="copy">The capability change is ordered before take.</text></g><g data-stage="3"><path d="M360 343 V362 H185 V380" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(185 380) rotate(0)"/><path d="M360 362 H535 V380" class="wire violet"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow violet" transform="translate(535 380) rotate(0)"/></g><g class="amber" data-stage="3"><rect x="20" y="385" width="330" height="113" rx="12" class="box"/><text x="38" y="417" class="label accent">Strict egress</text><text x="38" y="447" class="copy">Seal for capability loss</text><text x="38" y="473" class="copy">1 charge · 0 takes</text></g><g class="blue" data-stage="3"><rect x="370" y="385" width="330" height="113" rx="12" class="box"/><text x="388" y="417" class="copy accent">Production-only egress</text><text x="388" y="447" class="dense">Take may proceed</text><text x="388" y="473" class="dense">1 charge · 1 take if taken</text></g><g data-stage="4"><path d="M185 499 V523" class="wire amber"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow amber" transform="translate(185 523) rotate(0)"/><path d="M535 499 V523" class="wire teal"/><path d="M -6 -6 L 6 -6 L 0 2 Z" class="arrow teal" transform="translate(535 523) rotate(0)"/></g><g class="amber" data-stage="4"><rect x="20" y="528" width="330" height="137" rx="12" class="box blocked"/><text x="38" y="560" class="copy accent">Exact all-sender proof</text><text x="38" y="590" class="dense">Final unused</text><text x="38" y="616" class="dense">Empty stop field</text><text x="38" y="642" class="dense">Seal holds on restoration</text></g><g class="teal" data-stage="4"><rect x="370" y="528" width="330" height="137" rx="12" class="box"/><text x="388" y="560" class="copy accent">Actual use still checked</text><text x="388" y="590" class="dense">Intake attests delivery</text><text x="388" y="616" class="dense">Serving attests required</text><text x="388" y="642" class="dense">mode in actual production</text></g><g class="neutral" data-stage="4"><rect x="20" y="690" width="680" height="52" rx="12" class="box"/><text x="360.0" y="725.0" class="copy accent" text-anchor="middle">A take counts even while readiness waits for proof.</text></g><path d="M20 746 H700" class="legend-line"/><path d="M29 760 l9 9 -9 9 -9 -9 Z" class="mark violet"/><text x="45" y="776" class="small muted">Frozen binding</text><rect x="263" y="762" width="14" height="14" rx="1.5" class="mark amber"/><text x="286" y="776" class="small muted">Egress guard</text><circle cx="507" cy="769" r="8" class="mark teal"/><text x="523" y="776" class="small muted">Actual evidence</text></g>
+</svg>
