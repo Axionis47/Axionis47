@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="988" viewBox="0 0 640 988" role="img" aria-labelledby="verify-handoff-and-write-title verify-handoff-and-write-desc" data-section="Verify the handoff and close the plan write">
+<title id="verify-handoff-and-write-title">What can e₁ commit?</title>
+<desc id="verify-handoff-and-write-desc">The verified q₁ manifest and correlated response support the east intent e₁. At the actual write the plan owner checks current support and the exact effect authorization for e₁, with its write grant, exclusive first-commit endpoint and any effective fence. If r₂ takes effect after the owner reads r₁ but before the write, proof of r₂ and zero prior commitment yields a matched refusal. Unknown decisive order leaves e₁ pending. The accepted manifest still records what q₁ received.</desc>
+<metadata>Approved receipt 7f0b592dc1f74d25b5c6b7ef319d925d, page SHA-256 f387c3c497e4daf83f538b48ac2dd791febace074b4d2e2f7d1ae64caf7400e0</metadata>
+<style>
+svg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  --canvas:#fff; --ink:#1f2328; --muted:#454f5b; --line:#c8d0d9;
+  --neutral:#f6f8fa; --blue:#074b9f; --blue-bg:#edf5ff;
+  --teal:#115e49; --teal-bg:#eaf8f2; --violet:#5d3290; --violet-bg:#f4edff;
+  --amber:#784700; --amber-bg:#fff5de; --rose:#962747; --rose-bg:#fff0f4;
+}
+@media(prefers-color-scheme:dark) {
+  svg {
+    --canvas:#0d1117; --ink:#f0f3f6; --muted:#c0cad6; --line:#454f5f;
+    --neutral:#171e27; --blue:#a5cbff; --blue-bg:#142641;
+    --teal:#97e0c5; --teal-bg:#142c27; --violet:#dbc2ff; --violet-bg:#281f3e;
+    --amber:#ffcf82; --amber-bg:#342710; --rose:#ffb5c9; --rose-bg:#361f2a;
+  }
+}
+text { fill:var(--ink); font-size:22px; }
+.title { font-size:33px; font-weight:740; letter-spacing:-.6px; }
+.heading { font-size:25px; font-weight:730; letter-spacing:-.2px; }
+.label { font-size:22px; font-weight:730; }
+.muted { fill:var(--muted); }
+.canvas { fill:var(--canvas); stroke:var(--line); }
+.card { fill:var(--neutral); stroke:var(--line); stroke-width:1.4; }
+.work { --accent:var(--blue); --tint:var(--blue-bg); }
+.info { --accent:var(--teal); --tint:var(--teal-bg); }
+.check { --accent:var(--violet); --tint:var(--violet-bg); }
+.wait { --accent:var(--amber); --tint:var(--amber-bg); }
+.effect { --accent:var(--rose); --tint:var(--rose-bg); }
+.card:is(.work,.info,.check,.wait,.effect) { fill:var(--tint); }
+.dash { stroke:var(--amber); stroke-dasharray:5 4; }
+.accent { fill:var(--accent,var(--muted)); }
+.rule { stroke:var(--line); stroke-width:1.4; }
+.edge { stroke:var(--muted); stroke-width:1.7; fill:none; }
+.arrowhead { fill:var(--muted); }
+</style>
+<rect class="canvas" x="1" y="1" width="638" height="986" rx="18"/>
+<text x="24" y="56" class="title">What can e₁ commit?</text>
+<text x="25" y="89" class="muted">Two source orders for the same accepted q₁.</text>
+<g data-mark="acceptance">
+<rect class="card info" x="24" y="113" width="592" height="129" rx="12"/>
+<text x="39" y="143" class="accent label info" data-max-x="605">Acceptance authority · first event before D</text>
+<text x="39" y="175" class="heading" data-max-x="605">q₁ received east from m₁ / r₁</text>
+<text x="39" y="205" class="" data-max-x="605">Check delivery authority, heads, revision, lineage,</text>
+<text x="39" y="231" class="" data-max-x="605">permitted set, rule, withdrawal and validity.</text>
+</g>
+<path class="edge" d="M320 243V260"/><path class="arrowhead" d="M315 259h10l-5 7z"/>
+<g data-mark="intent">
+<rect class="card check" x="24" y="268" width="592" height="102" rx="12"/>
+<text x="39" y="298" class="accent label check" data-max-x="605">Controller · verified manifest + correlated response</text>
+<text x="39" y="330" class="heading" data-max-x="605">Bind the immutable east intent e₁</text>
+<text x="39" y="360" class="" data-max-x="605">The plan owner reads m₁ / r₁ for e₁.</text>
+</g>
+<path class="edge" d="M320 372v12H166 M320 384H474"/>
+<path class="edge" d="M166 384V407"/><path class="arrowhead" d="M161 406h10l-5 7z"/>
+<path class="edge" d="M474 384V407"/><path class="arrowhead" d="M469 406h10l-5 7z"/>
+<g data-mark="stable">
+<rect class="card info" x="24" y="415" width="284" height="104" rx="12"/>
+<text x="39" y="445" class="accent label info" data-max-x="297">Source stays at r₁</text>
+<text x="39" y="477" class="heading" data-max-x="297">East stays current</text>
+<text x="39" y="507" class="" data-max-x="297">Head and support pass.</text>
+</g>
+<g data-mark="revision">
+<rect class="card wait" x="332" y="415" width="284" height="104" rx="12"/>
+<text x="347" y="445" class="accent label wait" data-max-x="605">Source moves to r₂</text>
+<text x="347" y="477" class="heading" data-max-x="605">East becomes stale</text>
+<text x="347" y="507" class="" data-max-x="605">After read, before write.</text>
+</g>
+<path class="edge" d="M166 520V537"/><path class="arrowhead" d="M161 536h10l-5 7z"/>
+<path class="edge" d="M474 520V537"/><path class="arrowhead" d="M469 536h10l-5 7z"/>
+<g data-mark="write-guard">
+<rect class="card check" x="24" y="545" width="592" height="235" rx="12"/>
+<text x="39" y="575" class="accent label check" data-max-x="605">Plan owner · actual write boundary</text>
+<text x="39" y="607" class="heading" data-max-x="605">Check e₁’s exact effect authorization</text>
+<text x="39" y="637" class="" data-max-x="605">Write grant holds and no effective fence bars e₁.</text>
+<text x="39" y="663" class="" data-max-x="605">Write precedes the exclusive first-commit endpoint.</text>
+<text x="39" y="689" class="" data-max-x="605">For run-bounded authority, the endpoint is D.</text>
+<text x="39" y="715" class="" data-max-x="605">Recheck delivered support, heads, revision,</text>
+<text x="39" y="741" class="" data-max-x="605">withdrawal and validity. Verify e₁ is still unset.</text>
+</g>
+<path class="edge" d="M166 781V808"/><path class="arrowhead" d="M161 807h10l-5 7z"/>
+<path class="edge" d="M474 781V808"/><path class="arrowhead" d="M469 807h10l-5 7z"/>
+<g data-mark="commit">
+<rect class="card effect" x="24" y="816" width="284" height="104" rx="12"/>
+<text x="39" y="846" class="accent label effect" data-max-x="297">All write guards pass</text>
+<text x="39" y="878" class="heading" data-max-x="297">Commit east</text>
+<text x="39" y="908" class="" data-max-x="297">Write + matched receipt.</text>
+</g>
+<g data-mark="refusal">
+<rect class="card wait dash" x="332" y="816" width="284" height="104" rx="12"/>
+<text x="347" y="846" class="accent label wait" data-max-x="605">Proved r₂ · intent unset</text>
+<text x="347" y="878" class="heading" data-max-x="605">Refuse e₁</text>
+<text x="347" y="908" class="" data-max-x="605">Matched owner refusal.</text>
+</g>
+<text x="25" y="956" class="muted">Unknown decisive order leaves e₁ pending.</text>
+</svg>

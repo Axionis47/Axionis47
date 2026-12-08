@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="729" viewBox="0 0 640 729" role="img" aria-labelledby="qualify-and-deliver-title qualify-and-deliver-desc" data-section="Qualify and deliver evidence for one request">
+<title id="qualify-and-deliver-title">Which version can q₂ qualify?</title>
+<desc id="qualify-and-deliver-desc">With a ranked inspection available, ranking spends it to inspect obsolete m₁ first. Evaluating m₁ uses the last run-wide stored evaluation and yields no selection. Exact lookup uses zero ranked inspections and can use the last stored evaluation on current m₂ to tentatively select west if the guards pass. With zero ranked inspections left, only exact lookup can reach a candidate in this comparison.</desc>
+<metadata>Approved receipt 7f0b592dc1f74d25b5c6b7ef319d925d, page SHA-256 f387c3c497e4daf83f538b48ac2dd791febace074b4d2e2f7d1ae64caf7400e0</metadata>
+<style>
+svg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  --canvas:#fff; --ink:#1f2328; --muted:#454f5b; --line:#c8d0d9;
+  --neutral:#f6f8fa; --blue:#074b9f; --blue-bg:#edf5ff;
+  --teal:#115e49; --teal-bg:#eaf8f2; --violet:#5d3290; --violet-bg:#f4edff;
+  --amber:#784700; --amber-bg:#fff5de; --rose:#962747; --rose-bg:#fff0f4;
+}
+@media(prefers-color-scheme:dark) {
+  svg {
+    --canvas:#0d1117; --ink:#f0f3f6; --muted:#c0cad6; --line:#454f5f;
+    --neutral:#171e27; --blue:#a5cbff; --blue-bg:#142641;
+    --teal:#97e0c5; --teal-bg:#142c27; --violet:#dbc2ff; --violet-bg:#281f3e;
+    --amber:#ffcf82; --amber-bg:#342710; --rose:#ffb5c9; --rose-bg:#361f2a;
+  }
+}
+text { fill:var(--ink); font-size:22px; }
+.title { font-size:33px; font-weight:740; letter-spacing:-.6px; }
+.heading { font-size:25px; font-weight:730; letter-spacing:-.2px; }
+.label { font-size:22px; font-weight:730; }
+.muted { fill:var(--muted); }
+.canvas { fill:var(--canvas); stroke:var(--line); }
+.card { fill:var(--neutral); stroke:var(--line); stroke-width:1.4; }
+.work { --accent:var(--blue); --tint:var(--blue-bg); }
+.info { --accent:var(--teal); --tint:var(--teal-bg); }
+.check { --accent:var(--violet); --tint:var(--violet-bg); }
+.wait { --accent:var(--amber); --tint:var(--amber-bg); }
+.effect { --accent:var(--rose); --tint:var(--rose-bg); }
+.card:is(.work,.info,.check,.wait,.effect) { fill:var(--tint); }
+.dash { stroke:var(--amber); stroke-dasharray:5 4; }
+.accent { fill:var(--accent,var(--muted)); }
+.rule { stroke:var(--line); stroke-width:1.4; }
+.edge { stroke:var(--muted); stroke-width:1.7; fill:none; }
+.arrowhead { fill:var(--muted); }
+</style>
+<rect class="canvas" x="1" y="1" width="638" height="727" rx="18"/>
+<text x="24" y="56" class="title">Which version can q₂ qualify?</text>
+<text x="25" y="89" class="muted">R₂ has 1 stored evaluation left.</text>
+<rect class="card info" x="24" y="113" width="592" height="129" rx="12"/>
+<text x="39" y="143" class="accent label info" data-max-x="605">Scoped region · q₂ open for qualification</text>
+<text x="39" y="175" class="heading" data-max-x="605">Obsolete m₁   |   current m₂</text>
+<text x="39" y="205" class="" data-max-x="605">Both routes draw from R₂’s remaining balance.</text>
+<text x="39" y="231" class="" data-max-x="605">Ranking requires an available ranked inspection.</text>
+<path class="edge" d="M320 243v12H166 M320 255H474"/>
+<path class="edge" d="M166 255V279"/><path class="arrowhead" d="M161 278h10l-5 7z"/>
+<path class="edge" d="M474 255V279"/><path class="arrowhead" d="M469 278h10l-5 7z"/>
+<rect class="card work" x="24" y="287" width="284" height="130" rx="12"/>
+<text x="39" y="317" class="accent label work" data-max-x="297">Ranked lookup</text>
+<text x="39" y="349" class="heading" data-max-x="297">First position: m₁</text>
+<text x="39" y="379" class="" data-max-x="297">1 ranked inspection spent</text>
+<text x="39" y="405" class="" data-max-x="297">m₂ ranks below m₁.</text>
+<rect class="card work" x="332" y="287" width="284" height="130" rx="12"/>
+<text x="347" y="317" class="accent label work" data-max-x="605">Exact lookup</text>
+<text x="347" y="349" class="heading" data-max-x="605">Exact result: m₂</text>
+<text x="347" y="379" class="" data-max-x="605">0 ranked inspections spent</text>
+<text x="347" y="405" class="" data-max-x="605">Resolve the scoped key.</text>
+<path class="edge" d="M166 418V436"/><path class="arrowhead" d="M161 435h10l-5 7z"/>
+<path class="edge" d="M474 418V436"/><path class="arrowhead" d="M469 435h10l-5 7z"/>
+<rect class="card wait dash" x="24" y="444" width="284" height="130" rx="12"/>
+<text x="39" y="474" class="accent label wait" data-max-x="297">Use 1 stored evaluation</text>
+<text x="39" y="506" class="heading" data-max-x="297">No selection</text>
+<text x="39" y="536" class="" data-max-x="297">m₁ is obsolete.</text>
+<text x="39" y="562" class="" data-max-x="297">0 evaluations remain.</text>
+<rect class="card check" x="332" y="444" width="284" height="130" rx="12"/>
+<text x="347" y="474" class="accent label check" data-max-x="605">Use 1 stored evaluation</text>
+<text x="347" y="506" class="heading" data-max-x="605">May select west (m₂)</text>
+<text x="347" y="536" class="" data-max-x="605">If eligibility checks pass.</text>
+<text x="347" y="562" class="" data-max-x="605">0 evaluations remain.</text>
+<text x="25" y="613" class="label" data-max-x="616">Qualification ledger binds while q₂ is open.</text>
+<text x="25" y="643" class="muted" data-max-x="616">Exact support and rendering need effective authority</text>
+<text x="25" y="669" class="muted">and the full required set.</text>
+<text x="25" y="702" class="muted">A selection is tentative for q₂.</text>
+</svg>

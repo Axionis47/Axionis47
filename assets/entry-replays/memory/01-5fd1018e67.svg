@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="656" viewBox="0 0 640 656" role="img" aria-labelledby="scope-and-lifetime-title scope-and-lifetime-desc" data-section="Scope and lifetime">
+<title id="scope-and-lifetime-title">When does q₁ receive east?</title>
+<desc id="scope-and-lifetime-desc">R₂ evaluates m₁, selects east under r₁, and freezes q₁. A live grant and eligible support at first acceptance deliver east in the baseline. If the grant is withdrawn after the claim and before acceptance, the authority refuses q₁ and the model receives no evidence from it.</desc>
+<metadata>Approved receipt 7f0b592dc1f74d25b5c6b7ef319d925d, page SHA-256 f387c3c497e4daf83f538b48ac2dd791febace074b4d2e2f7d1ae64caf7400e0</metadata>
+<style>
+svg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  --canvas:#fff; --ink:#1f2328; --muted:#454f5b; --line:#c8d0d9;
+  --neutral:#f6f8fa; --blue:#074b9f; --blue-bg:#edf5ff;
+  --teal:#115e49; --teal-bg:#eaf8f2; --violet:#5d3290; --violet-bg:#f4edff;
+  --amber:#784700; --amber-bg:#fff5de; --rose:#962747; --rose-bg:#fff0f4;
+}
+@media(prefers-color-scheme:dark) {
+  svg {
+    --canvas:#0d1117; --ink:#f0f3f6; --muted:#c0cad6; --line:#454f5f;
+    --neutral:#171e27; --blue:#a5cbff; --blue-bg:#142641;
+    --teal:#97e0c5; --teal-bg:#142c27; --violet:#dbc2ff; --violet-bg:#281f3e;
+    --amber:#ffcf82; --amber-bg:#342710; --rose:#ffb5c9; --rose-bg:#361f2a;
+  }
+}
+text { fill:var(--ink); font-size:22px; }
+.title { font-size:33px; font-weight:740; letter-spacing:-.6px; }
+.heading { font-size:25px; font-weight:730; letter-spacing:-.2px; }
+.label { font-size:22px; font-weight:730; }
+.muted { fill:var(--muted); }
+.canvas { fill:var(--canvas); stroke:var(--line); }
+.card { fill:var(--neutral); stroke:var(--line); stroke-width:1.4; }
+.work { --accent:var(--blue); --tint:var(--blue-bg); }
+.info { --accent:var(--teal); --tint:var(--teal-bg); }
+.check { --accent:var(--violet); --tint:var(--violet-bg); }
+.wait { --accent:var(--amber); --tint:var(--amber-bg); }
+.effect { --accent:var(--rose); --tint:var(--rose-bg); }
+.card:is(.work,.info,.check,.wait,.effect) { fill:var(--tint); }
+.dash { stroke:var(--amber); stroke-dasharray:5 4; }
+.accent { fill:var(--accent,var(--muted)); }
+.rule { stroke:var(--line); stroke-width:1.4; }
+.edge { stroke:var(--muted); stroke-width:1.7; fill:none; }
+.arrowhead { fill:var(--muted); }
+</style>
+<rect class="canvas" x="1" y="1" width="638" height="654" rx="18"/>
+<text x="24" y="56" class="title">When does q₁ receive east?</text>
+<text x="25" y="89" class="muted">R₂ opens at 10:00:00 UTC for P’s staging region.</text>
+<rect class="card work" x="24" y="116" width="592" height="126" rx="12"/>
+<text x="39" y="146" class="accent label work" data-max-x="605">Resolver · one recall ordinal</text>
+<text x="39" y="178" class="heading" data-max-x="605">m₁ / r₁ → tentative east for q₁</text>
+<text x="39" y="208" class="" data-max-x="605">Check active heads, revision, lineage, validity,</text>
+<text x="39" y="234" class="" data-max-x="605">withdrawal, delivery rule and grant.</text>
+<path class="edge" d="M320 243V260"/><path class="arrowhead" d="M315 259h10l-5 7z"/>
+<rect class="card check" x="24" y="268" width="592" height="103" rx="12"/>
+<text x="39" y="298" class="accent label check" data-max-x="605">Request ledger</text>
+<text x="39" y="330" class="heading" data-max-x="605">Claim freezes q₁ with m₁ / r₁</text>
+<text x="39" y="360" class="" data-max-x="605">The frozen bytes wait for first acceptance.</text>
+<path class="edge" d="M320 372v12H166 M320 384H474"/>
+<path class="edge" d="M166 384V407"/><path class="arrowhead" d="M161 406h10l-5 7z"/>
+<path class="edge" d="M474 384V407"/><path class="arrowhead" d="M469 406h10l-5 7z"/>
+<rect class="card info" x="24" y="415" width="284" height="155" rx="12"/>
+<text x="39" y="445" class="accent label info" data-max-x="297">Grant still live</text>
+<text x="39" y="477" class="heading" data-max-x="297">q₁ accepts east</text>
+<text x="39" y="507" class="" data-max-x="297">10:00:01 UTC</text>
+<text x="39" y="533" class="" data-max-x="297">Manifest binds m₁ / r₁.</text>
+<text x="39" y="559" class="" data-max-x="297">Model receives east.</text>
+<rect class="card wait dash" x="332" y="415" width="284" height="155" rx="12"/>
+<text x="347" y="445" class="accent label wait" data-max-x="605">Grant withdrawn</text>
+<text x="347" y="477" class="heading" data-max-x="605">q₁ is refused</text>
+<text x="347" y="507" class="" data-max-x="605">After claim, before</text>
+<text x="347" y="533" class="" data-max-x="605">first acceptance.</text>
+<text x="347" y="559" class="" data-max-x="605">Model gets no evidence.</text>
+<text x="25" y="606" class="label">Acceptance authority checks at the event.</text>
+<text x="25" y="635" class="muted">Eligible support and a live grant let the bytes cross.</text>
+</svg>

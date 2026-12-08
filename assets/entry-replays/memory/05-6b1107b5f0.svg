@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="880" viewBox="0 0 640 880" role="img" aria-labelledby="withdraw-restore-and-purge-title withdraw-restore-and-purge-desc" data-section="Withdraw evidence, restore recall and prove purge">
+<title id="withdraw-restore-and-purge-title">What can recovery admit?</title>
+<desc id="withdraw-restore-and-purge-desc">If replay omits the effective withdrawal marker, the restore cut is uncertified even at a later replay position. With sufficient exact live proof, the region in m₁ and s₁ and its required sets are excluded, while an independently supported window can qualify where permitted. Without that proof the scope stays isolated. Purge also needs ordered absence and durable write exclusion at each fixed destination.</desc>
+<metadata>Approved receipt 7f0b592dc1f74d25b5c6b7ef319d925d, page SHA-256 f387c3c497e4daf83f538b48ac2dd791febace074b4d2e2f7d1ae64caf7400e0</metadata>
+<style>
+svg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  --canvas:#fff; --ink:#1f2328; --muted:#454f5b; --line:#c8d0d9;
+  --neutral:#f6f8fa; --blue:#074b9f; --blue-bg:#edf5ff;
+  --teal:#115e49; --teal-bg:#eaf8f2; --violet:#5d3290; --violet-bg:#f4edff;
+  --amber:#784700; --amber-bg:#fff5de; --rose:#962747; --rose-bg:#fff0f4;
+}
+@media(prefers-color-scheme:dark) {
+  svg {
+    --canvas:#0d1117; --ink:#f0f3f6; --muted:#c0cad6; --line:#454f5f;
+    --neutral:#171e27; --blue:#a5cbff; --blue-bg:#142641;
+    --teal:#97e0c5; --teal-bg:#142c27; --violet:#dbc2ff; --violet-bg:#281f3e;
+    --amber:#ffcf82; --amber-bg:#342710; --rose:#ffb5c9; --rose-bg:#361f2a;
+  }
+}
+text { fill:var(--ink); font-size:22px; }
+.title { font-size:33px; font-weight:740; letter-spacing:-.6px; }
+.heading { font-size:25px; font-weight:730; letter-spacing:-.2px; }
+.label { font-size:22px; font-weight:730; }
+.muted { fill:var(--muted); }
+.canvas { fill:var(--canvas); stroke:var(--line); }
+.card { fill:var(--neutral); stroke:var(--line); stroke-width:1.4; }
+.work { --accent:var(--blue); --tint:var(--blue-bg); }
+.info { --accent:var(--teal); --tint:var(--teal-bg); }
+.check { --accent:var(--violet); --tint:var(--violet-bg); }
+.wait { --accent:var(--amber); --tint:var(--amber-bg); }
+.effect { --accent:var(--rose); --tint:var(--rose-bg); }
+.card:is(.work,.info,.check,.wait,.effect) { fill:var(--tint); }
+.dash { stroke:var(--amber); stroke-dasharray:5 4; }
+.accent { fill:var(--accent,var(--muted)); }
+.rule { stroke:var(--line); stroke-width:1.4; }
+.edge { stroke:var(--muted); stroke-width:1.7; fill:none; }
+.arrowhead { fill:var(--muted); }
+</style>
+<rect class="canvas" x="1" y="1" width="638" height="878" rx="18"/>
+<text x="24" y="56" class="title">What can recovery admit?</text>
+<text x="25" y="89" class="muted">An old index can nominate IDs in an isolated scope.</text>
+<rect class="card work" x="24" y="113" width="592" height="102" rx="12"/>
+<text x="39" y="143" class="accent label work" data-max-x="605">Restored index · scope isolated</text>
+<text x="39" y="175" class="heading" data-max-x="605">Nominates m₁ and s₁</text>
+<text x="39" y="205" class="" data-max-x="605">A recovered copy can already be installed.</text>
+<path class="edge" d="M320 216V233"/><path class="arrowhead" d="M315 232h10l-5 7z"/>
+<rect class="card wait dash" x="24" y="241" width="592" height="102" rx="12"/>
+<text x="39" y="271" class="accent label wait" data-max-x="605">Replay reaches a later position</text>
+<text x="39" y="303" class="heading" data-max-x="605">Withdrawal segment is missing</text>
+<text x="39" y="333" class="" data-max-x="605">The named cut fails certification.</text>
+<path class="edge" d="M320 344v12H166 M320 356H474"/>
+<path class="edge" d="M166 356V382"/><path class="arrowhead" d="M161 381h10l-5 7z"/>
+<path class="edge" d="M474 356V382"/><path class="arrowhead" d="M469 381h10l-5 7z"/>
+<rect class="card check" x="24" y="390" width="284" height="157" rx="12"/>
+<text x="39" y="420" class="accent label check" data-max-x="297">Exact live proof</text>
+<text x="39" y="452" class="heading" data-max-x="297">Exclude region</text>
+<text x="39" y="482" class="" data-max-x="297">m₁ and s₁’s region fail.</text>
+<text x="39" y="508" class="" data-max-x="297">Sets with region fail.</text>
+<text x="39" y="534" class="" data-max-x="297">Window can qualify.</text>
+<rect class="card wait dash" x="332" y="390" width="284" height="157" rx="12"/>
+<text x="347" y="420" class="accent label wait" data-max-x="605">Live proof insufficient</text>
+<text x="347" y="452" class="heading" data-max-x="605">Keep scope isolated</text>
+<text x="347" y="482" class="" data-max-x="605">Recall waits for proof.</text>
+<text x="25" y="577" class="muted">Live proof covers heads, sources, lineage and</text>
+<text x="25" y="603" class="muted" data-max-x="616">withdrawals. Window needs its own proof and rule.</text>
+<text x="25" y="636" class="muted">A cut needs a verified snapshot and complete replay.</text>
+<text x="25" y="663" class="muted" data-max-x="616">Later binds need coverage through their own event.</text>
+<path class="rule" d="M24 687H616"/>
+<rect class="card check" x="24" y="705" width="592" height="154" rx="12"/>
+<text x="39" y="735" class="accent label check" data-max-x="605">Destination proof · physical purge</text>
+<text x="39" y="767" class="heading" data-max-x="605">Ordered absence + durable write exclusion</text>
+<text x="39" y="797" class="" data-max-x="605">Required at every fixed destination.</text>
+<text x="39" y="823" class="" data-max-x="605">A covered write after last absence needs newer</text>
+<text x="39" y="849" class="" data-max-x="605">absence if it commits before the fence.</text>
+</svg>

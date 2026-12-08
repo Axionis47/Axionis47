@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="capture-and-publish-title capture-and-publish-desc" data-section="Capture and publish independently supported claims">
+<title id="capture-and-publish-title">Which change makes east stale?</title>
+<desc id="capture-and-publish-desc">The configuration authority can make west at r₂ effective while the writer still points at east m₁. The next current bind rejects east. A guarded replacement publishes west m₂, and a later metadata-only m₃ at r₂ retires m₂ even though the revision is unchanged.</desc>
+<metadata>Approved receipt 7f0b592dc1f74d25b5c6b7ef319d925d, page SHA-256 f387c3c497e4daf83f538b48ac2dd791febace074b4d2e2f7d1ae64caf7400e0</metadata>
+<style>
+svg {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+  --canvas:#fff; --ink:#1f2328; --muted:#454f5b; --line:#c8d0d9;
+  --neutral:#f6f8fa; --blue:#074b9f; --blue-bg:#edf5ff;
+  --teal:#115e49; --teal-bg:#eaf8f2; --violet:#5d3290; --violet-bg:#f4edff;
+  --amber:#784700; --amber-bg:#fff5de; --rose:#962747; --rose-bg:#fff0f4;
+}
+@media(prefers-color-scheme:dark) {
+  svg {
+    --canvas:#0d1117; --ink:#f0f3f6; --muted:#c0cad6; --line:#454f5f;
+    --neutral:#171e27; --blue:#a5cbff; --blue-bg:#142641;
+    --teal:#97e0c5; --teal-bg:#142c27; --violet:#dbc2ff; --violet-bg:#281f3e;
+    --amber:#ffcf82; --amber-bg:#342710; --rose:#ffb5c9; --rose-bg:#361f2a;
+  }
+}
+text { fill:var(--ink); font-size:22px; }
+.title { font-size:33px; font-weight:740; letter-spacing:-.6px; }
+.heading { font-size:25px; font-weight:730; letter-spacing:-.2px; }
+.label { font-size:22px; font-weight:730; }
+.muted { fill:var(--muted); }
+.canvas { fill:var(--canvas); stroke:var(--line); }
+.card { fill:var(--neutral); stroke:var(--line); stroke-width:1.4; }
+.work { --accent:var(--blue); --tint:var(--blue-bg); }
+.info { --accent:var(--teal); --tint:var(--teal-bg); }
+.check { --accent:var(--violet); --tint:var(--violet-bg); }
+.wait { --accent:var(--amber); --tint:var(--amber-bg); }
+.effect { --accent:var(--rose); --tint:var(--rose-bg); }
+.card:is(.work,.info,.check,.wait,.effect) { fill:var(--tint); }
+.dash { stroke:var(--amber); stroke-dasharray:5 4; }
+.accent { fill:var(--accent,var(--muted)); }
+.rule { stroke:var(--line); stroke-width:1.4; }
+.edge { stroke:var(--muted); stroke-width:1.7; fill:none; }
+.arrowhead { fill:var(--muted); }
+</style>
+<rect class="canvas" x="1" y="1" width="638" height="688" rx="18"/>
+<text x="24" y="56" class="title">Which change makes east stale?</text>
+<text x="25" y="89" class="muted">Source authority and writer advance separate records.</text>
+<text x="39" y="133" class="label">Configuration</text>
+<text x="226" y="133" class="label">Writer head</text>
+<text x="414" y="133" class="label">Current bind</text>
+<path class="rule" d="M24 148H616"/>
+<rect class="card " x="24" y="162" width="592" height="86" rx="12"/>
+<rect class="card info" x="402" y="170" width="205" height="69" rx="12"/>
+<text x="39" y="189" class="muted" data-max-x="394">Before correction</text>
+<text x="39" y="228" class="heading" data-max-x="209">r₁ · east</text>
+<text x="226" y="228" class="heading" data-max-x="391">m₁ · east</text>
+<text x="414" y="228" class="heading accent info" data-max-x="597">m₁ can pass</text>
+<path class="edge" d="M320 249V263"/><path class="arrowhead" d="M315 262h10l-5 7z"/>
+<rect class="card " x="24" y="271" width="592" height="86" rx="12"/>
+<rect class="card wait dash" x="402" y="279" width="205" height="69" rx="12"/>
+<text x="39" y="298" class="muted" data-max-x="394">Configuration makes r₂ effective</text>
+<text x="39" y="337" class="heading" data-max-x="209">r₂ · west</text>
+<text x="226" y="337" class="heading" data-max-x="391">m₁ · east</text>
+<text x="414" y="337" class="heading accent wait" data-max-x="597">East rejected</text>
+<path class="edge" d="M320 358V372"/><path class="arrowhead" d="M315 371h10l-5 7z"/>
+<rect class="card " x="24" y="380" width="592" height="86" rx="12"/>
+<rect class="card info" x="402" y="388" width="205" height="69" rx="12"/>
+<text x="39" y="407" class="muted" data-max-x="394">Writer checks predecessor m₁</text>
+<text x="39" y="446" class="heading" data-max-x="209">r₂ · west</text>
+<text x="226" y="446" class="heading" data-max-x="391">m₂ · west</text>
+<text x="414" y="446" class="heading accent info" data-max-x="597">m₂ can pass</text>
+<path class="edge" d="M320 467V481"/><path class="arrowhead" d="M315 480h10l-5 7z"/>
+<rect class="card " x="24" y="489" width="592" height="86" rx="12"/>
+<rect class="card wait dash" x="402" y="497" width="205" height="69" rx="12"/>
+<text x="39" y="516" class="muted" data-max-x="394">Writer publishes metadata-only m₃</text>
+<text x="39" y="555" class="heading" data-max-x="209">r₂ · west</text>
+<text x="226" y="555" class="heading" data-max-x="391">m₃ · west</text>
+<text x="414" y="555" class="heading accent wait" data-max-x="597">m₂ retired</text>
+<text x="25" y="617" class="label" data-max-x="615">Writer proof: guarded head change + matched result.</text>
+<text x="25" y="651" class="muted">A current bind needs the exact active generation</text>
+<text x="25" y="677" class="muted">and active determining generations.</text>
+</svg>
