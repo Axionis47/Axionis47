@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="721" viewBox="0 0 760 721" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Episode exit and start disposition</title>
+<desc id="figure-desc">An open, registered, eligible episode enters at 0.340 seconds. If B orders authorized episode-only removal at 0.370, the episode is sealed after 30 milliseconds and evaluation at 0.400 returns episode_removed, zero rights, with the attempt still open. With the episode open and a single snapshot confirming eligibility, an open registered start, a free compatible slot, and full service interval fit within I and any required exact live booking, B awards at 0.400, consumes one permit, seals the episode at acquisition, and maintains the visit until actual release.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#172434}
+.heading {font-size:38px;font-weight:750;letter-spacing:-.6px}
+.lead {font-size:25px;fill:#42566c}
+.label {font-size:26px;font-weight:720}
+.body {font-size:25px}
+.note {font-size:24px;fill:#42566c}
+.number {font-size:32px;font-weight:740;font-variant-numeric:tabular-nums}
+.page {fill:#fff}
+.panel {fill:#f4f7fa;stroke:#a3b2c2}
+.blue {fill:#ebf5ff;stroke:#13568e}
+.teal {fill:#e4f5ef;stroke:#00675c}
+.violet {fill:#f2ecfb;stroke:#633b91}
+.amber {fill:#fff1d8;stroke:#865208}
+.solid-teal {fill:#00675c}
+.solid-amber {fill:#865208}
+.solid-blue {fill:#13568e}
+.solid-violet {fill:#633b91}
+.line {fill:none;stroke:#a3b2c2;stroke-width:2}
+.arrow {fill:#a3b2c2}
+.bar {fill:#f4f7fa;stroke:#a3b2c2}
+.capacity {stroke:#633b91;stroke-width:3;stroke-dasharray:5 4}
+@media (prefers-color-scheme:dark) {
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#ecf2f9}
+.lead {font-size:25px;fill:#b2c3d6}
+.note {font-size:24px;fill:#b2c3d6}
+.page {fill:#0d1117}
+.panel {fill:#181f29;stroke:#687b90}
+.blue {fill:#102b42;stroke:#91caff}
+.teal {fill:#113129;stroke:#8ce2c8}
+.violet {fill:#2a2040;stroke:#d6baff}
+.amber {fill:#382715;stroke:#ffcb79}
+.solid-teal {fill:#8ce2c8}
+.solid-amber {fill:#ffcb79}
+.solid-blue {fill:#91caff}
+.solid-violet {fill:#d6baff}
+.line {fill:none;stroke:#687b90;stroke-width:2}
+.arrow {fill:#687b90}
+.bar {fill:#181f29;stroke:#687b90}
+.capacity {stroke:#d6baff;stroke-width:3;stroke-dasharray:5 4}
+}
+</style>
+<rect x="1" y="1" width="758" height="719" rx="16" class="page"/>
+<text class="heading" x="28" y="56" text-anchor="start">Episode exit and start disposition</text>
+<text class="lead" x="28" y="95" text-anchor="start">Compare the same registered attempt at B</text>
+<rect x="28" y="118" width="704" height="87" rx="12" class="panel"/>
+<text class="label" x="46" y="152" text-anchor="start">B entry · 0.340 s</text>
+<text class="body" x="46" y="185" text-anchor="start">Eligible episode and open registered start</text>
+<line x1="380" y1="205" x2="380" y2="215" class="line"/>
+<line x1="200" y1="215" x2="560" y2="215" class="line"/>
+<line x1="200" y1="215" x2="200" y2="230" class="line"/>
+<path d="M195,228 L205,228 L200,236 Z" class="arrow"/>
+<line x1="560" y1="215" x2="560" y2="230" class="line"/>
+<path d="M555,228 L565,228 L560,236 Z" class="arrow"/>
+<rect x="28" y="236" width="344" height="123" rx="12" class="amber"/>
+<text class="label" x="46" y="270" text-anchor="start">Removal wins · 0.370 s</text>
+<text class="body" x="46" y="303" text-anchor="start">Episode seals after</text>
+<text class="body" x="46" y="333" text-anchor="start">30 ms of eligible wait.</text>
+<rect x="388" y="236" width="344" height="123" rx="12" class="blue"/>
+<text class="label" x="406" y="270" text-anchor="start">Episode stays open</text>
+<text class="body" x="406" y="303" text-anchor="start">Registered start and</text>
+<text class="body" x="406" y="333" text-anchor="start">eligible wait continue.</text>
+<line x1="200" y1="359" x2="200" y2="385" class="line"/>
+<path d="M195,383 L205,383 L200,391 Z" class="arrow"/>
+<line x1="560" y1="359" x2="560" y2="385" class="line"/>
+<path d="M555,383 L565,383 L560,391 Z" class="arrow"/>
+<text class="label" x="380" y="418" text-anchor="middle">B’s readable evaluation · 0.400 s</text>
+<rect x="28" y="437" width="344" height="122" rx="12" class="amber" stroke-dasharray="7 5"/>
+<text class="label" x="46" y="471" text-anchor="start">No award · zero rights</text>
+<text class="body" x="46" y="504" text-anchor="start">episode_removed</text>
+<text class="body" x="46" y="534" text-anchor="start">Registered attempt open</text>
+<rect x="388" y="437" width="344" height="122" rx="12" class="violet"/>
+<text class="label" x="406" y="471" text-anchor="start">Award · one permit</text>
+<text class="body" x="406" y="504" text-anchor="start">Consumed at acquisition</text>
+<text class="body" x="406" y="534" text-anchor="start">Episode exits into visit</text>
+<text class="note" x="28" y="601" text-anchor="start">Award snapshot · eligible episode, open registered start</text>
+<text class="note" x="28" y="632" text-anchor="start">and an actually free, compatible slot.</text>
+<text class="note" x="28" y="663" text-anchor="start">Fit [a, a+s) in I and any required exact live booking.</text>
+<text class="note" x="28" y="694" text-anchor="start">The visit occupies the slot until actual release.</text></svg>

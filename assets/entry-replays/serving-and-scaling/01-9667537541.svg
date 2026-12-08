@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1012" viewBox="0 0 760 1012" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">One offer, two response boundaries</title>
+<desc id="figure-desc">The response is due at 1.200 s and verification at 2.000 s. At the reference B start of 0.400 s, both routes verify at 1.000 s. Inline delivers at 1.050 s. On the deferred route, durable activation and same-ID conversion to the booking bind together at 0.060 s. At 0.100 s ingress checks the matching commit for the exact admission generation, a resolvable status key and continuing fit before it acknowledges. With B starting at 0.560 s, inline delivery budgets to 1.210 s and misses its deadline. A clear deferred hold for [0.560, 1.060) s can convert and support verification at 1.160 s if upstream timing and B acquisition are supported. A failed conversion blocks the reserved acknowledgment.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#172434}
+.heading {font-size:38px;font-weight:750;letter-spacing:-.6px}
+.lead {font-size:25px;fill:#42566c}
+.label {font-size:26px;font-weight:720}
+.body {font-size:25px}
+.note {font-size:24px;fill:#42566c}
+.number {font-size:32px;font-weight:740;font-variant-numeric:tabular-nums}
+.page {fill:#fff}
+.panel {fill:#f4f7fa;stroke:#a3b2c2}
+.blue {fill:#ebf5ff;stroke:#13568e}
+.teal {fill:#e4f5ef;stroke:#00675c}
+.violet {fill:#f2ecfb;stroke:#633b91}
+.amber {fill:#fff1d8;stroke:#865208}
+.solid-teal {fill:#00675c}
+.solid-amber {fill:#865208}
+.solid-blue {fill:#13568e}
+.solid-violet {fill:#633b91}
+.line {fill:none;stroke:#a3b2c2;stroke-width:2}
+.arrow {fill:#a3b2c2}
+.bar {fill:#f4f7fa;stroke:#a3b2c2}
+.capacity {stroke:#633b91;stroke-width:3;stroke-dasharray:5 4}
+@media (prefers-color-scheme:dark) {
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#ecf2f9}
+.lead {font-size:25px;fill:#b2c3d6}
+.note {font-size:24px;fill:#b2c3d6}
+.page {fill:#0d1117}
+.panel {fill:#181f29;stroke:#687b90}
+.blue {fill:#102b42;stroke:#91caff}
+.teal {fill:#113129;stroke:#8ce2c8}
+.violet {fill:#2a2040;stroke:#d6baff}
+.amber {fill:#382715;stroke:#ffcb79}
+.solid-teal {fill:#8ce2c8}
+.solid-amber {fill:#ffcb79}
+.solid-blue {fill:#91caff}
+.solid-violet {fill:#d6baff}
+.line {fill:none;stroke:#687b90;stroke-width:2}
+.arrow {fill:#687b90}
+.bar {fill:#181f29;stroke:#687b90}
+.capacity {stroke:#d6baff;stroke-width:3;stroke-dasharray:5 4}
+}
+</style>
+<rect x="1" y="1" width="758" height="1010" rx="16" class="page"/>
+<text class="heading" x="28" y="56" text-anchor="start">One offer, two response boundaries</text>
+<text class="lead" x="28" y="95" text-anchor="start">Effective time from arrival at 0.000 s</text>
+<rect x="28" y="117" width="704" height="84" rx="12" class="panel"/>
+<text class="label" x="46" y="151" text-anchor="start">Same run and input</text>
+<text class="body" x="46" y="184" text-anchor="start">R = 1.200 s response  ·  D = 2.000 s verification</text>
+<text class="label" x="28" y="238" text-anchor="start">Reference B start · 0.400 s</text>
+<rect x="28" y="255" width="300" height="127" rx="12" class="blue"/>
+<text class="label" x="46" y="289" text-anchor="start">Inline response</text>
+<text class="body" x="46" y="326" text-anchor="start">Verify at 1.000 s</text>
+<text class="body" x="46" y="355" text-anchor="start">Deliver at 1.050 s</text>
+<rect x="344" y="255" width="388" height="286" rx="12" class="violet"/>
+<text class="label" x="362" y="289" text-anchor="start">Deferred response</text>
+<text class="label" x="362" y="324" text-anchor="start">0.060 s · Joined commit</text>
+<text class="body" x="362" y="353" text-anchor="start">Durable job activates</text>
+<text class="body" x="362" y="382" text-anchor="start">Hold → same-ID booking</text>
+<line x1="362" y1="397" x2="714" y2="397" class="line"/>
+<text class="label" x="362" y="429" text-anchor="start">0.100 s · Ingress checks</text>
+<text class="body" x="362" y="454" text-anchor="start">Commit for exact generation</text>
+<text class="body" x="362" y="479" text-anchor="start">Resolvable status key</text>
+<text class="body" x="362" y="504" text-anchor="start">Continuing route fit</text>
+<text class="body" x="362" y="529" text-anchor="start">→ Acknowledge</text>
+<rect x="28" y="552" width="704" height="124" rx="12" class="teal"/>
+<text class="label" x="46" y="586" text-anchor="start">Same B visit and verification</text>
+<text class="body" x="46" y="619" text-anchor="start">Prepare 0.200–0.300 s  ·  B entry 0.340 s</text>
+<text class="body" x="46" y="649" text-anchor="start">Booking [0.400, 0.900) s  ·  verify 1.000 s</text>
+<text class="label" x="28" y="714" text-anchor="start">Changed B start · 0.560 s</text>
+<text class="note" x="28" y="746" text-anchor="start">If upstream timing holds and B can acquire at 0.560 s</text>
+<rect x="28" y="764" width="344" height="120" rx="12" class="amber" stroke-dasharray="7 5"/>
+<text class="label" x="46" y="798" text-anchor="start">Inline misses R</text>
+<text class="body" x="46" y="831" text-anchor="start">Delivery budgets to 1.210 s</text>
+<text class="body" x="46" y="861" text-anchor="start">1.210 s &gt; 1.200 s</text>
+<rect x="388" y="764" width="344" height="120" rx="12" class="teal"/>
+<text class="label" x="406" y="798" text-anchor="start">Deferred can meet D</text>
+<text class="body" x="406" y="831" text-anchor="start">Convert clear hold first</text>
+<text class="body" x="406" y="861" text-anchor="start">Verify at 1.160 s</text>
+<text class="note" x="28" y="922" text-anchor="start">Changed hold [0.560, 1.060) s · outcome available via status</text>
+<text class="note" x="28" y="954" text-anchor="start">Failed conversion blocks the reserved acknowledgment.</text></svg>

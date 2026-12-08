@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="822" viewBox="0 0 760 822" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">After a fence, one path wins</title>
+<desc id="figure-desc">After the old preparation releases at 1.190 seconds, the fence binds at 1.210 and the old ready-only episode exits before clearance. With old-path clearance and both proposals qualifying, selection opens at 1.245. Registration first selects reconciliation with the old payload and preserves selection after exit or non-start. Replacement first binds capacity and membership and defeats the competing old-payload send. A lawful B acquisition at 1.380 can verify at 1.980 under the original deadline.</desc>
+<style>
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#172434}
+.heading {font-size:38px;font-weight:750;letter-spacing:-.6px}
+.lead {font-size:25px;fill:#42566c}
+.label {font-size:26px;font-weight:720}
+.body {font-size:25px}
+.note {font-size:24px;fill:#42566c}
+.number {font-size:32px;font-weight:740;font-variant-numeric:tabular-nums}
+.page {fill:#fff}
+.panel {fill:#f4f7fa;stroke:#a3b2c2}
+.blue {fill:#ebf5ff;stroke:#13568e}
+.teal {fill:#e4f5ef;stroke:#00675c}
+.violet {fill:#f2ecfb;stroke:#633b91}
+.amber {fill:#fff1d8;stroke:#865208}
+.solid-teal {fill:#00675c}
+.solid-amber {fill:#865208}
+.solid-blue {fill:#13568e}
+.solid-violet {fill:#633b91}
+.line {fill:none;stroke:#a3b2c2;stroke-width:2}
+.arrow {fill:#a3b2c2}
+.bar {fill:#f4f7fa;stroke:#a3b2c2}
+.capacity {stroke:#633b91;stroke-width:3;stroke-dasharray:5 4}
+@media (prefers-color-scheme:dark) {
+text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#ecf2f9}
+.lead {font-size:25px;fill:#b2c3d6}
+.note {font-size:24px;fill:#b2c3d6}
+.page {fill:#0d1117}
+.panel {fill:#181f29;stroke:#687b90}
+.blue {fill:#102b42;stroke:#91caff}
+.teal {fill:#113129;stroke:#8ce2c8}
+.violet {fill:#2a2040;stroke:#d6baff}
+.amber {fill:#382715;stroke:#ffcb79}
+.solid-teal {fill:#8ce2c8}
+.solid-amber {fill:#ffcb79}
+.solid-blue {fill:#91caff}
+.solid-violet {fill:#d6baff}
+.line {fill:none;stroke:#687b90;stroke-width:2}
+.arrow {fill:#687b90}
+.bar {fill:#181f29;stroke:#687b90}
+.capacity {stroke:#d6baff;stroke-width:3;stroke-dasharray:5 4}
+}
+</style>
+<rect x="1" y="1" width="758" height="820" rx="16" class="page"/>
+<text class="heading" x="28" y="56" text-anchor="start">After a fence, one path wins</text>
+<text class="lead" x="28" y="95" text-anchor="start">Same scoped fence and original deadline</text>
+<rect x="28" y="117" width="704" height="151" rx="12" class="panel"/>
+<text class="label" x="46" y="151" text-anchor="start">Old path clears</text>
+<text class="body" x="46" y="184" text-anchor="start">Preparation releases at 1.190 s; fence binds at 1.210 s.</text>
+<text class="body" x="46" y="214" text-anchor="start">Old ready-only episode exits before clearance.</text>
+<text class="body" x="46" y="244" text-anchor="start">Prove zero old registration and closed old readiness.</text>
+<line x1="380" y1="268" x2="380" y2="288" class="line"/>
+<path d="M375,286 L385,286 L380,294 Z" class="arrow"/>
+<rect x="28" y="294" width="704" height="117" rx="12" class="violet"/>
+<text class="label" x="46" y="328" text-anchor="start">Recovery selection opens · 1.245 s</text>
+<text class="body" x="46" y="361" text-anchor="start">Charge available from 1.240 s; both proposals qualify.</text>
+<text class="body" x="46" y="391" text-anchor="start">Their binding order decides which route can proceed.</text>
+<line x1="380" y1="411" x2="380" y2="421" class="line"/>
+<line x1="200" y1="421" x2="560" y2="421" class="line"/>
+<line x1="200" y1="421" x2="200" y2="437" class="line"/>
+<path d="M195,435 L205,435 L200,443 Z" class="arrow"/>
+<line x1="560" y1="421" x2="560" y2="437" class="line"/>
+<path d="M555,435 L565,435 L560,443 Z" class="arrow"/>
+<rect x="28" y="443" width="344" height="124" rx="12" class="blue"/>
+<text class="label" x="46" y="477" text-anchor="start">Registration first</text>
+<text class="body" x="46" y="510" text-anchor="start">Reconcile on old payload.</text>
+<text class="body" x="46" y="540" text-anchor="start">Can be ready by 1.280 s.</text>
+<rect x="388" y="443" width="344" height="124" rx="12" class="teal"/>
+<text class="label" x="406" y="477" text-anchor="start">Replacement first</text>
+<text class="body" x="406" y="510" text-anchor="start">Charge + membership bind.</text>
+<text class="body" x="406" y="540" text-anchor="start">Old-payload send loses.</text>
+<line x1="200" y1="567" x2="200" y2="590" class="line"/>
+<path d="M195,588 L205,588 L200,596 Z" class="arrow"/>
+<line x1="560" y1="567" x2="560" y2="590" class="line"/>
+<path d="M555,588 L565,588 L560,596 Z" class="arrow"/>
+<rect x="28" y="596" width="344" height="124" rx="12" class="blue"/>
+<text class="label" x="46" y="630" text-anchor="start">Selected registration</text>
+<text class="body" x="46" y="663" text-anchor="start">Winner persists through</text>
+<text class="body" x="46" y="693" text-anchor="start">exit or non-start.</text>
+<rect x="388" y="596" width="344" height="124" rx="12" class="teal"/>
+<text class="label" x="406" y="630" text-anchor="start">New preparation</text>
+<text class="body" x="406" y="663" text-anchor="start">Position can be occupied</text>
+<text class="body" x="406" y="693" text-anchor="start">in [1.250, 1.350) s.</text>
+<text class="note" x="28" y="766" text-anchor="start">If B lawfully acquires at 1.380 s, verification can bind</text>
+<text class="note" x="28" y="797" text-anchor="start">at 1.980 s under the original deadline.</text>
+</svg>
