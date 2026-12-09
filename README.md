@@ -129,7 +129,6 @@ Read the cases that changed. If a refusal fixes a false promise but the service 
 
 ## References
 
-- Marina Wyss’s course follows the same support bot from observed failures through controlled fixes. [Error analysis](https://www.youtube.com/watch?v=yeigEJPhag0&t=675s) · [Rubrics and test cases](https://www.youtube.com/watch?v=yeigEJPhag0&t=1304s) · [Components and process](https://www.youtube.com/watch?v=yeigEJPhag0&t=1903s) · [Model judges](https://www.youtube.com/watch?v=yeigEJPhag0&t=2450s) · [Production](https://www.youtube.com/watch?v=yeigEJPhag0&t=3036s) · [Improvement](https://www.youtube.com/watch?v=yeigEJPhag0&t=3667s)
 - The order scenarios above adapt the course’s return flow. The workshop deliberately leaves the age check out of its return tool so participants can see the failure. [Course companion and exercises](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5)
 
 ---
