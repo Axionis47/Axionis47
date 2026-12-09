@@ -302,9 +302,20 @@ These studies examine how an agent's behavior changes when its memory, domain re
 
 ## Education
 
-- **Rutgers University:** M.S. in Statistics - Data Science, 2024 to 2025.
-- **Princeton University:** Visiting Student, Jan to May 2025. Coursework in graph learning and advanced probabilistic methods.
-- **BITS Pilani:** B.E. in Electrical and Electronics, minor in Data Science, 2019 to 2023.
+<table>
+  <tr>
+    <td width="76" align="center" valign="middle"><img src="assets/education/rutgers.png" alt="" height="50"></td>
+    <td valign="middle"><strong>Rutgers University</strong><br>M.S. in Statistics - Data Science, 2024 to 2025.</td>
+  </tr>
+  <tr>
+    <td width="76" align="center" valign="middle"><img src="assets/education/princeton.jpg" alt="" height="50"></td>
+    <td valign="middle"><strong>Princeton University</strong><br>Visiting Student, Jan to May 2025. Coursework in graph learning and advanced probabilistic methods.</td>
+  </tr>
+  <tr>
+    <td width="76" align="center" valign="middle"><img src="assets/education/bits-pilani.png" alt="" height="50"></td>
+    <td valign="middle"><strong>BITS Pilani</strong><br>B.E. in Electrical and Electronics, minor in Data Science, 2019 to 2023.</td>
+  </tr>
+</table>
 
 ## Awards
 
