@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="425" viewBox="0 0 760 425" role="img" aria-labelledby="title description">
+<title id="title">Check before the write</title>
+<desc id="description">For the same return proposal after 31 days under a 30-day policy, an eval can flag a violation after the call. A guardrail that the order service applies during the write leaves the store unchanged. A recorded denial, no record, and a truthful reply pass the case.</desc>
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.9" fill="#B88F78" opacity=".25"/></pattern></defs>
+<rect x="0.75" y="0.75" width="758.5" height="423.5" rx="21" fill="#FAF0E7" stroke="#C8AB9A" stroke-width="1.5"/>
+<rect x="2" y="2" width="756" height="421" rx="20" fill="url(#dots)"/>
+<text x="36" y="59" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="41" font-weight="740" text-anchor="start">Check before the write</text>
+<rect x="36" y="82" width="688" height="84" rx="12" fill="#F1DDCF"/>
+<text x="54" y="117" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="720" text-anchor="start">Order 23 · delivered 31 days ago</text>
+<text x="54" y="147" fill="#554553" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="500" text-anchor="start">Same return proposal · 30-day policy</text>
+<rect x="36" y="186" width="336" height="171" rx="12" fill="#FFF9F3" stroke="#C8AB9A" stroke-width="1.5"/>
+<text x="54" y="220" fill="#803F31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="740" text-anchor="start">EVAL AFTER THE CALL</text>
+<rect x="54" y="234" width="300" height="38" rx="7" fill="#F5DFD7"/>
+<text x="65" y="261" fill="#832F27" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="710" text-anchor="start">Write may happen</text>
+<text x="54" y="306" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">Trace and store can</text>
+<text x="54" y="336" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">expose the violation.</text>
+<rect x="388" y="186" width="336" height="171" rx="12" fill="#FFF9F3" stroke="#C8AB9A" stroke-width="1.5"/>
+<text x="406" y="220" fill="#803F31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="740" text-anchor="start">SERVICE AT THE WRITE</text>
+<rect x="406" y="234" width="300" height="38" rx="7" fill="#E3EDDE"/>
+<text x="417" y="261" fill="#295037" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="710" text-anchor="start">Return denied</text>
+<text x="406" y="306" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">The store stays</text>
+<text x="406" y="336" fill="#2A2130" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">unchanged.</text>
+<text x="36" y="398" fill="#803F31" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="670" text-anchor="start">Denial + no record + truthful reply = pass</text>
+</svg>

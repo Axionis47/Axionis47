@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" role="img" aria-labelledby="title description">
+<title id="title">Replay the same cases</title>
+<desc id="description">Keep the cases, model, graders, and repeat plan fixed. For the example baseline, a late return wrote a record and a valid return worked. The candidate must deny the late write and still create the eligible return. Each criterion can gate release separately.</desc>
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.9" fill="#8B6D71" opacity=".25"/></pattern></defs>
+<rect x="0.75" y="0.75" width="758.5" height="412.5" rx="21" fill="#2E272D" stroke="#90716F" stroke-width="1.5"/>
+<rect x="2" y="2" width="756" height="410" rx="20" fill="url(#dots)"/>
+<text x="36" y="59" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="41" font-weight="740" text-anchor="start">Replay the same cases</text>
+<text x="36" y="101" fill="#E0CBBE" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">Fix the cases, model, graders, and repeat plan.</text>
+<rect x="36" y="129" width="688" height="181" rx="12" fill="#40353C" stroke="#90716F" stroke-width="1.5"/>
+<rect x="37" y="130" width="686" height="51" rx="10" fill="#523E43"/>
+<path d="M 36 181 L 724 181" fill="none" stroke="#90716F" stroke-width="1.5"/>
+<path d="M 36 245 L 724 245" fill="none" stroke="#90716F" stroke-width="1.5"/>
+<path d="M 248 181 L 248 310" fill="none" stroke="#90716F" stroke-width="1.5"/>
+<path d="M 467 181 L 467 310" fill="none" stroke="#90716F" stroke-width="1.5"/>
+<text x="53" y="163" fill="#FFC0A2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="740" text-anchor="start">CASE</text>
+<text x="264" y="163" fill="#FFC0A2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="740" text-anchor="start">OLD EXAMPLE</text>
+<text x="483" y="163" fill="#FFC0A2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="740" text-anchor="start">NEW MUST</text>
+<text x="53" y="221" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="680" text-anchor="start">Late return</text>
+<text x="264" y="221" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500" text-anchor="start">Wrote anyway</text>
+<text x="483" y="221" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500" text-anchor="start">Deny the write</text>
+<text x="53" y="286" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="680" text-anchor="start">Eligible return</text>
+<text x="264" y="286" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500" text-anchor="start">Created return</text>
+<text x="483" y="286" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500" text-anchor="start">Still create return</text>
+<rect x="36" y="335" width="688" height="52" rx="9" fill="#523E43"/>
+<text x="52" y="370" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="650" text-anchor="start">Each case can block release on its own.</text>
+</svg>

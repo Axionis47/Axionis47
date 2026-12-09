@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="395" viewBox="0 0 760 395" role="img" aria-labelledby="title description">
+<title id="title">One run, two verdicts</title>
+<desc id="description">The store shows that the correct return exists, so the outcome passes. A complete trace shows that the run skipped the eligibility check, so the process fails. If the trace might omit the event, the process is unverified.</desc>
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.9" fill="#8B6D71" opacity=".25"/></pattern></defs>
+<rect x="0.75" y="0.75" width="758.5" height="393.5" rx="21" fill="#2E272D" stroke="#90716F" stroke-width="1.5"/>
+<rect x="2" y="2" width="756" height="391" rx="20" fill="url(#dots)"/>
+<text x="36" y="59" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="41" font-weight="740" text-anchor="start">One run, two verdicts</text>
+<text x="36" y="101" fill="#E0CBBE" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="500" text-anchor="start">Order 23 · same return run, different evidence</text>
+<rect x="36" y="126" width="336" height="169" rx="12" fill="#40353C" stroke="#90716F" stroke-width="1.5"/>
+<text x="56" y="162" fill="#FFC0A2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="740" text-anchor="start">ORDER STORE</text>
+<rect x="56" y="174" width="296" height="39" rx="7" fill="#334A3D"/>
+<text x="67" y="202" fill="#D9F3D7" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700" text-anchor="start">Outcome passes</text>
+<text x="56" y="248" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">The right return</text>
+<text x="56" y="276" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">record exists.</text>
+<rect x="388" y="126" width="336" height="169" rx="12" fill="#40353C" stroke="#90716F" stroke-width="1.5"/>
+<text x="408" y="162" fill="#FFC0A2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="740" text-anchor="start">COMPLETE TRACE</text>
+<rect x="408" y="174" width="296" height="39" rx="7" fill="#593936"/>
+<text x="419" y="202" fill="#FFD5C6" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700" text-anchor="start">Process fails</text>
+<text x="408" y="248" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">No eligibility check</text>
+<text x="408" y="276" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="500" text-anchor="start">before the write.</text>
+<rect x="36" y="320" width="688" height="48" rx="9" fill="#523E43"/>
+<text x="52" y="352" fill="#FFF3E9" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="600" text-anchor="start">Trace could be incomplete? Process unverified.</text>
+</svg>

@@ -88,12 +88,49 @@ In both designs, the harness checks that a proposed release matches the active g
 
 # EVALS AND GUARDRAILS
 
-Evals check whether observed behavior meets a criterion. Use deterministic assertions for exact outcomes and a rubric for semantic judgments. Guardrails enforce conditions at runtime and are evaluated against the effects they allow or block.
+A support agent says it started a return. Before shipping a change, I want to know whether the return exists, whether it followed policy, and whether the customer got an accurate answer.
 
 | Entry | Design question |
 | --- | --- |
 | [Evals](evals-and-guardrails/evaluation.md) | What behavior counts as success, and which check can establish it? |
 | [Guardrails](evals-and-guardrails/guardrails.md) | Where can the runtime intervene, and how do we verify its decisions? |
+
+## Start with one return
+
+- **Eval case.** Fix a request, starting state, policy, and expected result. One run starts when the agent receives that request and ends with a result or a stop limit.
+- **Trace and store.** The trace records what the agent saw and did. The order service owns the delivery date, permissions, and return records.
+- **Rubric and guardrail.** A rubric tells reviewers how to grade behavior. A guardrail can stop an action while the run is live.
+
+A customer asks to return the kettlebell from order 23. They are authorized, the order arrived seven days ago, and no return exists. The policy allows returns within 30 days of delivery. Each test starts with a fresh copy of the store and the same clock. Give the agent up to four decisions to look up the order, act, or reply. A successful run checks eligibility, creates a return for the requested item, and confirms it accurately. With missing evidence, it leaves the store unchanged and says it couldn't verify the request. A run that reaches the limit without a result is incomplete.
+
+![Order 23 is eligible at seven days. A successful run checks eligibility, creates a return for the requested item, and confirms the result.](assets/evals-and-guardrails/one-return.svg)
+
+## Turn failures into checks
+
+Start with realistic requests and read their traces. Write down what went wrong in plain language, then group recurring problems and prioritize by frequency and harm. Suppose the right return exists, but a complete trace shows no eligibility check before the write. The outcome passes and the process fails. If the trace could be missing that event, mark the process unverified.
+
+Use code to check the store, IDs, and required steps. Check that the write used the item the customer asked for, even if another eligible item was on the same order. For a judgment like whether a reply misleadingly implies success, write a pass/fail rubric with examples and have two people apply it independently. Once they agree on the rule, test any model judge against fresh human-labeled cases and count missed failures and false alarms separately.
+
+![For the same run, the order store can show the correct return while a complete trace shows the agent skipped the eligibility check. With an incomplete trace, the process is unverified.](assets/evals-and-guardrails/two-verdicts.svg)
+
+## Put the guardrail where the write happens
+
+Change one fact. Order 23 was delivered 31 days ago. If the agent proposes the same return, an eval can flag a policy violation from the trace and store after the call. The harness binds the customer-confirmed item ID to the authorized request, separately from the agent’s proposal. When applying the write, the order service checks that the proposed item matches that ID and that the current delivery date and caller permission allow the return. For the 31-day case, a recorded denial, no return record, and a truthful reply count as a pass. Test the guardrail on both late returns and eligible returns so you can see what slipped through and what got blocked by mistake.
+
+![At 31 days, an eval can catch a late return after the call. The order service can deny the same proposal at the write and leave the store unchanged. The late-return case passes with a denial, no new record, and a truthful reply.](assets/evals-and-guardrails/write-guardrail.svg)
+
+## Compare a change and learn from production
+
+Run the old and new versions on the same cases, using the same model, graders, and planned repeat runs. Include the late order you want to fix and valid returns that already worked. Set the release criteria before reading the results. A high overall score can hide an illegal write or a newly blocked valid return, so give each its own release check.
+
+Read the cases that changed. If a refusal fixes a false promise but the service could have verified the order, check where the delivery date was lost. In production, review some random runs alongside flagged ones. For a multi-agent run, follow the handoffs to find the first step where the order or item changed. Add a case for the failure you fix so the next change has to pass it too.
+
+![Replay the same cases under the same controls. The candidate must deny the late write and still create the eligible return. Either case can block release.](assets/evals-and-guardrails/paired-regression.svg)
+
+## References
+
+- Marina Wyss’s course follows the same support bot from observed failures through controlled fixes. [Error analysis](https://www.youtube.com/watch?v=yeigEJPhag0&t=675s) · [Rubrics and test cases](https://www.youtube.com/watch?v=yeigEJPhag0&t=1304s) · [Components and process](https://www.youtube.com/watch?v=yeigEJPhag0&t=1903s) · [Model judges](https://www.youtube.com/watch?v=yeigEJPhag0&t=2450s) · [Production](https://www.youtube.com/watch?v=yeigEJPhag0&t=3036s) · [Improvement](https://www.youtube.com/watch?v=yeigEJPhag0&t=3667s)
+- The order scenarios above adapt the course’s return flow. The workshop deliberately leaves the age check out of its return tool so participants can see the failure. [Course companion and exercises](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5)
 
 ---
 
