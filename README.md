@@ -170,6 +170,8 @@ Hold the task and acceptance criteria fixed when comparing designs. Once each op
 
 ### 1. Knowledge distillation for semantic search
 
+Course project for Advanced Probabilistic Methods at Princeton University.
+
 A cross-encoder reads each query and passage together, making it expensive to score a large corpus. I distilled its relevance judgments into a smaller bi-encoder whose document embeddings can be computed ahead of time.
 
 The training code combines pairwise margins, ranking distributions, and contrastive learning; serving uses FAISS and FastAPI. A saved evaluation on **200 held-out queries** measured **nDCG@10 of 0.3796 for the vanilla student and 0.5432 after distillation**, on a 9,992-chunk corpus.
