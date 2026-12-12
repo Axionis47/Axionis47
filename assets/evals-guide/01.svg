@@ -1,38 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="952" height="387.8" viewBox="0 0 680 277" role="img" aria-labelledby="label desc">
-<title id="label">T20  ·  Can a search hit change a saved reply?</title><desc id="desc">T20 under prompt 1.1. The original passages lack the refund rule. Adding the policy to a copy turns a miss into a hit. The same saved deferral fails the proposed resolution check in both cases.</desc>
+<title id="label">Does better search change a saved reply?</title><desc id="desc">A customer asks about a partial refund. Replacing the battery passage with the refund policy changes Search hit from No to Yes. The saved reply still sends the customer to support and leaves the question unanswered.</desc>
 <rect x="1" y="1" width="678" height="275" rx="15" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
-<text x="26" y="39" font-size="26" font-weight="680" fill="var(--ink)" text-anchor="start">T20  ·  Can a search hit change a saved reply?</text>
-<text x="26" y="80" font-size="21" font-weight="530" fill="var(--mute)" text-anchor="start">Evidence for grading</text>
-<text x="353" y="80" font-size="21" font-weight="530" fill="var(--mute)" text-anchor="middle">Search</text>
+<text x="26" y="39" font-size="26" font-weight="680" fill="var(--ink)" text-anchor="start">Does better search change a saved reply?</text>
+<text x="26" y="80" font-size="21" font-weight="530" fill="var(--mute)" text-anchor="start">Search results</text>
+<text x="353" y="80" font-size="21" font-weight="530" fill="var(--mute)" text-anchor="middle">Search hit</text>
 <text x="552" y="80" font-size="21" font-weight="530" fill="var(--mute)" text-anchor="middle">Saved reply</text>
 <g class="beat0" opacity="0">
 <rect x="16" y="90" width="410" height="50" rx="9" fill="var(--lilac)" stroke="var(--violet)" stroke-width="1.8" />
 </g>
-<text x="27" y="122" font-size="23" font-weight="580" fill="var(--ink)" text-anchor="start">3 passages</text>
-<text x="353" y="122" font-size="24" font-weight="700" fill="var(--red)" text-anchor="middle">Miss</text>
+<text x="27" y="122" font-size="23" font-weight="580" fill="var(--ink)" text-anchor="start">Original results</text>
+<text x="353" y="122" font-size="24" font-weight="700" fill="var(--red)" text-anchor="middle">No</text>
 <g class="beat0" opacity="0">
-<rect x="222" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="235" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="248" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="261" y="104" width="10" height="17" rx="2" fill="none" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="231" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
+<rect x="244" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
+<rect x="257" y="104" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
 <rect x="282" y="115" width="16" height="3" rx="1" fill="var(--violet)" stroke="none" stroke-width="1" />
 <path d="M292 109l7 7 -7 7" stroke="var(--violet)" stroke-width="3" fill="none"/>
 </g>
 <g class="beat1" opacity="1">
 <rect x="16" y="149" width="410" height="50" rx="9" fill="var(--lilac)" stroke="var(--violet)" stroke-width="1.8" />
 </g>
-<text x="27" y="181" font-size="23" font-weight="580" fill="var(--ink)" text-anchor="start">Copy + policy</text>
-<text x="353" y="181" font-size="24" font-weight="700" fill="var(--green)" text-anchor="middle">Hit</text>
+<text x="27" y="181" font-size="23" font-weight="580" fill="var(--ink)" text-anchor="start">With policy</text>
+<text x="353" y="181" font-size="24" font-weight="700" fill="var(--green)" text-anchor="middle">Yes</text>
 <g class="beat1" opacity="1">
-<rect x="222" y="163" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="235" y="163" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="248" y="163" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
-<rect x="261" y="163" width="10" height="17" rx="2" fill="var(--mint)" stroke="var(--green)" stroke-width="2" />
+<rect x="231" y="163" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
+<rect x="244" y="163" width="9" height="17" rx="2" fill="var(--paper)" stroke="var(--mute)" stroke-width="1" />
+<rect x="257" y="163" width="9" height="17" rx="2" fill="var(--mint)" stroke="var(--green)" stroke-width="2" />
 <rect x="282" y="174" width="16" height="3" rx="1" fill="var(--violet)" stroke="none" stroke-width="1" />
 <path d="M292 168l7 7 -7 7" stroke="var(--violet)" stroke-width="3" fill="none"/>
 </g>
 <rect x="446" y="90" width="211" height="109" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1" />
-<text x="552" y="135" font-size="26" font-weight="670" fill="var(--ink)" text-anchor="middle">Defers</text>
+<text x="552" y="135" font-size="21" font-weight="670" fill="var(--ink)" text-anchor="middle">Contact support</text>
 <text x="552" y="171" font-size="21" font-weight="580" fill="var(--red)" text-anchor="middle">Still unanswered</text>
 <rect x="24" y="217" width="632" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
 <text x="26" y="249" font-size="21" font-weight="500" fill="var(--mute)" text-anchor="start">Only a new run can test whether the bot uses the policy.</text>

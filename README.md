@@ -88,26 +88,22 @@ In both designs, the harness checks that a proposed release matches the active g
 
 # EVALS AND GUARDRAILS
 
-**The bot passed all six checks. The customer still had to ask someone else.**
+**Six checks passed. Was the question answered?**
 
-A customer canceled a subscription halfway through the month and asked whether they’d get the unused balance back. In [Marina Wyss’s support bot exercise](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1_labeled.csv), the first reply promised a partial refund. The policy ruled it out. The revised reply avoided that promise by sending the customer to support.
+A customer cancels a subscription halfway through the month. Will they get the unused balance back? The bot says it is unsure and asks them to contact support. The policy says **no partial refund**. The customer keeps access until the end of the billing period.
+
+The bot saw three passages about a free trial, rowing machine care and a sensor battery. The reply passed all six checks because it avoided the mistakes they tested, including inventing a refund. None asked whether the customer got an answer.
+
+I’d add one check for **resolution**. Did the reply answer the customer’s question correctly? Then I’d test search. [Open the refund case in the lab](https://axionis47.github.io/Axionis47/evals/#resolution) and select **Include refund policy**. The search now finds the answer, but the saved reply still sends the customer away. Run the question again to see whether the bot uses the policy.
+
+[![A customer asks about a partial refund. Replacing the battery passage with the refund policy changes Search hit from No to Yes. The saved reply still sends the customer to support and leaves the question unanswered.](assets/evals-guide/01.svg)](https://axionis47.github.io/Axionis47/evals/#resolution)
 
 | Entry | Design question |
 | --- | --- |
 | [Evals](evals-and-guardrails/evaluation.md) | What behavior counts as success, and which check can establish it? |
 | [Guardrails](evals-and-guardrails/guardrails.md) | Where can the runtime intervene, and how do we verify its decisions? |
 
-## What did the checks miss?
-
-- **One reply.** I’m grading the revised answer to this one request, case T20. None of the six checks asked whether it resolved a question the company could answer.
-- **One retrieval.** The bot saw passages about a free trial, rower maintenance and a sensor battery. Both documents that answered the question were missing.
-- **One change.** Put the policy into a copy of those results. Search now scores a hit. The saved reply still sends the customer away.
-
-I’d add a resolution check and test retrieval next. I’d keep the original six checks so the next run has to answer correctly without bringing back the invented refund.
-
-[Try the refund case](https://axionis47.github.io/Axionis47/evals/#resolution) · [Change retrieval depth](https://axionis47.github.io/Axionis47/evals/#retrieval) · [Compare release criteria](https://axionis47.github.io/Axionis47/evals/#release)
-
-[![T20 under prompt 1.1. The original passages lack the refund rule. Adding the policy to a copy turns a miss into a hit. The same saved deferral fails the proposed resolution check in both cases.](assets/evals-guide/01.svg)](https://axionis47.github.io/Axionis47/evals/#resolution)
+[Change retrieval depth](https://axionis47.github.io/Axionis47/evals/#retrieval) · [Compare release criteria](https://axionis47.github.io/Axionis47/evals/#release)
 
 ## Put the guardrail where the write happens
 
@@ -121,7 +117,8 @@ Change one fact. Order 23 was delivered 31 days ago. If the agent proposes the s
 
 ## References
 
-- The refund and order examples adapt the [course companion and exercises](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5). The resolution check is an additional test. The workshop leaves the age check out of the return tool so participants can see the failure.
+- [Refund policy](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/docs/policies.md) · [Saved search results](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1.csv#L297-L311) · [Six recorded checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1_labeled.csv#L31). The resolution check is an additional test.
+- [Return tool](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py#L69-L89) · [Tool checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py) · [Evaluation and tracing tools](https://github.com/Axionis47/Axionis47/blob/main/evals-and-guardrails/evaluation.md#evaluation-and-tracing-tools). The example adds an age check to the return operation.
 
 ---
 

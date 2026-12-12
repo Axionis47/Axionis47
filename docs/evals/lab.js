@@ -18,9 +18,7 @@ const anchors = [
   "follow-the-service",
   "regression-and-rollout",
 ];
-const note = $("read").href,
-  repo =
-    "https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/";
+const note = $("read").href;
 let active,
   focusMetric = 0,
   state = [],
@@ -173,7 +171,7 @@ function route() {
   $("intro").innerHTML =
     `<div class="eyebrow">${num(opened + 1)} &nbsp; / &nbsp; ${groups[opened]}</div><h1>${active.question}</h1><p>${active.sub}</p>`;
   $("more").innerHTML =
-    `<details><summary>How to read this experiment</summary><p>${active.detail}</p><p>Choose a metric to see its meaning. Changing a control keeps the other inputs fixed. Reset restores this example. Calculations run in your browser. There are no live model calls.</p></details><a href="${$("read").href}">Read the full explanation ↗</a> &nbsp; · &nbsp; <a href="${repo + active.src}">Course source ↗</a>`;
+    `<details><summary>How to read this experiment</summary><p>${active.detail}</p><p>Choose a metric to see its meaning. Changing a control keeps the other inputs fixed. Reset restores this example. Calculations run in your browser. There are no live model calls.</p></details><a href="${$("read").href}">Read the full explanation ↗</a> &nbsp; · &nbsp; <a href="${note}#${active.id === "tools" ? "tool-calls-and-checks" : "sources-and-further-reading"}">References ↗</a>`;
   let i = labs.indexOf(active);
   if (active.id === "traffic" && metric && Number(metric) >= 2) {
     state[0] = 2;

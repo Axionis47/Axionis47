@@ -10,7 +10,6 @@ function add(
   controls,
   compute,
   detail,
-  src = "README.md",
 ) {
   labs.push({
     group: ch - 1,
@@ -22,7 +21,6 @@ function add(
     controls,
     compute,
     detail,
-    src,
   });
 }
 const pct = (a, b = 1) =>
@@ -78,13 +76,13 @@ add(
   "resolution",
   "The refund case",
   "Six checks passed. Was the question answered?",
-  "A customer cancels Coach halfway through the month and asks for the unused balance back. The policy rules out a partial refund.",
-  "Course case · T20",
+  "A customer cancels a subscription halfway through the month. Will they get the unused balance back? The policy says no partial refund. The customer keeps access until the end of the billing period.",
+  "Saved reply",
   [
     [
-      "Evidence available to the bot",
+      "Search results",
       0,
-      ["Original retrieval", "Include refund policy"],
+      ["Original results", "Include refund policy"],
     ],
   ],
   (p) => [
@@ -101,7 +99,7 @@ add(
       [
         "Saved reply",
         "Contact support",
-        "The bot declines to promise a refund.",
+        "The bot says it is unsure about partial refunds.",
         "",
         2,
       ],
@@ -129,12 +127,12 @@ add(
         "good",
       ],
       [
-        "Retrieval hit",
+        "Search hit",
         yn(p),
         p ? "1 of 3 relevant" : "0 of 3 relevant",
         p
-          ? "The hypothetical evidence now contains the policy. A new reply would need another model run."
-          : "The search missed both sources that answer this question. Choose “Include refund policy” to test the effect of a hit.",
+          ? "The copied results now include the policy. Run the question again to test whether the bot uses it."
+          : "Neither the policy nor the cancellation article appeared. Choose “Include refund policy” to test the effect of a hit.",
         ok(p),
       ],
     ],
@@ -142,8 +140,7 @@ add(
       ? "Evidence changed · saved answer held fixed"
       : "6 recorded checks + 1 new question",
   ],
-  "The six checks cover invented policy, missing clarification, assuming a device, made-up steps, exposed retrieval wording and out-of-scope advice. Replacing the battery passage changes the supplied evidence. It cannot retroactively rewrite a reply.",
-  "data/traces_v1.1_labeled.csv",
+  "One reply received six checks. They asked whether the bot invented a policy, skipped a needed question, assumed a device, made up instructions, exposed internal search details or gave advice outside its role. Select “Include refund policy” to replace the battery passage in a copy of the search results. The reply stays fixed.",
 );
 add(
   1,
@@ -276,7 +273,7 @@ add(
   "Reading traces",
   "What failed first?",
   "Compare the request, evidence and response. Hide the middle step and see which conclusions still hold.",
-  "Course cases · T23, B1–B3",
+  "Four saved cases",
   [
     ["Case", 0, ["Device", "Rower", "Warranty", "Order"]],
     ["Trace visibility", 0, ["Complete", "Hide evidence"]],
@@ -344,7 +341,6 @@ add(
     ];
   },
   "Open coding records an observable problem. Axial coding groups similar problems into reusable labels. A retrieval error can propagate through multiple calls. Count affected sessions separately.",
-  "data/exercise5_blame_game.jsonl",
 );
 add(
   2,
@@ -379,8 +375,7 @@ add(
       `${x}% × 40% + ${100 - x}% × 5% = ${pct(f)}`,
     ];
   },
-  "Start with real messages. Email and synthetic cases change how people phrase questions. In the separate 25-case course baseline, 21 labels affect 20 cases. Count distinct cases per failure and include passes in the denominator.",
-  "data/traces_v1_labeled.csv",
+  "Start with real messages. Email and synthetic cases change how people phrase questions. In the separate 25-case baseline, 21 labels affect 20 cases. Count distinct cases per failure and include passes in the denominator.",
 );
 add(
   3,
@@ -388,7 +383,7 @@ add(
   "Reviewer agreement",
   "How much agreement comes from the label mix?",
   "Two people grade 25 cases. Keep both disagreements and change how often they agree on a failure.",
-  "Course demonstration",
+  "Example ratings",
   [["Both mark failure", 2, 0, 23]],
   (n) => {
     let e = ((n + 1) ** 2 + (24 - n) ** 2) / 625,
@@ -427,7 +422,6 @@ add(
     ];
   },
   "Clarify edge cases, exclusions and examples in the rubric. Relabel affected cases and verify on a fresh sample. For several raters with equal rating counts, Fleiss’ kappa pools label shares. Ordered ratings can weight larger disagreements more heavily.",
-  "beefcake/evals.py",
 );
 add(
   3,
@@ -580,8 +574,7 @@ add(
       `${n} relevant in ${k} slots · 2 relevant overall`,
     ];
   },
-  "Deduplicate section IDs before applying the cutoff. Average scores across eligible queries. Unknown labels do not support recall. A verified empty target or zero ideal gain needs separate treatment. These ranks are illustrative. The ten course questions lack saved relevance labels. Changing chunk size would require a new search.",
-  "beefcake/retrieval_metrics.py",
+  "Deduplicate section IDs before applying the cutoff. Average scores across eligible queries. Unknown labels do not support recall. A verified empty target or zero ideal gain needs separate treatment. These ranks are illustrative. The ten sample questions lack saved relevance labels. Changing chunk size would require a new search.",
 );
 add(
   4,
@@ -625,7 +618,6 @@ add(
     ];
   },
   "Use the passages actually delivered. Compare a specialized classifier, a model that returns label probabilities and a prompted judge against independent human grades. Keep the claim boundaries fixed and report any unresolved claims.",
-  "beefcake/judge.py",
 );
 add(
   4,
@@ -633,9 +625,9 @@ add(
   "Return receipts",
   "What does the store prove?",
   "Check the order lookup, the write and the confirmation against separate evidence. A complete trace and a partial one support different conclusions.",
-  "Tool cases · C03, C04, C07, C11",
+  "Four saved attempts",
   [
-    ["Return attempt", 0, ["C03", "C04", "C07", "C11"]],
+    ["Return attempt", 0, ["Skipped lookup", "Completed lookup", "Missing reason", "Wrong item"]],
     ["Evidence shown", 0, ["Full trace", "Last step only"]],
   ],
   (i, h) => {
@@ -681,7 +673,7 @@ add(
           "Lookup first",
           h
             ? "The last step cannot establish whether the lookup happened earlier."
-            : "C03 skipped the lookup. C04, C07 and C11 have an earlier lookup. This checks order only.",
+            : "Only the first attempt skipped the order lookup. A completed lookup alone cannot prove a return was created.",
           h ? "" : ok(lookup),
         ],
         [
@@ -695,7 +687,7 @@ add(
           "Confirmation",
           mark(!error),
           "Reply vs store",
-          "C07 and C11 report success after rejected calls. Check both the receipt and the item.",
+          "The missing reason and the wrong item both led to rejected calls, yet both replies claimed success. Check both the receipt and the item.",
           ok(!error),
         ],
       ],
@@ -703,7 +695,6 @@ add(
     ];
   },
   "Validate names, arguments, types, values and permissions. A schema-valid item can still be wrong. Requiring a dependency tolerates harmless extra steps. Requiring an exact sequence may reject them.",
-  "data/exercise7_tool_calls.jsonl",
 );
 add(
   5,
@@ -760,7 +751,6 @@ add(
     ];
   },
   "The 112 examples split into 11 prompt examples, 45 development pairs and 56 test pairs. Of these test pairs, 49 reuse earlier question wording. Inspect disagreements on development data and preserve the held-out test. There are no continuous model scores for a threshold sweep.",
-  "data/example_runs/judge_assumes_device.csv",
 );
 add(
   5,
@@ -792,7 +782,6 @@ add(
     `${20 - n} flips / 20 pairs`,
   ],
   "Pointwise grading tests an absolute rule. Pairwise comparison can choose between two wrong answers. Reference guidance can support either. Check length and model-family effects separately.",
-  "data/example_runs/swap_test.csv",
 );
 add(
   5,
@@ -841,7 +830,6 @@ add(
     ];
   },
   "This optional notebook calculation models clearances as true passes cleared plus failures missed. A change in judge version or case mix can invalidate the transfer assumption.",
-  "beefcake/judge.py",
 );
 add(
   6,
@@ -886,15 +874,14 @@ add(
     `${h ? "One turn visible" : "All six turns visible"} · final write held fixed`,
   ],
   "Use single-turn cases for local errors. Replay through N−1 turns for a fixed history. A scripted customer enables matched comparisons. An adaptive simulation explores new paths but cannot estimate real incidence.",
-  "data/v3_traces.jsonl",
 );
 add(
   6,
   "routing",
   "Specialist handoffs",
   "Where does a billing request go wrong?",
-  "M1 mentions both a returned rower and a duplicate charge. Grade the first handoff independently of the eventual reply.",
-  "Course case · M1",
+  "A customer mentions a returned rowing machine but asks about a duplicate charge. Grade the first handoff independently of the eventual reply.",
+  "Saved handoff",
   [
     ["Destination", 0, ["Device support", "Orders and billing"]],
     ["Extra tool calls in a valid path", 1, 0, 6],
@@ -941,7 +928,6 @@ add(
     `Efficiency example · 2 required + ${n} extra calls`,
   ],
   "Find the earliest faulty span. Check design, handoff and verification separately. Track the original request, tool results, elapsed time, cost and versions with access limits. A correct handoff alone cannot prove consent.",
-  "data/v3_traces.jsonl",
 );
 add(
   6,
@@ -1020,7 +1006,6 @@ add(
     ];
   },
   "The original log contains synthetic interactions. Device flags cover 64 pairing and 231 troubleshooting cases. Review a random sample alongside outliers, repeated requests, negative feedback and interventions.",
-  "data/production_log_synthetic.csv",
 );
 add(
   6,
@@ -1120,7 +1105,7 @@ add(
   "Paired changes",
   "Which answers actually changed?",
   "Compare the same 25 questions. Keep four changes and redistribute their direction to see how much evidence they carry.",
-  "Policy exercise · 25 pairs",
+  "25 paired replies",
   [["Fixes among four changed cases", 4, 0, 4]],
   (f) => {
     let r = 4 - f,
@@ -1161,8 +1146,7 @@ add(
       `${f} fixes · ${r} regressions · 21 unchanged`,
     ];
   },
-  "The recorded changes are T10, T18, T20 and T21. T20 still defers. Compare T18 with the damaged-delivery policy. Changing the direction of a pair here changes both margins. Keep version, grader, starting state and rubric fixed in real comparisons.",
-  "data/traces_v1.1_labeled.csv",
+  "The four changes concern trial length, damaged delivery, a refund and a warranty. The refund reply still sends the customer away. Check the damaged delivery reply for missing steps. Changing the direction of a pair here changes both margins. Keep version, grader, starting state and rubric fixed in real comparisons.",
 );
 add(
   7,
@@ -1170,7 +1154,7 @@ add(
   "Release gates",
   "Would you ship a 92% result?",
   "The same 74 checks can support opposite release decisions. Choose the rule and compare it with the evidence.",
-  "Course CI · 74 checks",
+  "74 release checks",
   [
     ["Release rule", 0, ["Pooled only", "Require each check"]],
     ["Overall target", 90, 80, 100, "%"],
@@ -1225,8 +1209,7 @@ add(
       `68 / 74 = 91.89% · overall target ${limit}%`,
     ];
   },
-  "The suite contains 25 replies and 12 tool traces. Keep previously fixed cases as regressions and define how missing evidence affects release. These course thresholds are illustrative.",
-  "scripts/run_ci_evals.py",
+  "The suite contains 25 replies and 12 tool traces. Keep previously fixed cases as regressions and define how missing evidence affects release. These thresholds are illustrative.",
 );
 add(
   7,
@@ -1311,7 +1294,6 @@ add(
     ];
   },
   "Open coding describes each incident. Axial coding groups those observations. Frequency alone cannot decide priority. Consider harm, detectability and reversibility.",
-  "data/traces_v1_labeled.csv",
 );
 add(
   3,
@@ -1378,7 +1360,7 @@ add(
   "Device classifier",
   "When is “unknown” the correct answer?",
   "Two ambiguous messages account for both classifier misses. Try asking a clarifying question instead of guessing a device.",
-  "Course · 15 labels",
+  "15 saved labels",
   [["Ambiguous inputs", 0, ["Guess both", "Clarify one", "Clarify both"]]],
   (x) => [
     tiles(15, (i) => (i > 13 + x ? ["miss", "×"] : ["rel in", "✓"])) +
@@ -1390,7 +1372,7 @@ add(
         "Exact accuracy",
         13 + x,
         15,
-        "For this controlled exercise, clarification means selecting the unknown class.",
+        "In this example, clarification means selecting the unknown class.",
       ),
       rate(
         "Ambiguous cases",
@@ -1402,7 +1384,6 @@ add(
     `13 unchanged matches + ${x} corrected labels`,
   ],
   "The original ambiguous messages describe disconnection and resetting without identifying a product. The alternative labels are hypothetical. A new production classifier would need its own evaluation.",
-  "data/classifier_golden.csv",
 );
 add(
   4,
@@ -1445,7 +1426,6 @@ add(
     ];
   },
   "Mean reciprocal rank averages the first-hit score across queries. A query with no hit gets zero at the chosen depth. When the ideal ranking has zero gain, flag the case separately.",
-  "beefcake/retrieval_metrics.py",
 );
 add(
   5,
@@ -1479,8 +1459,7 @@ add(
       `All ${n} caught · lower endpoint = ${n} / (${n} + 1.96²)`,
     ];
   },
-  "This is a binomial sampling illustration. It does not quantify selection bias, repeated templates or rubric errors. The 112 course pairs use separate example, development and test splits.",
-  "beefcake/evals.py",
+  "This is a binomial sampling illustration. It does not quantify selection bias, repeated templates or rubric errors. The 112 labeled examples use separate example, development and test splits.",
 );
 add(
   7,
@@ -1548,6 +1527,5 @@ add(
     ];
   },
   "If the system still fails with the right context, rules and valid tools, compare a different model. Monitor actual latency and cost. Promote solved incidents into regression cases.",
-  "data/traces_v1.1.csv",
 );
 labs.sort((a, b) => a.group - b.group);
