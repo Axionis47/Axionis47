@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Investigate a support bot one decision at a time. Explore retrieval, grading, reliability and release criteria with recorded cases and controlled experiments."
+    />
+    <title>Evals lab · Siddharth Yalamanchili</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="experiments.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to experiment</a>
+    <aside id="sidebar">
+      <div class="brand">
+        <a href="#resolution"
+          ><img src="mark.svg" alt="" width="32" height="32" />Evals lab</a
+        ><button class="plain mobile" id="close" aria-label="Close chapters">
+          ✕
+        </button>
+      </div>
+      <button class="find" id="find">Search experiments <kbd>/</kbd></button>
+      <nav aria-label="Chapters" id="chapters"></nav>
+      <div class="by">
+        <a href="https://github.com/Axionis47">Siddharth Yalamanchili ↗</a
+        ><span>AI engineering notes</span>
+      </div>
+    </aside>
+    <div id="shade" hidden></div>
+    <div id="page">
+      <header>
+        <button
+          class="plain mobile"
+          id="menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          ☰ Chapters</button
+        ><span id="crumb"></span
+        ><a
+          id="read"
+          href="https://github.com/Axionis47/Axionis47/blob/main/evals-and-guardrails/evaluation.md"
+          >Technical note ↗</a
+        ><button class="plain" id="theme" aria-label="Change theme"></button>
+      </header>
+      <main id="main" tabindex="-1">
+        <noscript
+          >Enable JavaScript for experiments or open the technical note
+          above.</noscript
+        >
+        <div id="intro"></div>
+        <section id="work" aria-label="Experiment">
+          <div class="toolbar">
+            <div id="badge"></div>
+            <button id="reset" class="plain">↺ &nbsp;Reset</button>
+          </div>
+          <div id="inputs"></div>
+          <div id="diagram"></div>
+          <div id="metrics" role="group" aria-label="Choose a metric"></div>
+          <div id="reason" aria-live="polite"></div>
+        </section>
+        <div id="more"></div>
+        <footer>
+          <div id="prev"></div>
+          <div id="next"></div>
+        </footer>
+      </main>
+    </div>
+    <dialog id="search" aria-label="Search experiments">
+      <form method="dialog">
+        <input
+          id="query"
+          type="search"
+          placeholder="Search metrics, cases and techniques"
+          aria-label="Search experiments"
+        /><button aria-label="Close search">Esc</button>
+      </form>
+      <div id="results"></div>
+    </dialog>
+  </body>
+</html>
