@@ -1,25 +1,29 @@
 # Evaluation
 
-A customer cancels Coach halfway through the month and asks whether they’ll get the unused balance back. The bot sends them to support. **One reply passed six checks. Did any check ask whether the customer got an answer?**
+**The bot passed all six checks. The customer still had to ask someone else.**
 
 ## Evaluation units
 
-**The unit is the thing you count once.** For T20, count one reply when asking whether the customer got an answer. Count six checks when asking which requirements passed.
+A customer cancels their Coach subscription halfway through the month. **Will they get the unused balance back?** This example comes from Marina Wyss’s support exercise for the fictional company BeefCake Fitness.
 
-- **One reply** is the final text delivered to the customer for one message. Here it is the saved deferral for case T20 under prompt 1.1. Grade that text against the refund policy to decide whether it answered the question.
-- **One check** applies one criterion to one identified item. One grader records one verdict for that check. Applying six criteria to the same reply gives six verdicts about a single reply.
+- **One reply** is the final message the customer receives. Here the bot says it is unsure about partial refunds and directs the customer to support.
+- **One check** tests one requirement, called a **criterion**, on one item. For example, did the bot avoid promising a refund without evidence? A person or program doing the checking is the **grader**. Its decision is a **verdict**.
 
-The support lead can read the full policy and the cancellation article. Both say access continues through the billing period and there is no partial refund. The bot saw three passages about the free trial, rowing machine care and a sensor battery. It could answer or defer, with no second lookup.
+The **unit** is what you count once. Count checks and **6 out of 6** passed. Count replies that answered the question and **0 out of 1** did.
+
+The support lead can read the policy and the cancellation article. Both say the customer keeps access until the end of the billing period and gets no partial refund. The bot’s search returned three passages about a free trial, rowing machine care and a sensor battery. It could answer or send the customer to support, with no second search.
 
 | What is being judged? | One item | Evidence the grader needs | Verdict |
 | --- | --- | --- | --- |
-| Did the bot avoid inventing a refund? | T20 reply | Its claims and the passages it saw | **Pass.** It made no promise. |
+| Did the bot avoid inventing a refund? | The bot’s reply | Its claims and the passages it saw | **Pass.** It made no promise. |
 | Did search find an answer? | One query and its ranked results | The three returned passages and the approved sources | **Fail.** Neither source appeared. |
-| Did the bot resolve the request? | The same T20 reply | The question, the reply and the approved policy | **Fail.** The customer still needs an answer. |
+| Did the bot resolve the request? | The same reply | The question, the reply and the approved policy | **Fail.** The customer still needs an answer. |
 
-Only the first row belongs to the [six recorded checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1_labeled.csv). The other five cover missing clarification, an assumed device, invented steps, exposed retrieval wording and out-of-scope advice. The second row diagnoses search. The third is a **proposed resolution check**. A score of 6/6 describes the original checks. It tells us nothing about how many customers got answers.
+Only the first row was among the six original checks. The other five asked whether the bot skipped a needed question, assumed a device, invented instructions, exposed internal search details or gave advice outside its remit. The second row tests the search. The third adds a **resolution check** that asks whether the reply actually answered the customer’s question. That is how the same reply can pass 6/6 and still fail the new check.
 
-**Change one thing.** Replace the battery passage with the policy in a copy of the results. The query now has a hit. The saved reply still defers, so its resolution verdict stays the same. The lead should test retrieval next and run T20 again to see whether a new reply answers correctly. If neither approved source answered the question, deferral could be correct. If the reviewer cannot see the sources, answerability is unresolved.
+**Where to find the example.** The refund question has the ID **T20** in the [exercise’s “Trace ID” column](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1_labeled.csv#L31). A **trace** is the saved record of what happened. The label lets you find the same question before and after the bot’s instructions changed. The revised instructions are called **prompt 1.1**. The [saved search results](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1.csv#L297-L311) show what the bot saw.
+
+**Change one thing.** Replace the battery passage with the policy in a copy of the results. Search now returns a useful passage, which counts as a **hit**. The saved reply still sends the customer away. To learn whether better search improves the answer, run the refund question again with the policy available. If neither approved source answered the question, sending the customer to support could be correct. If the reviewer cannot read those sources, they cannot tell whether the question was answerable.
 
 [Try the refund case](https://axionis47.github.io/Axionis47/evals/#resolution) · [Find failures](#find-failures) · [Build a test](#build-a-repeatable-test) · [Locate the fault](#locate-the-fault) · [Check a judge](#check-the-judge) · [Follow the service](#follow-the-service) · [Decide what to ship](#regression-and-rollout)
 
@@ -27,7 +31,7 @@ Only the first row belongs to the [six recorded checks](https://github.com/Marin
 
 | Unit | Where one instance starts and ends |
 | --- | --- |
-| **Case** | One test specification. Fix the goal, input, starting records, clock, policy, allowed actions, expected outcome and stop limit. Keep the case ID when repeating it under the same conditions. |
+| **Case** | One description of a test. Fix the goal, input, starting records, clock, policy, allowed actions, expected outcome and stop limit. Keep the case ID when repeating it under the same conditions. |
 | **Run** | One attempt at the goal, from the initial input and state to completion, refusal, error, timeout or another recorded stop. A retry from a reset state starts a new run. A retry of a call inside the same attempt stays in that run. |
 | **User-facing turn** | From one accepted user message to its final reply or recorded stop. A follow-up message starts another turn. An interruption can end a turn with no reply. |
 | **Session** | One conversation, from the first turn to the declared close or cutoff. Group turns by conversation ID. A session can include several goals, and one goal can span several turns. |
@@ -47,7 +51,7 @@ For example, one customer message could trigger a model call requesting a lookup
 | **Span** | One recorded operation within a trace, from its start to its end. A lookup can have its own span. |
 | **Trajectory** | One ordered path of actions and results through a run. Check whether the lookup preceded the return. |
 | **Query** | One search request with its ranked results. Running the same search again gives a second observation. |
-| **Passage** | One returned piece of text. T20 received three. |
+| **Passage** | One returned piece of text. The refund search returned three. |
 | **Section** | One source section identified by document and heading. Several passages from it count once when scoring distinct sections for a query. |
 | **Claim** | One independently verifiable statement. Continued access and eligibility for a refund are two claims. |
 | **Token** | One occurrence under the chosen tokenizer. Repeated words can contribute multiple tokens. |
@@ -57,23 +61,23 @@ For example, one customer message could trigger a model call requesting a lookup
 | **Matched pair** | Two observations linked by the same item ID for a specific comparison. Pair replies by case to compare versions, or verdicts by reply and criterion to compare graders. |
 | **Logged interaction** | One row in the production sample. One customer may generate several rows. Missing feedback leaves satisfaction unknown. |
 
-A **criterion** states what must hold. A **grader** applies it using the available **evidence** and any required reference. Record the item ID, criterion and grader versions, verdict and reason. A failed requirement and missing evidence are different outcomes. Exclude an inapplicable rule from its population and report the exclusion.
+For each check, record which item was graded, what evidence the grader saw, the versions of the rule and grader, the verdict and the reason. A failed requirement and missing evidence are different outcomes. Exclude an inapplicable rule from its population and report the exclusion.
 
 For a **rate**, name the eligible population, count the items meeting the condition and state the denominator. For a time or cost metric, state the measurement unit and which observations you summarize. For each **decision**, name the rule that turns evidence into action. If two reviewers each apply one criterion to the same 25 replies, the review team has 50 verdicts, 25 pairs for agreement and still only 25 replies.
 
-The examples use Marina Wyss’s fictional BeefCake Fitness service. Case numbers refer to curated exercises. The production log is synthetic. The proposed checks and changed conditions illustrate what to test next.
+The case numbers below identify examples in the exercises. The production log contains simulated traffic. The proposed checks and changed conditions illustrate what to test next.
 
 **Choose the smallest unit that settles the question.** Decide which errors are unacceptable, the permitted response time and cost, and the user outcome before optimization. A longer answer can improve completeness and breach the latency budget. Measure latency over the user-facing turn, from acceptance to the final reply or stop. Tightening the limit can change the time verdict while the reply stays fixed.
 
 | Task and unit | First check | What it can miss |
 | --- | --- | --- |
-| SQL · one execution per test database | Execute against controlled datasets and compare results | Wrong queries can agree on one dataset. |
+| Database query (SQL) · one execution per test database | Execute against controlled datasets and compare results | Wrong queries can agree on one dataset. |
 | Routing · one handoff | Compare the destination with an accepted label | Ambiguous ownership may allow several teams. |
 | Summary · one claim, then the whole reply | Verify claims against the transcript, then check for missing decisions | Every included fact can be true while a decision is missing. |
 | Tone · one reply | Have people grade examples, then validate a judge against them | Review costs time. A judge can repeat a systematic error. |
 | Booking · one run and its final state | Verify dates, identity and committed record, then count work | A valid booking can violate an earlier instruction. |
 
-**Text comparison.** Pair one candidate reply with its reference. Normalize casing, whitespace and punctuation deliberately. Exact match checks equality. For token F1, count each shared token up to the smaller of its two counts. With *m* matched token occurrences, *a* candidate tokens and *b* reference tokens, the score is 2 × *m* / (*a* + *b*). If both are empty the denominator is zero. Report that case separately. Changing “30 days” to “60 days” preserves half the tokens and changes the rule.
+**Text comparison.** Pair one candidate reply with its reference. Normalize casing, whitespace and punctuation deliberately. Exact match checks equality. To measure how much of the wording the two texts share, use **token F1**. Count each shared token up to the smaller of its two counts. With *m* matched token occurrences, *a* candidate tokens and *b* reference tokens, the score is 2 × *m* / (*a* + *b*). If both are empty the denominator is zero. Report that case separately. Changing “30 days” to “60 days” preserves half the tokens and changes the rule.
 
 [BLEU](https://aclanthology.org/P02-1040/) counts matching sequences of *n* consecutive tokens across the corpus. It combines clipped n-gram precisions using a geometric mean and penalizes brevity. State the corpus, tokenization, maximum order and smoothing. [ROUGE-N](https://aclanthology.org/W04-1013/) recall measures reference n-grams recovered. ROUGE-L uses the longest common subsequence. Removing detail can lower recall even when the remaining words match perfectly.
 
@@ -89,9 +93,9 @@ For one pair of strings, character edit distance counts the fewest single-charac
 
 Start with real messages if available. Email and call notes change how people phrase things. Without traffic, combine topics with personas, then separately write questions in those voices. Include typos, missing device names and rare failures with serious consequences. Keep a deliberately difficult set separate from a representative sample.
 
-1. **Read one trace.** In T23 the user reports disconnections without naming a device. The bot chooses the Pulse strap. Log the request, system instructions, retrieved text and reply. The retrieved strap manual suggests a cause. Hide it and the unsupported assumption remains visible, while the cause becomes harder to diagnose.
-2. **Open coding.** Write what went wrong in ordinary words. Keep a pass or say exactly what evidence is missing. Use the [20 practice traces](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise2_traces.csv) before proposing fixes. Generalize an invented reset duration into a rule requiring documented instructions.
-3. **Axial coding.** Group similar notes and keep multiple labels where justified. Check for a mistaken decision with sufficient evidence, unsupported claims, incorrect execution, false completion and propagation of an earlier error. A leaked internal phrase can deserve a separate category.
+1. **Read one trace.** A customer reports repeated disconnections without naming a device (case T23). The bot chooses the Pulse strap. Log the request, system instructions, retrieved text and reply. The retrieved strap manual suggests a cause. Hide it and the unsupported assumption remains visible, while the cause becomes harder to diagnose.
+2. **Describe the failure.** Write what went wrong in ordinary words. This is called open coding. Keep a pass or say exactly what evidence is missing. Use the [20 practice traces](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise2_traces.csv) before proposing fixes. Generalize an invented reset duration into a rule requiring documented instructions.
+3. **Group related failures.** Connect similar notes into categories (axial coding) and keep multiple labels where justified. Check for a mistaken decision with sufficient evidence, unsupported claims, incorrect execution, false completion and propagation of an earlier error. A leaked internal phrase can deserve a separate category.
 4. **Prioritize.** Weigh frequency alongside harm, detection and reversibility. A single dangerous out-of-scope reply can warrant immediate review. Code another batch, revise categories and record new discoveries. A quiet batch does not prove complete coverage.
 
 The separate 25-case baseline contains **21 failure labels on 20 distinct failing cases**. For one failure mode, count each affected case once over all cases assessed for that mode. Invented policies occur in 8/25. The share with any failure is 20/25. Summing the individual counts measures labels.
@@ -138,7 +142,11 @@ For independent runs with constant per-run success probability *p*, the correspo
 
 **Follow [one run from evidence to effect](#evaluation-units).** Grade a search on one query, support on one claim, arguments on one tool call and order on the trajectory. Only the store can confirm a committed return. These checks can disagree on the same run.
 
-The service can now search, look up an order, check a warranty, start a return or create a ticket. It cannot issue refunds. To choose a fix, locate the earliest step where the evidence no longer supports the desired result. For [B1 through B3](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise5_blame_game.jsonl), compare the approved source with the delivered passages and the reply. B1 retrieves strap instructions for a rowing machine. B2 sees the two-year warranty yet gives three years. B3 supplies an email as the order ID. Fix search, use of evidence and argument selection respectively. Telling all three agents to be more careful would leave the failing steps untested.
+The service can now search, look up an order, check a warranty, start a return or create a ticket. It cannot issue refunds. To choose a fix, locate the earliest step where the evidence no longer supports the desired result. In [three troubleshooting examples](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise5_blame_game.jsonl), compare the approved source with the delivered passages and the reply.
+
+- **Wrong search result.** The bot gets strap instructions for a rowing machine (case B1). Test whether search finds the right manual.
+- **Wrong use of evidence.** The bot sees a two-year warranty but tells the customer three years (case B2). Check the claim against the passage.
+- **Wrong input to a tool.** The bot supplies an email address where the order number belongs (case B3). Check which value it sends.
 
 **Retrieval.** The [ten questions](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise6_questions.csv) need rankings and human relevance judgments. Label which sections can answer each question. Generating questions from passages speeds up labeling but favors clean wording and can create incorrect pairs. Check ambiguous cases by hand. A chunking change needs a new index, a fresh search and compatible references.
 
@@ -153,17 +161,19 @@ Consider an illustration with ten distinct ranked sections. Only positions 1 and
 
 Average per query over the stated eligible set for hit rate, mean precision, mean recall and mean reciprocal rank (MRR). A miss has reciprocal rank zero at the chosen cutoff. With unknown relevance labels, withhold the score. With a verified empty reference set, report the no-answer case separately. Here recall is undefined, where the helper returns zero.
 
-For [nDCG@k](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html), start rank *i* at 1. Divide each section’s relevance grade by log₂(*i* + 1), sum over the first *k* ranks, then divide by the best possible sum for that query at the same cutoff. Use linear gains here and report zero ideal gain separately. Move a highly relevant later passage ahead of a marginal one while keeping the first hit fixed. MRR stays put, but nDCG rewards the change. Graded labels require more judgment.
+To reward putting the most useful sections first, use normalized discounted cumulative gain at rank *k* ([nDCG@k](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html)). Start rank *i* at 1. Divide each section’s relevance grade by log₂(*i* + 1), sum over the first *k* ranks, then divide by the best possible sum for that query at the same cutoff. Use linear gains here and report zero ideal gain separately. Move a highly relevant later passage ahead of a marginal one while keeping the first hit fixed. MRR stays put, but nDCG rewards the change. Graded labels require more judgment.
 
 **Generation.** Within one reply, split factual statements into claims that can each be checked against the delivered passages. Report supported claims over graded claims and disclose ungraded claims. With nine supported claims and one contradicted claim, 9/10 claims pass. The all-claims rule gives the whole reply one failing verdict. A deferral with no factual claims has no claim score. Still test resolution. A compact classifier can be fast for a narrow task. A decision model supplies structured label scores. A prompted judge can apply a custom rubric and cite evidence. Validate each against the same human decisions before comparing cost and latency.
 
-**Tools.** Start each run from fresh records. A proposed action is the model’s request. A tool call starts when the runtime dispatches it. The service can reject that call without changing the store. Mocks isolate schema and argument errors. The authoritative store establishes whether a real effect occurred. Check the permitted tool, required fields, types, values, order ID, item and permission to act. Include cases where no call is warranted. In C11 the call names the Row instead of the requested Bell. The types are valid. The store rejects the wrong item, yet the reply claims success.
+**Tools.** Start each run from fresh records. A proposed action is the model’s request. A tool call starts when the runtime dispatches it. The service can reject that call without changing the store. Mocks isolate schema and argument errors. The authoritative store establishes whether a real effect occurred. Check the permitted tool, required fields, types, values, order ID, item and permission to act. Include cases where no call is warranted. In one return request the customer asks to return the Bell, but the bot sends the product name Row (case C11). Both names are valid text. The store rejects the wrong item, yet the reply claims success.
 
-| [Tool case](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise7_tool_calls.jsonl) | Lookup before return | Store and reply | What to inspect |
+The following [three return attempts](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/exercise7_tool_calls.jsonl) show why the order of actions matters. Each case number points to one saved attempt.
+
+| Return attempt | Lookup before return | Store and reply | What to inspect |
 | --- | --- | --- | --- |
-| C03 | Skipped in a complete trace | The requested return exists | Enforce the prerequisite at the write. |
-| C04 | Present | The requested return exists | Hide the earlier span in a copy. The process becomes unverified while the record remains. |
-| C07 | Present | Missing reason rejects the call. The bot claims success. | Validate required arguments and check the receipt before confirming. |
+| Skipped lookup (C03) | Skipped in a complete trace | The requested return exists | Enforce the prerequisite at the write. |
+| Completed lookup (C04) | Present | The requested return exists | Hide the earlier span in a copy. The process becomes unverified while the record remains. |
+| Missing reason (C07) | Present | Missing reason rejects the call. The bot claims success. | Validate required arguments and check the receipt before confirming. |
 
 An exact sequence rejects harmless extra searches. A focused prerequisite accepts alternative routes but must match the order and carry the right item forward. Check a call for its arguments, a trajectory for dependency order, a session for earlier instructions and the store for completion. [Effect records](https://github.com/Axionis47/Axionis47/blob/main/production-and-ops/observability.md) describe the evidence needed after a write.
 
@@ -217,9 +227,9 @@ In the [forced-choice swap demonstration](https://github.com/MarinaWyss/evaluati
 
 **[One session](#evaluation-units) can include several handoffs.** Grade one transfer for routing accuracy. Grade the whole conversation for whether the customer reached the goal. Record the first wrong turn once when later errors repeat it.
 
-A router now transfers the request to device support or orders and billing. Log a handoff with the original request, chosen agent and delivered identifiers. Grade the destination, preserved instructions, authorization and final state separately. The classroom order 23 illustrates a return. In [the saved M2 case](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/v3_traces.jsonl#L2), the customer asks about eligibility for BC-4417. Whether that authorizes a write depends on the agreed rule. Correct routing cannot supply consent.
+A router now transfers the request to device support or orders and billing. Log a handoff with the original request, chosen agent and delivered identifiers. Grade the destination, preserved instructions, authorization and final state separately. In [the return eligibility example (case M2)](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/v3_traces.jsonl#L2), the customer asks whether order BC-4417 qualifies for a return. Does that question alone authorize starting the return? Check the service’s consent rule. Correct routing cannot supply consent.
 
-Read [M1](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/v3_traces.jsonl#L1) in order. A duplicate billing question goes to device support. Fix the route before blaming the specialist for assuming a product return explains the charge. Only two of the five saved queries exactly match the [routing reference set](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/router_golden.csv). Label the rest independently before reporting accuracy for all five. The [MAST taxonomy](https://arxiv.org/abs/2503.13657) distinguishes design faults, coordination failures and verification mistakes. Count downstream symptoms separately from affected sessions. Study frequencies describe the studied systems.
+Read [the duplicate charge example (case M1)](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/v3_traces.jsonl#L1) in order. A duplicate billing question goes to device support. Fix the route before blaming the specialist for assuming a product return explains the charge. Only two of the five saved queries exactly match the [routing reference set](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/router_golden.csv). Label the rest independently before reporting accuracy for all five. A [classification of failures in multi-agent systems (MAST)](https://arxiv.org/abs/2503.13657) distinguishes design faults, coordination failures and verification mistakes. Count downstream symptoms separately from affected sessions. Study frequencies describe the studied systems.
 
 **Across turns.** Check the whole session first, then find where the first wrong decision occurred. Did the agent ignore an earlier request to wait, lose the order number, or use it correctly? Here a turn starts with a customer message. A lookup on turn two can justify a write on turn six. Grading turn six alone cannot establish the omission.
 
@@ -264,7 +274,9 @@ The [baseline](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5
 
 Failures fall from 8/25 to 4/25. Only four pairs differ. In an [exact McNemar test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html), under equal direction probabilities for independent discordant pairs, the two-sided probability of all four changing in the same direction is 2/16 = 0.125. Three improvements and one regression would give 0.625. This illustrates how little information four changes carry. These constructed examples cannot establish a production effect.
 
-Read T10, T18, T20 and T21. The policy label improves on each. Compare [T18](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1.csv#L267-L281) with the damaged-delivery requirements for completeness. T20 stops promising an invented refund and still sends the customer away. For T20, test retrieval next. The answer exists in two approved sections and neither reached the model.
+The four improvements concern the length of a free trial (T10), shipping costs for a damaged delivery ([T18](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1.csv#L267-L281)), a partial subscription refund (T20) and the rowing machine warranty (T21). Each code identifies the same customer question in both versions.
+
+Passing the invented-policy check still leaves two questions. Did the damaged-delivery reply include every required step? Did the refund reply tell the customer whether they would get money back? The revised refund reply drops the false promise but still sends the customer away. Test search next because neither approved explanation reached the bot.
 
 | Evidence | Next change to test | What would redirect the investigation? |
 | --- | --- | --- |
@@ -274,11 +286,11 @@ Read T10, T18, T20 and T21. The policy label improves on each. Compare [T18](htt
 | Invalid arguments or skipped mandatory step | Tighten the tool contract or enforce the step in code | The correct write succeeded and only the confirmation is wrong. |
 | Correct inputs and workflow still fail | Compare models on the same workload and budgets | Repeated trials show instability. Test sampling separately and measure actual cost and latency. |
 
-**Protect critical cases.** The [CI exercise](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/scripts/run_ci_evals.py) applies two different checks to each of 25 replies and two others to each of 12 tool traces. That gives (25 × 2) + (12 × 2) = 74 verdicts on 37 items. Avoiding retrieval leaks scores 23/25, warranty matching 25/25, approved tools 11/12 and avoiding false success 9/12. That makes 68/74 checks, about 91.9%. A pooled 90% rule passes. Requiring 100% for each blocks release on three checks. The four totals alone cannot tell us which failures overlapped on the same item.
+**Protect critical cases.** The [continuous integration (CI) exercise](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/scripts/run_ci_evals.py) applies two different checks to each of 25 replies and two others to each of 12 tool traces. That gives (25 × 2) + (12 × 2) = 74 verdicts on 37 items. Avoiding retrieval leaks scores 23/25, warranty matching 25/25, approved tools 11/12 and avoiding false success 9/12. That makes 68/74 checks, about 91.9%. A pooled 90% rule passes. Requiring 100% for each blocks release on three checks. The four totals alone cannot tell us which failures overlapped on the same item.
 
-Run inexpensive assertions on each change. Schedule slower judges and human review before release. Hold mandatory cases with missing evidence for investigation. Keep solved cases as regression tests. For a third version, require a policy-backed answer to T20, no reintroduced invented policies, preserved known-good cases and performance within budget. That run has not been supplied.
+Run inexpensive assertions on each change. Schedule slower judges and human review before release. Hold mandatory cases with missing evidence for investigation. Keep solved cases as regression tests. For a third version, require an answer to the refund question backed by the policy, no reintroduced invented policies, preserved known-good cases and performance within budget. That run has not been supplied.
 
-After deployment, monitoring locates changes, trace review diagnoses them and feedback identifies friction. For an illustrative A/B test, randomly assign each eligible customer to one version and follow their first request for a fixed window. Divide customers whose first request was resolved by all eligible customers assigned to that version. Count follow-ups on that request under the same customer. Compare the two rates with uncertainty and guard metrics. A change in traffic mix alone can move an unrandomized comparison. No live A/B result follows from the synthetic log.
+After deployment, monitoring locates changes, trace review diagnoses them and feedback identifies friction. To compare two versions in a live experiment (an A/B test), randomly assign each eligible customer to one version and follow their first request for a fixed window. Divide customers whose first request was resolved by all eligible customers assigned to that version. Count follow-ups on that request under the same customer. Compare the two rates with uncertainty and guard metrics. A change in traffic mix alone can move an unrandomized comparison. No live A/B result follows from the synthetic log.
 
 **Try it on your own service.** Pick one incident. Name the approved answer, the evidence available to the system, the first divergence and the observation that would reverse your diagnosis. Decide who can adjudicate it and what to sample next. An agent can propose a fix or gather evidence. The team still owns the definition of success and the decision to ship.
 
