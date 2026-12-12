@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="425.6" viewBox="0 0 680 304" role="img" aria-labelledby="label desc">
+<title id="label">How common was negative feedback?</title><desc id="desc">Of 600 synthetic interactions, 157 received feedback and 62 received negative feedback. The negative share is 62/157 among responses and 62/600 among all interactions.</desc>
+<rect x="1" y="1" width="678" height="302" rx="15" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="39" font-size="26" font-weight="680" fill="var(--ink)" text-anchor="start">How common was negative feedback?</text>
+<rect x="27" y="63" width="18" height="18" rx="5" fill="var(--pink)" stroke="var(--red)" stroke-width="1.5" />
+<text x="54" y="80" font-size="21" font-weight="590" fill="var(--red)" text-anchor="start">62 negative</text>
+<rect x="225" y="63" width="18" height="18" rx="5" fill="var(--mint)" stroke="var(--green)" stroke-width="1.5" />
+<text x="252" y="80" font-size="21" font-weight="590" fill="var(--green)" text-anchor="start">Other feedback</text>
+<rect x="472" y="63" width="18" height="18" rx="5" fill="var(--paper)" stroke="var(--mute)" stroke-width="1.5" />
+<text x="499" y="80" font-size="21" font-weight="590" fill="var(--mute)" text-anchor="start">No feedback</text>
+<text x="27" y="118" font-size="22" font-weight="560" fill="var(--ink)" text-anchor="start">Respondents</text>
+<text x="651" y="118" font-size="23" font-weight="680" fill="var(--violet)" text-anchor="end">62/157</text>
+<rect x="28" y="130" width="163.28" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1" />
+<rect x="28" y="130" width="163.28" height="22" rx="5" fill="var(--mint)" stroke="var(--green)" stroke-width="1" />
+<rect x="28" y="130" width="64.48" height="22" rx="5" fill="var(--pink)" stroke="var(--red)" stroke-width="1.5" />
+<g class="beat0" opacity="0">
+<rect x="22" y="124" width="175.28" height="34" rx="7" fill="none" stroke="var(--violet)" stroke-width="2.5" />
+</g>
+<text x="27" y="190" font-size="22" font-weight="560" fill="var(--ink)" text-anchor="start">All interactions</text>
+<text x="651" y="190" font-size="23" font-weight="680" fill="var(--violet)" text-anchor="end">62/600</text>
+<rect x="28" y="202" width="624.0" height="22" rx="5" fill="var(--paper)" stroke="var(--line)" stroke-width="1" />
+<rect x="28" y="202" width="163.28" height="22" rx="5" fill="var(--mint)" stroke="var(--green)" stroke-width="1" />
+<rect x="28" y="202" width="64.48" height="22" rx="5" fill="var(--pink)" stroke="var(--red)" stroke-width="1.5" />
+<g class="beat1" opacity="0">
+<rect x="22" y="196" width="636.0" height="34" rx="7" fill="none" stroke="var(--violet)" stroke-width="2.5" />
+</g>
+<rect x="24" y="244" width="632" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
+<text x="26" y="276" font-size="21" font-weight="500" fill="var(--mute)" text-anchor="start">Synthetic log  ·  No feedback leaves satisfaction unknown.</text>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+
+@media(prefers-reduced-motion:no-preference){
+.beat0{animation:beat0 7.6s linear infinite}@keyframes beat0{0.000%,48.200%{opacity:1}50.000%{opacity:0}98.2%{opacity:0}100%{opacity:1}}
+.beat1{animation:beat1 7.6s linear infinite}@keyframes beat1{0%,48.200%{opacity:0}50.000%,98.200%{opacity:1}100.000%{opacity:0}}
+}
+</style>
+</svg>
