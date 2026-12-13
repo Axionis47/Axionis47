@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="674.8" viewBox="0 0 680 482" role="img" aria-labelledby="label desc">
+<title id="label">Who supplies the evidence?</title><desc id="desc">The goal is to publish B. With three tool calls left, the model writes report(). The application runs it, leaving two. The checker returns “A passed.” The next input includes the goal, the request, that result and two remaining calls. The model writes check(version=&quot;B&quot;). That check has yet to run. Token groupings are illustrative.</desc>
+<rect x="1" y="1" width="678" height="480" rx="16" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="43" font-size="29" fill="var(--ink)" font-weight="680" text-anchor="start" class="prose">Who supplies the evidence?</text>
+<text x="26" y="78" font-size="22" fill="var(--mute)" font-weight="520" text-anchor="start" class="prose">The goal is to publish B. Token groupings are illustrative.</text>
+<text x="104" y="121" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle" class="prose">Step</text>
+<text x="365" y="121" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle" class="prose">Request or result</text>
+<text x="596" y="121" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle" class="prose">Calls left</text>
+<rect x="18" y="134" width="644" height="50" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="35" y="167" font-size="22" fill="var(--ink)" font-weight="600" text-anchor="start" class="prose">Model writes</text>
+<text x="211" y="167" fill="var(--blue)" font-size="24" font-weight="620" class="code"><tspan fill="var(--blue)" class="lookup0">report</tspan><tspan fill="var(--violet)" class="lookup1">(</tspan><tspan fill="var(--blue)" class="lookup2">)</tspan></text>
+<rect x="568" y="141" width="56" height="36" rx="8" fill="var(--sky)" stroke="none" stroke-width="1" />
+<text x="596" y="167" font-size="24" fill="var(--blue)" font-weight="665" text-anchor="middle" class="prose">3</text>
+<rect x="18" y="191" width="644" height="50" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="35" y="224" font-size="22" fill="var(--ink)" font-weight="600" text-anchor="start" class="prose">App runs</text>
+<g class="row1">
+<text x="211" y="224" font-size="24" fill="var(--ink)" font-weight="600" text-anchor="start" class="code">report()</text>
+<rect x="568" y="198" width="56" height="36" rx="8" fill="var(--mint)" stroke="none" stroke-width="1" />
+<text x="596" y="224" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle" class="prose">2</text>
+</g>
+<rect x="18" y="248" width="644" height="50" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="35" y="281" font-size="22" fill="var(--ink)" font-weight="600" text-anchor="start" class="prose">Checker says</text>
+<g class="row2">
+<text x="211" y="281" font-size="24" fill="var(--green)" font-weight="665" text-anchor="start" class="prose">“A passed.”</text>
+<rect x="568" y="255" width="56" height="36" rx="8" fill="var(--mint)" stroke="none" stroke-width="1" />
+<text x="596" y="281" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle" class="prose">2</text>
+</g>
+<rect x="18" y="305" width="644" height="50" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="35" y="338" font-size="22" fill="var(--ink)" font-weight="600" text-anchor="start" class="prose">Next input</text>
+<g class="row3">
+<text x="211" y="338" font-size="22" fill="var(--green)" font-weight="560" text-anchor="start" class="prose">Publish B · report() → A passed</text>
+<rect x="568" y="312" width="56" height="36" rx="8" fill="var(--mint)" stroke="none" stroke-width="1" />
+<text x="596" y="338" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle" class="prose">2</text>
+</g>
+<rect x="18" y="362" width="644" height="50" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="35" y="395" font-size="22" fill="var(--ink)" font-weight="600" text-anchor="start" class="prose">Model writes</text>
+<g class="row4">
+<text x="211" y="395" fill="var(--blue)" font-size="24" font-weight="620" class="code"><tspan fill="var(--blue)" class="check0">check</tspan><tspan fill="var(--violet)" class="check1">(</tspan><tspan fill="var(--blue)" class="check2">version</tspan><tspan fill="var(--violet)" class="check3">=</tspan><tspan fill="var(--blue)" class="check4">"B"</tspan><tspan fill="var(--violet)" class="check5">)</tspan></text>
+<rect x="568" y="369" width="56" height="36" rx="8" fill="var(--mint)" stroke="none" stroke-width="1" />
+<text x="596" y="395" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle" class="prose">2</text>
+</g>
+<rect x="26" y="427" width="628" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
+<g class="pending">
+<text x="26" y="460" font-size="22" fill="var(--ink)" font-weight="550" text-anchor="start" class="prose">The check for B has yet to run. Two tool calls remain.</text>
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:-.035em}
+@media(prefers-reduced-motion:no-preference){
+.lookup0{animation:lookup0 14s linear infinite}@keyframes lookup0{0%,2%{opacity:0}2.4%,97%{opacity:1}100%{opacity:0}}
+.lookup1{animation:lookup1 14s linear infinite}@keyframes lookup1{0%,5%{opacity:0}5.4%,97%{opacity:1}100%{opacity:0}}
+.lookup2{animation:lookup2 14s linear infinite}@keyframes lookup2{0%,8%{opacity:0}8.4%,97%{opacity:1}100%{opacity:0}}
+.row1{animation:row1 14s linear infinite}@keyframes row1{0%,18%{opacity:0}20%,97%{opacity:1}100%{opacity:0}}
+.row2{animation:row2 14s linear infinite}@keyframes row2{0%,33%{opacity:0}35%,97%{opacity:1}100%{opacity:0}}
+.row3{animation:row3 14s linear infinite}@keyframes row3{0%,47%{opacity:0}49%,97%{opacity:1}100%{opacity:0}}
+.row4{animation:row4 14s linear infinite}@keyframes row4{0%,61%{opacity:0}63%,97%{opacity:1}100%{opacity:0}}
+.check0{animation:check0 14s linear infinite}@keyframes check0{0%,61%{opacity:0}61.4%,97%{opacity:1}100%{opacity:0}}
+.check1{animation:check1 14s linear infinite}@keyframes check1{0%,64%{opacity:0}64.4%,97%{opacity:1}100%{opacity:0}}
+.check2{animation:check2 14s linear infinite}@keyframes check2{0%,67%{opacity:0}67.4%,97%{opacity:1}100%{opacity:0}}
+.check3{animation:check3 14s linear infinite}@keyframes check3{0%,70%{opacity:0}70.4%,97%{opacity:1}100%{opacity:0}}
+.check4{animation:check4 14s linear infinite}@keyframes check4{0%,73%{opacity:0}73.4%,97%{opacity:1}100%{opacity:0}}
+.check5{animation:check5 14s linear infinite}@keyframes check5{0%,76%{opacity:0}76.4%,97%{opacity:1}100%{opacity:0}}
+.pending{animation:pending 14s linear infinite}@keyframes pending{0%,80%{opacity:0}82%,97%{opacity:1}100%{opacity:0}}
+}
+</style>
+</svg>

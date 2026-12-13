@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="620.2" viewBox="0 0 680 443" role="img" aria-labelledby="label desc">
+<title id="label">One timeout, two possible outcomes</title><desc id="desc">A starts live. In one possible run the publisher makes B live, but its reply is lost. In the other the request never reaches the publisher and A stays live. The model sees the same timeout in either case. Stop with publication unconfirmed and check that specific request before any retry.</desc>
+<rect x="1" y="1" width="678" height="441" rx="16" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="43" font-size="29" fill="var(--ink)" font-weight="680" text-anchor="start">One timeout, two possible outcomes</text>
+<text x="26" y="78" font-size="23" fill="var(--mute)" font-weight="520" text-anchor="start">A is live when the application asks to publish B.</text>
+<text x="110" y="121" font-size="22" fill="var(--mute)" font-weight="630" text-anchor="middle">Next input</text>
+<text x="331" y="121" font-size="22" fill="var(--mute)" font-weight="630" text-anchor="middle">What happened</text>
+<text x="568" y="121" font-size="22" fill="var(--mute)" font-weight="630" text-anchor="middle">Publisher</text>
+<rect x="23" y="137" width="634" height="102" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1" />
+<rect x="34" y="158" width="150" height="64" rx="9" fill="var(--base)" stroke="none" stroke-width="1" />
+<g class="wait0" opacity="0">
+<text x="109" y="197" font-size="23" fill="var(--mute)" font-weight="540" text-anchor="middle">…</text>
+</g>
+<g class="timeout0" opacity="1">
+<rect x="34" y="158" width="150" height="64" rx="9" fill="var(--gold)" stroke="var(--amber)" stroke-width="1.6" />
+<text x="109" y="198" font-size="24" fill="var(--amber)" font-weight="680" text-anchor="middle">Timed out</text>
+</g>
+<g class="old" opacity="0">
+<rect x="493" y="158" width="150" height="64" rx="8" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" />
+<text x="568" y="198" font-size="25" fill="var(--ink)" font-weight="675" text-anchor="middle">A is live</text>
+</g>
+<g class="new" opacity="1">
+<rect x="493" y="158" width="150" height="64" rx="8" fill="var(--mint)" stroke="var(--green)" stroke-width="1.6" />
+<text x="568" y="198" font-size="25" fill="var(--green)" font-weight="675" text-anchor="middle">B is live</text>
+</g>
+<text x="339" y="164" font-size="22" fill="var(--blue)" font-weight="610" text-anchor="middle">Publish B</text>
+<path d="M197 178H479l-8 -7m8 7 -8 7" stroke="var(--blue)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<g class="reach" opacity="0">
+<circle cx="197" cy="178" r="7" fill="var(--blue)"/>
+</g>
+<g class="return" opacity="1">
+<path d="M479 202H353l8 -7m-8 7 8 7" stroke="var(--green)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="reply" opacity="0">
+<circle cx="479" cy="202" r="7" fill="var(--green)"/>
+</g>
+<g class="lostReply" opacity="1">
+<path d="M329 194l16 16m0 -16 -16 16" stroke="var(--red)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="replyLabel" opacity="1">
+<text x="260" y="211" font-size="22" fill="var(--red)" font-weight="620" text-anchor="middle">Reply lost</text>
+</g>
+<rect x="23" y="247" width="634" height="102" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1" />
+<rect x="34" y="268" width="150" height="64" rx="9" fill="var(--base)" stroke="none" stroke-width="1" />
+<g class="wait1" opacity="0">
+<text x="109" y="307" font-size="23" fill="var(--mute)" font-weight="540" text-anchor="middle">…</text>
+</g>
+<g class="timeout1" opacity="1">
+<rect x="34" y="268" width="150" height="64" rx="9" fill="var(--gold)" stroke="var(--amber)" stroke-width="1.6" />
+<text x="109" y="308" font-size="24" fill="var(--amber)" font-weight="680" text-anchor="middle">Timed out</text>
+</g>
+<rect x="493" y="268" width="150" height="64" rx="8" fill="var(--base)" stroke="var(--ink)" stroke-width="1.6" />
+<text x="568" y="308" font-size="25" fill="var(--ink)" font-weight="675" text-anchor="middle">A is live</text>
+<text x="339" y="274" font-size="22" fill="var(--blue)" font-weight="610" text-anchor="middle">Publish B</text>
+<path d="M197 295H321l-8 -7m8 7 -8 7" stroke="var(--blue)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<g class="short" opacity="0">
+<circle cx="197" cy="295" r="7" fill="var(--blue)"/>
+</g>
+<g class="lostRequest" opacity="1">
+<path d="M329 287l16 16m0 -16 -16 16" stroke="var(--red)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="lostLabel" opacity="1">
+<text x="339" y="329" font-size="22" fill="var(--red)" font-weight="620" text-anchor="middle">Request never arrives</text>
+</g>
+<g class="stop" opacity="1">
+<text x="340" y="387" font-size="26" fill="var(--ink)" font-weight="680" text-anchor="middle">Stop with publication unconfirmed.</text>
+<text x="340" y="421" font-size="22" fill="var(--mute)" font-weight="530" text-anchor="middle">Check that request before deciding to try again.</text>
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+</style>
+</svg>

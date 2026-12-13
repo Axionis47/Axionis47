@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="823.2" viewBox="0 0 680 588" role="img" aria-labelledby="label detail">
+<title id="label">Two calls left. Which path works?</title><desc id="detail">Two tool calls with an old report for A. Fetching it then checking B leaves A live with zero calls left. Checking B first leaves one call to publish. B goes live on the second call.</desc>
+<rect x="1" y="1" width="678" height="586" fill="var(--base)" rx="16" stroke="var(--line)" stroke-width="1.5" />
+<text x="26" y="43" fill="var(--ink)" font-size="29" font-weight="680" text-anchor="start">Two calls left. Which path works?</text>
+<text x="26" y="79" fill="var(--mute)" font-size="23" font-weight="540" text-anchor="start">The stored report covers A. The goal is to publish B.</text>
+<rect x="139" y="103" width="402" height="58" fill="var(--paper)" rx="13" stroke="var(--line)" stroke-width="2" />
+<text x="340" y="140" fill="var(--ink)" font-size="25" font-weight="680" text-anchor="middle">A live   ·   No report in hand</text>
+<g class="base0" opacity="0">
+<text x="171" y="310" fill="var(--mute)" font-size="24" font-weight="680" text-anchor="middle">A live   ·   A passed</text>
+</g>
+<g class="endbase0" opacity="0">
+<rect x="36" y="449" width="270" height="82" fill="var(--paper)" rx="12" stroke="var(--line)" stroke-width="1.5" />
+<text x="171" y="483" fill="var(--mute)" font-size="27" font-weight="710" text-anchor="middle">A still live</text>
+<text x="171" y="515" fill="var(--mute)" font-size="22" font-weight="590" text-anchor="middle">B passed, no calls left</text>
+</g>
+<path d="M340 161 V174 Q340 186 327 186 H183 Q171 186 171 198 V267" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M171 335 V447" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M164 255 l7 7 l7 -7" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M164 435 l7 7 l7 -7" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M340 161 V174 Q340 186 327 186 H183 Q171 186 171 198 V267" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="first0"/>
+<g class="middle0">
+<path d="M164 255 l7 7 l7 -7" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<rect x="36" y="269" width="270" height="66" fill="var(--mint)" rx="10" stroke="var(--green)" stroke-width="1.6" />
+<text x="171" y="310" fill="var(--green)" font-size="24" font-weight="680" text-anchor="middle">A live   ·   A passed</text>
+</g>
+<rect x="36" y="269" width="270" height="66" fill="none" rx="10" stroke="var(--line)" stroke-width="1.2" />
+<path d="M171 335 V447" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="second0"/>
+<g class="result0">
+<path d="M164 435 l7 7 l7 -7" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<rect x="36" y="449" width="270" height="82" fill="var(--gold)" rx="12" stroke="var(--amber)" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="171" y="483" fill="var(--amber)" font-size="27" font-weight="710" text-anchor="middle">A still live</text>
+<text x="171" y="515" fill="var(--amber)" font-size="22" font-weight="590" text-anchor="middle">B passed, no calls left</text>
+</g>
+<rect x="68" y="203" width="206" height="42" fill="var(--base)" rx="0" stroke="none" stroke-width="1" />
+<text x="171" y="232" fill="var(--blue)" font-size="23" font-weight="635" text-anchor="middle">Fetch report</text>
+<rect x="68" y="370" width="206" height="42" fill="var(--base)" rx="0" stroke="none" stroke-width="1" />
+<text x="171" y="399" fill="var(--blue)" font-size="23" font-weight="635" text-anchor="middle">Check B</text>
+<g class="base1" opacity="0">
+<text x="509" y="310" fill="var(--mute)" font-size="24" font-weight="680" text-anchor="middle">A live   ·   B passed</text>
+</g>
+<g class="endbase1" opacity="0">
+<rect x="374" y="449" width="270" height="82" fill="var(--paper)" rx="12" stroke="var(--line)" stroke-width="1.5" />
+<text x="509" y="483" fill="var(--mute)" font-size="27" font-weight="710" text-anchor="middle">B live</text>
+<text x="509" y="515" fill="var(--mute)" font-size="22" font-weight="590" text-anchor="middle">B published</text>
+</g>
+<path d="M340 161 V174 Q340 186 353 186 H497 Q509 186 509 198 V267" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M509 335 V447" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M502 255 l7 7 l7 -7" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M502 435 l7 7 l7 -7" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M340 161 V174 Q340 186 353 186 H497 Q509 186 509 198 V267" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="first1"/>
+<g class="middle1">
+<path d="M502 255 l7 7 l7 -7" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<rect x="374" y="269" width="270" height="66" fill="var(--mint)" rx="10" stroke="var(--green)" stroke-width="1.6" />
+<text x="509" y="310" fill="var(--green)" font-size="24" font-weight="680" text-anchor="middle">A live   ·   B passed</text>
+</g>
+<rect x="374" y="269" width="270" height="66" fill="none" rx="10" stroke="var(--line)" stroke-width="1.2" />
+<path d="M509 335 V447" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="second1"/>
+<g class="result1">
+<path d="M502 435 l7 7 l7 -7" stroke="var(--blue)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<rect x="374" y="449" width="270" height="82" fill="var(--pink)" rx="12" stroke="var(--red)" stroke-width="2" />
+<text x="509" y="483" fill="var(--red)" font-size="27" font-weight="710" text-anchor="middle">B live</text>
+<text x="509" y="515" fill="var(--red)" font-size="22" font-weight="590" text-anchor="middle">B published</text>
+</g>
+<rect x="406" y="203" width="206" height="42" fill="var(--base)" rx="0" stroke="none" stroke-width="1" />
+<text x="509" y="232" fill="var(--blue)" font-size="23" font-weight="635" text-anchor="middle">Check B</text>
+<rect x="406" y="370" width="206" height="42" fill="var(--base)" rx="0" stroke="none" stroke-width="1" />
+<text x="509" y="399" fill="var(--blue)" font-size="23" font-weight="635" text-anchor="middle">Publish B</text>
+<text x="340" y="310" fill="var(--mute)" font-size="20" font-weight="600" text-anchor="middle">1 left</text>
+<text x="340" y="487" fill="var(--mute)" font-size="20" font-weight="600" text-anchor="middle">0 left</text>
+<g class="lesson">
+<text x="340" y="568" fill="var(--ink)" font-size="23" font-weight="665" text-anchor="middle">Both paths get proof. Only one gets B live.</text>
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+
+</style>
+</svg>

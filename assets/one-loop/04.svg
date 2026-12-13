@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="663.6" viewBox="0 0 680 474" role="img" aria-labelledby="label desc">
+<title id="label">Who requests publication?</title><desc id="desc">With a trusted pass for B and user authorization, either one model call or a fixed rule can request publication. Both spend one tool call. The publisher checks the report and permission at release. If both hold, B goes live. If permission was revoked, A stays live.</desc>
+<rect x="1" y="1" width="678" height="472" rx="16" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="43" font-size="29" fill="var(--ink)" font-weight="680" text-anchor="start" class="prose">Who requests publication?</text>
+<text x="26" y="78" font-size="22" fill="var(--mute)" font-weight="520" text-anchor="start" class="prose">B has a trusted pass. The user authorized publication.</text>
+<rect x="26" y="103" width="304" height="81" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="178" y="135" font-size="23" fill="var(--ink)" font-weight="630" text-anchor="middle" class="prose">Model proposes</text>
+<text x="178" y="166" font-size="23" fill="var(--blue)" font-weight="640" text-anchor="middle" class="prose">1 model call</text>
+<path d="M178 184V198Q178 204 184 204H340" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<rect x="350" y="103" width="304" height="81" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="502" y="135" font-size="23" fill="var(--ink)" font-weight="630" text-anchor="middle" class="prose">Fixed rule requests</text>
+<text x="502" y="166" font-size="23" fill="var(--blue)" font-weight="640" text-anchor="middle" class="prose">0 model calls</text>
+<path d="M502 184V198Q502 204 496 204H340" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<path d="M340 204V224m-7 -7 7 7 7 -7" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<rect x="59" y="228" width="562" height="54" rx="9" fill="var(--sky)" stroke="none" stroke-width="1" />
+<text x="247" y="262" font-size="24" fill="var(--blue)" font-weight="645" text-anchor="middle" class="code">publish(version="B")</text>
+<text x="518" y="262" font-size="23" fill="var(--blue)" font-weight="655" text-anchor="middle" class="prose">1 tool call</text>
+<path d="M340 283V304m-7 -7 7 7 7 -7" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<rect x="26" y="308" width="628" height="49" rx="9" fill="var(--lilac)" stroke="none" stroke-width="1" />
+<text x="340" y="340" font-size="22" fill="var(--violet)" font-weight="620" text-anchor="middle" class="prose">Publisher checks the report and permission at release</text>
+<path d="M340 357V369H184Q178 369 178 375V384m-6 -6 6 6 6 -6" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<rect x="26" y="389" width="304" height="68" rx="9" fill="var(--pink)" stroke="var(--red)" stroke-width="1.5" />
+<text x="178" y="415" font-size="22" fill="var(--red)" font-weight="560" text-anchor="middle" class="prose">Both checks pass</text>
+<text x="178" y="444" font-size="24" fill="var(--red)" font-weight="680" text-anchor="middle" class="prose">B goes live</text>
+<path d="M340 357V369H496Q502 369 502 375V384m-6 -6 6 6 6 -6" stroke="var(--mute)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+<rect x="350" y="389" width="304" height="68" rx="9" fill="var(--gold)" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="502" y="415" font-size="22" fill="var(--amber)" font-weight="560" text-anchor="middle" class="prose">Permission revoked</text>
+<text x="502" y="444" font-size="24" fill="var(--amber)" font-weight="680" text-anchor="middle" class="prose">A stays live</text>
+<g opacity="0" class="focus00">
+<rect x="26" y="103" width="304" height="81" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus01">
+<rect x="59" y="228" width="562" height="54" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus02">
+<rect x="26" y="308" width="628" height="49" rx="9" fill="none" stroke="var(--violet)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus03">
+<rect x="26" y="389" width="304" height="68" rx="9" fill="none" stroke="var(--red)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus10">
+<rect x="350" y="103" width="304" height="81" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus11">
+<rect x="59" y="228" width="562" height="54" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus12">
+<rect x="26" y="308" width="628" height="49" rx="9" fill="none" stroke="var(--violet)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus13">
+<rect x="26" y="389" width="304" height="68" rx="9" fill="none" stroke="var(--red)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus20">
+<rect x="350" y="103" width="304" height="81" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus21">
+<rect x="59" y="228" width="562" height="54" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus22">
+<rect x="26" y="308" width="628" height="49" rx="9" fill="none" stroke="var(--violet)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus23">
+<rect x="350" y="389" width="304" height="68" rx="9" fill="none" stroke="var(--amber)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus30">
+<rect x="26" y="103" width="304" height="81" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus31">
+<rect x="59" y="228" width="562" height="54" rx="9" fill="none" stroke="var(--blue)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus32">
+<rect x="26" y="308" width="628" height="49" rx="9" fill="none" stroke="var(--violet)" stroke-width="3" />
+</g>
+<g opacity="0" class="focus33">
+<rect x="350" y="389" width="304" height="68" rx="9" fill="none" stroke="var(--amber)" stroke-width="3" />
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:-.035em}
+@media(prefers-reduced-motion:no-preference){
+.focus00{animation:focus00 24s linear infinite}@keyframes focus00{0%,0%{opacity:0}1%,24%{opacity:1}25%,100%{opacity:0}}
+.focus01{animation:focus01 24s linear infinite}@keyframes focus01{0%,4%{opacity:0}5%,24%{opacity:1}25%,100%{opacity:0}}
+.focus02{animation:focus02 24s linear infinite}@keyframes focus02{0%,9%{opacity:0}10%,24%{opacity:1}25%,100%{opacity:0}}
+.focus03{animation:focus03 24s linear infinite}@keyframes focus03{0%,14%{opacity:0}15%,24%{opacity:1}25%,100%{opacity:0}}
+.focus10{animation:focus10 24s linear infinite}@keyframes focus10{0%,25%{opacity:0}26%,49%{opacity:1}50%,100%{opacity:0}}
+.focus11{animation:focus11 24s linear infinite}@keyframes focus11{0%,29%{opacity:0}30%,49%{opacity:1}50%,100%{opacity:0}}
+.focus12{animation:focus12 24s linear infinite}@keyframes focus12{0%,34%{opacity:0}35%,49%{opacity:1}50%,100%{opacity:0}}
+.focus13{animation:focus13 24s linear infinite}@keyframes focus13{0%,39%{opacity:0}40%,49%{opacity:1}50%,100%{opacity:0}}
+.focus20{animation:focus20 24s linear infinite}@keyframes focus20{0%,50%{opacity:0}51%,74%{opacity:1}75%,100%{opacity:0}}
+.focus21{animation:focus21 24s linear infinite}@keyframes focus21{0%,54%{opacity:0}55%,74%{opacity:1}75%,100%{opacity:0}}
+.focus22{animation:focus22 24s linear infinite}@keyframes focus22{0%,59%{opacity:0}60%,74%{opacity:1}75%,100%{opacity:0}}
+.focus23{animation:focus23 24s linear infinite}@keyframes focus23{0%,64%{opacity:0}65%,74%{opacity:1}75%,100%{opacity:0}}
+.focus30{animation:focus30 24s linear infinite}@keyframes focus30{0%,75%{opacity:0}76%,99%{opacity:1}100%,100%{opacity:0}}
+.focus31{animation:focus31 24s linear infinite}@keyframes focus31{0%,79%{opacity:0}80%,99%{opacity:1}100%,100%{opacity:0}}
+.focus32{animation:focus32 24s linear infinite}@keyframes focus32{0%,84%{opacity:0}85%,99%{opacity:1}100%,100%{opacity:0}}
+.focus33{animation:focus33 24s linear infinite}@keyframes focus33{0%,89%{opacity:0}90%,99%{opacity:1}100%,100%{opacity:0}}
+}
+</style>
+</svg>

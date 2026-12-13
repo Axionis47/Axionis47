@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="623.0" viewBox="0 0 680 445" role="img" aria-labelledby="label detail">
+<title id="label">One message, two possible reports</title><desc id="detail">The checker could hold a pass for A or a pass for B. Both give the model the message “All links passed.” Only a report for B can support publishing B.</desc>
+<rect x="1" y="1" width="678" height="443" fill="var(--base)" rx="16" stroke="var(--line)" stroke-width="1.5" />
+<text x="26" y="43" fill="var(--ink)" font-size="29" font-weight="680" text-anchor="start">One message, two possible reports</text>
+<text x="26" y="79" fill="var(--mute)" font-size="23" font-weight="540" text-anchor="start">A is live. The goal is to publish B.</text>
+<rect x="22" y="102" width="298" height="104" fill="var(--paper)" rx="12" stroke="var(--line)" stroke-width="1.7" />
+<text x="171" y="137" fill="var(--mute)" font-size="22" font-weight="570" text-anchor="middle">Checker’s record</text>
+<rect x="55" y="149" width="65" height="44" fill="var(--lilac)" rx="8" stroke="none" stroke-width="1" />
+<text x="88" y="180" fill="var(--violet)" font-size="27" font-weight="740" text-anchor="middle">A</text>
+<text x="202" y="179" fill="var(--green)" font-size="26" font-weight="650" text-anchor="middle">Passed</text>
+<path d="M258 170 l7 7 l14 -16" stroke="var(--green)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4" />
+<path d="M202 205 V219 Q202 233 215 233 H340 V265" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M202 205 V219 Q202 233 215 233 H340 V265" stroke="var(--green)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="merge0"/>
+<rect x="360" y="102" width="298" height="104" fill="var(--paper)" rx="12" stroke="var(--line)" stroke-width="1.7" />
+<text x="509" y="137" fill="var(--mute)" font-size="22" font-weight="570" text-anchor="middle">Checker’s record</text>
+<rect x="393" y="149" width="65" height="44" fill="var(--lilac)" rx="8" stroke="none" stroke-width="1" />
+<text x="426" y="180" fill="var(--violet)" font-size="27" font-weight="740" text-anchor="middle">B</text>
+<text x="540" y="179" fill="var(--green)" font-size="26" font-weight="650" text-anchor="middle">Passed</text>
+<path d="M596 170 l7 7 l14 -16" stroke="var(--green)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4" />
+<path d="M540 205 V219 Q540 233 527 233 H340 V265" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+<path d="M540 205 V219 Q540 233 527 233 H340 V265" stroke="var(--green)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" pathLength="1" class="merge1"/>
+<text x="340" y="164" fill="var(--mute)" font-size="22" font-weight="640" text-anchor="middle">or</text>
+<rect x="93" y="266" width="494" height="94" fill="var(--mint)" rx="12" stroke="var(--green)" stroke-width="1.7" />
+<text x="340" y="298" fill="var(--green)" font-size="22" font-weight="625" text-anchor="middle">Model input</text>
+<g class="words">
+<text x="340" y="337" fill="var(--green)" font-size="30" font-weight="705" text-anchor="middle">“All links passed.”</text>
+</g>
+<g class="which">
+<rect x="55" y="149" width="65" height="44" fill="none" rx="8" stroke="var(--violet)" stroke-width="2.8" />
+<rect x="393" y="149" width="65" height="44" fill="none" rx="8" stroke="var(--violet)" stroke-width="2.8" />
+<text x="340" y="394" fill="var(--ink)" font-size="23" font-weight="610" text-anchor="middle">The model gets the result without the revision.</text>
+<text x="340" y="424" fill="var(--mute)" font-size="22" font-weight="550" text-anchor="middle">Only a pass for B can support publishing B.</text>
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+
+</style>
+</svg>
