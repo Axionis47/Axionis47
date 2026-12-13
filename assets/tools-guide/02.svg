@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="856.8" viewBox="0 0 680 612" role="img" aria-labelledby="label detail">
+<title id="label">How far can the parcel get?</title><desc id="detail">The board shows right leads to Bay 7. With separate tools, two calls deliver P but a single read leaves P at the fork. A grouped tool can read and send right in one call.</desc>
+<rect x="1" y="1" width="678" height="610" fill="var(--base)" rx="16" stroke="var(--line)" stroke-width="1.5" />
+<text x="26" y="43" fill="var(--ink)" font-size="29" font-weight="680" text-anchor="start">How far can the parcel get?</text>
+<text x="26" y="81" fill="var(--mute)" font-size="23" font-weight="530" text-anchor="start">The model starts without the routes. The goal is Bay 7.</text>
+<rect x="22" y="100" width="636" height="144" fill="var(--paper)" rx="13" stroke="var(--line)" stroke-width="1" />
+<text x="41" y="137" fill="var(--ink)" font-size="25" font-weight="695" text-anchor="start">Two calls</text>
+<text x="41" y="169" fill="var(--mute)" font-size="22" font-weight="550" text-anchor="start">Read, then send</text>
+<path d="M346 172 H379 L454 137 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="125" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Left</text>
+<rect x="519" y="114" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<text x="578" y="145" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 4</text>
+<path d="M346 172 H379 L454 207 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="232" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Right</text>
+<rect x="519" y="184" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<rect x="22" y="255" width="636" height="144" fill="var(--paper)" rx="13" stroke="var(--line)" stroke-width="1" />
+<text x="41" y="292" fill="var(--ink)" font-size="25" font-weight="695" text-anchor="start">One call</text>
+<text x="41" y="324" fill="var(--mute)" font-size="22" font-weight="550" text-anchor="start">Read only</text>
+<path d="M346 327 H379 L454 292 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="280" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Left</text>
+<rect x="519" y="269" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<text x="578" y="300" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 4</text>
+<path d="M346 327 H379 L454 362 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="387" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Right</text>
+<rect x="519" y="339" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<text x="578" y="370" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 7</text>
+<rect x="22" y="410" width="636" height="144" fill="var(--paper)" rx="13" stroke="var(--line)" stroke-width="1" />
+<text x="41" y="447" fill="var(--ink)" font-size="25" font-weight="695" text-anchor="start">One call</text>
+<text x="41" y="479" fill="var(--mute)" font-size="22" font-weight="550" text-anchor="start">Route to Bay 7</text>
+<path d="M346 482 H379 L454 447 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="435" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Left</text>
+<rect x="519" y="424" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<text x="578" y="455" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 4</text>
+<path d="M346 482 H379 L454 517 H521" stroke="var(--line)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<text x="434" y="542" fill="var(--mute)" font-size="20" font-weight="570" text-anchor="middle">Right</text>
+<rect x="519" y="494" width="119" height="46" fill="var(--base)" rx="9" stroke="var(--line)" stroke-width="1" />
+<g class="f0" opacity="0">
+<rect x="554" y="28" width="17" height="8" fill="var(--violet)" rx="4" stroke="none" stroke-width="1" />
+<rect x="578" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="602" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="626" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<text x="578" y="215" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 7</text>
+<rect x="325" y="151" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="181" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="216" fill="var(--blue)" font-size="23" font-weight="655" text-anchor="start">P at the fork</text>
+<rect x="325" y="306" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="336" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="371" fill="var(--blue)" font-size="23" font-weight="655" text-anchor="start">P at the fork</text>
+<text x="578" y="525" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 7</text>
+<rect x="325" y="461" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="491" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="526" fill="var(--blue)" font-size="23" font-weight="655" text-anchor="start">P at the fork</text>
+<text x="340" y="589" fill="var(--ink)" font-size="22" font-weight="615" text-anchor="middle">Same fork, same two routes.</text>
+</g>
+<g class="f1" opacity="0">
+<rect x="554" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="578" y="28" width="17" height="8" fill="var(--violet)" rx="4" stroke="none" stroke-width="1" />
+<rect x="602" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="626" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<text x="578" y="215" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 7</text>
+<rect x="325" y="151" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="181" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="216" fill="var(--green)" font-size="23" font-weight="655" text-anchor="start">Read board</text>
+<rect x="325" y="306" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="336" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="371" fill="var(--green)" font-size="23" font-weight="655" text-anchor="start">Read board</text>
+<text x="578" y="525" fill="var(--ink)" font-size="23" font-weight="635" text-anchor="middle">Bay 7</text>
+<rect x="325" y="461" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="491" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="526" fill="var(--green)" font-size="23" font-weight="655" text-anchor="start">Read board</text>
+<text x="340" y="589" fill="var(--ink)" font-size="22" font-weight="615" text-anchor="middle">Reading reveals the routes. P stays at the fork.</text>
+</g>
+<g class="f2" opacity="0">
+<rect x="554" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="578" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="602" y="28" width="17" height="8" fill="var(--violet)" rx="4" stroke="none" stroke-width="1" />
+<rect x="626" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<path d="M346 172 H379 L454 207 H519" stroke="var(--violet)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<rect x="519" y="184" width="119" height="46" fill="var(--lilac)" rx="9" stroke="var(--violet)" stroke-width="1" />
+<text x="578" y="215" fill="var(--violet)" font-size="23" font-weight="680" text-anchor="middle">Bay 7</text>
+<g class="ride" transform="translate(0 0)"><rect x="325" y="151" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="181" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text></g>
+<text x="41" y="216" fill="var(--violet)" font-size="23" font-weight="655" text-anchor="start">Choose right</text>
+<rect x="319" y="300" width="54" height="54" fill="none" rx="10" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="325" y="306" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="336" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="371" fill="var(--amber)" font-size="23" font-weight="655" text-anchor="start">Out of calls</text>
+<path d="M346 482 H379 L454 517 H519" stroke="var(--violet)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<rect x="519" y="494" width="119" height="46" fill="var(--lilac)" rx="9" stroke="var(--violet)" stroke-width="1" />
+<text x="578" y="525" fill="var(--violet)" font-size="23" font-weight="680" text-anchor="middle">Bay 7</text>
+<g class="ride" transform="translate(0 0)"><rect x="325" y="461" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="491" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text></g>
+<text x="41" y="526" fill="var(--violet)" font-size="23" font-weight="655" text-anchor="start">Choose right</text>
+<text x="340" y="589" fill="var(--ink)" font-size="22" font-weight="615" text-anchor="middle">The middle run has no call left to send P.</text>
+</g>
+<g class="f3" opacity="1">
+<rect x="554" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="578" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="602" y="28" width="17" height="8" fill="var(--line)" rx="4" stroke="none" stroke-width="1" />
+<rect x="626" y="28" width="17" height="8" fill="var(--violet)" rx="4" stroke="none" stroke-width="1" />
+<path d="M346 172 H379 L454 207 H519" stroke="var(--violet)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<rect x="519" y="184" width="119" height="46" fill="var(--lilac)" rx="9" stroke="var(--violet)" stroke-width="1" />
+<text x="578" y="215" fill="var(--violet)" font-size="23" font-weight="680" text-anchor="middle">Bay 7</text>
+<g class="ride" transform="translate(157 35)"><rect x="325" y="151" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="181" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text></g>
+<text x="41" y="216" fill="var(--red)" font-size="23" font-weight="655" text-anchor="start">P arrives at 7</text>
+<rect x="319" y="300" width="54" height="54" fill="none" rx="10" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="325" y="306" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="336" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text>
+<text x="41" y="371" fill="var(--amber)" font-size="23" font-weight="655" text-anchor="start">Still at fork</text>
+<path d="M346 482 H379 L454 517 H519" stroke="var(--violet)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" />
+<rect x="519" y="494" width="119" height="46" fill="var(--lilac)" rx="9" stroke="var(--violet)" stroke-width="1" />
+<text x="578" y="525" fill="var(--violet)" font-size="23" font-weight="680" text-anchor="middle">Bay 7</text>
+<g class="ride" transform="translate(157 35)"><rect x="325" y="461" width="42" height="42" fill="var(--pink)" rx="6" stroke="var(--red)" stroke-width="2" />
+<text x="346" y="491" fill="var(--red)" font-size="26" font-weight="730" text-anchor="middle">P</text></g>
+<text x="41" y="526" fill="var(--red)" font-size="23" font-weight="655" text-anchor="start">P arrives at 7</text>
+<text x="340" y="589" fill="var(--ink)" font-size="22" font-weight="615" text-anchor="middle">One call can do both jobs if the tool chooses.</text>
+</g>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+
+@media(prefers-reduced-motion:no-preference){
+.f0{animation:f0 14.0s steps(1,end) infinite} @keyframes f0{0.0000%{opacity:1}25.0000%{opacity:0}50.0000%{opacity:0}75.0000%{opacity:0}100.0000%{opacity:1}}
+.f1{animation:f1 14.0s steps(1,end) infinite} @keyframes f1{0.0000%{opacity:0}25.0000%{opacity:1}50.0000%{opacity:0}75.0000%{opacity:0}100.0000%{opacity:0}}
+.f2{animation:f2 14.0s steps(1,end) infinite} @keyframes f2{0.0000%{opacity:0}25.0000%{opacity:0}50.0000%{opacity:1}75.0000%{opacity:0}100.0000%{opacity:0}}
+.f3{animation:f3 14.0s steps(1,end) infinite} @keyframes f3{0.0000%{opacity:0}25.0000%{opacity:0}50.0000%{opacity:0}75.0000%{opacity:1}100.0000%{opacity:0}}
+.ride{animation:ride 14s ease-in-out infinite}@keyframes ride{0%,68%{transform:translate(0,0)}69.4%{transform:translate(33px,0)}73%{transform:translate(108px,35px)}75%,99.95%{transform:translate(157px,35px)}100%{transform:translate(0,0)}}
+}</style></svg>

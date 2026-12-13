@@ -1,114 +1,150 @@
 # Tools
 
-Choose whether the loop should call read, compute, and write separately or compose them behind one call. The surface determines which sequences fit the run's limits and whether the loop can verify a write after its response is lost.
+A parcel needs to reach Bay 7. It sits at a fork with two chutes. One leads to Bay 4, the other to Bay 7. Once the parcel drops, there is no way back. Should the agent send it left or right?
 
-## Reference case
+**Read the route board first.** Both answers are possible until the agent knows which chute serves which bay. Reading the board leaves the parcel exactly where it was, yet it changes what the agent can do with confidence.
 
-- **Caller invocation.** One outer tool submission starts when the runtime receives it under an invocation ID and ends for the caller on a usable response, rejection, or recorded interruption. Admission registers an execution under that ID. Recovery can start a new invocation for an existing write identity.
-- **Deciding model call.** One effective request and its response are correlated by request and response IDs. The router links extracted proposals to their producing response. A dispatched request without a usable response gets a recorded disposition and yields no executable proposal.
-- **Delivered manifest.** One immutable record with its own manifest ID identifies the forms and input rules delivered with one effective request. Requests at the same catalog revision can carry different manifests.
-- **Executor execution.** One execution starts at durable registration under the invocation ID and owns its primitive attempts. Normal termination or an enforced fence ends its release authority. Its account becomes terminal once future releases are barred and all earlier possible releases are accounted for.
-- **Primitive attempt.** One release consideration for read `r`, pure computation `c`, conditional write `w`, or status starts at primitive debit and carries an invocation ID and attempt ID. It ends with a recorded result, denial, or interruption. A possible delivery can outlive the attempt.
-- **Snapshot.** One eligible read result or reference identifies the resource, observed value, and revision. Here `(x, 10, v7)` remains authentic history if `v7` ceases to be current.
-- **Candidate.** One computation result links its value to the exact source snapshot. Here `c` adds one to the observed value and carries that link with `11`.
-- **Write operation identity.** One `W` names an immutable conditional intent with task scope, target, candidate and provenance, and expected revision. The runtime assigns it before possible release. An eligible repeat uses the exact `W` and intent. Equal arguments under `W2` identify a separate intent.
-- **Owner disposition.** One owner record keyed by `W` binds the exact intent. It is absent until first owner acceptance creates a pending record, then settles at one commit or irreversible rejection. A lookup miss reports absence at its point in the owner's ordering.
-- **Receipt.** One authoritative report of a terminal owner disposition links `W` to the exact intent. A commit receipt gives the target, installed value, and resulting revision. A rejection receipt establishes final no-effect for `W`. The owner can hold a receipt before the verifier receives it.
-- **Reachability.** A state is reachable if a legal sequence within the run's limits can produce it. Verified reachability also requires a legal path for the matching receipt to reach the verifier.
+## What can the agent see?
 
-At `S₀`, resource `x` holds `10` at revision `v7`. The run starts without a snapshot, candidate, invocation, or write identity. The resource owner controls the value, its never-reused revision, and the disposition for each `W`. The runtime controls admission, binding, and release. The controller retains scope, limits, request and response links, eligible dependencies, execution accounts, and evidence for each `W`.
+- **One turn of the loop** starts when the model asks to use a tool and ends with its next response, after the software has handled the request. If that response never comes, the turn is incomplete.
+- **A state** describes how things stand. Here we need just two facts about the sorter, the parcel’s location and which bay each chute serves. The set of possible combinations is the **state space**.
 
-The designer chooses the surface before the run. The first effective model request carries the task, acceptance rule, limits, and either the separate forms `r`, `c`, and `w` or one grouped chain form. The model chooses a proposal from the forms and evidence in its own request. In the separate path, the assembler delivers the snapshot with the next request for `c`, then the linked candidate and source with the request that enables `w`. In the grouped path, the executor binds those dependencies internally. In both paths `r` observes `(x, 10, v7)`, `c` derives `11`, and `w` takes the candidate and the observed revision as a live precondition.
+The board stays fixed for this delivery. In the actual layout, left leads to 4 and right leads to 7. The sorter knows this. The model’s first input tells it that parcel P is at the fork, that the target is 7, and that it may read the board or send the parcel. It gets **two tool calls**. The layout is missing.
 
-The baseline allows four caller slots and four primitive slots before a hard deadline. Owner intake and settlement consume neither. The goal is to install `11` from the `v7` snapshot while `v7` is current at application. The verifier accepts only on a receipt linking this run's `W` to the checked intent, target, installed value, and resulting revision. In the baseline, `v7` stays current through application and the receipt arrives in time. An independent writer can produce the same visible pair `(11, v8)`.
+The software running the agent keeps the goal, the parcel ID, the calls left and any results. It stops on arrival, a refusal, an uncertain send or the call limit. It counts success only when it receives an arrival scan for **P at Bay 7**.
 
-For the lost-response case, lose the outer response to `w` in the separate path or to the whole chain in the grouped path. In both, the controller records a caller timeout, fences the write-bearing execution, and has a complete execution account showing possible delivery of `W`. The separate path has one caller slot left and the grouped path has three. Each has one primitive slot left. Before the hard deadline, a later effective request exposes status with an eligible reference to `W` and the remaining limits. An authorized lookup ordered after owner commit can use one slot of each kind and deliver the matching receipt in either path. With only one caller slot from the start, the grouped path can still release the write, but a new lookup is unavailable. Verification then depends on an eligible receipt path that needs no new invocation, such as independent delivery of the owner receipt.
+Now swap the two destinations before the task begins. The model gets exactly the same first input. Any fixed choice of side must fail in one layout. More time spent thinking over that input cannot reveal which layout is in use.
 
-In a separate case, start the grouped program with one caller slot and four primitive slots. Interrupt only the primitive response after possible delivery of `W`. If the execution still has release authority and the owner's repeat contract covers handling, the admitted branch can spend the fourth primitive slot to repeat the exact `w` with the same `W` and intent under the original invocation. If the owner has already committed `W` when it checks the duplicate, it returns the stored commit receipt. Timely delivery of that receipt verifies the goal. If the owner still has `W` pending at the duplicate check, it returns pending and verification still requires a later commit receipt.
+Suppose the software reads the board but tells the model only “Bays 4 and 7 are open.” Both layouts still fit. Return “Left goes to 4. Right goes to 7.” Now only one fits. **What mattered was the pairing.** A fact can be on the board, in the software’s records, and still missing from the model’s next input.
 
-The run closes on acceptance or closes incomplete at the hard deadline or when legal actions and eligible waits are exhausted. Closure bars new runtime admissions and releases. Prior possible deliveries can still reach the owner, and late evidence can reconcile retained accounts.
+<details>
+<summary>Why the same input puts a limit on guessing</summary>
 
+There are two layouts and three locations (fork, Bay 4, Bay 7), so this small model has six physical states. Before reading, two of them fit what the agent sees. A reliable reading narrows those possibilities to one without changing the physical state.
 
-![Read and compute produce a candidate of 11 linked to v7. Owner intake makes W pending, and application commits while v7 is current. After a lost response, an authorized lookup after commit can recover the matching receipt for one caller slot and one primitive slot. A grouped chain that starts with one caller slot can still release W. It exhausts the caller budget, so verification depends on an eligible receipt path that needs no new invocation.](../assets/entry-replays/tools/01-09dd85df08.svg)
+If the model picks right with probability <em>p</em> and otherwise picks left, its chance of success is <em>p</em> in one layout and <em>1 − p</em> in the other. At least one of those chances is at most half. This bound applies to an immediate send with identical inputs. Asking for information changes the choice.
 
-## Tool controls
+</details>
 
-The controller opens the run when it accepts the task and records scope, limits, deadline, and acceptance rule. The request assembler records the exact delivered manifest, and the router correlates the response to that request. A full approved catalog works when it fits the request budget. A selected catalog works when a timely form, composite, discovery path, or later exposure still supplies the required execution and evidence routes.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/tools-guide/01-still.svg">
+  <img src="../assets/tools-guide/01.svg" alt="Both forks have a route to Bay 7. Only the layout on the left matches the labeled board. Reading rules out the other layout while parcel P stays at the fork.">
+</picture>
 
-Hold catalog revision `R` fixed and omit `w` from the later request carrying the candidate. The delivered manifest changes first. If the resulting response proposes `w`, the gate denies it before registration and charges the available caller slot. The same rule applies if the originating request omits the recovery form. The request, response, manifest, and debit records establish the fork. A matching form permits admission when the remaining checks pass. Live release authorization is checked later.
+## Which paths lead to the goal?
 
-A submission that reaches open-run admission with a slot spends it even on denial. A step that reaches release consideration with a primitive slot spends it even on denial. The runtime registers an ordinary execution only after the proposal matches its originating manifest and clears admission. A denied submission registers no execution. A denied step releases no primitive. The denial record identifies the failed check, any debit, and the earlier release prefix so the controller can correct a proposal or reconcile earlier work.
+A path to Bay 7 exists in both layouts. The hard part is picking the right path **before** the parcel moves.
 
-A fresh-capable execution receives exclusive single-use permission to assign a write identity. Fresh admission after earlier effect-capable work requires terminal execution accounting, final no-effect for all earlier intents, and continued task authority and limits. Once the binder resolves the intent, the shared gate durably assigns `W` and atomically consumes the permission before any possible release.
+The model can reason from what is missing. Sending now risks an irreversible mistake. Reading costs one call and leaves one to act. It asks to read. The software puts the labeled routes in the next model input. The model matches 7 to right and asks to send right. The sorter moves P and returns the scan. The next response can report delivery.
 
-Every release requires live authority for the resolved actor, action, and target. Every disclosure requires recipient eligibility. Read and pure computation preserve `x`. Account for incidental effects such as logging at their own boundaries. At write release consideration the gate charges the attempt, checks authority and the exact intent, and records denial or possible delivery under the invocation ID, attempt ID, and `W`. A delegate uses the same ordered gate and account. Withdraw the direct grant after assignment while the delegate's grant and owner authority stay live. The direct path records a charged release denial. The delegate can release the same `W` with sufficient work budget. The grant decision, debit, and release prefix establish the fork. Owner intake and settlement establish what followed any release. [Authority and effects](../evals-and-guardrails/guardrails.md#authority-and-effects)
+That is the repeating pattern called **ReAct**. The agent reasons about what to do, acts, then uses what it observes to decide again. One response can close the turn that began with the read and start the turn that sends the parcel.
 
-On first eligible arrival, including a covered replay, the owner atomically creates one pending record for the exact `W` and preserves `x`. When processing that record, the owner checks live effect authority, the exact intent and provenance, and whether `v7` is current. If the checks pass, the owner atomically installs `(11, v8)` and records a commit receipt for `W`. If a guard fails, the owner records terminal rejection, preserves `x`, and bars later application of `W`. A covered duplicate preserves the stored disposition and schedules no second effect decision.
+What if we allow only **one call**? Keep the same starting information, permissions and sorter. Change how much work a tool can do for the agent.
 
-
-![After the runtime assigns W, withdrawing the direct grant causes a charged release denial. A delegate with live authority and sufficient work budget can release the same W. The owner decides the write later.](../assets/entry-replays/tools/02-2e7e1554a2.svg)
-
-## Choose the invocation boundary
-
-| Surface | What one invocation can express | Baseline caller slots / primitive attempts |
+| Available tools | Who chooses the side? | Can one call reliably deliver P? |
 | --- | --- | --- |
-| Separate typed primitives | One operation with concrete arguments. The model chooses each next call. | 3 / 3 |
-| Grouped linear plan | A fixed chain with named dependencies. The executor resolves each next input. | 1 / 3 |
-| Scoped command program | The same chain plus admitted branches over validated results. The executor evaluates branch conditions. | 1 / 3 |
+| Read the board or send to a side | The model, after seeing the board | No. Reading uses the last call. |
+| Route to Bay 7 | The tool reads, matches and sends | Yes, in either layout. |
+| Run a small program with access to the same operations | The model writes the rule. The program applies it to the live reading. | Yes, if the rule handles both layouts correctly. |
 
-Every surface uses the same primitive gates and receipt test. A charged, authorized `r(x)` returns the eligible snapshot. A charged `c` on that snapshot returns the linked candidate. The binder checks presence, type, eligibility, provenance, and target agreement, then supplies `x`, `11`, the source snapshot, and expected `v7` to the write path. The owner checks revision liveness at application.
+Grouping steps saves a trip back to the model. It still takes a read, a comparison and a send. Use the fixed tool when the rule is settled. Keep the steps separate when the result could change what the user wants to do. A program can express more rules, so its access to the sorter must still be limited.
 
-Reduce only the caller budget to one. The first admission registers a read in the separate path or the entire chain in a grouped path. The separate path stops incomplete after `r` because `c` needs another invocation. The group can finish in three primitive attempts. The caller debit, attempt records, and matched receipt or incomplete stop distinguish the paths. A typed form that already exposes the complete chain counts as grouped execution.
+Change just the starting information instead. If the first input already contains the current pairing, a single send is enough. And if the sorter refuses to move P, none of these tools can deliver it.
 
-Keep one caller slot and four primitive slots, and return a retryable error from the first read. The charged attempt records the error and leaves the snapshot dependency unbound. The linear plan ends there. A program with an admitted retry branch can spend a second read slot and still fit `c` and `w` if it obtains the eligible `v7` snapshot. Two read records, the compute and write records, and the receipt would close that trace. Use separate calls when the model needs intermediate judgment and the submissions and results fit. Group a known chain when caller slots constrain it. Use a scoped program when a necessary branch exceeds the plan grammar and every execution path can enforce the same authority, limits, and evidence rules.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/tools-guide/02-still.svg">
+  <img src="../assets/tools-guide/02.svg" alt="The board shows right leads to Bay 7. With separate tools, two calls deliver P but a single read leaves P at the fork. A grouped tool can read and send right in one call.">
+</picture>
 
+## How does the model find and call a tool?
 
-![With one caller slot, separate primitives stop after the read. A grouped chain admits the same read, compute, and write in one invocation and fits in three primitive attempts. Verification still requires the matching commit receipt.](../assets/entry-replays/tools/03-edbf277dbc.svg)
+A model can learn how to ask for tools during training. How does it find out which ones are connected **today**?
 
-## JSON in workflow transitions
+The application around the model, often called the **harness**, can keep its own list. It can also ask a tool server what it offers. One shared way to ask is the **Model Context Protocol (MCP)**. The server’s answer goes to the application. The application decides which descriptions reach the model.
 
-For a JSON proposal, parse the message and validate required fields and types against the input schema before binding trusted context. A typed runtime validator can pass validated values to the binder. Let the model supply the target when choosing it is part of the task. When the task fixes `x`, the runtime can bind it from trusted state. A well-formed model-supplied `y` fails target agreement before `W` assignment. The runtime-bound path supplies `x` and can continue if its other checks pass. The argument sources and binding decision establish the fork. [JSON in workflows](json-in-workflows.md)
+For this task, showing both tools up front is enough. With a large collection, the application might pick a smaller list or offer a search tool. Suppose only Send and Search are visible. If a search costs one of our two calls, finding Read and then reading the board leaves no call to send. The same tools exist, but the reliable path no longer fits. A list the application fetches before the task costs no calls under this rule.
 
-The result adapter correlates the producer record with the attempt or `W` and delivers an eligible projection or marks it incomplete. Validated structured fields and text under a defined extraction and validation format both work when the consumer receives the required facts. Remove `v7` and every eligible reference to it from the model-facing read result. Delivery first marks the projection incomplete. The separate path then lacks a required dependency. A grouped executor can still bind from an eligible internal snapshot. The recipient views and binder decision establish the fork. Redelivery of the historical snapshot can restore the dependency. A new read at `v8` produces a different snapshot. Apply the same projection check to the receipt the verifier needs.
+### Tool controls
 
+Follow the request to send P. The developer names the tool and defines its **parameter**, the blank the caller must fill in. Here the blank is called `side`. The allowed values are `left` and `right`. The read tool needs no such choice because there is only one board.
 
-![When the model-facing projection loses v7 and every eligible reference to it, the separate path lacks a required dependency. A grouped executor can still bind from the eligible internal snapshot.](../assets/entry-replays/tools/04-4adb6efdaf.svg)
+1. **The model asks.** Its response names the send tool and supplies the **argument**, the value `right`. The parcel is still at the fork.
+2. **The harness checks.** It checks the tool name, the value, the remaining calls and permission. It supplies P from the task and uses the signed-in identity. If the model says `up`, the harness stops before contacting the sorter. A valid `left` would pass the shape check even though it leads to the wrong bay.
+3. **The tool runs.** The harness sends the approved request. The sorter checks permission again and confirms P is still at the fork as it applies the move. Permission could have changed since the board was read.
+4. **The result comes back.** The harness matches the reply to the request, checks the scan and includes the outcome in the next model input.
 
-## Recover the write outcome
+A refused request and a lost reply need different answers. If the harness blocked the request, it knows it sent nothing. If the reply vanished after dispatch, P could still be at the fork or already at Bay 7. Stop with the outcome unknown. Before considering another send, check the sorter’s record for that same operation. Without a reliable answer, leave it unresolved.
 
-At the outer response deadline, the controller records caller timeout and retains the execution account and any known `W`. At a primitive response boundary, the adapter records an interrupted attempt and retains its earlier release evidence. After possible write delivery, interruption leaves `W` unresolved. An admitted inline repeat uses the same invocation and exact `W`, consumes another primitive slot, and requires live authority and owner repeat coverage through possible handling. Change the inline branch to request `W2`. The assignment gate denies fresh creation before primitive debit. If the branch presents `W2` directly at release consideration, the gate charges the attempt and denies release on identity mismatch. The assignment, debit, and release prefix distinguish those denials and preserve the original obligation.
+<details>
+<summary>What crosses the software boundary?</summary>
 
-Expire the outer deadline just after the read or just after assignment before release. Both policies record caller timeout. An enforced response fence removes release authority for the next computation or write. Bounded continuation keeps that step eligible under the original invocation, admitted form, and remaining limits. The shared gate orders assignment and release, including delegated work, against termination, fences, and hard closure. A delivery recorded before a fence can still reach the owner. The controller reconciles the execution from its invocation-linked release prefix and any gaps. The account can remain continuing or unknown after caller timeout or owner settlement. Terminal accounting requires a bar on future releases and coverage of every prior possible release.
+The application can use `tools/list` to get names, descriptions and input rules. It can translate these into the format its model accepts. For example, the model might return this proposal, simplified to the two fields that describe the action.
 
-An authorized status lookup charges one caller slot and one primitive slot and observes `W` in the owner's ordering. It preserves both `x` and the owner disposition. The controller evaluates the resulting evidence separately from execution accounting.
+```json
+{"name":"send","arguments":{"side":"right"}}
+```
 
-| Evidence delivered | Controller decision |
-| --- | --- |
-| Lookup miss before first owner acceptance | Keep `W` unresolved. A delayed delivery can still create pending. |
-| Pending after intake and before the effect decision | Keep `W` unresolved. Wait for settlement or use an eligible status or replay path. |
-| Matched terminal disposition from status, late delivery, attributed history, or covered replay | Settle `W` on the matching commit or irreversible rejection. A matching commit verifies the goal. |
-| Current read of `(11, v8)` | Keep attribution unresolved. An independent writer could have produced that pair. |
-| Complete accounting across all paths for `W` excludes prior possible release and permanently closes `W` against future admission and release | Settle `W` as never released. |
+After validation, an MCP client can send a separate message to the server. This example shows the request body with a parcel ID supplied by the application.
 
-In the lost-response case, compare spending the remaining primitive slot on status with spending it on a current read after commit. The delivered evidence differs first. The matching receipt verifies the write, while the current value and revision leave attribution open. Before application, move first owner intake from just after the same lookup to just before it. The result changes from a miss to pending. The ordered intake and query records establish the fork. Both results preserve the obligation until terminal evidence arrives.
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "tools/call",
+  "params": {
+    "name": "send",
+    "arguments": {"parcel": "P", "side": "right"}
+  }
+}
+```
 
-With the original execution terminally accounted for, an inline-only policy denies a new replay submission. A restricted recovery policy can register a distinct invocation linked to `W` for one release consideration, with no fresh identity permission. Admission requires an open run with both kinds of slots, the form in the exact originating manifest, a terminal prefix showing possible release, and no execution with release authority for `W`. The gate orders admission against reconciliation and competing admissions. `W` must be unresolved and eligible, the exact intent must come from trusted state, and owner repeat coverage must extend through possible handling. At release consideration the gate rechecks unresolved status, eligibility, the exact intent, live authority, and coverage through possible handling.
+Here the server expects both fields even though the model supplies only one. The message ID pairs a reply with this request. For later checks the sorter needs a lasting operation record. Reusing a message ID alone gives no protection against moving something twice.
 
-Suppose the owner has rejected `W` and the receipt has yet to reach the controller. With the other checks satisfied, restricted recovery can register. Move reconciliation of the matching rejection ahead of admission. The first different decision is a charged admission denial before registration or primitive debit. Move reconciliation instead to after registration and before release, or let repeat coverage expire there. The first different decision is a charged release denial that preserves the earlier possible delivery. The receipt, invocation links, debits, and ordered gate records establish which boundary decided the fate of the repeat. With live coverage, the first eligible arrival creates pending. A covered duplicate reports pending or the stored terminal disposition according to owner order. The intake or duplicate record establishes which path occurred. A matched terminal result settles `W`.
+</details>
 
-Let recovery win first intake and the original delivery arrive while `W` is pending. Move an independent writer's update to `11` from after the effect decision to just after the snapshot. The independent update advances `x` to `(11, v8)` before binding. The authentic historical snapshot still binds, intake still creates one pending record, and the duplicate still reports pending. The first different effect decision for `W` is terminal stale rejection in place of commit. The intake and duplicate records establish one effect decision. The matching rejection receipt settles `W`, and the run lacks its required commit evidence.
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/tools-guide/03-still.svg">
+  <img src="../assets/tools-guide/03.svg" alt="The model asks to send right while P is at the fork. A harness block leaves P there. If the sorter moves P and the harness verifies the scan, P is at Bay 7. If the reply is lost after dispatch, P could be at the fork or Bay 7. Stop and check the same operation.">
+</picture>
 
-When the verifier accepts or the stop rule fires, the controller records receipt-linked acceptance or an incomplete stop with outstanding obligations. Late evidence can reconcile those retained records. The ordered gates, queued owner intake, and attributed receipts are premises of this reference contract. The counts and changed-case outcomes are derivations. A proposed evaluation would hold task, scope, model, and acceptance rule fixed and record delivered manifests, binding outcomes, both debit counts, unresolved dispositions, and verified goals per admitted task. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+## Which way of showing the facts works better?
 
+“Left goes to 4. Right goes to 7.” and `left=4, right=7` carry the same pairing. A model might use one more reliably. Telling it “Send right” is a different test. Someone else has already matched the goal to a chute.
 
-![After the response is lost and the original execution is fenced, status and a fresh read each require one caller slot and one primitive slot. After commit, authorized status can return W's matching receipt and verify the goal. A fresh read can return (11, v8) while attribution remains unresolved. With zero caller slots, both observations are blocked.](../assets/entry-replays/tools/05-3ca9a73d1b.svg)
+**Test the choice before scoring the delivery.** Give the same model both layouts in each format, in separate runs. Keep the goal, tools, instructions and call limit fixed. Swap the destinations and check that the chosen side changes. Then change only the order of the two statements. The correct side should stay the same.
+
+For each format, count correct send requests and verified deliveries separately, each out of all trials. A missing request earns neither. A correct request with a lost scan earns only the first. Record input length, extra calls and elapsed time too. This is a proposed model comparison. The routing checks below test the rules without measuring a model.
+
+What matters changes with the task. In each case, ask which missing detail could change the next action.
+
+| Task | What the model sees | What could change the choice? |
+| --- | --- | --- |
+| Browse a page | Two buttons labeled “Download” | Which file each button belongs to |
+| Fix a failing test | A failure message | Whether it came from a run before or after the edit |
+| Check a claim | Three reports agree | Whether they all repeat one original report |
+
+A useful test of a summary is to try to break it. **Can two situations look identical in the summary and still require different actions?** If so, keep the missing distinction or give the agent a way to recover it while there is still time to act.
+
+<details>
+<summary>What a correct answer tells us about the model</summary>
+
+Getting the original layout right once is consistent with always picking right. Passing the swap test rules out that simple explanation. It still leaves open how the model arrived at the answer.
+
+In experiments with long inputs, moving a relevant passage changed accuracy on some tasks. That gives a reason to test order, without predicting which short route description will win. To study what happens inside a model, researchers have also trained a separate reader to recover a board position from a network’s internal activity. A stronger test changes that activity and checks whether a predicted move changes with it. Evidence from one trained game model has limits when applied to a different model or task.
+
+</details>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/tools-guide/04-still.svg">
+  <img src="../assets/tools-guide/04.svg" alt="With left equal to 4 and right equal to 7, right is correct in both statement orders. With left equal to 7 and right equal to 4, left is correct in both orders. These are expected choices for the test.">
+</picture>
 
 ## References
 
-- Tool listing and invocation, input and optional output schemas, structured content, and protocol and execution error categories. [Model Context Protocol, 2025-11-25, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
-- Cancellation notices can be ignored when processing has finished or the request cannot be cancelled. [Model Context Protocol, 2025-11-25, Cancellation, Behavior Requirements](https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/cancellation#behavior-requirements)
-- Idempotence concerns the intended effect. A repeat can return a different response. The section also specifies the conditions for automatically retrying a non-idempotent request. [RFC 9110, §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
-- `If-Match` checks a live validator before the method and permits success for an apparently applied change. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
-- A mutation can succeed despite `DEADLINE_EXCEEDED`. The guidance under `FAILED_PRECONDITION` distinguishes retrying a call from restarting a read-modify-write sequence. [gRPC v1.75.1, Status codes and their use in gRPC](https://raw.githubusercontent.com/grpc/grpc/v1.75.1/doc/statuscodes.md)
-- Bash can branch on exit status and substitute earlier command output into an expression. [GNU Bash Reference Manual, Debian bash 5.3-4, §§3.2.5.2 and 3.5.4](https://sources.debian.org/src/bash/5.3-4/doc/bashref.texi)
-- Structural assertions for types and required object properties. [JSON Schema Validation, Draft 2020-12, §§6.1.1 and 6.5.3](https://json-schema.org/draft/2020-12/draft-bhutton-json-schema-validation-01)
+- [Routing example and six checks](check_routes.py) reproduce both layouts, the one-call limit, discovery cost, permission checks and lost replies. Run `python3 check_routes.py` with Python 3.10 or later.
+- [ReAct, section 2](https://arxiv.org/html/2210.03629v3#S2) explains how reasoning and actions work together. The turn boundary and call limit here are local counting rules.
+- [Function calling](https://developers.openai.com/api/docs/guides/function-calling/) covers definitions, model arguments, application execution and result delivery. [Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search/) shows how an application can load definitions on demand.
+- [MCP tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) specifies listing and calling tools. [JSON in workflows](json-in-workflows.md) explains what checking a message can establish.
+- [HTTP semantics, section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) explains when repeating a request after a lost response is safe.
+- [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) tests how the position of information affects performance on long inputs.
+- [Emergent World Representations](https://arxiv.org/abs/2210.13382) tests whether changing a network’s internal activity changes move predictions. [Amnesic Probing](https://aclanthology.org/2021.tacl-1.10/) explains why recovering information from a model and showing it uses that information are different tests.

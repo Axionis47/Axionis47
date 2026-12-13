@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="627.2" viewBox="0 0 680 448" role="img" aria-labelledby="label desc">
+<title id="label">Which change should flip the choice?</title><desc id="desc">With left equal to 4 and right equal to 7, right is correct in both statement orders. With left equal to 7 and right equal to 4, left is correct in both orders. These are expected choices for the test.</desc>
+<rect x="1" y="1" width="678" height="446" rx="16" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="43" font-size="29" fill="var(--ink)" font-weight="680" text-anchor="start">Which change should flip the choice?</text>
+<text x="26" y="78" font-size="22" fill="var(--mute)" font-weight="520" text-anchor="start">For each row, choose the side that leads to Bay 7.</text>
+<text x="97" y="124" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Layout</text>
+<text x="266" y="124" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">First</text>
+<text x="416" y="124" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Second</text>
+<text x="577" y="124" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Correct side</text>
+<rect x="19" y="142" width="157" height="110" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="97" y="205" font-size="23" fill="var(--ink)" font-weight="630" text-anchor="middle">Original</text>
+<rect x="184" y="142" width="477" height="52" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="266" y="176" font-size="24" fill="var(--mute)" font-weight="510" text-anchor="middle">left=4</text>
+<rect x="350" y="148" width="132" height="40" rx="7" fill="var(--mint)" stroke="var(--green)" stroke-width="1.5" />
+<text x="416" y="176" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle">right=7</text>
+<text x="577" y="176" font-size="24" fill="var(--violet)" font-weight="685" text-anchor="middle">Right</text>
+<g opacity="0" class="step0">
+<rect x="184" y="142" width="477" height="52" rx="9" fill="none" stroke="var(--violet)" stroke-width="2.2" />
+<rect x="350" y="148" width="132" height="40" rx="7" fill="none" stroke="var(--green)" stroke-width="3" />
+<rect x="520" y="148" width="114" height="40" rx="7" fill="none" stroke="var(--violet)" stroke-width="2" />
+</g>
+<rect x="184" y="200" width="477" height="52" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<rect x="200" y="206" width="132" height="40" rx="7" fill="var(--mint)" stroke="var(--green)" stroke-width="1.5" />
+<text x="266" y="234" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle">right=7</text>
+<text x="416" y="234" font-size="24" fill="var(--mute)" font-weight="510" text-anchor="middle">left=4</text>
+<text x="577" y="234" font-size="24" fill="var(--violet)" font-weight="685" text-anchor="middle">Right</text>
+<g opacity="0" class="step1">
+<rect x="184" y="200" width="477" height="52" rx="9" fill="none" stroke="var(--violet)" stroke-width="2.2" />
+<rect x="200" y="206" width="132" height="40" rx="7" fill="none" stroke="var(--green)" stroke-width="3" />
+<rect x="520" y="206" width="114" height="40" rx="7" fill="none" stroke="var(--violet)" stroke-width="2" />
+</g>
+<rect x="19" y="274" width="157" height="110" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="97" y="337" font-size="23" fill="var(--ink)" font-weight="630" text-anchor="middle">Swapped</text>
+<rect x="184" y="274" width="477" height="52" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<rect x="200" y="280" width="132" height="40" rx="7" fill="var(--mint)" stroke="var(--green)" stroke-width="1.5" />
+<text x="266" y="308" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle">left=7</text>
+<text x="416" y="308" font-size="24" fill="var(--mute)" font-weight="510" text-anchor="middle">right=4</text>
+<text x="577" y="308" font-size="24" fill="var(--violet)" font-weight="685" text-anchor="middle">Left</text>
+<g opacity="0" class="step2">
+<rect x="184" y="274" width="477" height="52" rx="9" fill="none" stroke="var(--violet)" stroke-width="2.2" />
+<rect x="200" y="280" width="132" height="40" rx="7" fill="none" stroke="var(--green)" stroke-width="3" />
+<rect x="520" y="280" width="114" height="40" rx="7" fill="none" stroke="var(--violet)" stroke-width="2" />
+</g>
+<rect x="184" y="332" width="477" height="52" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<text x="266" y="366" font-size="24" fill="var(--mute)" font-weight="510" text-anchor="middle">right=4</text>
+<rect x="350" y="338" width="132" height="40" rx="7" fill="var(--mint)" stroke="var(--green)" stroke-width="1.5" />
+<text x="416" y="366" font-size="24" fill="var(--green)" font-weight="665" text-anchor="middle">left=7</text>
+<text x="577" y="366" font-size="24" fill="var(--violet)" font-weight="685" text-anchor="middle">Left</text>
+<g opacity="0" class="step3">
+<rect x="184" y="332" width="477" height="52" rx="9" fill="none" stroke="var(--violet)" stroke-width="2.2" />
+<rect x="350" y="338" width="132" height="40" rx="7" fill="none" stroke="var(--green)" stroke-width="3" />
+<rect x="520" y="338" width="114" height="40" rx="7" fill="none" stroke="var(--violet)" stroke-width="2" />
+</g>
+<rect x="26" y="263" width="628" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
+<rect x="26" y="396" width="628" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
+<text x="26" y="427" font-size="22" fill="var(--ink)" font-weight="520" text-anchor="start">Swapping the bays changes the answer. Order alone doesn’t.</text>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+</style>
+</svg>

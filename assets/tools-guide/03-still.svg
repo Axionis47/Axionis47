@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="553.0" viewBox="0 0 680 395" role="img" aria-labelledby="label desc">
+<title id="label">Can the harness confirm delivery?</title><desc id="desc">The model asks to send right while P is at the fork. A harness block leaves P there. If the sorter moves P and the harness verifies the scan, P is at Bay 7. If the reply is lost after dispatch, P could be at the fork or Bay 7. Stop and check the same operation.</desc>
+<rect x="1" y="1" width="678" height="393" rx="16" fill="var(--base)" stroke="var(--line)" stroke-width="1" />
+<text x="26" y="43" font-size="29" fill="var(--ink)" font-weight="680" text-anchor="start">Can the harness confirm delivery?</text>
+<text x="26" y="78" font-size="22" fill="var(--mute)" font-weight="520" text-anchor="start">The model asks to send right. P is at the fork.</text>
+<text x="94" y="122" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Harness</text>
+<text x="271" y="122" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Sorter action</text>
+<text x="421" y="122" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">Reply</text>
+<text x="577" y="122" font-size="22" fill="var(--mute)" font-weight="620" text-anchor="middle">P’s location</text>
+<rect x="19" y="134" width="642" height="56" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<g opacity="0" class="step0">
+<rect x="19" y="134" width="642" height="56" rx="10" fill="none" stroke="var(--violet)" stroke-width="2.3" />
+</g>
+<rect x="27" y="142" width="134" height="40" rx="7" fill="var(--gold)" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="94" y="170" font-size="22" fill="var(--amber)" font-weight="630" text-anchor="middle">Blocks call</text>
+<text x="271" y="170" font-size="22" fill="var(--mute)" font-weight="570" text-anchor="middle">No request</text>
+<text x="421" y="170" font-size="22" fill="var(--mute)" font-weight="610" text-anchor="middle">None due</text>
+<text x="577" y="170" font-size="22" fill="var(--ink)" font-weight="670" text-anchor="middle">Fork</text>
+<rect x="19" y="198" width="642" height="56" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<g opacity="0" class="step1">
+<rect x="19" y="198" width="642" height="56" rx="10" fill="none" stroke="var(--violet)" stroke-width="2.3" />
+</g>
+<rect x="27" y="206" width="134" height="40" rx="7" fill="var(--sky)" stroke="none" stroke-width="1" />
+<path d="M166 226h24m-7 -7 7 7-7 7" fill="none" stroke="var(--blue)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="call1" cx="166" cy="226" r="5.5" fill="var(--blue)" opacity="0"/>
+<text x="94" y="234" font-size="22" fill="var(--blue)" font-weight="630" text-anchor="middle">Sends call</text>
+<text x="271" y="234" font-size="22" fill="var(--red)" font-weight="570" text-anchor="middle">Moves P</text>
+<text x="421" y="234" font-size="22" fill="var(--green)" font-weight="610" text-anchor="middle">Scan verified</text>
+<text x="577" y="234" font-size="22" fill="var(--ink)" font-weight="670" text-anchor="middle">Bay 7</text>
+<rect x="19" y="262" width="642" height="56" rx="9" fill="var(--paper)" stroke="none" stroke-width="1" />
+<g opacity="0" class="step2">
+<rect x="19" y="262" width="642" height="56" rx="10" fill="none" stroke="var(--violet)" stroke-width="2.3" />
+</g>
+<rect x="27" y="270" width="134" height="40" rx="7" fill="var(--sky)" stroke="none" stroke-width="1" />
+<path d="M166 290h24m-7 -7 7 7-7 7" fill="none" stroke="var(--blue)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="call2" cx="166" cy="290" r="5.5" fill="var(--blue)" opacity="0"/>
+<text x="94" y="298" font-size="22" fill="var(--blue)" font-weight="630" text-anchor="middle">Sends call</text>
+<text x="271" y="298" font-size="22" fill="var(--mute)" font-weight="570" text-anchor="middle">Unknown</text>
+<text x="421" y="298" font-size="22" fill="var(--amber)" font-weight="610" text-anchor="middle">Lost</text>
+<text x="577" y="298" font-size="22" fill="var(--ink)" font-weight="670" text-anchor="middle">Fork or Bay 7</text>
+<rect x="26" y="334" width="628" height="1" rx="0" fill="var(--line)" stroke="none" stroke-width="1" />
+<text x="26" y="369" font-size="22" fill="var(--ink)" font-weight="520" text-anchor="start">Lost reply? Stop and check the record for that operation.</text>
+<style>
+:root{--paper:#fff;--base:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--mute:#57606a;--blue:#0550ae;--sky:#daeaff;--green:#11634f;--mint:#d6f4eb;--violet:#6639ba;--lilac:#eee7ff;--red:#a40e32;--pink:#ffe4eb;--amber:#8b4b00;--gold:#ffebc3}
+@media(prefers-color-scheme:dark){
+:root{--paper:#0d1117;--base:#161b22;--line:#394451;--ink:#e6edf3;--mute:#aab8cb;--blue:#79c0ff;--sky:#153553;--green:#7ae0c3;--mint:#103c36;--violet:#d2baff;--lilac:#322750;--red:#ffa6b5;--pink:#481e2c;--amber:#ffc579;--gold:#442d0c}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+</style>
+</svg>
