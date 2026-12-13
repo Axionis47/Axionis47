@@ -1,182 +1,452 @@
 # Evals
 
-**An AI system scores higher after a change. How do we know whether to release it?**
+A shop charges $12 per notebook. Two notebooks should cost $24 before tax. A test can run the checkout and check whether the result equals $24. If it does, we know the total was right for that purchase.
 
-To answer that, we need to know what the test measured, which tasks improved and whether anything that used to work now fails. Even a real improvement on the test may have little effect on the people using the system.
+Now ask the system to explain the charge. “Two items at $12 each cost $24” and “The $24 covers two items priced at $12 apiece” can both be useful answers. A test that accepts only the first sentence rejects the second. A test that merely looks for “$24” can accept an explanation that gives the wrong reason.
 
-An **evaluation**, or **eval**, is a way of judging how well a system performs a task. It starts with a description of what the system should do. We observe what it actually did, compare the two and use the difference to decide what to change.
+We can still check the arithmetic directly. To judge the explanation, we also need to decide what it must get right. Does it give the correct quantity and price? Does it explain how they produce the total? Does it invent a fee?
 
-## Evaluation units
+Each question gives us something to check. An **evaluation**, often shortened to *eval*, brings those checks together across a set of tasks so we can see how often the system meets the requirements and where it fails.
 
-Start with **one case**. A case describes a task we want to test. It includes the request, the information available at the start, the actions the system may take and the conditions for success. We also decide how long the system has to finish.
+## What does an evaluation add to a standard test?
 
-A **run** is one attempt to complete that case. It starts when the system receives the request in the agreed starting state. It ends when the system finishes, declines, encounters an error or reaches the limit. Starting over from the same initial state gives us another run of the same case.
+A test sets up conditions, runs the software and checks an expectation. The condition it verifies is called an **assertion**. In the checkout test, the assertion is that the total equals $24.
 
-We can now judge what happened. A request may have completed without an error while still failing to achieve its goal. Each requirement we evaluate is a **criterion**. Applying one criterion to one result is a **check**. The person or program performing it is the **grader**, and the decision it records is a **verdict**.
+The scope of the test can change. A **unit test** might exercise the multiplication alone. An **integration test** might verify that the checkout uses the price returned by the catalogue. An **end-to-end test** might place an order and inspect the receipt. All three can contribute to an evaluation.
 
-These distinctions matter as soon as we count anything. A **unit** is the thing we count once. A **metric** summarizes a property of those units. In a success rate, an eligible run is one that falls within the scope we agreed to assess. For a rate, the denominator is the group we include and the numerator is the part of that group that met the condition.
+Ordinary tests can check a range of acceptable results, a property that must hold across thousands of inputs, or the effect of a whole sequence of actions. Equally, some AI tasks have an exact answer. The useful distinction is **what we want to infer from the results**.
 
-The same collection of results can answer several questions. The question determines what belongs in each count.
+“Did this receipt give the right total?” can be settled by inspecting one purchase. “How often do customers get a correct explanation?” requires a choice of purchases, a standard for judging explanations and a way to count the results. If we select only disputed charges, we might uncover valuable failures. We would have little basis for estimating how often those failures occur across all purchases.
 
-| Question | How to calculate the rate |
+### Evaluation units
+
+One **case** defines a task under specific conditions. It fixes the request, the information available at the start, the actions allowed, the time limit and the conditions for success. A **run** is one attempt at that case, from the initial request until completion, refusal, error or timeout. Starting over from the same conditions gives us another run.
+
+One **check** applies one requirement to one run. The person or program applying it is the **grader**. Its decision is the **verdict**. When the available evidence cannot settle the requirement, the grader can leave it unresolved and record what is missing.
+
+Suppose we have two runs with three mandatory checks each. The first passes all three. In the second, two pass and the evidence for the last one is missing. What fraction passed?
+
+That depends on the unit we count. A **metric** summarizes a specified set of observations. For a rate, the group we divide by is the *denominator*. The part of that group meeting the condition is the *numerator*. Here the same six checks support three different rates.
+
+| Question | Result |
 | --- | --- |
-| Did the task succeed? | Divide verified successes by all eligible runs. Count each run once. |
-| Did one requirement hold? | Divide verified passes by all runs where that rule applied. |
-| How much could we grade? | Divide checks with a pass or fail by all applicable checks. |
+| How many applicable checks could we grade? | 5 of 6, or **83.3% coverage** |
+| How many graded checks passed? | 5 of 5, or **100%** |
+| How many runs passed all three checks? | 1 of 2, or **50% verified success** |
 
-Adding more checks to a run gives us more information about that attempt. It gives us no additional evidence about what would happen on another attempt. To measure task success, decide which requirements must hold together within each run before counting successes.
+What happens if the missing evidence arrives and the last check fails? Coverage rises to 6/6. The pass rate among graded checks falls to 5/6. Verified success stays at 1/2. We learned that the second run failed. Previously its outcome was unknown.
 
-## What should count as success?
+Adding a fourth check to each run could tell us more about those two attempts. To learn how consistently the system behaves on another attempt, we have to run it again.
 
-That decision about which requirements belong together is often the hardest part. A task can have many acceptable answers. The same answer can also be accurate, incomplete and expensive to produce. A single score hides which property changed.
+## What kind of evidence would settle the question?
 
-Start with the outcome the user needs. Then specify what the system must get right about the subject, what information must support its claims, which instructions it must follow and which actions it may take. Set limits on response time and cost. Decide which requirements are mandatory and where a tradeoff is acceptable.
+Some requirements are known before the first run. A response must arrive before a deadline. A booking must have the requested dates. Other requirements emerge through use. A reply can be factually correct and still send someone through a long procedure they have already tried.
 
-The next question is what evidence could settle each requirement. A **reference** is an independently established answer, fact or expected result. Some requirements can be checked against a reference directly. Others depend on human judgment or on what happened after the system acted.
+Quality has several dimensions. Does the system know the subject? Are its claims supported? Is the answer clear? Did it follow the instructions and stay within its permissions? A more complete answer might cost more to generate and take longer to read. A short answer might omit the condition that makes the advice safe to follow.
 
-| What can we check? | How to grade it and where the method falls short |
+The kind of evidence we need determines how to grade each dimension.
+
+**A result we can verify directly.** A request belongs with the billing team. Compare the selected destination with the known one. For a program that writes database queries, two different queries can return the right rows. Run them on controlled records and compare the results. If every customer in the test data has an order, a query that accidentally excludes customers without orders can still pass. Include a record that distinguishes the two behaviors.
+
+**An answer with several valid forms.** A reference is an independently prepared answer or source used for comparison. A meeting summary can state every decision accurately and omit who agreed to do the work. Check both directions. Can each claim be traced to the meeting? Does each required decision and assignment appear in the summary?
+
+**A judgment about language.** A reply can be direct without being dismissive. People who understand the intended tone can identify where the distinction lies and test whether they agree. A model can apply that standard to more replies at lower cost, but a mistake in its interpretation can then recur across thousands of grades.
+
+**An outcome that takes time to observe.** A confirmation in the booking system establishes that a reservation exists. Whether the traveler had to contact support to correct it is a later question. Fewer support requests might reflect better bookings, a change in who traveled or a harder-to-find support channel.
+
+During development, a few recorded attempts and inexpensive checks can expose a defect quickly. Before release, a fixed set of cases and independent review make comparisons more credible. Once the service is live, actual requests reveal what the fixed set left out.
+
+The difficult part of automating a comparison is often deciding how much the wording itself tells us.
+
+## What can comparing two pieces of text tell us?
+
+Suppose the allowed destinations are *billing*, *shipping* and *returns*. If the expected label is *billing*, the comparison can ignore capitalization and surrounding spaces while preserving punctuation. Under that rule, “Billing” passes and “billing?” fails. Each equal pair scores 1 and each unequal pair scores 0. Three equal pairs out of four give **75% exact match**.
+
+Now consider a short answer in which part of the wording can be right. Call the proposed answer the *candidate*. Split both texts into pieces called *tokens*. For the word counts below we use lowercase text, split at spaces, and keep any punctuation attached.
+
+The reference is “stone bridge” and the candidate is “red stone bridge”. Two of the candidate’s three words appear in the reference. Both reference words appear in the candidate.
+
+- **Precision** asks how much of what was proposed matches. Here it is 2/3.
+- **Recall** asks how much of what was expected was recovered. Here it is 2/2.
+
+To balance the two, count each shared word up to the smaller of its two counts. Double that count and divide by the two lengths added together. This is **token F1**. Here it is 2 × 2 / (3 + 2) = **0.80**. Repeating “bridge” earns no extra match. With one empty text the score is zero. For two empty texts we report the case separately and check whether an empty reply was appropriate.
+
+The score rewards the shared words. It leaves open whether the bridge was red.
+
+### How BLEU is calculated
+
+When comparing translation systems, matching individual words rewards vocabulary. Matching adjacent words also rewards some of the order and phrasing. A system could still copy a few safe words and stop early. A useful comparison needs to account for length as well.
+
+A group of *n* consecutive tokens is an *n-gram*. In “the cat sleeps” there are two overlapping pairs, “the cat” and “cat sleeps”. A seven-word sentence contains seven single words, six pairs, five triples and four groups of four. The groups stop at sentence boundaries.
+
+Consider two invented translations into English. The first drops a word. The second repeats one. Each output is compared only with its own reference.
+
+| Reference | Output |
 | --- | --- |
-| An exact rule | Test it in code. The rule may cover only part of the task. |
-| An answer with several valid forms | Have people assess the content. Reviewers can interpret the same rule differently. |
-| A completed action | Inspect the final record and required steps. The long-term effect on the user may still be unknown. |
-| Outcomes after release | Compare similar groups of users. Without a controlled comparison, other differences may explain the result. |
+| the small cat sleeps on the soft mat | the small cat sleeps on the mat |
+| a red bird sits by the window | a red bird sits by the the |
 
-Use the least expensive method that can establish the claim. Save human attention for decisions that require interpretation and for checking the methods used at scale.
+In the first output all seven words match. Five of its six pairs match because “the mat” never occurs together in the reference. In the second output, “the” appears twice but the reference contains it once. It earns one match. This limit is called **clipping**. With several references for a sentence, the limit for each group is its largest count in any one reference.
 
-**When wording matters.** Exact match asks whether two texts are identical after agreed formatting changes. A token is a piece of text produced by a chosen splitting rule. Token F1 balances how much of the proposed answer appears in the reference with how much of the reference the answer recovered. Count each shared token up to the smaller of its two counts. Double the number of matches and divide by the total tokens in both texts. If both are empty, report that separately.
+Apply the limit within each sentence. Then add the matches across sentences and divide by the total number of groups the system produced at that length. For each length, the first number in each sum comes from the first sentence and the second from the other sentence.
 
-BLEU emphasizes matching sequences of tokens and penalizes overly short output. ROUGE measures how much reference content reappears through matching sequences. BERTScore compares tokens in context, so it can recognize some paraphrases. All three depend on a reference. Similar wording can preserve a high score even when a decisive fact changes. Check that fact separately.
-
-## Find failures before writing more tests
-
-Some requirements are clear before the system runs. Others become visible only when we see how people actually use it. **Error analysis** is the process of reading individual attempts, identifying what went wrong and deciding which failures deserve a test.
-
-Start with a sample of real requests that you have permission to review. Preserve the wording, ambiguity and missing information. When traffic is scarce, vary topics and user needs independently, then write requests in different voices. Keep deliberately difficult cases separate from the sample used to estimate everyday frequency.
-
-To understand a failure, reconstruct what the system knew at the time. A **trace** is the recorded history of a run. A **span** records one operation within it, from start to finish. Read the request, instructions, information supplied to the model, actions, results and final reply in order. An incomplete trace can leave the cause unknown even when the failure is clear.
-
-First describe each failure in ordinary language. Record what you saw and why it matters. This is **open coding**. Then group related observations by the requirement they reveal. This is **axial coding**. The recurring pattern is a **failure mode**.
-
-A run can have several failure labels. To estimate how often one failure occurs, count affected runs once and divide by all runs assessed for that failure, including passes. To estimate how often anything went wrong, count each affected run once across all labels.
-
-Frequency helps choose what to fix first. Also consider the harm, how easily someone could notice the error and whether its effects can be reversed. Review another batch after revising the categories. A new pattern may expose a requirement the original test suite never considered.
-
-## Build a repeatable test
-
-A failure description becomes useful for testing when two people can apply it independently. A **rubric** is the written rule they use. It defines the requirement, the evidence to inspect, what passes, what fails and when the rule does not apply. Specify what to do when the evidence is missing.
-
-Have two reviewers grade the same items independently. For one criterion, each item gives a pair of verdicts. **Raw agreement** is the share of pairs that match. Reviewers can agree frequently simply because one verdict dominates.
-
-**Cohen’s kappa** adjusts for the agreement expected by chance from two reviewers’ individual labeling rates. Fleiss’ kappa supports multiple ratings per item. Weighted kappa gives different penalties to disagreements on an ordered scale. Agreement measures consistency. Review the disagreements against independent evidence to find out who was right or where the rule was ambiguous.
-
-When the rule changes, save its new version, revisit affected labels and test it on fresh items. Otherwise, a change in grading can look like an improvement in the system.
-
-A **test suite** brings the cases, starting conditions, expected outcomes and grading rules together. Include cases with complete, partial and missing information. Keep difficult groups visible in the results. Report how much was graded alongside the pass rate among graded items. A high pass rate can hide a large group of unresolved cases.
-
-**Repeat the execution as well as the grading.** The same input can produce different results across runs, even with fixed model settings. Reset the starting state and make the same number of attempts, called *k*, for each case.
-
-Two measures answer different questions about those attempts. **pass@k** counts a case as successful if at least one attempt succeeds. **pass^k** requires every attempt to succeed. For each measure, divide qualifying cases by the cases evaluated under that trial schedule. Report missing runs and how timeouts were treated. Comparing two different versions of the system answers a separate question about the effect of the change.
-
-More attempts give the system more chances to succeed once and more chances to fail once. Use the first measure when a successful result can be identified and selected. Use the second when users depend on consistent performance.
-
-## Locate the fault
-
-A failed run tells us that a requirement was missed. To choose a repair, find the earliest point where the system lacked what it needed or made a wrong decision with sufficient information.
-
-A model can write a convincing reply even if it never received the information it needed. Begin by looking at what reached it.
-
-**Retrieval** is the step that selects information for the model. Begin with one search request, or **query**. A reviewer identifies which document sections can answer it. Those relevance judgments let us compare the sections we needed with the ranked list we received. Generating questions from documents can speed up this work, but it can favor unusually clean wording. Check the judgments against real requests.
-
-Here *k* means the number of ranked results we inspect. For these measures, count each document section at its first appearance and then take the first *k* sections. An empty position contributes no relevant result. The right measure depends on how much information the task requires.
-
-| Question for one query | Measure and calculation |
+| Group | Matches across both sentences |
 | --- | --- |
-| Did we find useful evidence? | **Hit at *k*** is yes if any of the first *k* results is relevant. |
-| How much of the space was useful? | **Precision at *k*** divides relevant results by *k* requested positions. |
-| How much of the needed evidence did we find? | **Recall at *k*** divides distinct relevant sections found by all known relevant sections. |
-| How early did useful evidence appear? | **Reciprocal rank** is one divided by the position of the first relevant result, or zero for a miss. |
+| One word | (7 + 6) / (7 + 7) = 13/14 |
+| Two words | (5 + 5) / (6 + 6) = 10/12 |
+| Three words | (4 + 4) / (5 + 5) = 8/10 |
+| Four words | (3 + 3) / (4 + 4) = 6/8 |
 
-Average each measure over eligible queries. The averages of hit and reciprocal rank are the **hit rate** and **mean reciprocal rank**. Report questions with no relevant sections separately because their recall has a zero denominator. Missing relevance judgments leave coverage uncertain.
+**Combining the shares.** Multiply the four fractions in the last column and take the fourth root, the number that produces that product when multiplied by itself four times. This gives the *geometric mean*, about **0.82546**. A very low share at one length pulls down the combination even if individual words match well.
 
-Looking farther down a fixed list can recover more evidence while lowering precision. When some sections are more helpful than others, **normalized discounted cumulative gain** rewards useful results near the top and compares their ranked value with the best possible ordering. It can use yes-or-no relevance labels or give more credit to more useful sections. Changing how documents are split requires a fresh search and compatible judgments.
+**Accounting for length.** The outputs contain 14 words and the references contain 15. When there are several references, choose the length closest to the output length for each sentence, taking the shorter one in a tie. Add those lengths across the collection.
 
-**Generation** is the step that produces the reply. Break it into claims that can be verified independently. The share of graded claims supported by the supplied information measures **groundedness**. Report ungraded claims separately. A reply with no factual claims has no claim score. Evaluate whether it answered the request even when every stated claim is supported.
+If the output total is at least as long as the reference total, the length factor is 1. For a shorter output, the *brevity penalty* is exp(1 − reference length / output length). Here exp(x) means raising the number *e*, approximately 2.71828, to the power *x*. Our factor is exp(1 − 15/14), about **0.93106**.
 
-Some systems can also act. An **agent** is a system that chooses what step to take next while working toward a goal. A **tool** is a program it can ask to perform a particular operation.
+Together these operations give the **Bilingual Evaluation Understudy score (BLEU)**. With equal weight for groups of one to four words, on the 0 to 100 scale, the score is **100 × 0.82546 × 0.93106 ≈ 76.86**.
 
-**Tool use** requires another kind of evidence. A tool call starts when the system sends a request to that program and ends with a result, an error or a timeout. Check whether the call was needed and permitted, whether it supplied the required values and whether those values referred to the intended records. A simulated tool can test inputs cheaply. A timeout may leave the effect unknown even though the caller has stopped waiting. To verify a real change, inspect the system that owns the affected records.
+The score measures overlap across the collection. A score of 76.86 cannot be read as 76.86% of the meaning preserved. A translation can preserve nearly every phrase and reverse a decision by dropping “never”. A good paraphrase can score poorly because the references express the same idea differently.
 
-The ordered path of actions and results is the **trajectory**. Check that required steps happened in order and that later actions used the right earlier results. Requiring one exact path can reject valid alternatives. Checking only the final state can miss a skipped safeguard.
+Exact copies of these two references score 100. An entirely empty output scores zero. If any required group length has zero matches, the product is zero without an adjustment. A single short sentence might not even contain a group of four. Some implementations adjust zero counts, called *smoothing*, or use only available lengths. Here we used neither adjustment. Comparing systems requires the same texts, reference set, token splitting, case rules, group lengths, smoothing and software version. A larger representative collection gives a more useful comparison than two sentences.
 
-## Check the judge
+### How much of a summary survived?
 
-Some decisions still require reading and interpreting language. A **model judge** is a language model that applies a rubric to an item. It can reduce the amount of manual review, but its own errors become part of the measurement.
+A summary has a different purpose. We want to know which parts of a reference it retains. Suppose the reference reads “board approved budget” and the proposed summary reads “board unanimously approved budget”.
 
-Start with one requirement that human reviewers can apply consistently. Give the judge the relevant context, the rule, the evidence it may use and the verdicts it may return. Require a short reason tied to that evidence. A general template is easy to reuse. A custom rubric can resolve distinctions that depend on the task.
+All three reference words reappear. Of the two reference pairs, only “approved budget” stays together. The summary contains four words and three pairs. Using these counts for one summary, we can compare the two forms of overlap called **ROUGE-1** and **ROUGE-2**. The number specifies the group length.
 
-A **pointwise** judgment grades one reply against the rule. A **pairwise** judgment compares two replies. A preference can distinguish close alternatives even when neither is acceptable. Either method can use a reference. A specialized classifier can be faster for a narrow decision, while a prompted judge is easier to revise as the rule evolves.
+| Measure | ROUGE-1 | ROUGE-2 |
+| --- | --- | --- |
+| Recall | 3/3 | 1/2 |
+| Precision | 3/4 | 1/3 |
+| F1 | 6/7 | 2/5 |
 
-Keep separate sets of human-labeled items for designing the instructions, improving them and making the final assessment. Keep closely related requests together when splitting the data. Otherwise the final test may reward familiarity with wording the judge has already seen.
+What if the order matters but gaps are acceptable? The longest sequence shared in the same order is “board approved budget”, length three. Using that length as the match count gives recall 3/3, precision 3/4 and F1 6/7. This version is **ROUGE-L**. For a collection we can calculate each summary’s score separately and average them, giving each summary equal weight.
 
-To measure errors, decide which outcome the judge should flag. Here a flag means the judge found a failure. A **miss** is a failure it cleared. A **false alarm** is an acceptable item it flagged. Each measure asks how often the judge was correct within a particular group. The first part of each question identifies the denominator.
+The extra word lowers precision and F1 while single-word recall stays perfect. Whether the vote was unanimous still requires the meeting record.
 
-| Measure | Which decisions count? |
+### What if the wording changes completely?
+
+“Trains halted” and “services stopped briefly” share no words. A trained language model can represent each token as a list of numbers that depends on the surrounding text. These lists are called *contextual embeddings*. One way to compare two lists is to multiply corresponding entries, add the products and divide by the product of the lists’ lengths in geometric space. Each length is the square root of the sum of squared entries. This gives *cosine similarity*, a measure of how closely the two directions align.
+
+Suppose a model produced the following similarities. These are illustrative values, with one token per word. Each row belongs to a candidate token and each column to a reference token.
+
+| Candidate | trains | halted |
+| --- | --- | --- |
+| services | 0.80 | 0.20 |
+| stopped | 0.30 | 0.90 |
+| briefly | 0.10 | 0.40 |
+
+Take the best match in each row. Their average, (0.80 + 0.90 + 0.40) / 3 = 0.70, measures how closely the proposed words match the reference in context. In the reverse direction the column maxima average (0.80 + 0.90) / 2 = 0.85.
+
+These are the precision and recall components of **BERTScore**. Combining them by their harmonic mean gives F1 = 2 × 0.70 × 0.85 / (0.70 + 0.85) ≈ **0.768**. This illustration gives tokens equal weight and uses the raw similarities. A reproducible comparison records the model, layer, tokenization, weighting and any rescaling.
+
+The same reference token can be the best match for several candidate tokens. In particular, matching “briefly” to “halted” tells us nothing about the duration. Even “trains stopped for 50 minutes” can closely resemble “trains stopped for 5 minutes”. If the duration matters, compare the number and unit with the actual record. Which facts deserve checks in the first place?
+
+## Where do useful tests come from?
+
+A team reviewing travel questions notices an answer that confidently gives the last departure of the day. The timetable is correct for weekdays. The request was for Sunday.
+
+A check for that particular departure time would catch one mistake. A more useful requirement is that the schedule must apply to the requested day. That covers the next timetable change as well. It also raises a question about the cause. Did the system select the wrong schedule, or did it have the right one and misread it?
+
+### What was available when the system answered?
+
+The final answer alone cannot distinguish those explanations. A **trace** is the recorded history of one run. Each recorded operation within it is a **span** with a start, an end and, where available, inputs and results. A search span can contain smaller spans for looking up documents and sorting the results.
+
+For the Sunday request, inspect the original wording, the instructions in force, the search results, the passages actually delivered to the model and the reply. If the Sunday timetable appeared in search but never reached the model, the first place to investigate is how the system selected material for the answer. If the model received both timetables, inspect how it chose between them. A missing span could also mean that the operation went unrecorded.
+
+The same distinction matters when selecting requests to review. Real messages preserve ambiguity and omissions that are easy to edit away. Support emails can reveal needs missing from chat logs, though the phrasing may differ. Without enough real requests, vary the subject and user’s circumstances independently, then turn those combinations into questions. Check generated questions for repetition, unusually tidy wording and incorrect assumptions.
+
+### From individual observations to recurring failures
+
+On a first reading, describe what happened in the language of the request. “Used a weekday schedule for a Sunday trip” is observable. “Search is broken” is a hypothesis. Record a pass when the requirement holds. Where the date is missing, record what would resolve the uncertainty. This first pass is called **open coding**.
+
+A second reading might bring together the wrong weekday, a superseded timetable and a fare that expired last month. Each relies on information outside its period of validity. Grouping observations by that shared requirement is **axial coding**. The recurring way the system goes wrong is a **failure mode**.
+
+Before settling on a list, look for gaps. Did the system make a poor decision despite having the relevant information? Did it make a claim without evidence, execute a step incorrectly or report success before the work was complete? Did an early error cause several later ones? These questions help locate failures that a review of the final wording can miss.
+
+A run can belong to several groups. Among 40 runs assessed for both date and fare errors, suppose six used the wrong date, four quoted the wrong fare and two did both. The individual rates are 6/40 and 4/40. The number affected by either error is 6 + 4 − 2 = 8, so the combined rate is **8/40, or 20%**. Counting only the eight affected runs in the denominator would answer a different question about the mix of failures.
+
+Frequency helps decide what to repair. So do the harm, the chance someone will catch the error in time and the cost of reversing it. A single irreversible mistake can take priority over a common annoyance. Review another batch after grouping the first. If new categories stop appearing, the list may describe that traffic well while still missing a rare problem or an entire group of users.
+
+## Would two reviewers give the same verdict?
+
+“Uses the correct schedule” sounds precise until one reviewer accepts a journey departing just after midnight and another treats it as part of the previous service day. The decision turns on how the operator defines a service day.
+
+A **rubric** is the written rule reviewers use to reach a verdict. For this requirement, the rule could specify the following boundaries.
+
+- A time passes if the operator’s schedule covers the requested trip on the applicable service day. A time drawn from an inapplicable schedule fails, even if an identical departure happens to exist elsewhere.
+- For an overnight service, use the operator’s published day boundary. If the source needed to verify it is missing from the review record, mark the result unresolved and request that source.
+- If the user asks only about a fare, the schedule check does not apply. Ignore tone when judging the date.
+
+Keep clear and borderline decisions with the rule. A previously unseen situation goes to review before anyone adds a new category midway through grading.
+
+### How much agreement would we expect by chance?
+
+Two people independently grade the same 100 items as pass or fail. They both pass 85 and both fail five. On five items only the first reviewer passes the answer. On another five only the second does. They agree on 90 of 100 items, so **raw agreement is 90%**.
+
+Each reviewer also passes 90% of the items. What agreement would we expect if they kept those tendencies but assigned labels independently? The probability of two passes would be 0.9 × 0.9 = 0.81. Two failures add 0.1 × 0.1 = 0.01. That accounts for **82% agreement** before giving credit for identifying the same items.
+
+From 82% to perfect agreement there are 18 percentage points available. The reviewers achieved eight of them. The fraction (0.90 − 0.82) / (1 − 0.82) = **0.44** is **Cohen’s kappa**.
+
+Zero means agreement at the calculated baseline. One means perfect agreement when the baseline is below one. A negative value means less agreement than the baseline predicts. If both people always assign the same single label, the baseline itself is one and the fraction is undefined.
+
+### More reviewers and degrees of disagreement
+
+With three reviewers there are three pairs per item. Suppose four items receive three, two, one and zero pass votes respectively. The unanimous items have three agreeing pairs each. The split items have one each. That gives (3 + 1 + 1 + 3) / 12 = 2/3 agreement. Across all 12 votes, half are passes. The chance baseline from these pooled frequencies is 0.5² + 0.5² = 0.5. Adjusting as before gives (2/3 − 1/2) / (1 − 1/2) = **1/3**. This is **Fleiss’ kappa** for a fixed number of ratings per item.
+
+On an ordered scale, confusing adjacent ratings may matter less than confusing the extremes. Suppose two reviewers give three items ratings of 1, 2, 3 and 1, 3, 2 respectively. Charge one point per rating level apart. The observed distances are 0, 1 and 1, averaging 2/3. Under independent ratings with these frequencies, nine equally likely pairs include three exact matches, four one-level gaps and two two-level gaps. Their mean distance is 8/9.
+
+The fraction of expected disagreement removed is 1 − (2/3) / (8/9) = **0.25**. This is **weighted kappa** with linear penalties. Squaring the distances would give large gaps more influence. Choose the penalties based on the consequences of a disagreement.
+
+Two reviewers can agree perfectly on a mistaken rule. Read the disputed items and check some agreements against independent evidence. If a rule changes, record the revision and why it changed, revisit affected labels and test the new rule on fresh items. Otherwise an improvement in the score might come entirely from moving the boundary for a pass.
+
+## How much confidence should we put in a pass?
+
+A **test suite** collects cases, starting conditions, expected outcomes and grading rules. For an answer that depends on supplied information, three cases often reveal different abilities. With full information, the system should answer. With partial information, it should distinguish what is known from what remains open. With none, it should ask for what it needs or decline to guess. If the expected behavior is unclear, a product decision is still open.
+
+A suite that passes 98 routine cases and fails its only two difficult cases scores 98% overall and 0% on the difficult group. Report both. Keep a case if it covers a distinct requirement, clarifies a boundary or protects behavior that has failed before. Save the starting records, grading rules, program revision, model, instructions and settings alongside the results. The original result under these conditions is the **baseline** for comparison.
+
+### One good attempt or consistent performance?
+
+Even with identical inputs, a language model can produce different answers. During generation, the model assigns scores to possible next tokens. Some settings deliberately allow variation by sampling from those possibilities. Even when the model always selects the highest-scoring next token, small numerical differences in how requests are processed together can change a close decision. That token becomes part of the input to the next step.
+
+Suppose four cases get three fresh attempts each, resetting the starting state each time. They produce 3, 1, 0 and 2 successes. Across all attempts, six of twelve succeed. Two other questions count each case once.
+
+- **Can we obtain a working result?** Three cases have at least one success. The fraction is 3/4, or **pass@3**. This is useful when someone can recognize a valid result and choose it, as when proposed programs can be run against a reliable test.
+- **Can we rely on every attempt?** Only the first case succeeds three times. The fraction is 1/4, or **pass^3**. This matters when each attempt serves a different person who gets only that result.
+
+The number of attempts per case is often written *k*. Increasing *k* gives more opportunities both to succeed once and to fail at least once. If attempts on one case are independent with a stable 75% success probability, the chance of at least one success in three tries is 1 − 0.25³ ≈ 98.4%. The chance of three successes is 0.75³ ≈ 42.2%. Shared outages or a persistent misunderstanding can make those assumptions poor.
+
+The observed 3/4 and 1/4 above require no independence assumption. If we instead draw three attempts from a larger recorded pool, we are estimating a different quantity. With five recorded attempts there are 5 × 4 × 3 = 60 ways to pick three in order. Each group occurs in 3 × 2 × 1 = 6 orders, leaving 60/6 = 10 distinct groups. If two of the five attempts succeeded, just one group contains all three failures. Selecting three uniformly without replacement therefore gives a 9/10 chance of at least one success.
+
+Set the trial schedule first. If the deadline is mandatory, a timeout fails it. If a recording was lost, report the incomplete group and how it affects the denominator. Dropping missing attempts can make consistency look better than it is.
+
+### Did a change make a difference?
+
+Suppose an earlier version passed 16 of 24 cases and a revision passed 20. That gain of four could mean four fixes and no losses, or eight fixes and four losses. Pairing the results by case tells us which happened. A newly broken case is called a **regression**.
+
+Suppose 16 cases passed both times, four failed both times and all four remaining cases improved. The gain is 4/24, or 16.7 percentage points. How much evidence is there that changes favor the revision?
+
+Under the assumption that independent changed pairs are equally likely to go either way, four changes have 2 × 2 × 2 × 2 = 16 equally likely direction patterns. Two are as one-sided as this result, all improvements or all losses. The probability of a result at least this extreme in either direction, the *two-sided p-value*, is **2/16 = 0.125**. This is the exact **McNemar test** for these paired pass-or-fail outcomes.
+
+The unchanged cases matter for the success rates. Only the changed pairs inform this test of direction. Four changes leave substantial uncertainty. The probability above describes what could happen under the equal-direction assumption. It gives no probability that the versions are equivalent. For repeated attempts, define one paired verdict per independent case in advance or use an analysis that keeps attempts from the same case together.
+
+The paired results identify which cases changed. Finding out why requires looking inside the run.
+
+## Did search supply enough evidence?
+
+When a system answers from documents, it first selects passages to supply to the model. This step is called **retrieval**. A wrong answer can result from missing material, poor selection or a failure to use what was supplied. Each calls for a different repair.
+
+Start with one search request, called a *query*. A reviewer identifies the passages that bear on it. Working backward from passages to possible questions can speed up this labeling, but generated questions often mirror the document’s wording. Compare them with real requests. Remove duplicates and filler, verify the labels and repeat the review if the documents are split differently.
+
+### How many results should we keep?
+
+Suppose three passages are relevant. Search returns five distinct passages in order, with useful ones second and fourth. Here *k* is the number of search positions we inspect. We are counting positions within a search, whereas the earlier *k* counted attempts at a task.
+
+If a single passage is sufficient, the first question is whether any useful material arrived. If an answer needs several pieces, missing one can matter. If space in the model’s input is scarce, every irrelevant passage has a cost. Those constraints lead to different calculations for the same five results.
+
+| What matters? | Calculation for this search |
 | --- | --- |
-| Precision | Of all items the judge flagged, what share did reviewers mark as failures? |
-| Recall, also called sensitivity | Of all failures reviewers identified, what share did the judge catch? |
-| Specificity | Of all items reviewers accepted, what share did the judge clear? |
-| Accuracy | Of all items graded by both, what share received matching verdicts? |
+| Finding any evidence | At least one match gives a **hit** of 1. |
+| Recovering the full set | 2 of 3 relevant passages appeared. **Recall@5** is 2/3. |
+| Using space well | 2 of 5 positions were useful. **Precision@5** is 2/5. |
+| Finding evidence early | The first match was second. **Reciprocal rank** is 1/2. |
 
-A judge that clears everything can have high accuracy when failures are rare. It catches no failures and has no flags from which to estimate precision. Include enough failures to test detection. If you deliberately increase their share, the precision you measure may differ from what reviewers will see in production. Compare the consequences of a miss with the work created by a false alarm before choosing a judge.
+A first match in position three would score 1/3. A miss within the chosen depth scores zero. Average the hit values across questions for **hit rate** and the reciprocal ranks for **mean reciprocal rank**. With a second question that has no hit, those averages become 1/2 and 1/4 respectively.
 
-Read disagreements to distinguish a judge error from a mistaken human label or an unclear rule. Reverse answer order to test position bias. Check whether length, writing style or model family affects the verdict. A smaller judge can inherit the preferences of the model that trained it. Record the judge version, cost and response time, and repeat validation when the judge changes.
+What changes if the system keeps only three passages? Recall falls to 1/3 and precision becomes 1/3. The first hit stays second. A fourth position restores recall to 2/3 and raises precision to 2/4. The fifth consumes space without adding evidence. In this search, four is a better cutoff than five. Other questions may need the fifth result.
 
-## Follow the service in production
+For these calculations, remove duplicate passages before taking the first *k* and count empty positions as unused. Average each share over eligible questions so one long list cannot dominate. A question with no relevant passages has no recall denominator. Report those questions separately and check whether the system recognized the absence of evidence. Incomplete relevance labels can make useful results look irrelevant.
 
-Once a system serves real users, the question shifts from how it performs on selected cases to what happens across actual requests. A single reply rarely contains everything needed to judge a longer interaction. A **user-facing turn** starts when the system accepts one message and ends with a delivered reply or a recorded stop. A **session** groups related turns until the conversation closes or reaches a defined cutoff. The task can span several turns.
+### What if one passage is much more useful?
 
-Inside a turn, each request to a model is a **model call**. Record the output or the failure of that request. In a system that repeatedly calls a model, a **loop turn** runs from one usable model output to the next in the same sequence, including the actions in between. These boundaries let us distinguish what the user experienced from the work the system performed.
+Suppose one passage directly answers the question and earns a grade of 3. Another gives background and earns 1. Putting either first gives a hit. To reward the stronger ordering, give the first position full weight and reduce the influence of later positions.
 
-When one agent passes work to another, the transfer is a **handoff**. Check the destination, the information received and whether earlier instructions and permissions survived. Judge completion across the whole task, then trace the first wrong decision. Count later consequences separately so a single routing error does not look like several independent failures.
+One convention divides the grade by the base-two logarithm of one plus its rank. A base-two logarithm asks what power of two produces a number. The divisors at positions one and two are therefore 1 and approximately 1.585. Adding the adjusted grades lets us compare the two orders.
 
-To isolate a final reply, replay the previous turns and keep them fixed. To compare full conversations, a script gives both versions the same messages but can become unrealistic when replies diverge. An adaptive simulated user can respond to those differences. Its behavior needs validation against real interactions.
+- Background first earns 1 + 3 / 1.585 ≈ 2.893.
+- The direct answer first earns 3 + 1 / 1.585 ≈ 3.631.
 
-**Measure completion before efficiency.** Verify the final outcome and mandatory steps. Assign partial credit only to separable goals. Among successful runs, compare the number of actions on a shortest valid path with the number actually taken. Skipping a prerequisite cannot earn a better efficiency score.
+Divide the observed total by the best possible total at the same cutoff. The first ordering earns 2.893 / 3.631 ≈ **0.797** and the second earns **1**. This is **normalized discounted cumulative gain**, often written *nDCG*. Here the grade itself is the gain. Other conventions give high grades extra weight. Average over tied positions when the ranking cannot distinguish them, and report a zero ideal total separately because the ratio is undefined.
 
-Measure elapsed time from the user’s perspective. Report the median and the 95th percentile, the time by which about 95% of turns have ended. Sum the input and output tokens across model calls and relate the total cost to turns or verified completions. State which denominator you used. Track errors, timeouts, decisions to decline and transfers to human support separately.
+Even a perfectly ranked list only establishes what search found. The next question is what the system did with it.
 
-Review a random sample alongside flagged, costly or abandoned sessions. Targeted review finds problems quickly. A representative sample helps estimate their frequency. Repeated requests and negative feedback are reasons to investigate. Missing feedback leaves satisfaction unknown. Collect only the records needed for review and restrict access to them.
+## Did the answer and the actions follow from the evidence?
 
-A **guardrail** can intervene before an action takes effect. Evaluate it on both ordinary requests and deliberate attempts to bypass the rule. Among prohibited proposals, measure the share allowed through. Among permitted proposals, measure the share blocked. Tightening the rule can improve the first rate while making the second worse.
+A museum notice says that a new exhibition opens on Friday at noon in the west gallery. The reply says that it opens on Friday at noon in the west gallery and admission is free. Three claims follow from the notice. The fourth might be true, but the notice cannot establish it.
 
-## Regression and rollout
+The share of assessed claims supported by the supplied material is called **groundedness** or *faithfulness*. Here it is 3/4. To make that fraction reproducible, separate independently verifiable claims, name the evidence allowed and distinguish unsupported claims from claims nobody has yet graded. Report ungraded claims separately. An answer with no factual claims has no claim-level score.
 
-The evidence gathered so far should point to a specific change. If the required information was missing from the approved material, correct that material. If it existed but never reached the model, investigate retrieval. If it arrived and the model ignored it, inspect the instructions and the model’s use of evidence. Enforce mandatory action prerequisites where the action takes effect.
+If the user asked about admission, removing the entire claim about free entry raises the score to 3/3 while leaving the question unanswered. A second check should ask whether the reply addressed the request and acknowledged any missing information. A third might check whether the notice itself was current.
 
-If the required evidence and steps were available and the task still failed, compare models on the same workload. Test changes to how the model selects its output separately, since they can change consistency.
+### Who decides whether the evidence supports a claim?
 
-Write down the expected improvement and what must stay unchanged. A **regression** is a loss of behavior that previously worked. Test the targeted failure alongside known successes and critical requirements. Hold the cases, initial conditions, grading rules and trial schedule fixed while changing one part of the system.
+A **classifier** assigns an input to a category. A narrow classifier can take a passage and a claim and score whether the passage supports it. It can be efficient for repeated decisions of one kind. A language model can take the same material plus a written rule and return a verdict with a reason. That flexibility helps when the rule changes, though generating explanations adds time and cost.
 
-Compare the two versions on the same cases. Count improvements, regressions and unchanged results. For paired pass or fail decisions, **McNemar’s test** asks whether changes in one direction outnumber changes in the other beyond what chance might explain under equal direction probabilities. Use independent pairs with one pass or fail per version for each case. Only the pairs that changed contribute evidence to this test. Few changed pairs leave considerable uncertainty even in a large suite.
+A model designed to score a specified set of options can return numbers directly for “supported”, “contradicted” and “insufficient evidence”. A threshold turns a score into a decision. If automatic acceptance requires at least 0.90 for support, a score of 0.86 goes to review. Raising the threshold can increase the review workload.
 
-Read the changed results. Eliminating a particular mistake can raise a score while leaving the task unfinished. Recheck completion, cost and response time before treating the change as an improvement.
+Check each method against independent human labels. If a score of 0.90 is meant to represent a probability, about nine in ten comparable claims receiving that score should actually be supported. Checking how closely those frequencies agree with the scores is called **calibration**. A model can rank claims well and still be overconfident.
 
-Run fast, inexpensive checks on each code change. Schedule slower model grading and human review for broader comparisons and release decisions. Give critical requirements their own release conditions. A high average can coexist with a persistent failure on a mandatory check.
+### What proves that an action happened?
 
-After release, monitor the behavior the change was intended to improve. If a controlled comparison is feasible, randomly assign eligible users to versions, keep each user on their assigned version and compare the same outcome over the same period. Changes in traffic alone can move an uncontrolled before-and-after comparison.
+An **agent** can choose actions as it works toward a goal. A **tool** is a program it can ask to perform an operation. Suppose a user asks to move a calendar event from Tuesday to Thursday. A tool call begins when the agent sends the request and ends for the caller with a result, error or timeout.
 
-A higher test score supports release when the intended behavior improved, critical requirements still hold and the change stays within the agreed budgets. If evidence for a mandatory requirement is missing, keep that decision open.
+Three pieces of evidence answer different questions.
 
-When a new failure appears, preserve the evidence, decide what requirement it exposes and add a case that can detect it again. That is how the next evaluation begins. People remain responsible for deciding what counts as success and which risks justify holding back a release.
+1. **The request.** Did the agent choose an available, permitted operation? Did it supply all required fields, with valid types, the intended event and the right date? A request can have the correct structure and still point to someone else’s meeting. If the user asked only about availability, an edit would be unnecessary.
+2. **The sequence.** Did the agent resolve which meeting the user meant before editing it? Did it carry the selected event identifier into the edit? The ordered actions and their results form the *trajectory*. Check required dependencies and prohibited actions while allowing equivalent valid paths.
+3. **The resulting record.** Does the calendar show the intended event on Thursday, with attendees and other events intact? The answer “Done” provides no independent confirmation. If the calendar saved the change but the response timed out, the caller may be uncertain even though the work happened.
+
+A simulated calendar can cheaply test which requests the agent sends. A controlled integration test can establish that the calendar actually applies them. Restore the starting state between trials so a previous edit cannot make a later test pass.
+
+Keep separate verdicts for the process and the outcome. Moving the right event without required approval calls for a change to how the edit is authorized. Following all required steps but failing to save it calls for an investigation of the write. A single failure label loses that distinction.
+
+## Can we trust a model that grades other answers?
+
+A program can compare two event identifiers exactly. Deciding whether a message clearly distinguishes a proposed date from a confirmed one requires interpreting language. One **model call** consists of a request to a model and its response or recorded failure. A **model judge** uses a separate call to apply a grading rule to evidence such as the message and the calendar result.
+
+If reviewers cannot agree on what counts as a confirmation, automating their rule will make that ambiguity harder to see. Settle the boundary first. A general template might cover clarity. A rule that requires explicit consent before confirming a change needs the actual conditions for consent.
+
+### What should the judge see?
+
+To decide whether a single response meets a standard, present it on its own. This is a *pointwise* judgment. To choose which of two versions communicates uncertainty better, present both. This is a *pairwise* judgment. Both replies might fall short of the minimum even if one is preferable. Either comparison can include a reference when the decision depends on facts outside the reply.
+
+Tell the judge what the system does, which single failure to look for, what evidence it can use and what constitutes a pass or failure. Supply examples on both sides of the boundary, state what to ignore and ask for a short reason tied to the evidence with the verdict. If the question concerns an earlier promise, include that message. If it concerns a stored date, use the calendar record directly.
+
+Split independently labeled items into three groups. Use the first to write the instructions, the second to study disagreements and revise them, and the last for an untouched assessment. Keep near-duplicates and turns from the same conversation together. Once an item has influenced the wording of the rule, it can no longer demonstrate performance on unseen material.
+
+### Which mistakes can we afford?
+
+Suppose reviewers find 10 failures in 100 items. The judge flags eight of those and four acceptable items. It misses two failures and clears 86 acceptable items. We can count from the reviewer’s side or from the judge’s side. The choice changes what the number means.
+
+Here the *positive* label means failure, whether a reviewer or the judge assigns it. A missed failure lets a problem through. A false alarm costs someone review time.
+
+| Question | Result |
+| --- | --- |
+| Of the 10 failures, how many did the judge catch? | 8/10 = **80% recall**, the true positive rate |
+| Of the 12 flags, how many were failures? | 8/12 ≈ **66.7% precision** |
+| Of the 90 acceptable items, how many did it clear? | 86/90 ≈ **95.6% specificity**, the true negative rate |
+| Of all 100 decisions, how many agreed with reviewers? | (8 + 86)/100 = **94% accuracy** |
+
+A judge that clears everything would score 90% accuracy. It would catch no failures and produce no flags, leaving precision undefined. If another report calls a *pass* positive, its true positive rate counts acceptable items cleared. Its true negative rate then counts failures caught. The decisions have stayed the same while the names have switched.
+
+When the harm from a miss is high, recall matters even at the expense of reviewing more false alarms. When a team can read only a small queue, precision determines how much of that time goes to real problems. Suppose a higher threshold removes two correct flags and three false alarms. The judge now catches 6/10 failures and 6 of its 7 flags are genuine. Precision rises to about 86% while recall falls to 60%. Accuracy actually rises to 95% because the judge clears 89 acceptable items and catches six failures.
+
+With just ten failures, one more miss moves recall by ten percentage points. Deliberately adding failures gives more evidence about detection. It also changes the fraction of flags that are genuine. To estimate workload, measure the flag rate on representative traffic. If 12 of every 100 requests are flagged and 1,000 arrive each day, expect about 120 reviews a day. Precision estimates how many of those reviews will find a genuine failure.
+
+### When the judge and the reviewer disagree
+
+Read both decisions against the rule. A mistaken human label needs correction. An ambiguous rule needs a clearer boundary. A judge that repeatedly accepts confident wording despite contrary evidence needs a different check.
+
+Reverse the order of the two answers in a comparison. If the preference changes, record the disagreement and report how often this happens. A preference tally that silently drops unstable comparisons can overstate reliability. Check whether extra length, formatting or familiar writing from the judge’s own model family changes the verdict. A smaller model trained on another judge’s decisions can inherit those preferences.
+
+Keep the judge version, instructions, grading rule and cost alongside its scores. Compare a cheaper judge on the same independently labeled items, then confirm the chosen version on fresh data. If the judge changes between releases, grade both system versions with the same judge before attributing a score change to the product. Continue human review for consequential decisions.
+
+## What changes when a task takes several turns?
+
+“Use the earlier one” is almost meaningless in isolation. In a conversation about two trains, it may identify a departure exactly. A grader looking only at the final reply can miss both the choice and the evidence that made it valid.
+
+A **user-facing turn** begins when the service accepts one message and ends with a delivered reply or a recorded stop. A **session** groups related turns until the conversation closes or reaches a stated cutoff. One task can span several turns.
+
+Within that turn, the system might call a model, look up a timetable and call the model again before replying once. For tracing that repeated work, a *loop turn* runs from one usable model response to the next in the same sequence, including the lookup between them. The user experienced one turn. The service paid for two calls.
+
+### How much conversation belongs in the test?
+
+Grade completion across the task first. If it failed, locate the first decision that went wrong. Did the system stop following an earlier instruction, lose a fact or rely on a result from a different request? Did the grader overlook evidence from an earlier turn? Five later mistakes can be consequences of one wrong choice.
+
+Try the last request alone. If the same failure occurs without history, a one-message test is easier to interpret. If the problem depends on the conversation, choose the comparison that preserves the relevant dependency.
+
+- To isolate one reply, replay the real history up to the final request and grade the new response. This holds the earlier conversation fixed and tells us little about how the new system would have shaped it.
+- To compare whole runs under identical user inputs, script the messages. A fixed reply can become implausible when the two versions ask different questions.
+- To explore diverging conversations, give a simulated user a goal, facts it knows, actions it can actually perform and a turn limit. Grade the resulting exchange and compare the simulator’s behavior with real interactions. An unusually cooperative user can hide a weakness.
+
+When one agent transfers responsibility to another, the **handoff** is itself an action. Inspect the destination, what the receiving agent actually saw and which permissions and instructions carried across. A correct destination with a missing constraint is a different failure from a routing error. Separating who owned the task, what was communicated and who verified completion helps locate repeated work and premature stops.
+
+### What did a successful run cost in actions?
+
+First verify the required outcome and steps. Give partial credit only for independently useful goals. A run that skipped a prerequisite cannot establish a faster valid way to finish.
+
+Suppose a task can be completed in four actions using a combined lookup. An alternative route needs five because it retrieves two records separately. The agent follows the second route and repeats one lookup unnecessarily, for six actions in total.
+
+- The shortest valid route divided by actual actions gives **path efficiency** of 4/6, about 67%. This comparison requires a credible shortest route under the same permissions and information.
+- Only one action can be removed from the chosen route without changing its method. **Redundancy** is 1/6, about 17%. The second lookup in the longer method does useful work.
+- If the rule checks only whether each call used correct inputs and returned the intended record, all six can pass. **Step accuracy** is then 6/6. If the rule also requires each call to be necessary, it becomes 5/6.
+
+Report how many runs succeeded alongside efficiency on those runs. A system that abandons difficult tasks can otherwise look unusually efficient.
+
+## What does the service do for real users?
+
+A fixed suite lets us compare versions on the same work. Live traffic tells us how often that work actually occurs. A rise in failures could reflect a change in the software, a shift toward harder requests or a new grading rule.
+
+To distinguish them, connect each reviewed request to its code and model versions, instructions, settings, retrieved material, actions, results, errors and interventions. Spans show where the time went. Adding call durations counts overlapping time twice and can leave out time spent in a queue. Measure the user’s wait directly. Retain only the data needed for review, limit access and decide when records expire.
+
+### Which interactions should we read?
+
+For an estimate of everyday frequency, sample from the whole population of interest. Suppose 12 of 400 randomly selected sessions in a week contain a repeated request. That gives 3% for the sample. Reading 50 sessions chosen because the user complained can help explain the problem. Adding those sessions to the 400 without accounting for how they were selected would distort the estimate.
+
+Review flags, high costs, repeated questions, abandoned sessions and requests for a person alongside a random sample. Watch for failures the judge never flags. A small service might review every interaction. At higher volume, choose enough cases to see the failures that matter, including separate checks for rare, consequential situations. Silence leaves satisfaction unknown.
+
+### Reliability, time and cost
+
+Suppose 100 requests were accepted. Three ended in a service error, two timed out and five received an explicit refusal. If these are distinct outcomes, the rates are 3%, 2% and 5% respectively. Assess the refusals against the rule that should have prompted them. A necessary refusal can be a successful outcome.
+
+Measure elapsed time from acceptance to the user-visible result. State which results are included and report unfinished requests separately. Suppose 20 completed replies, sorted by duration, include ten at one second, eight at two seconds, one at five seconds and one at nine seconds. The middle two take one and two seconds, so the median is **1.5 seconds**. For the 95th percentile, multiply 20 by 0.95 and round up to a whole position. The 19th reply took **five seconds**. A different percentile convention can give a different answer on such a small sample.
+
+For cost, sum input and output tokens over all calls, including retries, and apply their respective prices. Suppose ten requests used 30,000 input tokens at $2 per million and 5,000 output tokens at $8 per million. That is $0.06 + $0.04 = $0.10. At ten requests the model cost is one cent per request. With eight verified completions, it is 1.25 cents per completion. Include tool charges and human review when reporting the cost of the whole service.
+
+### When should the system intervene?
+
+A lower transfer rate can mean the system resolved more tasks or left more people without help. If 20 sessions needed a person and five stayed automated, the missed-transfer rate is 5/20. If eight of the other 80 were routed to a person, the unnecessary-transfer rate is 8/80. The first rate measures unmet need. The second measures avoidable demand on the team.
+
+A **guardrail** applies a rule while there is still time to stop or change an action. A later evaluation can measure how well it worked. On a test containing ordinary requests and deliberate attempts to violate the rule, suppose two of 50 prohibited actions go through and nine of 150 permitted actions are blocked. The rates are 4% and 6%. A stricter threshold might lower the first while raising the second. Compare both on the same requests.
+
+### Which failures should stop a release?
+
+**Continuous integration** runs automatic checks when someone proposes a code change. A compact suite of direct checks for core behavior, past failures and boundary conditions gives rapid feedback. Slower model grading and human review can run on a schedule and before release.
+
+Suppose 990 routine checks pass and all ten required approval checks fail. The overall pass rate is 99%. A rule requiring 95% overall would allow the change. A separate condition requiring approval on every applicable action would stop it. The release rule determines which failures can be offset by successes elsewhere.
+
+## Did the change help enough to release?
+
+A team reviewing a document assistant notices a pattern. When the relevant policy is missing from the material the assistant receives, it sometimes invents an answer. They propose instructing it to say when the evidence is insufficient. The instruction is a hypothesis about a repair. It cannot tell us why the material was missing.
+
+Before comparing versions, the team sets three conditions for a trial. Unsupported answers must fall to at most one in 20 targeted cases. All 30 previously successful cases must still pass. Time and cost must stay within their existing limits. The cases, initial state, grading rules, model and number of attempts stay fixed.
+
+The first group tests a **capability** the team wants to improve. The second protects against regressions. Suppose unsupported answers fall from eight to one in the first group. In the second, the assistant now refuses two questions it used to answer correctly. **The change fails the release rule.** The improvement in the first group is real on this set, and the two new failures still matter.
+
+Read what changed. If the policy was never documented, correct the source. If it was documented but never reached the model, inspect retrieval. If it arrived and the instruction was ambiguous, revise the instruction. If an operation failed, check which inputs the tool accepts, what it promises to return and how the system handled that result. Enforce a mandatory prerequisite where the action takes effect. Compare models when the necessary evidence and instructions are present and the task still appears to exceed the model’s ability. Change sampling settings separately when variability is the problem.
+
+Suppose the two refusals came from missing passages. Keep the instruction, repair search and compare all three versions on the same cases. Does the assistant still avoid unsupported answers? Can it now answer the two questions from the right evidence? What happened to time and cost? A known violation blocks release. If no violation is known but a mandatory result is missing, the decision stays open. Release once the evidence establishes all three conditions.
+
+A case that once demonstrated a missing capability can become a regression test as soon as the system handles it reliably. The case stays the same. The reason to keep running it changes.
+
+After release, monitoring shows where rates move. Reading individual runs can explain the movement. Direct feedback and behavior reveal problems the checks missed. To estimate whether the change itself affected users, randomly assign eligible users to versions when feasible, keep each person on the same version and compare the same outcome over the same period. Check who actually received each version and how much uncertainty remains before attributing a difference to it.
+
+Automated review can group similar failures, suggest a repair and rerun the suite. People still have to decide which outcome matters. A system that invents less because it answers less has improved one measured behavior. Whether it became more useful depends on what happened to the questions it could have answered.
 
 ## References
 
-- [Evaluating AI Systems](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5) and the [companion notebooks](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5/notebooks) cover the progression from failure analysis to release decisions.
-- [BLEU](https://aclanthology.org/P02-1040/), [ROUGE](https://aclanthology.org/W04-1013/) and [BERTScore](https://arxiv.org/abs/1904.09675) describe how text comparisons treat overlap and context.
-- [Cohen’s kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html), [Fleiss’ kappa](https://www.statsmodels.org/stable/generated/statsmodels.stats.inter_rater.fleiss_kappa.html) and [McNemar’s test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) give the assumptions for agreement and paired comparisons.
-- [Evaluating code generation](https://arxiv.org/abs/2107.03374) and [τ-bench](https://arxiv.org/abs/2406.12045) explain how repeated attempts measure capability and consistency.
-- [Retrieval metrics](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/retrieval_metrics.py) and [ranked relevance](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html) show how cutoffs, ordering and relevance affect search scores.
-- [Tool validation](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/tools.py), [stored state](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py) and [automated checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py) separate permitted inputs, actual effects and grading.
-- [Judge implementation](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/judge.py), [judge bias](https://arxiv.org/abs/2306.05685) and [multi-agent failure analysis](https://arxiv.org/abs/2503.13657) cover automated judgment and diagnosis.
-- [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/traces/) explains how spans form a trace. [Arize Phoenix](https://arize.com/docs/phoenix), [Langfuse](https://langfuse.com/docs/evaluation/overview), [Braintrust](https://www.braintrust.dev/docs/evaluate) and [LangSmith](https://docs.langchain.com/langsmith/evaluation) document workflows for reviewing traces and running evaluations.
-- [Release checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/scripts/run_ci_evals.py) show how automated tests can block a release.
+### Tests and evidence
+
+- [Python’s unit testing framework](https://docs.python.org/3/library/unittest.html) defines cases, assertions, setup and suites. [Numerical variation in model inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) examines why batching can change repeated outputs.
+- [AI Evals Full Course](https://www.marinawyss.com/blog/ai-evals-course) and the [companion notebooks](https://github.com/MarinaWyss/evaluating-ai-systems/tree/6fb332e5d6205f48414bf25bb905054be780b4c5/notebooks) connect error analysis, grading, component checks and release decisions. The numerical scenarios in this article are illustrative.
+
+### Text and retrieval
+
+- [The original BLEU paper](https://aclanthology.org/P02-1040.pdf) derives clipped counts and the brevity penalty. [Reporting BLEU scores](https://aclanthology.org/W18-6319/) explains why settings matter. The [SacreBLEU implementation](https://github.com/mjpost/sacrebleu/blob/master/sacrebleu/metrics/bleu.py) reproduces the calculation with version 2.6.0, one reference per sentence, pre-split text, case preserved, smoothing off and all four orders enabled.
+- [ROUGE](https://aclanthology.org/W04-1013/) and its [scoring implementation](https://github.com/google-research/google-research/blob/master/rouge/rouge_scorer.py) describe word groups and shared sequences. [BERTScore](https://arxiv.org/abs/1904.09675) and the [reference implementation](https://github.com/Tiiiger/bert_score) describe contextual matching and weighting.
+- [Retrieval checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/retrieval_metrics.py) show how to count distinct results. That implementation returns zero for recall with no relevant passages and for a zero ideal gain. This article reports those cases separately. [Normalized discounted cumulative gain](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html) covers position discounts, ideal order and ties.
+
+### Agreement, consistency and uncertainty
+
+- [Cohen’s kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html) documents two-rater agreement and weighting. [Fleiss’ kappa](https://www.statsmodels.org/stable/generated/statsmodels.stats.inter_rater.fleiss_kappa.html) uses category counts across multiple ratings.
+- [Evaluating code generation](https://arxiv.org/abs/2107.03374) derives the estimate for selecting a success from a larger pool. [τ-bench](https://arxiv.org/abs/2406.12045) describes consistency across repeated trials. [McNemar’s test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) specifies the exact paired comparison.
+- [Classification metrics](https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics) explains precision, recall and label conventions. [Calibration](https://scikit-learn.org/stable/modules/calibration.html) relates predicted probabilities to observed frequencies.
+
+### Agents, judges and production
+
+- [Tool definitions](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/tools.py), [stored records](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py) and [automated checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py) show where to verify inputs, effects and required steps.
+- [A model judge implementation](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/judge.py) shows how a grading rule becomes a verdict. [Judge biases](https://arxiv.org/abs/2306.05685) examines order, length and model preferences. [Multi-agent failure analysis](https://arxiv.org/abs/2503.13657) distinguishes design, coordination and verification errors.
+- [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/traces/) explains the structure of traces. [Phoenix](https://arize.com/docs/phoenix), [Langfuse](https://langfuse.com/docs/evaluation/overview), [Braintrust](https://www.braintrust.dev/docs/evaluate) and [LangSmith](https://docs.langchain.com/langsmith/evaluation) document how to review recorded runs and apply evaluators.
+- [Continuous integration checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/scripts/run_ci_evals.py) show how to enforce separate release conditions for individual requirements.
