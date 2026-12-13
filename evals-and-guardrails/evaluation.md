@@ -18,11 +18,11 @@ These distinctions matter as soon as we count anything. A **unit** is the thing 
 
 The same collection of results can answer several questions. The question determines what belongs in each count.
 
-| What do we want to know? | Count once per | How to calculate the rate |
-| --- | --- | --- |
-| How often did the system finish the task correctly? | Run | Verified successful runs divided by eligible runs |
-| How often did a particular requirement hold? | Run where that requirement applies | Verified passes divided by applicable runs |
-| How much could we actually grade? | Applicable check | Checks with a pass or fail divided by applicable checks |
+| Question | How to calculate the rate |
+| --- | --- |
+| Did the task succeed? | Divide verified successes by all eligible runs. Count each run once. |
+| Did one requirement hold? | Divide verified passes by all runs where that rule applied. |
+| How much could we grade? | Divide checks with a pass or fail by all applicable checks. |
 
 Adding more checks to a run gives us more information about that attempt. It gives us no additional evidence about what would happen on another attempt. To measure task success, decide which requirements must hold together within each run before counting successes.
 
@@ -34,12 +34,12 @@ Start with the outcome the user needs. Then specify what the system must get rig
 
 The next question is what evidence could settle each requirement. A **reference** is an independently established answer, fact or expected result. Some requirements can be checked against a reference directly. Others depend on human judgment or on what happened after the system acted.
 
-| Evidence available | How to grade it | What remains uncertain |
-| --- | --- | --- |
-| An exact rule or expected result | Run the check in code and compare the result | Whether the rule captures everything that matters |
-| Several acceptable ways to answer | Have reviewers assess content against explicit requirements | Whether reviewers interpret the requirements consistently |
-| A record of completed work | Inspect the resulting state and any required steps | Whether the outcome helped the user over time |
-| Outcomes observed after release | Compare results across comparable groups of users | Whether the change caused the difference without a controlled comparison |
+| What can we check? | How to grade it and where the method falls short |
+| --- | --- |
+| An exact rule | Test it in code. The rule may cover only part of the task. |
+| An answer with several valid forms | Have people assess the content. Reviewers can interpret the same rule differently. |
+| A completed action | Inspect the final record and required steps. The long-term effect on the user may still be unknown. |
+| Outcomes after release | Compare similar groups of users. Without a controlled comparison, other differences may explain the result. |
 
 Use the least expensive method that can establish the claim. Save human attention for decisions that require interpretation and for checking the methods used at scale.
 
@@ -89,12 +89,12 @@ A model can write a convincing reply even if it never received the information i
 
 Here *k* means the number of ranked results we inspect. For these measures, count each document section at its first appearance and then take the first *k* sections. An empty position contributes no relevant result. The right measure depends on how much information the task requires.
 
-| Question for one query | Measure | What it counts |
-| --- | --- | --- |
-| Did we find any useful evidence? | Hit at *k* | A yes if any of the first *k* results is relevant |
-| How much of the available space was useful? | Precision at *k* | Relevant results divided by *k* requested positions |
-| How much of the needed evidence did we find? | Recall at *k* | Distinct relevant sections found divided by all known relevant sections |
-| How early did useful evidence appear? | Reciprocal rank | One divided by the position of the first relevant result, or zero for a miss |
+| Question for one query | Measure and calculation |
+| --- | --- |
+| Did we find useful evidence? | **Hit at *k*** is yes if any of the first *k* results is relevant. |
+| How much of the space was useful? | **Precision at *k*** divides relevant results by *k* requested positions. |
+| How much of the needed evidence did we find? | **Recall at *k*** divides distinct relevant sections found by all known relevant sections. |
+| How early did useful evidence appear? | **Reciprocal rank** is one divided by the position of the first relevant result, or zero for a miss. |
 
 Average each measure over eligible queries. The averages of hit and reciprocal rank are the **hit rate** and **mean reciprocal rank**. Report questions with no relevant sections separately because their recall has a zero denominator. Missing relevance judgments leave coverage uncertain.
 
@@ -118,14 +118,14 @@ A **pointwise** judgment grades one reply against the rule. A **pairwise** judgm
 
 Keep separate sets of human-labeled items for designing the instructions, improving them and making the final assessment. Keep closely related requests together when splitting the data. Otherwise the final test may reward familiarity with wording the judge has already seen.
 
-To measure errors, decide which outcome the judge should flag. Here a flag means the judge found a failure. A **miss** is a failure it cleared. A **false alarm** is an acceptable item it flagged. For each question below, count the correct decisions in the named group and divide by the size of that group.
+To measure errors, decide which outcome the judge should flag. Here a flag means the judge found a failure. A **miss** is a failure it cleared. A **false alarm** is an acceptable item it flagged. Each measure asks how often the judge was correct within a particular group. The first part of each question identifies the denominator.
 
-| Question | Measure | Group used as the denominator |
-| --- | --- | --- |
-| How many flags were justified? | Precision | All items the judge flagged |
-| How many failures did it catch? | Recall, also called sensitivity | All failures identified by reviewers |
-| How many acceptable items did it clear? | Specificity | All items reviewers accepted |
-| How often did both verdicts match? | Accuracy | All items graded by both |
+| Measure | Which decisions count? |
+| --- | --- |
+| Precision | Of all items the judge flagged, what share did reviewers mark as failures? |
+| Recall, also called sensitivity | Of all failures reviewers identified, what share did the judge catch? |
+| Specificity | Of all items reviewers accepted, what share did the judge clear? |
+| Accuracy | Of all items graded by both, what share received matching verdicts? |
 
 A judge that clears everything can have high accuracy when failures are rare. It catches no failures and has no flags from which to estimate precision. Include enough failures to test detection. If you deliberately increase their share, the precision you measure may differ from what reviewers will see in production. Compare the consequences of a miss with the work created by a false alarm before choosing a judge.
 
