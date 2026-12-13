@@ -88,22 +88,12 @@ In both designs, the harness checks that a proposed release matches the active g
 
 # EVALS AND GUARDRAILS
 
-**Six checks passed. Was the question answered?**
-
-A customer cancels a subscription halfway through the month. Will they get the unused balance back? The bot says it is unsure and asks them to contact support. The policy says **no partial refund**. The customer keeps access until the end of the billing period.
-
-The bot saw three passages about a free trial, rowing machine care and a sensor battery. The reply passed all six checks because it avoided the mistakes they tested, including inventing a refund. None asked whether the customer got an answer.
-
-I’d add one check for **resolution**. Did the reply answer the customer’s question correctly? Then I’d test search. [Open the refund case in the lab](https://axionis47.github.io/Axionis47/evals/#resolution) and select **Include refund policy**. The search now finds the answer, but the saved reply still sends the customer away. Run the question again to see whether the bot uses the policy.
-
-[![A customer asks about a partial refund. Replacing the battery passage with the refund policy changes Search hit from No to Yes. The saved reply still sends the customer to support and leaves the question unanswered.](assets/evals-guide/01.svg)](https://axionis47.github.io/Axionis47/evals/#resolution)
+An evaluation checks whether the system achieved its goal. A guardrail can intervene while the system is still deciding what to do. The two questions call for different evidence.
 
 | Entry | Design question |
 | --- | --- |
 | [Evals](evals-and-guardrails/evaluation.md) | What behavior counts as success, and which check can establish it? |
 | [Guardrails](evals-and-guardrails/guardrails.md) | Where can the runtime intervene, and how do we verify its decisions? |
-
-[Change retrieval depth](https://axionis47.github.io/Axionis47/evals/#retrieval) · [Compare release criteria](https://axionis47.github.io/Axionis47/evals/#release)
 
 ## Put the guardrail where the write happens
 
@@ -113,12 +103,9 @@ Change one fact. Order 23 was delivered 31 days ago. If the agent proposes the s
 
 ![At 31 days, an eval can catch a late return after the call. The order service can deny the same proposal at the write and leave the store unchanged. The late-return case passes with a denial, no new record, and a truthful reply.](assets/evals-and-guardrails/write-guardrail.svg)
 
-[Inspect the return records](https://axionis47.github.io/Axionis47/evals/#tools) · [Test the cutoff](https://axionis47.github.io/Axionis47/evals/#guardrail)
-
 ## References
 
-- [Refund policy](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/docs/policies.md) · [Saved search results](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1.csv#L297-L311) · [Six recorded checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/data/traces_v1.1_labeled.csv#L31). The resolution check is an additional test.
-- [Return tool](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py#L69-L89) · [Tool checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py) · [Evaluation and tracing tools](https://github.com/Axionis47/Axionis47/blob/main/evals-and-guardrails/evaluation.md#evaluation-and-tracing-tools). The example adds an age check to the return operation.
+- [Return tool](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py#L69-L89) · [Tool checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py). The example adds an age check to the return operation.
 
 ---
 
