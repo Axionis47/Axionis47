@@ -1,87 +1,252 @@
 # The agent harness
 
-The agent asks the publisher to make revision B of a guide live. The request times out. Should the agent try again?
+“Where is order 42?” A language model can understand the question. The store knows which shipment belongs to the order. The carrier knows its latest status. **The harness is the software that connects the three.**
 
-**Stop sending requests. Keep the publication ID.** The publisher may have made B live and lost the reply. If it can send confirmation later, the agent can recover the answer without publishing twice.
+## What does the harness own?
 
-The **harness** is the software around the model that decides which actions can run, remembers what happened and checks whether the user’s goal was met. Here it has to make two decisions at different times. When should it stop acting? When can it report success?
+- **Run state.** One run starts when the application accepts the question and ends when it records an answer or a reason to stop. The harness keeps the goal, the evidence so far, the next step and the remaining budget.
+- **Model calls.** One call pairs a request with the model’s response. The harness chooses which instructions, facts and tool definitions to send. It reads the response as an answer, a request for clarification or a proposed action.
+- **Tool execution.** The harness checks that the proposed action and arguments fit the authorized task, then calls the service. Count one service read each time it sends a request, even if the reply is unusable.
+- **Control and recovery.** The harness decides when to continue, ask for clarification, wait or stop. It saves enough information for another worker to continue a paused run.
+- **Verification.** The harness records the calls, results and stopping reason. It checks the answer against the evidence before returning it.
 
-## Who decides what happens next?
+Start with a signed-in customer, account `A7`, who can read order `42`. The order has one shipment. Allow at most **three model calls and two service reads**. Success means reporting the carrier’s status for that shipment. If the evidence is missing or a limit prevents the next step, stop without claiming a status.
 
-- **One run** starts when the harness accepts the user’s request and ends when it records an outcome. While it waits for evidence, the run stays open.
-- **One publication** is the change the user requested. The harness gives it a unique ID before sending it. A **receipt** is the publisher’s confirmation that this ID made a particular revision live.
+A bare model has no way to query the store. Try `python3 harness.py bare`. The call gets just the question and an empty tool list. The scripted model says it lacks the shipment status. Asking again with the same input gives it no new facts.
 
-Revision A is live. The user has authorized B. The link checker says “All links passed.” Only the checker knows which revision it tested. The harness gives the model that message, the goal and a limit of **three tool calls**. The contents of both revisions stay fixed.
-
-Each request the harness sends to a tool uses one call. Watch how the remaining budget changes as evidence comes in.
-
-| Tool call | What the harness learns | Left |
-| --- | --- | ---: |
-| Fetch report | A passed. B still needs a check. | 2 |
-| Check B | B passed. The release can proceed. | 1 |
-| Publish B | The reply timed out. | 0 |
-
-One model call can request the report. If the model must decide what to do with it, the harness puts “A passed” and the two remaining calls into its next input. That creates a loop. If the rule is simply “check B when the report covers A,” code can take that step directly. Once B passes, code can request publication too.
-
-The publisher checks the report for B and the user’s permission again as it makes the change. If permission has been withdrawn, it refuses and A stays live. A failed check or a refusal ends the run. A publication attempt ends tool use even if a call remains.
-
-The timeout leaves the harness with **zero calls and an open question**. For this example, success requires the harness to record a matching receipt for B **before 60 seconds** have elapsed since intake. At 60 seconds the harness closes any open run. If it never sent the request, the run is incomplete. If it sent the request but lacks a receipt, publication is unconfirmed.
+The examples run offline with Python 3.10 or later. Save `harness.py` from References. The model replies are scripted and both services are simulated. The JSON below comes from the program’s own messages.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/01-dark.png">
-  <img width="640" src="../assets/harness/01-light.png" alt="With a pass for A and two tool calls left, the model or a fixed rule can choose to check B. A pass for B lets the harness spend its final call on publication. The timeout leaves publication unconfirmed.">
+  <img width="640" src="../assets/harness/01-light.png" alt="The model proposes an action. The harness controls the calls to the store and carrier, checks their results and keeps state. With no tools the model cannot look up order 42.">
 </picture>
 
-## What survives a change of worker?
+## How does a tool request become an answer?
 
-Suppose one worker checks the links and another handles publication. The **handoff** succeeds when the worker responsible for publishing reads the passing report for B. Putting the report on a queue proves only that someone sent it.
+Run `python3 harness.py rule`. Give the model a function called `delivery_status`. Its definition tells the model which argument to supply. The harness will use two services to answer this one request.
 
-The harness saves the assigned worker and a version number in the run record. Reassigning the work changes both together. What the replacement needs depends on whether publication has started.
+```json
+{
+  "model_input": {
+    "question":
+      "Where is order 42?",
+    "tools": [{
+      "name":
+        "delivery_status",
+      "args": {
+        "order_id": "integer"
+      }
+    }]
+  },
+  "model_output": {
+    "call_id": "C1",
+    "tool": "delivery_status",
+    "args": {"order_id": 42}
+  }
+}
+```
 
-**Before the send**, the replacement must read B’s report itself. Just before sending, the harness checks the assignment, the record version and the report that worker read. In the same step it checks that the deadline is still ahead, a call remains and nobody has started publication. If those checks pass, it saves publication ID `P8` as pending and spends the last call to send the request once. An old worker’s copy can no longer authorize a send.
+At this point the harness has made **one model call and zero service reads**. `C1` identifies the model’s request so the harness can pair it with the right result.
 
-**After the send**, the replacement inherits `P8`, zero calls and the original deadline. It waits for the publisher to confirm that specific request.
+The harness checks the function name, the argument type and the order number. A proposal for order `43` passes the type check but fails the last check. For `42`, the harness adds the signed-in account and contacts the order service. The service checks access before returning the shipment.
 
-At 20 seconds the reply times out. The publisher later sends a separate notice confirming that `P8` made B live. At 35 seconds the harness records success. In that single update it checks the current worker and record version, the pending ID, the revision and the deadline. An immediate reply passes through the same check. Once the run closes, a second copy changes nothing. The previous worker cannot close the run, even with the right receipt. A receipt for another publication of B leaves `P8` pending.
+```json
+{
+  "service_request": {
+    "service": "orders",
+    "args": {
+      "account": "A7",
+      "order_id": 42
+    }
+  },
+  "service_reply": {
+    "order_id": 42,
+    "shipments": [{
+      "item_id": "B7",
+      "name": "Rain boots",
+      "tracking_id": "T9"
+    }]
+  }
+}
+```
 
-This run took **35 seconds** from intake to confirmation. Recovering the answer took **15 seconds** after the timeout. Those 15 seconds are already in the 35.
+This is where the software actually calls a tool. The dispatcher looks up the function in a list the application controls. In the script, `service` is either `"orders"` or `"carrier"`. The last line runs the selected function.
+
+```python
+handlers = {
+    "orders": orders,
+    "carrier": carrier,
+}
+handler = handlers[service]
+case = state["case"]
+reply = handler(args, case)
+```
+
+Here `case` picks a simulated reply. With live services, each function would use its own API client to send the request and read the response.
+
+The carrier needs a tracking ID. The harness now has exactly one, so a fixed rule can make the second request.
+
+```json
+{
+  "service_request": {
+    "service": "carrier",
+    "args": {
+      "tracking_id": "T9"
+    }
+  },
+  "service_reply": {
+    "tracking_id": "T9",
+    "status": "in transit"
+  }
+}
+```
+
+The harness checks that the reply names `T9`. Both reads satisfy one request from the model, so it gets **one result for C1**. A **stateless model call** starts with no memory of the previous call. Here the harness builds a fresh input containing the original question, the request and the new facts.
+
+```json
+{
+  "question":
+    "Where is order 42?",
+  "tools": [],
+  "call": {
+    "call_id": "C1",
+    "tool":
+      "delivery_status",
+    "args": {"order_id": 42}
+  },
+  "result": {
+    "call_id": "C1",
+    "order_id": 42,
+    "tracking_id": "T9",
+    "status": "in transit"
+  }
+}
+```
+
+The final request leaves out the account and the product name. It offers no more tools. The model now has enough evidence to answer “Shipment T9 is in transit.”
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/02-dark.png">
-  <img width="640" src="../assets/harness/02-light.png" alt="P8 times out at 20 seconds. The current worker can record the matching receipt at 35 seconds, before the 60-second deadline. The previous worker cannot close the run. The 15 seconds of waiting are included in the 35 seconds.">
+  <img width="640" src="../assets/harness/02-light.png" alt="The model asks for order 42 in request C1. The harness reads the order, receives tracking ID T9 and sends T9 to the carrier. It returns the status in transit as the result for C1.">
 </picture>
 
-## Did waiting help?
+## What has to survive a worker change?
 
-Replay ten eligible requests, each starting with a fresh copy of the guide. These are scripted cases. Keep the requests, tool limits, publisher actions and 60-second deadline fixed. Change only whether the harness closes the run at timeout or keeps listening for receipts.
+A worker is a process that runs the harness code. It can be **stateless** across jobs even while it uses memory during one job. So far one worker could keep the order reply in a local variable. Now move the job to a different worker just after the order lookup. Its replacement needs `T9` before it can ask the carrier anything.
 
-One request gets no worker. Of the nine runs that start, eight complete the handoff. The other run stalls because only the previous worker read the report. Of the eight requests sent, six get immediate confirmations and two time out. One is `P8`. The other never reaches the publisher and gets no receipt.
+Run `python3 harness.py rule --handoff`. The first worker saves a **checkpoint**, a record of where the run can continue. A fresh Python process receives only the run ID `R1` and reads the record from a temporary directory both processes can access.
 
-Start with all ten requests, then narrow the count to see where the two designs differ.
+<details>
+<summary>Inspect the checkpoint after the first read</summary>
 
-| What counts? | Close at timeout | Wait |
-| --- | ---: | ---: |
-| Verified per eligible request | 6/10 | **7/10** |
-| Verified per run started | 6/9 | **7/9** |
-| Handoffs completed | 8/9 | 8/9 |
-| Timeouts resolved by a receipt | 0/2 | **1/2** |
-| Publications still unconfirmed | 2 | 1 |
+```json
+{
+  "run_id": "R1",
+  "mode": "rule",
+  "case": "normal",
+  "question":
+    "Where is order 42?",
+  "account": "A7",
+  "order_id": 42,
+  "calls_left": 2,
+  "reads_left": 1,
+  "first_call": {
+    "call_id": "C1",
+    "tool": "delivery_status",
+    "args": {"order_id": 42}
+  },
+  "order": {
+    "order_id": 42,
+    "shipments": [{
+      "item_id": "B7",
+      "name": "Rain boots",
+      "tracking_id": "T9"
+    }]
+  },
+  "next": "select"
+}
+```
 
-**Both designs made seven guides live.** Waiting lets the harness prove one more success. If the notice first arrives at second 60, both designs verify six. Dropping unconfirmed runs from the totals would hide the cost of missing evidence.
+The `mode` and `case` fields select the simulation. Only one worker acts at a time. The file demonstrates a handoff on one machine. It supplies no protection against two workers replaying the same checkpoint.
 
-Check the publisher’s history separately. Two copies of the same receipt describe one change. Two distinct changes recorded for `P8` reveal a duplicate, even if the harness counted the run once.
+</details>
 
-How much extra work is that seventh confirmation worth? Suppose the first design spends 12 credits across all ten requests, including unsuccessful work. It spends **12 ÷ 6 = 2 credits per verified run**. At **14 ÷ 7 = 2 credits per verified run**, the waiting design breaks even. Above 14, it verifies more requests at a higher cost per verified run.
+Each ID answers a different question. **R1** locates the run. **C1** identifies the pending function request. **T9** identifies the shipment. The replacement has two model calls and one read left. Repeating the order lookup would spend its last chance to contact the carrier.
+
+Two changes separate what a worker can retrieve from what the model can see. Try each with `python3 harness.py rule --handoff --case` followed by the case name.
+
+- **`missing-order`** removes the order reply from the checkpoint. The worker finds `R1` but has no shipment to track. It stops before the carrier call.
+- **`hidden`** keeps the carrier reply in the run but leaves the status out of the final model input. The harness rejects even a lucky guess because the model lacked the evidence.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/03-dark.png">
-  <img width="640" src="../assets/harness/03-light.png" alt="Each row shows the same ten requests. Seven guides go live in both. The harness verifies six if it closes at timeout and seven if it accepts the delayed receipt for P8 before 60 seconds.">
+  <img width="640" src="../assets/harness/03-light.png" alt="The first worker saves run R1 with request C1, tracking ID T9, two model calls and one service read left. A new worker needs the order to query the carrier. The model needs the status in its input for an answer to pass.">
+</picture>
+
+## Who should choose the second tool?
+
+Before choosing a shipment, the harness checks that a read remains and at least one tracking ID is available. If either is missing, it stops before asking the model for another decision.
+
+Run `python3 harness.py model` for the same order. This time the harness exposes `lookup_order` first. It returns the order result for `C1` to the model and offers `track`. The extra model call proposes which shipment to track.
+
+```json
+{
+  "call_id": "C2",
+  "tool": "track",
+  "args": {
+    "tracking_id": "T9"
+  }
+}
+```
+
+The harness checks that the tracking ID belongs to the authorized order and matches any supplied item ID before it calls the carrier. The result now answers `C2`. A third model call writes the final answer.
+
+Both paths use a model to start the lookup and report the answer. The services, order and success check stay fixed. The tool definitions and the decision between reads change.
+
+| Who chooses the next read? | Model calls | Service reads |
+| --- | ---: | ---: |
+| Code follows a fixed rule | 2 | 2 |
+| The model proposes a tool | 3 | 2 |
+
+For one shipment the extra call buys no new information. Now split the order into socks and rain boots, each with its own tracking ID. Try the following cases with both `rule` and `model`.
+
+- **`--case item`** supplies item ID `B7`. Code can match that ID directly to the boots.
+- **`--case description`** asks for “the shoes for wet weather.” The fixed rule needs clarification. The scripted model interprets the description as rain boots and proposes `T9`.
+- **`--case ambiguous`** asks for “my item.” Both paths ask which item the customer means.
+
+A tracking ID for the socks also belongs to order 42. Checking that it belongs to the order cannot prove that the customer meant the socks. The Python test checks separately that the description led to the boots. A scripted choice illustrates where interpretation can help. It tells us nothing about how often a live model would choose correctly.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/04-dark.png">
+  <img width="640" src="../assets/harness/04-light.png" alt="With one shipment, code selects T9 after the order read. The model path adds a call to propose tracking T9. Both paths ask the carrier about T9 and answer “Shipment T9 is in transit.” That takes two service reads in each path and two versus three model calls.">
+</picture>
+
+## What counts as a successful run?
+
+Run `python3 check_harness.py` alongside the script and this page. The checks compare the JSON here with the program’s trace, the ordered record of model calls and service requests.
+
+Follow the evidence from the order to the answer. The carrier must return a status for the selected tracking ID. The final model input must contain that evidence paired with the right call. For this example the harness accepts only the exact sentence built from that ID and status.
+
+Change one fact at a time on the fixed path. Each row is one fresh run. Count calls and reads even when the run stops early.
+
+| Case and outcome | Calls | Reads |
+| --- | ---: | ---: |
+| `normal` verifies T9 | 2 | 2 |
+| `bad-proposal` blocks order 43 | 1 | 0 |
+| `one-read` exhausts the budget | 1 | 1 |
+| `wrong-id` returns T8 | 1 | 2 |
+| `hidden` omits the status | 2 | 2 |
+
+The first and last runs use exactly the same number of calls and reads. Only one gives the model the fact it needs. When a run fails, find the first step where the needed evidence was lost.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/05-dark.png">
+  <img width="640" src="../assets/harness/05-light.png" alt="For the fixed rule, both runs use two model calls and two service reads. Only the normal run gives the model the carrier status for T9. The hidden case fails verification despite the same carrier reply.">
 </picture>
 
 ## References
 
-- [Run the example and seven checks](check_harness.py) with `python3 check_harness.py` beside [the tool simulation](check_loop.py) on Python 3.10 or later. The checks cover reassignment, timeouts, stale receipts, duplicate changes and the ten-request comparison. [One agent loop](one-loop.md#what-counts-as-done) shows the original timeout from the model’s point of view.
-- [Function calling, the tool calling flow](https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow) shows how the application executes a model’s request and supplies the result to a later call.
-- [gRPC status codes, version 1.75.1](https://raw.githubusercontent.com/grpc/grpc/v1.75.1/doc/statuscodes.md) explains why a timeout can follow a successful change.
-- [etcd transactions, version 3.6](https://etcd.io/docs/v3.6/learning/api/#transaction) shows how to compare stored values and versions in the same update. The publisher’s receipts and the deadline are assumptions of this example.
-- [The Site Reliability Workbook, What to Measure](https://sre.google/workbook/implementing-slos/#what-to-measure-using-slis) explains why a count taken only at the backend can miss requests.
+- [Download the Python example](harness.py) and [its checks](check_harness.py). Save both files beside `harness.md` to run the JSON comparison. The example uses the Python standard library. [JSON encoding and decoding](https://docs.python.org/3/library/json.html#json.loads) explains how the worker restores the saved record.
+- [Function calling](https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow) shows the application executing a requested function and matching its result to the call. The example uses a smaller local message format.
+- [Managing conversation state](https://developers.openai.com/api/docs/guides/conversation-state/#manually-manage-conversation-state) explains how earlier messages reach a new generation. A hosted service can also manage the conversation history.
+- [Stateless processes](https://12factor.net/processes) explains why a replacement worker needs access to state outside the original process.

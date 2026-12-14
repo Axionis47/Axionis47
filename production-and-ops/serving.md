@@ -177,7 +177,7 @@ For a finite derivation, take offers at 0.000, 0.200, 0.530, 0.860, 1.190, 1.520
 
 Let only the fifth evaluation miss its supported tick and bind at 2.430 s instead of 2.400 s. Intrinsic fit holds, but `[2.430, 2.930)` exceeds its original booking `[2.400, 2.900)` and would overlap the sixth. The first allocation difference is a stale-interval no-award with zero rights. The episode stays eligible at that bind. Recover the exact evaluation before replanning. With the fixed bound, the remaining booking and the next opening at 3.400 s cannot meet the fifth offer's `L` of 2.590 s. With all-starts proof, permanent non-start and unused booking settlement can bind separately. The sixth can still acquire at 2.900 s and verify at 3.500 s, leaving five on-time outcomes if the other dispositions match. The actual predecessor release, both bookings, exact evaluation and later attempt and calendar records establish the change.
 
-[Capacity demand](../model/demand-per-run.md) · [Verified runs and timeouts](harness.md#did-waiting-help)
+[Capacity demand](../model/demand-per-run.md) · [Verifying a run](harness.md#what-counts-as-a-successful-run)
 
 
 ![The same arrivals face different worker preparation limits. With reference preparation and prompt B awards, the illustration holds four deferred offers upstream over two seconds. In the stated high-flow window, seven B entries and four acquisitions leave three additional waiting episodes over two seconds. The B ceiling remains two verified runs per service second.](../assets/entry-replays/serving-and-scaling/05-efbdbff78b.gif)
