@@ -1,123 +1,87 @@
-# Harness
+# The agent harness
 
-[Back to the chapter](../README.md#production-and-ops)
+The agent asks the publisher to make revision B of a guide live. The request times out. Should the agent try again?
 
-Which component decides whether a run can advance, wait, resume, or close? Let the controller select an edge, the verifier judge the report, and the run store bind each decision. That division determines whether a late receipt can preserve a path to acceptance after the worker that requested it loses its lease.
+**Stop sending requests. Keep the publication ID.** The publisher may have made B live and lost the reply. If it can send confirmation later, the agent can recover the answer without publishing twice.
 
-## Own each transition
+The **harness** is the software around the model that decides which actions can run, remembers what happened and checks whether the user’s goal was met. Here it has to make two decisions at different times. When should it stop acting? When can it report success?
 
-- **Run transition attempt.** One store evaluation keyed by run ID, expected revision, edge ID, and request ID. The key binds the exact payload. Initial admission uses an absent revision. Evaluation ends in a committed successor or durable denial. After a lost reply, authorized exact retrieval returns the original disposition. A fresh evaluation uses a new request ID and can target the same underlying work.
-- **Run.** One execution identified by R from admission through its accepted or incomplete terminal receipt. An open run is the committed prefix with work, evidence, or a closing decision outstanding.
-- **Controller, store and verifier.** The controller proposes an edge, the store binds its disposition, and the verifier judges the exact acceptance basis. Independent control can request incomplete closure.
-- **Dispatch attempt.** One model request or intake read identified by dispatch ID from charged reservation through usable admission, definitive failure, retirement, or unresolved accounting at closure. That ID joins the charge, award, egress evidence, and outcome.
-- **Release award.** One durable grant for an exact dispatch, manifest, and winning invocation. It permits that invocation one first submission under the pinned cutoff. Crossing trusted egress consumes the permission.
-- **Definitive dispatch failure evidence.** Authoritative records for the exact dispatch, award, and winner that establish that no qualifying result can still arise. For pre-submission loss, they prove the winner permanently lost the ability to submit and rule out both an egress crossing and any queued or in-flight send. The dispatcher can record the proof before the controller sees it or the store applies it.
-- **Model call.** One effective request with its delivered inputs and settings, paired with a usable model response by dispatch ID. A dispatch without a usable response retains its ledger disposition.
-- **Loop turn.** One causal segment from a usable model response through intervening runtime events and the next effective request to its usable response. Here it connects evidence stage A's lookup selection to drafting stage B's report through intake admission, signoff, and handoff. Optional parallel advice follows a separate dispatch and causal path.
-- **Lookup result receipt.** One authenticated source response, identified by receipt ID and correlated to the awarded read of record 42. It identifies intake evidence e at source version v. Admission on the original charge records A's result and opens signoff obligation o.
-- **Stage result.** One committed output keyed by run, producer stage instance, and result version. A's result records e at v and references o. Optional advice has its own result identity.
-- **Stage handoff.** One admission of B keyed by run, B instance, and entry revision. It binds the entry contract to A's exact result and records o, its owner, and its disposition at entry, including the matching settlement receipt if already settled.
-- **Draft input manifest.** One immutable record keyed by B's drafting dispatch at reservation. It binds the handoff, exact A result, e at v, and the effective request and settings.
-- **Obligation.** One required signoff o in R, identified by obligation ID and tied to an owner and e at v. Intake opens it, matching approval settles it, and closure accounts for it.
-- **Signoff receipt.** One authenticated source approval keyed by receipt ID that qualifies by matching record 42 and e at v. The store applies it to open o directly or through signoff-wait resolution.
-- **Wait.** One suspension identified by run and wait ID, from the committed checkpoint through resolution, committed definitive failure of the named lookup, or terminal closure. It names the prerequisite, continuation, and absolute deadline D. A lookup wait links the original dispatch, charge, and award. A signoff wait links o and v.
-- **Worker claim.** One grant keyed by run, worker, and generation, issued at admission or acquisition. Authority to commit under the grant ends at lease expiry E on the store clock or at terminal closure. Local abandonment leaves the recorded grant in place.
-- **B candidate.** One immutable report identified at admission by run, B instance, and candidate version. Admission binds its content to the drafting dispatch, manifest, and handoff.
-- **Pending verification.** One unresolved application keyed by the exact candidate and its content, draft dispatch and manifest, e at v, matching settlement receipt, and acceptance predicate version. It starts when the second of candidate and settlement commits and ends at verdict admission or terminal closure.
-- **Verifier verdict.** One canonical pass or rejection for that exact basis, identified by verdict receipt ID. Publication makes it discoverable. Guarded admission changes run eligibility.
-- **Terminal receipt.** One closing disposition identified by run and closing revision. It links the deciding predecessor to the admitted pass and basis or to the stop reason and outstanding dispositions.
+## Who decides what happens next?
 
-An authorized request opens R to produce an exception report for record 42. At revision 0, A is ready, B is pending, and intake and signoff are absent. Worker W holds generation 1 until E. The controller sees the request, graph, stage contracts, acceptance predicate, and limits. The store serializes transitions against the committed head and uses its clock for lease and deadline checks. The ledger establishes charges, awards, and admitted dispositions. Authenticated source records establish intake and approval. Dispatcher and egress records establish crossing or definitive pre-submission loss when the evidence supports it. A separate destination receipt establishes delivery.
+- **One run** starts when the harness accepts the user’s request and ends when it records an outcome. While it waits for evidence, the run stays open.
+- **One publication** is the change the user requested. The harness gives it a unique ID before sending it. A **receipt** is the publisher’s confirmation that this ID made a particular revision live.
 
-The head retains the pinned rules, position, grant, dispatch ledger, and admitted evidence through closure. An open run is runnable, suspended on one named lookup or signoff, or awaiting incomplete closure after candidate rejection. Observations can arrive at the same head. In the reference case, A's usable response proposes a permitted read. Intake admitted on that read records e at v and opens o. Matching signoff settles o, then a separate handoff admits strict B. The draft manifest carries that handoff into the drafting call. B can admit one candidate. Success is a terminal receipt committed before D that links an admitted exact pass to its basis, with every required obligation settled.
+Revision A is live. The user has authorized B. The link checker says “All links passed.” Only the checker knows which revision it tested. The harness gives the model that message, the goal and a limit of **three tool calls**. The contents of both revisions stay fixed.
 
-R has three model reservation slots, one read-only lookup reservation slot, and deadline D. A reservation charges before award. Denial, failure, uncertainty, and recovery preserve existing charges. Selection, optional review, and drafting draw on the model pool. Waiting, inbox checks, recovery reads, and local verification use no dispatch slots. The reference applies D to new awards. A capable original winner can still first-submit under an earlier usable award after closure.
+Each request the harness sends to a tool uses one call. Watch how the remaining budget changes as evidence comes in.
 
-Park only when timely admission of the named prerequisite leaves a legal path to acceptance under the remaining limits and guards. For lookup, the deciding head must already record the exact charged, awarded read as unresolved and eligible. To resolve either wait, a fresh proposal binds the current revision, exact wait, qualifying receipt, and current worker generation. The store requires live authority and evaluates the proposal before D. At E, W's resolution is denied even if the revision, wait, and receipt still match. With D still ahead and the run still suspended, eligible acquisition is the first possible advance on that resolution path. It grants a higher generation and preserves the wait and its bindings. The new claimant can propose resolution with a fresh request ID against the new head, using the same receipt and wait and, for a lookup, the original charge and award. That path remains available if the receipt still qualifies and the remaining steps fit before D.
+| Tool call | What the harness learns | Left |
+| --- | --- | ---: |
+| Fetch report | A passed. B still needs a check. | 2 |
+| Check B | B passed. The release can proceed. | 1 |
+| Publish B | The reply timed out. | 0 |
 
-Before D, independent control can close for authorized cancellation or committed exhaustion of every legal success path. Spending the only lookup slot can leave a path through timely admission on its eligible award, including after eligible transfer. Dispatcher proof can appear while that ledger entry stays unresolved. The definitive failure commit ends eligibility, clears the matching wait if active, and retains the charge. Once all success paths are exhausted, control can close incomplete. A complete verification basis stays runnable while verdict admission remains possible. At or after D, worker advances, acquisitions, and new awards fail, and control can close for deadline.
+One model call can request the report. If the model must decide what to do with it, the harness puts “A passed” and the two remaining calls into its next input. That creates a loop. If the rule is simply “check B when the report covers A,” code can take that step directly. Once B passes, code can request publication too.
 
+The publisher checks the report for B and the user’s permission again as it makes the change. If permission has been withdrawn, it refuses and A stays live. A failed check or a refusal ends the run. A publication attempt ends tool use even if a call remains.
 
-![Before lease expiry, W can resolve the lookup wait on the original charge. At expiry, denial leaves the wait active at the same revision. If the deadline is still ahead, eligible acquisition lets a new claimant resolve using the same qualifying receipt, wait, charge, and award.](../assets/entry-replays/harness/01-17bec0725a.svg)
+The timeout leaves the harness with **zero calls and an open question**. For this example, success requires the harness to record a matching receipt for B **before 60 seconds** have elapsed since intake. At 60 seconds the harness closes any open run. If it never sent the request, the run is incomplete. If it sent the request but lacks a receipt, publication is unconfirmed.
 
-## Execution shapes
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/01-dark.png">
+  <img width="640" src="../assets/harness/01-light.png" alt="With a pass for A and two tool calls left, the model or a fixed rule can choose to check B. A pass for B lets the harness spend its final call on publication. The timeout leaves publication unconfirmed.">
+</picture>
 
-The store admits an eligible request for an unused run ID before D and pins the rules and W's grant in the revision 0 receipt. Every advancing commit takes an enabled edge from its deciding head. For a claim-bound commit, the store checks the expected revision, position, worker, generation, and time before both E and D, then the edge's own evidence and allocation guards. A failed guard yields a durable denial at the same head. Exact retrieval also leaves the head fixed. A fresh proposal uses the current state and a new request ID.
+## What survives a change of worker?
 
-If the request fields determine the exact permitted lookup, the first reservation can charge the read. Programmed preparation can admit intake and signoff, enter strict B, and construct one bounded drafting call. If lookup selection needs interpretation, the first reservation charges A's model dispatch. Its usable proposal must be admitted before the controller can reserve the selected read. The admitted observation then informs the later draft request. Both shapes can use a separate handoff when the drafting stage has its own entry contract. Compare the first reservation and award, the selection disposition where applicable, and the handoff and manifest that reach the draft.
+Suppose one worker checks the links and another handles publication. The **handoff** succeeds when the worker responsible for publishing reads the passing report for B. Putting the report on a queue proves only that someone sent it.
 
-After intake, replace authenticated approval with an informal note while timely approval is still possible. With structured facts, programmed selection can first park for signoff. When interpretation helps and optional review is funded, model-assisted selection can first reserve review and later admit its advice. The same settlement guard denies either selector's proposal to settle on the note. Compare the checkpoint or review records and settlement denial. They account for open o and pending B.
+The harness saves the assigned worker and a version number in the run record. Reassigning the work changes both together. What the replacement needs depends on whether publication has started.
 
-| Boundary | Guard, successor, and evidence |
-| --- | --- |
-| Reserve | At a runnable head, the store commits the charge and pinned inputs for an enabled dispatch with available allocation. B's draft requires its exact handoff and an empty candidate slot. An enabled replacement receives a new dispatch ID and charge, retiring the predecessor's result eligibility in the same commit. The reservation is the basis for release. |
-| Award | For an eligible unawarded reservation at a runnable head, the store grants first-submission permission to one invocation. The award identifies the dispatch, manifest, winner, grant, deciding revision, and time. An unresolved lookup can now qualify for parking. |
-| Submit | The original winner can cross trusted egress once on its unused award, including during suspension. Submission leaves the head fixed. Use the crossing or refusal record to reconcile submission and a separate destination receipt to establish delivery. |
-| Observe | Delivery or a scheduled check exposes a correlated response, source receipt, failure record, verdict, or notice at the same head. Read the live head before proposing application. |
-| Admit result | While runnable, the store admits a usable response once on its eligible awarded dispatch and matching manifest. The disposition identifies the admitted selection, intake and new o, advice, or B candidate. Candidate admission also checks the exact handoff and the empty slot. |
-| Dispose | While runnable, the store can commit uncertainty or definitive failure for an eligible awarded dispatch with no admitted usable result. Uncertainty preserves eligibility for delayed evidence. Definitive failure ends eligibility and can also commit during the matching lookup wait, clearing it in that commit. The disposition ties the evidence to the original award and charge and records any wait closure. |
+**Before the send**, the replacement must read B’s report itself. Just before sending, the harness checks the assignment, the record version and the report that worker read. In the same step it checks that the deadline is still ahead, a call remains and nobody has started publication. If those checks pass, it saves publication ID `P8` as pending and spends the last call to send the request once. An old worker’s copy can no longer authorize a send.
 
-Each reservation fits its allocation and supports at most one award and one first submission by its winner. After a failed A proposal and a usable retry spend two model slots, suppose intake is committed and no further upstream model call is needed. Shared allocation can spend the final slot on optional review first. Protecting the slot for B denies review without a charge and preserves the draft path. An award or uncertain review outcome retains the spent charge. Compare the denial or reservation and ledger with B's reservation or, once all success paths close, the exhaustion receipt.
+**After the send**, the replacement inherits `P8`, zero calls and the original deadline. It waits for the publisher to confirm that specific request.
 
-Hold a usable earlier award and its capable original winner fixed. Delay first submission until after deadline closure. Under the reference award cutoff, one crossing can occur at the same terminal revision. A submission cutoff requires trusted egress to refuse a crossing at or after D. Preventing crossing after an earlier cancellation would require a cancellation guard at egress as well. Retrieval and worker transfer confer zero additional permissions. The store denies late result admission under either policy. Compare the terminal receipt and crossing or refusal on the original dispatch ID.
+At 20 seconds the reply times out. The publisher later sends a separate notice confirming that `P8` made B live. At 35 seconds the harness records success. In that single update it checks the current worker and record version, the pending ID, the revision and the deadline. An immediate reply passes through the same check. Once the run closes, a second copy changes nothing. The previous worker cannot close the run, even with the right receipt. A receipt for another publication of B leaves `P8` pending.
 
+This run took **35 seconds** from intake to confirmation. Recovering the answer took **15 seconds** after the timeout. Those 15 seconds are already in the 35.
 
-![When request fields fix the permitted lookup, the program selects it and the store reserves the read first. When selection needs interpretation, model A proposes the lookup and the store admits its usable proposal before reserving the read. Both paths require a qualifying receipt for intake and face the same acceptance rule. The illustrated strict staged case gives B its own entry contract.](../assets/entry-replays/harness/02-ff235fe58f.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/02-dark.png">
+  <img width="640" src="../assets/harness/02-light.png" alt="P8 times out at 20 seconds. The current worker can record the matching receipt at 35 seconds, before the 60-second deadline. The previous worker cannot close the run. The 15 seconds of waiting are included in the 35 seconds.">
+</picture>
 
-## Hand off, wait, and resume
+## Did waiting help?
 
-The entry contract determines whether A's admitted result is sufficient to start B. Strict entry keeps B pending until signoff. While runnable, matching authenticated approval settles open o for e at v. While suspended on signoff, the store settles o, consumes the exact wait, and makes the continuation runnable in one commit. Separate entry makes B ready and binds the exact result and matching settlement. Early entry permits B to start with open o and its owner when e supplies the drafting inputs. Intake creates o once, and wait, handoff, settlement, and closure preserve its identity.
+Replay ten eligible requests, each starting with a fresh copy of the guide. These are scripted cases. Keep the requests, tool limits, publisher actions and 60-second deadline fixed. Change only whether the harness closes the run at timeout or keeps listening for receipts.
 
-At runnable revision r with early entry prepared and o open, commit matching settlement first. It advances to r+1, stales the prepared entry, and lets fresh entry at r+2 record settled o. If entry commits first, its handoff records open o and retains that history after live o settles. Settlement can also stale a prepared release of a charged early draft. A fresh award can use the same eligible manifest and charge. If release commits first, refreshed settlement preserves the award. Compare the deciding revisions, denial, handoff, settlement, manifest, and award. The second commit of candidate and matching settlement completes the same verification basis in either order for that handoff and candidate.
+One request gets no worker. Of the nine runs that start, eight complete the handoff. The other run stalls because only the previous worker read the report. Of the eight requests sent, six get immediate confirmations and two time out. One is `P8`. The other never reaches the publisher and gets no receipt.
 
-A durable notification or scheduled source query can expose a named prerequisite. Recheck around arming and recovery, routing known definitive lookup failure to reconciliation. If approval becomes queryable after arming and notification is delayed, a timely query under a live claim can first supply the receipt for atomic signoff resolution. A fresh duplicate is denied at the new head. Application at D is denied and leaves the wait for deadline closure. Compare the query or delivery, source receipt, and resolution or denial.
+Start with all ten requests, then narrow the count to see where the two designs differ.
 
-For lookup parking, the deciding predecessor must contain the exact charged, awarded dispatch recorded as unresolved and result-eligible. The checkpoint binds the named wait to that dispatch and a conditional continuation that can admit qualifying intake without another award. A signoff checkpoint instead requires open o and a continuation that needs its settlement. Parking an unawarded read is denied at the same head. Release can advance first, making any earlier park proposal stale. A fresh park can bind on the awarded predecessor if the continuation still qualifies. Intake can bind directly while runnable. While suspended, the store admits intake and creates A's result and o on the original charge in the same commit that consumes the lookup wait. Lookup admits at most one usable result, each wait closes once, signoff settles only while o is open, and B enters only while pending.
+| What counts? | Close at timeout | Wait |
+| --- | ---: | ---: |
+| Verified per eligible request | 6/10 | **7/10** |
+| Verified per run started | 6/9 | **7/9** |
+| Handoffs completed | 8/9 | 8/9 |
+| Timeouts resolved by a receipt | 0/2 | **1/2** |
+| Publications still unconfirmed | 2 | 1 |
 
-Now hold runnable revision r fixed with the sole lookup charged and awarded, a live claim, and time before D. After the controller prepares park, trusted dispatch and egress records establish that the original winner permanently lost its ability to submit and that no send crossed or remains pending. The proof can exist while the ledger still records the dispatch as unresolved.
+**Both designs made seven guides live.** Waiting lets the harness prove one more success. If the notice first arrives at second 60, both designs verify six. Dropping unconfirmed runs from the totals would hide the cost of missing evidence.
 
-| First store commit | First successor and closing consequence |
-| --- | --- |
-| Definitive failure | Runnable r+1 retains the charge and award history and ends eligibility. The old park is stale, and fresh parking fails the eligibility guard. |
-| Parking | Suspended r+1 binds the unresolved dispatch from r. A fresh definitive failure commit at r+2 clears the wait on the same charge and leaves A runnable with intake and o absent. |
+Check the publisher’s history separately. Two copies of the same receipt describe one change. Two distinct changes recorded for `P8` reveal a duplicate, even if the harness counted the run once.
 
-With no replacement read slot, committed failure exhausts the lookup path in either order. Once every legal success path is closed, control can close incomplete. A missing acknowledgment alone leaves a delayed receipt eligible. If egress records crossing before the winner is lost, loss of the winner cannot establish pre-submission failure. A timely qualifying receipt can consume the original wait once. Compare the exact award and winning invocation, independent proof or crossing record, deciding predecessor, checkpoint or denial, and the failure or resolution receipt. On exhaustion, the terminal receipt identifies the failure disposition and spent charge.
+How much extra work is that seventh confirmation worth? Suppose the first design spends 12 credits across all ten requests, including unsuccessful work. It spends **12 ÷ 6 = 2 credits per verified run**. At **14 ÷ 7 = 2 credits per verified run**, the waiting design breaks even. Above 14, it verifies more requests at a higher cost per verified run.
 
-A stronger parking guard can order definitive invalidation with parking and first submission. Invalidation ordered first denies parking at that boundary. This requires a shared authoritative order that can distinguish permanent loss without crossing from an in-flight or uncertain send. A guarantee about future send ability would also require a fault model covering the failures that can remove it. Inspect the shared ordering record for the exact award and invalidation before claiming that guarantee.
-
-Recovery can load versioned state and retained references or replay compatible committed history through the live head. Both recover the same position, grant, charges, awards, dispositions, and pending verification key. The read leaves the head fixed. Dispatcher proof first seen during recovery needs its own guarded application. After a lost reply to committed lookup resolution, exact retrieval returns the resolution and a fresh duplicate fails. If definitive failure committed instead, recovery finds the inactive wait, original award and charge, and absent o. Compare the loaded head or replay cursor, original disposition, and next guarded proposal.
-
-At suspended revision r, move evaluation of a matching wake from just before E to E, with D still ahead. The original claimant could resolve at r+1 before E. At E the store denies the old claim at r. Eligible acquisition at the current runnable or suspended head grants a higher generation and fresh expiry and preserves the position and evidence. In this case it advances first to r+1, and a fresh resolution at r+2 can use the same qualifying receipt and wait. Lookup resolution retains its original award and charge. Signoff resolution still leaves strict B pending until separate entry. A fixed owner can resolve directly after restart if its exclusivity survives. Under expiry-only transfer, local abandonment with D before E leaves no acquisition window. Compare the store time, denied request or acquisition receipt, and exact resolution followed by the handoff or terminal receipt. A destination that protects an external mutation by ownership needs its own generation check.
-
-Related notes cover [state and checkpoints](state.md) and [recovery after dispatch](recovery.md).
-
-
-![With the same proof of pre-submission loss, committing failure first makes parking ineligible. Committing parking first creates a wait that the next failure commit clears. Either order exhausts the sole lookup path on the original charge.](../assets/entry-replays/harness/03-acbdb52d6c.svg)
-
-## Verify and close
-
-When candidate and matching settlement are committed, a controller with a live claim can check the immutable verification basis before D. Local checking and verdict publication leave the run head and charges fixed. Delay preserves the key for retry or recovery. The store admits the canonical verdict only at the live runnable head against that exact pending basis under a current claim before D. Compare the basis-keyed verdict receipt with the distinct admission record. B admits at most one candidate and one verdict for its exact basis.
-
-The store closes accepted only with an admitted exact pass and every required obligation settled. It checks the live revision, authority, and time before D. The receipt links the candidate, draft dispatch and manifest, e at v, matching settlement, predicate, and pass to the closing revision. Rejection preserves the candidate and ledger and leaves only incomplete closure.
-
-Before D, independent control can close at the current revision for authorized cancellation or committed exhaustion. Exhaustion accounts for eligible delayed evidence, awardable reservations, verdict application, and eligible transfer. At or after D, worker advances, acquisitions, and new awards fail. Independent control can close for deadline and end any active wait. The receipt accounts for obligations, dispatches, the candidate, and pending verdict application or an admitted verdict. Late evidence remains available for audit.
-
-| Changed prerequisite | First different outcome and evidence |
-| --- | --- |
-| A verdict first becomes available at D with a complete pending basis. | Admission is denied at the same head. Compare the verdict and deciding time with the deadline receipt, which records pending application. |
-| A pass commits before E, and acceptance is evaluated at E while D is ahead. | The old claim fails. Acquisition can preserve the pass for timely acceptance. If the run stays open to D, the deadline receipt can record the admitted pass. Compare denial, any acquisition, and the closing predecessor. |
-| Sole-candidate rejection commits before a prepared optional-review failure disposition. | Rejection stales the prepared disposition and makes a fresh one ineligible. Only stop advances. If review failure commits first, it preserves the basis for fresh rejection followed by stop. Compare both dispositions with the terminal predecessor. |
-
-The slot counts are design inputs and the successor predictions follow from the guards. A proposed local check would hold the dispatcher's definitive proof fixed and reverse the store order of parking and failure admission, then compare the award, checkpoint or denial, failure disposition, and terminal predecessor. The check remains unexecuted.
-
-
-![Publishing a pass leaves the run head fixed. The store can admit the exact pass before the deadline under a live claim and then close accepted if the closing guards hold. A verdict first available at the deadline leaves application pending for the deadline receipt.](../assets/entry-replays/harness/04-384c6530af.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/harness/03-dark.png">
+  <img width="640" src="../assets/harness/03-light.png" alt="Each row shows the same ten requests. Seven guides go live in both. The harness verifies six if it closes at timeout and seven if it accepts the delayed receipt for P8 before 60 seconds.">
+</picture>
 
 ## References
 
-- Environment observations enter the context for later reasoning and action. [ReAct, arXiv v3, §2, Figure 1 panel 1d, and §3.2](https://arxiv.org/html/2210.03629v3#S2)
-- Configuration, events, and guards determine enabled transitions. Nested completion generates an event, and top-level completion halts the processor. [SCXML 1.0, W3C Recommendation, §§3.7 and 3.13 and Appendix D](https://www.w3.org/TR/2015/REC-scxml-20150901/)
-- The first true JSONata choice determines the next state and transfers configured output or the current input. [Amazon States Language, Choice State and November 22, 2024 history entry](https://states-language.net/spec.html#choice-state)
-- Temporal maps commands to persisted events, checks regenerated commands against history during replay, and resumes at the recorded event boundary. [Temporal Event History, lines 31 to 35](https://github.com/temporalio/documentation/blob/efbc324ecbb15d133be58834747a06feeac8e2c6/docs/encyclopedia/event-history/event-history.mdx#L31-L35), [Temporal Replays, lines 69 to 75](https://github.com/temporalio/documentation/blob/efbc324ecbb15d133be58834747a06feeac8e2c6/docs/encyclopedia/workflow/workflow-execution/workflow-execution.mdx#L69-L75)
-- Chubby expects the recipient of a protected request to validate its generation-bearing sequencer. [The Chubby Lock Service for Loosely-Coupled Distributed Systems, OSDI 2006, §2.4](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf#page=5)
-- The invariant method pairs an initial condition with preservation across transitions. [Proving the Correctness of Multiprocess Programs, 1977, §II, definition 3(c)](https://lamport.azurewebsites.net/pubs/proving.pdf#page=5)
+- [Run the example and seven checks](check_harness.py) with `python3 check_harness.py` beside [the tool simulation](check_loop.py) on Python 3.10 or later. The checks cover reassignment, timeouts, stale receipts, duplicate changes and the ten-request comparison. [One agent loop](one-loop.md#what-counts-as-done) shows the original timeout from the model’s point of view.
+- [Function calling, the tool calling flow](https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow) shows how the application executes a model’s request and supplies the result to a later call.
+- [gRPC status codes, version 1.75.1](https://raw.githubusercontent.com/grpc/grpc/v1.75.1/doc/statuscodes.md) explains why a timeout can follow a successful change.
+- [etcd transactions, version 3.6](https://etcd.io/docs/v3.6/learning/api/#transaction) shows how to compare stored values and versions in the same update. The publisher’s receipts and the deadline are assumptions of this example.
+- [The Site Reliability Workbook, What to Measure](https://sre.google/workbook/implementing-slos/#what-to-measure-using-slis) explains why a count taken only at the backend can miss requests.
