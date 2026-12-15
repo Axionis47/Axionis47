@@ -1,8 +1,20 @@
 # Latency and goodput
 
-Choose the highest tested offered rate that delivers enough verified results by deadline and keeps outstanding work within the declared limits. Token throughput can rise while verified goodput falls. Time the path to acceptance to locate deadline pressure, and track resource work through release to see what limits sustained load.
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
 
-[Back to the chapter](../README.md#the-model)
+<details>
+<summary>On this page</summary>
+
+- [Start with the offered run](#start-with-the-offered-run)
+- [Locate delay on the path to acceptance](#locate-delay-on-the-path-to-acceptance)
+- [Count misses and report the observed latency sample](#count-misses-and-report-the-observed-latency-sample)
+- [Order verifier work against closure and expiry](#order-verifier-work-against-closure-and-expiry)
+- [Count engine work through final release](#count-engine-work-through-final-release)
+- [Select the highest tested rate that passes](#select-the-highest-tested-rate-that-passes)
+
+</details>
+
+Choose the highest tested offered rate that delivers enough verified results by deadline and keeps outstanding work within the declared limits. Token throughput can rise while verified goodput falls. Time the path to acceptance to locate deadline pressure, and track resource work through release to see what limits sustained load.
 
 ## Start with the offered run
 
@@ -37,7 +49,6 @@ The capacity owner requires at least 80% timely attainment and 8 timely runs/min
 
 At every cut the offer and terminal histories give four open runs at 10 offers/min and eight at 20, with zero overdue and an oldest open age of 20 s at either rate. The resource snapshots give zero outstanding engine and verifier work at 10. At 20, both copies retain the same terminal outcomes, and one timed-out run per minute has an engine admission that lasts from offset 41 to 91 s. At each cut that admission is the only outstanding item and has been residual for 49 s. Goodput is 8 and 16 timely runs/min at 10 and 20 offers/min, respectively. Both rates attain 80% and pass the workflow limits. The residual engine count of one fails the whole-service test at 20, so 10 offers/min is the highest tested rate that qualifies for the whole service. One established breach settles failure. A missing cut leaves the rate undecided only while the missing evidence could change its verdict.
 
-
 ![The same ten offers appear at both reads. The two unresolved offers settle as one timely acceptance and one miss, yielding eight timely runs per minute over the original 60-second exposure.](../assets/entry-replays/latency-and-goodput/01-ee62a6c3b2.svg)
 
 ## Locate delay on the path to acceptance
@@ -60,7 +71,6 @@ Keep caller delivery and the one second from verifier start to commit fixed. At 
 
 All three miss with TTFT still at 4 s. Readiness, bind, queue exit, pass, and commit records distinguish the delays. If the grant instead expires at 79 s in the first arm, expiry first ends fresh authority at 79 s. The proposal at 84 s is refused and creates zero work. The expiry and refusal positions explain the missing acceptance endpoint. Applied coverage through 80 s settles the miss even if the run remains open.
 
-
 ![Caller TTFT stays at four seconds. At 74 s, the baseline starts service while the delayed arms are still waiting for proof, worker start, or binding. Their commits at 85, 81, and 81 s all miss the inclusive 80 s deadline.](../assets/entry-replays/latency-and-goodput/02-5df503bd7b.svg)
 
 ## Count misses and report the observed latency sample
@@ -80,7 +90,6 @@ Compare P and Q at the same ten offers per minute, workload, deadline, and follo
 
 The percentile uses valid observed offer-to-acceptance pairs, including late acceptances. Nearest-rank p95 selects rank `ceil(0.95 × sample size)` from sorted latencies. Report sample membership and cutoff. An empty sample has no percentile. A terminal timeout can settle a miss without supplying an acceptance timestamp, and a caller-only timeout can leave the run unresolved. For caller TTFT, report the dispatch population and the count with valid first receipts. Offer IDs, terminal winners, and endpoint pairs establish the reported populations. Q's verified sample is faster while its cohort falls below the outcome floor.
 
-
 ![At the same offered rate, Q produces more output tokens and has a lower observed p95, while timely goodput falls from eight to six runs per minute. Each bracket shows the offers that supplied a latency sample.](../assets/entry-replays/latency-and-goodput/03-adfde10d81.svg)
 
 ## Order verifier work against closure and expiry
@@ -99,7 +108,6 @@ The ledger commits acceptance from the exact pass if the terminal slot is open a
 
 **Charge recovery work.** Use two workers. The focal job binds and starts at 74 s in the initial arm and at 77 s in the replacement arm. It occupies one worker until 75 s or 78 s, respectively. In each arm, lose the response after the binding commits. Replay initial readiness at 74.1 s, or replay the initial rejection that authorized recovery and the replacement readiness at 77.1 s. The first repeated lookup recovers the grant or bind and creates zero additional episodes or starts. A peer ready at 74.2 or 77.2 s takes the free worker and commits one second later at 75.2 or 78.2 s, before its respective deadline of 75.5 or 78.5 s. If an extra start takes the second worker before the peer is ready and holds it until 75 or 78 s, both workers are busy until then. The peer starts at the first release and commits at 76 or 79 s. With the focal result timely and the remaining eight offers at six timely and two missed, the added work reduces attainment from 80% to 70%. A duplicate start violates episode uniqueness. A separately authorized hedge can incur the same cost with a valid extra slot. Check grants, bindings, actual starts, worker availability, and final releases. Join the peer commit and all other offers to their deadline evidence.
 
-
 ![Binding before failure leaves one queued residual job at 74.5 s. Moving failure or effective expiry ahead of the same bind attempt causes refusal and creates zero jobs. All three arms attain 80%.](../assets/entry-replays/latency-and-goodput/04-9aee9bbb2d.svg)
 
 ## Count engine work through final release
@@ -115,7 +123,6 @@ A physical item retires after final removal and release of every in-scope charge
 **Decide whether a target can admit again.** In the protected policy, a spent target returns the original admission disposition or a refusal with zero fresh work. Retain the spent disposition until effective exclusion covers every replay path, including copies observed before the admission decision. If authoritative state is unavailable, leave the delivery unresolved and withhold a fresh effect. A permitted readmission must get a distinct lifetime ID and remain charged through its own release.
 
 Replay the same target, generation, and incarnation at 43 s after the retained stop matched the 41 s admission and release completed at 42 s. The protected gate recovers the retired disposition or refuses the copy. A readmission policy first creates a second lifetime, immediately residual and outside the earlier one-shot stop. If it releases after 90 s, the counts are zero and one against the same zero limit. The deadline verdict stays a miss. If authority is unavailable at 43 s, the first decision is unresolved with zero fresh work. Recovery can return the earlier disposition, and the resource cut still needs applied coverage. If retention ends before the replay decision, the exclusion fence must already be effective. An admission during a gap would create the same residual effect as the readmission arm. Check the target, stop scope, release, fence and replay positions, any second physical admission, and the covered joint cut.
-
 
 ![An early retained stop can apply when the admission arrives. If removal happens at 42 s and release moves to 46 s, the engine charge still counts at 44 s and has retired by 47 s.](../assets/entry-replays/latency-and-goodput/05-36e1ad6c16.svg)
 
@@ -135,7 +142,6 @@ The analyst reports cohort rates or bounds, latency population and cutoff, token
 
 For a real workload, run a sustained sweep and test a suspected timing segment at matched load. Vary one driver and check the predicted change in the named interval, occupancy, and deadline outcomes. For example, if the verifier ready queue is the suspected limit, vary worker capacity and test whether ready wait and misses fall at the same offered load. These are proposed tests. Keep the same run contract and workload when relating the results to [demand per run](demand-per-run.md) and [self-hosted serving capacity](self-hosted-capacity.md).
 
-
 ![Ten offers per minute is the highest tested passing rate. At twenty, the residual admission at the covered 90 s cut settles failure even with the 150 s cut missing. Twenty qualifies if release clears every planned cut and all other limits pass.](../assets/entry-replays/latency-and-goodput/06-7c482a4386.svg)
 
 ## References
@@ -144,3 +150,7 @@ For a real workload, run a sustained sweep and test a suspected timing segment a
 - vLLM v0.11.0 defines process-local monotonic intervals, scheduling and preemption boundaries, frontend-arrival TTFT, and separate prompt and generation rates. See Interval Calculations, Engine Core Events, Interval Calculations vs Preemptions, Frontend Stats Collection, and Metrics Publishing - Logging. [vLLM v0.11.0 metrics design](https://docs.vllm.ai/en/v0.11.0/design/metrics.html#interval-calculations)
 - At vLLM v0.11.0 commit `b8b302cde434df8c9289a2b465406b47ebab1c2d`, `EngineCore.add_request` and `abort_requests` delegate to the scheduler, lines 199 to 231. The scheduler inserts into the queue and request map, skips absent finish lookups, and can remove an item from its queue ahead of deferred KV-block release and map deletion. See `add_request` through `_free_blocks`, lines 995 to 1057, and `_update_from_kv_xfer_finished`, lines 1153 to 1177. The note's stop retention and replay guarantees are design premises. [EngineCore](https://raw.githubusercontent.com/vllm-project/vllm/b8b302cde434df8c9289a2b465406b47ebab1c2d/vllm/v1/engine/core.py) [Scheduler](https://raw.githubusercontent.com/vllm-project/vllm/b8b302cde434df8c9289a2b465406b47ebab1c2d/vllm/v1/core/sched/scheduler.py)
 - Little relates mean occupancy, entry rate, and residence time at a consistent boundary under stated hypotheses. The finite-cut results here follow from entries and retirements. See *Operations Research* 9(3), 1961, pp. 383 to 387, Equation (1), Theorems 1 and 2, and Discussion. [A Proof for the Queuing Formula: L = λW](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

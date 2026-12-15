@@ -1,6 +1,6 @@
 # Independent agents
 
-[Back to the architecture comparison](../README.md#agent-architectures)
+[Profile](../README.md) · [All notes](../notes.md) · [Architecture comparison](../README.md#agent-architectures)
 
 Workers run in parallel and hand their results to a merge step. Each branch can complete its assignment without waiting for another worker.
 

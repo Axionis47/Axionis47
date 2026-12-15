@@ -1,6 +1,16 @@
 # Request contract
 
-[Back to the chapter](../README.md#the-model)
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
+
+<details>
+<summary>On this page</summary>
+
+- [What must the caller fix and retain?](#what-must-the-caller-fix-and-retain)
+- [Seal the submission and check admission](#seal-the-submission-and-check-admission)
+- [Attribute outcomes and settle the operation](#attribute-outcomes-and-settle-the-operation)
+- [Reconstruct what the endpoint bound](#reconstruct-what-the-endpoint-bound)
+
+</details>
 
 ## What must the caller fix and retain?
 
@@ -26,7 +36,6 @@ The reference requires exact reconstruction of `A`'s submission and attribution 
 
 Acceptance requires a correlated completed classification that passes the application schema and required-input checks. For the successful reference trace, stipulate a completed receipt and an attempt-bound record of the ordered input at generation handoff. The verifier uses that record to check the authorized ticket and policy versions. Local attempt closure can leave remote facts unresolved. A result can remain eligible while its evidence is pending, even after the last slot is spent. The operation closes on committed acceptance, a binding explicit stop, expiry, or exhaustion of all eligible result paths.
 
-
 ![Attempt A sends ordered inline input and declared controls through its sole handoff. Its manifest can establish the exact submission and still leave effective fields unresolved.](../assets/entry-replays/request-contract/01-e716bd4ccc.svg)
 
 ## Seal the submission and check admission
@@ -43,7 +52,6 @@ Declare the controls the application requires and the bound contract supports. O
 
 The endpoint hands a request to generation only when its prepared configuration satisfies the binding capability and overflow rules. Add optional material so `n` rises from `L` to `L + 1`, keeping the supported response mode, model, tools, output configuration, and gate conditions fixed. Both candidates can spend a slot at handoff because the local size estimate is nonbinding. The prepared count changes first at the endpoint. The fit check passes at `L`. With truncation disabled, the endpoint rejects `L + 1` before generation. A correlated HTTP 400 with an overflow diagnosis supports assembling a smaller request that preserves required items, provided the operation can authorize another handoff. The reference has spent its only slot. A bare 400 establishes the bad-request category. With supported automatic truncation, the endpoint can admit the request after dropping beginning items. If a required item is dropped, the classification is ineligible. Evidence of the retained sequence and the verifier record settle that branch. [Truncation rules][controls] · [HTTP error mapping][errors]
 
-
 ![Both candidates spend the only handoff slot. With truncation disabled, the endpoint admits the request at L and returns a diagnosed overflow error at L + 1 before generation.](../assets/entry-replays/request-contract/02-cb1d9822db.svg)
 
 ## Attribute outcomes and settle the operation
@@ -55,7 +63,6 @@ The verifier checks response status, typed output, schema, and evidence of the r
 A redirect, retry, input repair, or tool continuation creates a successor candidate with a fresh ID, a predecessor link, and a recorded reason. The caller can issue a follow-up explicitly or let the client propose it if every actual handoff goes through the same gate. Give `A` a same-origin 307 with an authorized new path and a replayable JSON body. The first changed observation is `A`'s redirect and `Location`. HTTPX can construct a second POST to the new path. Redirect following has its own control independent of SDK retries. Following disabled leaves one handoff. With guarded following and no slots left, the gate denies the second handoff. With a slot available, `B` still needs its own captured envelope and live authorization before the cutoff. A retry reaching the gate at `D` is denied even with a slot. Per-hop envelopes, the redirect receipt, and the gate ledger distinguish the branches. [SDK retry and redirect settings][sdk] · [HTTPX redirect construction][redirect] · [HTTPX send path][send]
 
 The controller accepts at most once, using a correlated, verified result from an eligible attempt while the operation is open and the commitment clock is strictly before the acceptance cutoff. With the last slot spent and the same verified result ready, move the serialized terminal write from one tick before `D` to exactly `D`. Under the shared cutoff the first terminal difference is expiry in place of acceptance, even with the timer callback queued. A later, predeclared acceptance cutoff can allow the earlier handoff's result to settle at `D`. Both policies bar new handoffs at `D`. The verifier record, live clock, open-state check, and winning write settle the comparison. HTTPX reads the nonstreaming body before returning, and its read timeout bounds the wait for a chunk. The operation controller enforces its own absolute cutoff. [HTTPX send path][send] · [HTTPX read timeout][timeout]
-
 
 ![Under the shared cutoff, the controller accepts the same eligible result one tick before D and records expiry at D, even if the timer callback is queued.](../assets/entry-replays/request-contract/03-02fbc1ca95.svg)
 
@@ -75,7 +82,6 @@ The visibility of `A`'s addition moves across `B`'s bind. The first changed succ
 Keep authorized snapshots or retain immutable version identities with an authorized recovery path. Withdraw lookup access to a schema revision while leaving its ID and digest available. Recovery is the first step that differs. An accessible snapshot can supply the bytes. A failed lookup leaves claims requiring those bytes open, while a captured reference literal still establishes what was submitted. Exact-input claims preserve order, roles, typed content, and linkage at the claimed boundary. Attribute each resolution, prepend, or trim to the preparation that performed it.
 
 Recheck an unresolved field when attributable historical evidence arrives. A late completion can refine `A`'s disposition, and the winning operation decision remains stable. If an omitted sampling setting has no record of its original effective value and no applicable binding guarantee, its effective equality remains open even after successful acceptance. Limit reconstruction claims to recoverable fields under the declared rule and evidence applicable to the original attempts. Retain the original response as evidence of the observed output. Matching effective requests leaves equality of a new sampled output open. The historical Chat Completions seed example describes best-effort consistency for its own controls. [Response record][response] · [OpenAI Cookbook seed example][cookbook]
-
 
 ![With B’s envelope fixed, an addition visible after B binds still leaves B at L. If the same addition is visible before binding, B uses the updated sequence and fails fit before generation.](../assets/entry-replays/request-contract/04-e5fc91db0e.svg)
 
@@ -107,3 +113,7 @@ Recheck an unresolved field when attributable historical evidence arrives. A lat
 [send]: https://github.com/encode/httpx/blob/0.28.1/httpx/_client.py#L839-L946
 [timeout]: https://github.com/encode/httpx/blob/0.28.1/docs/advanced/timeouts.md#fine-tuning-the-configuration
 [cookbook]: https://github.com/openai/openai-cookbook/blob/fa9fd04e9c976a7f7d0127fe2fb33318b2db10a8/examples/Reproducible_outputs_with_the_seed_parameter.ipynb
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

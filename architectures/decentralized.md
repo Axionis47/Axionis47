@@ -1,6 +1,6 @@
 # Decentralized agents
 
-[Back to the architecture comparison](../README.md#agent-architectures)
+[Profile](../README.md) · [All notes](../notes.md) · [Architecture comparison](../README.md#agent-architectures)
 
 Peers exchange findings and challenge claims directly. A protocol determines when they have enough evidence to stop and how they record unresolved disagreement.
 

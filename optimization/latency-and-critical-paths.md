@@ -1,6 +1,17 @@
 # Latency and critical paths
 
-[Back to Optimization](../README.md#optimization)
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](README.md) · [Profile section](../README.md#optimization)
+
+<details>
+<summary>On this page</summary>
+
+- [Define the run and its acceptance rule](#define-the-run-and-its-acceptance-rule)
+- [Separate work, span, and elapsed time](#separate-work-span-and-elapsed-time)
+- [Apply the same start and deadline rules](#apply-the-same-start-and-deadline-rules)
+- [Move only eligible join work earlier](#move-only-eligible-join-work-earlier)
+- [Controlled measurements](#controlled-measurements)
+
+</details>
 
 Which event can bring delivery of the same verified result forward? The workflow designer can move eligible join work earlier, and the resource owner can let ready branches overlap. The gain depends on whether a prerequisite, a shared slot, or a delay in handing off or acting on evidence controls acceptance.
 
@@ -24,7 +35,6 @@ The budget is one admitted run on an otherwise idle pool, with one attempt per r
 
 To beat the reference, the verifier must commit the same valid result before 8 seconds using both required receipts and the same validation rule. Missing evidence keeps dependent work pending. Acceptance or confirmed terminal failure must bind before 15 seconds to close the run. An open run at or after 15 seconds can close only as incomplete due to expiry. Closure releases unused grants. Running reservations remain occupied until matching service end or confirmed cancellation.
 
-
 ![Both branches start at admission. B’s receipt leaves J pending at 4 seconds. A’s receipt completes the pair at 6, and the verifier accepts at 8 with the final attempt, both receipt IDs, and passing validation.](../assets/entry-replays/latency-and-critical-paths/01-8fc74b38b7.svg)
 
 ## Separate work, span, and elapsed time
@@ -43,7 +53,6 @@ The reference requires 12 slot-seconds of service. Its span is `max(6, 4) + 2 = 
 
 The resource owner can configure two slots for the roots or make them share one. With one slot the first change is at admission. B stays ready without a grant. A's release at 6 permits B to serve from 6 to 10, then J accepts at 12. The service span stays at 8 seconds and the work at 12 slot-seconds. B's 6-second wait consumes 2 seconds of slack and adds 4 seconds to delivery. Match B's block to A's occupancy and release, then B's grant and start and J's acceptance. If overlap changes service durations, measure those durations before applying the fixed-duration comparison.
 
-
 ![Both schedules require 12 slot-seconds and have an 8-second service span along A and J. With two slots, J accepts at 8 seconds. With one slot, B’s 6-second capacity wait consumes 2 seconds of slack and moves acceptance to 12.](../assets/entry-replays/latency-and-critical-paths/02-a3ca1456f1.svg)
 
 ## Apply the same start and deadline rules
@@ -55,7 +64,6 @@ The authority checks the live disposition and its clock at every terminal bind. 
 Suppose the last receipt becomes usable at 14.9 seconds and the scheduler grants J a slot immediately. Change only J's start request from 14.9 to 15. Expiry binds first, releases the unused grant, and leaves the declined start with no service interval. Match cancellation, release, and decline to the original reservation ID. If the start binds before 15, the reservation stays occupied until matching end or confirmed cancellation. A join result presented at 15 also encounters expiry first if the run is still open.
 
 Hold the observation of a valid terminal failure at 14.99 seconds and move only its bind to 15. A bind before 15 yields failure. At 15 the first different successor is incomplete due to expiry, even with the timer pending. The earlier observation cannot change the deadline rule. Check its timestamp, the bind time and order, the single terminal record, and any matching reservation settlements.
-
 
 ![J receives reservation rJ at 14.9 seconds. A start at 14.9 opens service and keeps the slot occupied until matching service end or confirmed cancellation. Moving only the request to 15 makes expiry bind first, release the unused reservation once, and leave the declined start without a service interval.](../assets/entry-replays/latency-and-critical-paths/03-3557a999f9.svg)
 
@@ -78,7 +86,6 @@ A delay in the verifier's selection alone can erase the gain. If both receipts a
 
 <a id="locate-the-controlling-wait"></a>
 
-
 ![Preparation runs from 4 to 6 seconds and releases its slot in both cases. At 6 seconds the controller processes deliveries already present in the input phase before cutoff closes it. With both receipts usable, a matching, compatible candidate processed in that phase enables acceptance at 7 seconds with 13 slot-seconds. Delivery after the phase closes leaves preparation unavailable. The full join accepts at 8 with 14 slot-seconds, including the completed preparation.](../assets/entry-replays/latency-and-critical-paths/04-3acca7c5d9.svg)
 
 ## Controlled measurements
@@ -93,7 +100,6 @@ The illustrative schedules follow from the stated durations and rules. DistServe
 
 In a proposed intervention comparison, hold offered inputs, load, admission policy, validation, and deadline fixed. Change the implicated boundary and report latency among verified runs, failure and expiry fractions over all offered runs, admission rejections, actual service consumed, and timing uncertainty.
 
-
 ![Both traces show B usable at 10 seconds and J accepted at 12. With one slot, B is ready at admission and waits for A’s slot release. With two slots and an A receipt prerequisite, B first becomes ready at 6 and gets an immediate grant. The earlier readiness, release, and receipt records distinguish the two waits.](../assets/entry-replays/latency-and-critical-paths/05-66b4bf0d63.svg)
 
 ## References
@@ -103,3 +109,7 @@ In a proposed intervention comparison, hold offered inputs, load, admission poli
 - OpenTelemetry Specification v1.49.0, Tracing API. [Specifying links](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#specifying-links) · [Add Events](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.49.0/specification/trace/api.md#add-events)
 - Lamport, *Time, Clocks, and the Ordering of Events in a Distributed System*, CACM 21(7), 1978. See The Partial Ordering and Physical Clocks, conditions PC1 and PC2. [Paper](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)
 - Zhong et al., *DistServe*, arXiv:2401.09670v3, 6 June 2024. [Section 6.3, Figure 10(a)](https://arxiv.org/html/2401.09670v3#S6.SS3)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)

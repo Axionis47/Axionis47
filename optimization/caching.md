@@ -1,6 +1,17 @@
 # Caching
 
-[Back to Optimization](../README.md#optimization)
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](README.md) · [Profile section](../README.md#optimization)
+
+<details>
+<summary>On this page</summary>
+
+- [From key match to eligible reuse](#from-key-match-to-eligible-reuse)
+- [Bind a key and control discovery](#bind-a-key-and-control-discovery)
+- [Carry the exact source to delivery](#carry-the-exact-source-to-delivery)
+- [Publish a fill under its actual revision](#publish-a-fill-under-its-actual-revision)
+- [Compare warm, cold, and changed requests](#compare-warm-cold-and-changed-requests)
+
+</details>
 
 Choose which work the current request can skip while meeting its revision, freshness, and access requirements. Replaying a complete answer can skip generation. Reusing compatible prompt blocks can skip part of prefill. Discovery, verification, and maintenance also consume work. A cache pays off when the eligible work it saves exceeds those costs for the same workload and accepted outcomes.
 
@@ -46,7 +57,6 @@ In the prefix arm, the controller claims its own proposal `P` and links it to th
 
 Success requires acceptance naming the exact delivery of 09:00 with its `r1` citation. The replay verifier traces that delivery back to `e1`. The prefix verifier follows the accepted delivery through the binding and result to the producing execution, its actual `r1` acquisition for `P`, and its covered first use of the named blocks. The cold arm must meet the same acceptance rule after full computation. Outcomes count by offer and physical work counts by operation.
 
-
 ![Replay skips answer generation. Prefix reuse skips prefill for the cached blocks and runs the remaining prefill and decoding. Cold runs the full computation. All three arms require acceptance of the exact 09:00 delivery with its r1 citation.](../assets/entry-replays/caching/01-d96b862fbb.svg)
 
 ## Bind a key and control discovery
@@ -62,7 +72,6 @@ Authorized submission spends the single lookup and registers the recipient, purp
 **Authority rounds.** A serial ledger or concurrent atomic reservations can enforce one shared cap. The ledger records each new valid debit once with its immutable scope while the exact target is live and the cap and deadline permit it. A matching retry retrieves the original disposition. A conflicting scope is rejected. The issuer sends the recorded inquiry once if issuance wins against target fencing, and the authority deduplicates by round ID and scope. The builder or gate records an admissible sample, effect coverage, definitive rejection, or a gap. Pending, denied, failed, insufficient, and fenced debits stay spent.
 
 Leave one debit for separate origin and scheduler scopes. Origin wins with a serial origin-first rule. The scheduler can win an atomic race. End the winning target before issuance and its inquiry is fenced, its debit stays spent, and the losing inquiry cannot issue. Assisted start then requires independent coverage. Abandoning a lookup handoff can likewise fence its exact inquiry while the decision stays open. Check the original cap, both scopes, the winning debit and fence, and the start or zero-resource disposition.
-
 
 ![With r2 effective and invalidation still unapplied, consuming r2 misses in the empty r2 partition. If r2 evidence arrives late and r1 remains admissible, the versioned r1 key can hit e1. On stable key K, L1 privately hits e1. The index then removes K’s mapping and advances its epoch. A fresh decision’s lookup L2 privately misses on K. L1’s resolution and any retained e1 keep their identities. The controller can read a permitted projection at covered handoff.](../assets/entry-replays/caching/02-73dd7c8e41.svg)
 
@@ -94,7 +103,6 @@ The delivery gate orders exact caller readability with binding liveness, effecti
 
 The intake or service records terminal nondelivery once when expiration, denial, or a stopping condition wins. Source-specific closure compares the current exact unbound claim. Closure fences pending request effects and unsent inquiries and preserves earlier effects and exact cleanup obligations. An offer opens at most one decision with at most one own start and one terminal disposition. The terminal receipt records order, reason, fences, and remaining obligations.
 
-
 ![With P’s blocks and allocation ready, P’s covered r1 acquisition permits assisted start, first block use, and allocation transfer. Substituting Q’s r1 receipt fails the proposal check. P can wait if it can still obtain its own acquisition before the deadline.](../assets/entry-replays/caching/03-a657c63ed9.svg)
 
 ## Publish a fill under its actual revision
@@ -104,7 +112,6 @@ The intake or service records terminal nondelivery once when expiration, denial,
 A strict current update requires the writer grant, equality of the original guard and the exact target's applied epoch, and equality of the actual acquired revision and the effective handbook revision at the mapping update. The index orders comparison, update, and disposition with the authorities, or uses an enforceable barrier covering all three facts through update. A sampled revision proves its own read order. The original guard retains its pre-exposure epoch. Commit once if the predicate holds, withhold on an established failed condition, or leave the attempt pending without an update if proof is missing. Record pre-update failure or fencing under the same ID. Reconcile an unknown acknowledgement under that publication ID. Request delivery and acceptance settle independently.
 
 Start with an empty current target at epoch `g1`, a guard captured before `r1` exposure, a result with actual `r1` lineage, and a continuing writer grant. Move effective `r2` before the update while invalidation is still unapplied. Once that order is established, the first changed successor is withholding on revision mismatch. Missing commit-time revision coverage leaves the attempt pending without an update. With `r1` still effective, applying `g2` independently defeats the guard on the empty target. Writer denial independently withholds. A separately permitted `r1`-specific write can commit under its own grant. Reverse the revision order and a covered `r1` update can win before `r2`. A later lookup can still find that lawful earlier mapping until invalidation, while strict delivery withholds on established mismatch. Close with publication, result, and acquisition IDs, original guard order, applied epoch, effective revision and writer grant through update, and the atomic disposition. An `r1` current update ordered after effective `r2` would falsify the publication rule.
-
 
 ![For an r1 fill carrying guard g1, either effective r2 or applied epoch g2 independently blocks a strict current update. Missing commit-time revision proof leaves the attempt pending without an update.](../assets/entry-replays/caching/04-4afd0cce94.svg)
 
@@ -122,7 +129,6 @@ For `N > 0` offers, `C` confirmed credits, and `U` unresolved potentially qualif
 
 The handbook traces and bounds are derivations. The matched comparison, audit, and engine-use receipt are proposed. The vLLM implementation shows how a recorded token match can precede a capacity rejection. The published SGLang ablation measures latency and throughput using a prompt-token hit rate on a tree-of-thought workload. The handbook comparison uses accepted reuse per offered stage and independently metered work.
 
-
 ![Move one warm token completion from before cutoff to exactly T. The window counts 59 warm tokens instead of 60. With cold work held fixed, cold minus warm rises by one token. Warm lifetime work stays at 100 tokens.](../assets/entry-replays/caching/05-c8a06929a8.svg)
 
 ## References
@@ -132,3 +138,7 @@ The handbook traces and bounds are derivations. The matched comparison, audit, a
 - With statistics enabled, `get_computed_blocks` records matched tokens. The capacity check in `allocate_slots` can reject before touching or attaching those matches. `free` delegates cleanup by request ID. [vLLM v0.13.0, KV cache manager](https://docs.vllm.ai/en/v0.13.0/api/vllm/v1/core/kv_cache_manager/)
 - Section 3 defines hit rate over prompt tokens. Section 6.3 and Figure 8(a) and (b) report performance as matched tokens are partially disabled on the tree-of-thought benchmark. Figure 8(c) compares runtime configurations. [SGLang, arXiv:2312.07104v2](https://arxiv.org/html/2312.07104v2#S6.SS3)
 - Section 3.2.1, proceedings page 388, describes a key-bound miss token the cache verifies at set and can invalidate on delete. It illustrates the applied write guard. The handbook's pre-exposure guard and commit-time revision predicate are design conditions. [Scaling Memcache at Facebook, NSDI 2013](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf#page=4)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)

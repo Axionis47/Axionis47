@@ -1,8 +1,21 @@
 # Serving and scaling
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [Choose the response boundary](#choose-the-response-boundary)
+- [Admit against the capacity the route needs](#admit-against-the-capacity-the-route-needs)
+- [Start and settle work at the shared dependency](#start-and-settle-work-at-the-shared-dependency)
+- [Preserve deadlines through cancellation and recovery](#preserve-deadlines-through-cancellation-and-recovery)
+- [Scaling under load](#scaling-under-load)
+
+</details>
 
 Keep admission and the initial response at ingress. Decide whether that response requires verification or can acknowledge a durable handoff. Both routes can contend for the same downstream capacity, so moving work to a worker changes when the caller hears back and where work can wait. A deadline promise depends on whether the whole route fits.
+
+**Related decisions** · [Demand per run](../model/demand-per-run.md) · [Internal inference](../model/self-hosted-capacity.md) · [Observability](observability.md)
 
 ## Choose the response boundary
 
@@ -77,7 +90,6 @@ Move the first usable B start to 0.560 s. Inline fit fails first because deliver
 
 For the original `[0.400, 0.900)` interval, suppose preparation can start at 0.200 s and next at 0.270 s. If claim can bind as late as 0.260 s, it can miss the first position. The full preparation and handoff allowances then give B entry at 0.410 s. The first changed admission decision is to withhold the deadline promise for that interval because `[0.410, 0.910)` exceeds it. Use the scheduler's absolute claim bound, preparation availability and acquisition order, and B's acquisition bound and calendar revision to establish whether a fresh interval fits `D`.
 
-
 ![At the 0.400 s B start, both routes fit. Before the reserved acknowledgment, ingress checks the joined activation and booking commit, the resolvable status key, and continuing fit. At 0.560 s, inline delivery misses R, while a clear converted hold can still support deferred verification by D.](../assets/entry-replays/serving-and-scaling/01-9667537541.svg)
 
 ## Admit against the capacity the route needs
@@ -95,7 +107,6 @@ Distinct live exclusions are disjoint per slot. Placement and unbooked awards ch
 Settle an unconverted hold early when the calendar can prove terminal pre-activation closure and earlier reuse matters. Use ordered expiry when the workload can tolerate the exclusion until cutoff. For the reference hold, set unused expiry at 0.600 s and order a fence before the 0.060 s activation. The first change is terminal closure, which defeats conversion and supports denial. The hold still excludes overlap until its own settlement. Early settlement lets a contender at 0.070 s check fit afresh. Expiry at 0.600 s leaves only 0.300 s in the original interval for a 0.500 s visit. Activation first converts the same ID and preserves acceptance. Fence before placement bars the hold. Check the admission winner and the separate conversion or settlement revision.
 
 A winning hold converts or settles unused once. An unused booking settles only with zero acquisition and every legal start closed. A visit retains protection through actual release. A pending start withholds reuse, even after an episode exits. The calendar orders settlement with placement, conversion, allocation and release. Recover an uncertain settlement before relying on reuse.
-
 
 ![A fence before activation allows denial. B’s early hold settlement lets a contender recheck sooner, while expiry at 0.600 s leaves too little of the original interval for a full visit.](../assets/entry-replays/serving-and-scaling/02-8c9ce0647c.svg)
 
@@ -120,7 +131,6 @@ With the reference attempt still open, order authorized episode-only removal at 
 Permanent non-start requires exact registration, zero acquisition and proof that every legal start has closed, including delayed entry, surviving transfer and allowable fit or safety alternatives. Acquisition and permanent non-start are mutually exclusive start dispositions. Non-start disposes of unused transfer and removes any still-open episode, while preserving registration and selection. An already removed episode contributes zero additional exits. A possibly bound or still-legal start leaves settlement pending. All-starts proof, transfer disposal and calendar settlement have separate records.
 
 Fresh publication requires actual ownership, a live unused grant, effective scope and safety, and an open matching effect in one snapshot. B commits publication, the originating receipt and grant consumption together. An effect settles with at most one publication and originating receipt. Prior settlement or definitive write closure seals unused competing scope. Actual release seals unused write authority and retires the visit exclusion before reuse. Release-first leaves an unpublished effect open. Publication-first preserves the originating receipt. Unconfirmed release gives zero availability credit. The verifier checks the report and receipt against the original predicate and counts at most one on-time acceptance per offer against its original `D`. At closure, record response and verifier dispositions independently and retain unresolved effect keys.
-
 
 ![Removing the eligible episode before evaluation produces episode_removed and leaves the attempt open. With the episode open and the reference award conditions met, acquisition consumes one permit and starts occupation.](../assets/entry-replays/serving-and-scaling/03-2cd26e91cb.svg)
 
@@ -147,7 +157,6 @@ For the retry probe, keep A1 and A2 on the deferred route with the original `D =
 | Same uncertainty plus an effective scope fence without transfer at 0.997 s | Known scope block at 0.997 s | Scope block with zero rights |
 
 With initial registration absence proved, the mixed arm has 10 ms registration-blocked, 15 ms eligible, 2 ms unresolved and 3 ms scope-blocked. Current known-block age is 5 ms in the revocation arm, zero in the uncertainty arm and 3 ms in the mixed arm. The effective revisions, complete episode history through the endpoint and exact journal key establish the result. Unreadable binding order or a missing reply calls for exact recovery. Final refusal with proved zero registration can remove a ready-only episode. A registered attempt still needs all-starts proof for permanent non-start. Lookup uses A1's originating receipt if publication won, or the unused-grant seal and relevant writer history if release won first.
-
 
 ![After old-path clearance, the first qualifying recovery proposal determines which work can proceed. Both paths continue under the original deadline.](../assets/entry-replays/serving-and-scaling/04-b7621851bd.svg)
 
@@ -179,7 +188,6 @@ Let only the fifth evaluation miss its supported tick and bind at 2.430 s instea
 
 [Capacity demand](../model/demand-per-run.md) · [Verifying a run](harness.md#what-counts-as-a-successful-run)
 
-
 ![The same arrivals face different worker preparation limits. With reference preparation and prompt B awards, the illustration holds four deferred offers upstream over two seconds. In the stated high-flow window, seven B entries and four acquisitions leave three additional waiting episodes over two seconds. The B ceiling remains two verified runs per service second.](../assets/entry-replays/serving-and-scaling/05-efbdbff78b.gif)
 
 ## References
@@ -189,3 +197,7 @@ Let only the fifth evaluation miss its supported tick and bind at 2.430 s instea
 - Finite-window opening work in Figure 8 and its worked example, plus job flow balance, visit ratios and bottleneck analysis in §4. [Peter J. Denning and Jeffrey P. Buzen, The Operational Analysis of Queueing Network Models, September 1978](https://cs.uwaterloo.ca/~ijdavis/teaching/2016winter/cs446/p225-denning.pdf#page=11)
 - Queue bounds, early refusal, absolute deadline propagation and cancellation propagation. [AWS Well-Architected Framework, REL05-BP04, 2022-03-31 edition](https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/rel_mitigate_interaction_failure_fail_fast.html), [Google Site Reliability Engineering, chapter 22](https://sre.google/sre-book/addressing-cascading-failures/#cancellation-propagation)
 - Published measurement. On ShareGPT with generated Poisson arrivals, DistServe measured 2.0 to 4.6 times vLLM's maximum per-GPU request rate at the 90% joint time-to-first-token and time-per-output-token target across three OPT models in its testbed. [Zhong et al., DistServe, arXiv:2401.09670v3, §§6.1–6.2, Table 1 and Figure 8](https://arxiv.org/html/2401.09670v3#S6.SS2)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

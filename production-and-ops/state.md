@@ -1,6 +1,17 @@
 # State and checkpoints
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [Define what the next transition consumes](#define-what-the-next-transition-consumes)
+- [Keep eligible work discoverable through intake](#keep-eligible-work-discoverable-through-intake)
+- [Check live conditions at each commit](#check-live-conditions-at-each-commit)
+- [Bind the owner's evidence before resolving the run](#bind-the-owners-evidence-before-resolving-the-run)
+- [Reconstruct the committed position and retain outcome evidence](#reconstruct-the-committed-position-and-retain-outcome-evidence)
+
+</details>
 
 Which state must be durable before the run can advance? Before releasing an approval request, commit the exact intent and a way for a replacement to find the work, including any slot already charged. Advance only from the live checkpoint, and resolve the operation with final evidence from the document service. These rules determine whether a crash strands eligible work, whether competing workers can both advance the run, and whether the reported outcome can be verified.
 
@@ -26,7 +37,6 @@ The run allows one initial dispatch slot and at most one explicit replay slot. A
 
 Acceptance requires committed settlement proving that `K` approved `D` from draft at `d7`, including the actual `d_result`, and no outstanding obligations. A later edit is compatible with that historical goal. Committed final no-effect settlement permits rejection. Before `T`, the controller waits for the proposal, eligible work or owner evidence needed at the current phase. At or after `T`, the store may close incomplete if qualifying settlement has yet to commit. Closure preserves the actual intent, charges and releases at stop and bars new releases. Previously released deliveries can still reach the service.
 
-
 ![The model observes run revision v and document revision d7 and proposes approval. The run store commits intent at v1, reserves a1 at v2 and releases it at v3. The document service commits approval and its receipt together. Losing the reply leaves both the release and receipt intact. A replacement verifier retrieves the receipt by full K while v3 is current. The run store binds it at v4 and closes accepted at v5.](../assets/entry-replays/state/01-84ca0942b2.svg)
 
 ## Keep eligible work discoverable through intake
@@ -43,7 +53,6 @@ Crash at `v2` before intake, with a replacement available before `T`. The scan f
 
 **Dispatch guarantees.** Admission starts with zero charges and releases. Every eligible initial slot remains discoverable until release or permanent ineligibility. Intent creates that path, reservation preserves it, and the scan or queue state supplies recovery evidence after worker loss. Each release consumes one charge for exact durable intent in an active run before `T`. The intake gate admits at most one release per attempt ID. The run admits at most two charged slots, with the second subject to the replay rules. Queue redelivery and duplicate intake preserve those bounds.
 
-
 ![With the outbox as the sole discovery path, a crash after the a1 charge tests whether a replacement can find the reservation. Deferred acknowledgment preserves redelivery and lets eligible intake commit one release. Early acknowledgment can strand a1 with one charge and zero releases.](../assets/entry-replays/state/02-2929d00077.svg)
 
 ## Check live conditions at each commit
@@ -53,7 +62,6 @@ Crash at `v2` before intake, with a replacement available before `T`. The scan f
 **Choose who can advance the run.** The store compares the live predecessor and expected phase in the transaction that publishes the successor. Shared advancement allows any otherwise authorized worker to compete. Exclusive advancement also compares the live holder and generation in the same write, including intent, charge, intake, settlement and closure. Rotate ownership from generation `h` to `h+1` while leaving the predecessor current. An otherwise eligible write can win under shared advancement. Under exclusive advancement, the tenure check rejects the former holder and a replacement with live authority can recover the same reservation. If takeover advances the run revision atomically, the old predecessor fails independently. Check the live tenure, comparison result and winning revision. At most one successor commits from each run predecessor. If intent beats a timeout candidate from ready `v`, the loser reloads and any later close preserves the actual pending history.
 
 **Decide at the service.** On delivery, the service serializes competing requests for full `K`. A new effect requires exact intent, an admissible identity, live draft status at `d7`, current permission and any applicable service-side fence. The service commits approval and its receipt together, recording the actual `d_result`. A duplicate can return a retained disposition. A denial for lack of permission covers one delivery. If permission returns, a delayed delivery can still apply while the other conditions hold. A former run holder's released item also faces the service's own checks. Changes in run tenure or replay time can invalidate intake, while changes in source revision, grant or epoch can invalidate a new effect. The failed check and the current condition from its owner determine whether to recover, refresh, reconcile or close. From the initial state with no disposition for `K`, live effect validation, atomic receipt publication and enforceable retirement permit at most one mutation for that full identity.
-
 
 ![The former holder submits a reservation while the predecessor and phase still match. With the other checks satisfied, shared advancement can commit the release. Exclusive advancement rejects generation h after tenure changes to h+1. The live holder can recover the same reservation.](../assets/entry-replays/state/03-4a2fd5f233.svg)
 
@@ -73,7 +81,6 @@ Now start at `v3` after the verifier reads the matching applied receipt for `d9`
 
 [Recovery after dispatch](recovery.md) · [Artifact evidence](artifacts.md)
 
-
 ![With K pending at v3 and the applied d9 receipt already read, the first commit determines the outcome. Timeout first records incomplete and leaves the receipt for late reconciliation. Settlement first binds the receipt at v4 and allows acceptance at v5. Both orders preserve one charge and one release.](../assets/entry-replays/state/04-4368e33466.svg)
 
 ## Reconstruct the committed position and retain outcome evidence
@@ -83,7 +90,6 @@ Now start at `v3` after the verifier reads the matching applied receipt for `d9`
 **Choose the retirement boundary.** With unique full identities, keep duplicate protection until the service can durably reject delayed requests for the old identity. With epoch-fenced reuse, carry the epoch in both requests and receipts and serialize retirement with effect commit. Retire an old identity after its delayed delivery first observes admissibility but before effect commit. The live service guard refuses a new effect, and the service can still return retained historical evidence. Reusing `k` in `g4` leaves retired `g3` inadmissible. A receipt for `(g3, k)` fails matching for `(g4, k)` at settlement and late reconciliation. Before reclaiming duplicate protection, verify the enforced rejection boundary and the availability of exact historical evidence. The boundary establishes future exclusion. The receipt establishes what happened earlier.
 
 The crash, expiry and race outcomes follow from the stated contracts. A proposed integration test would allocate `d8` elsewhere, drop the approval reply and verify that the replacement binds the service-assigned `d9` receipt before accepting.
-
 
 ![Retirement between the initial admissibility observation and effect commit blocks a new effect under (g3, k). A retained receipt can still establish that identity's history. It fails to match (g4, k) even when the short key is reused.](../assets/entry-replays/state/05-01c95e8bdf.svg)
 
@@ -96,3 +102,7 @@ The crash, expiry and race outcomes follow from the stated contracts. A proposed
 - Burrows describes recipient validation of a sequencer carrying the lock generation for potentially delayed requests. See Section 2.4. [The Chubby lock service for loosely-coupled distributed systems, OSDI 2006](https://static.usenix.org/events/osdi06/tech/full_papers/burrows/burrows_html/)
 - Lamport gives a method for checking an initial assertion and its preservation across steps. See Section II, Theorems 2 and 3. [Proving the Correctness of Multiprocess Programs, March 1977](https://lamport.azurewebsites.net/pubs/proving.pdf#page=6)
 - A top-level final state ends processing in SCXML. See Section 3.7 and Appendix D. [State Chart XML (SCXML): State Machine Notation for Control Abstraction, W3C Recommendation of 1 September 2015](https://www.w3.org/TR/2015/REC-scxml-20150901/#final)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

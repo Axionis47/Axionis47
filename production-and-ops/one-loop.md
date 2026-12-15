@@ -1,6 +1,22 @@
 # One agent loop
 
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [What can the model tell from its input?](#what-can-the-model-tell-from-its-input)
+- [Which paths can still reach the goal?](#which-paths-can-still-reach-the-goal)
+- [What can another generation settle?](#what-can-another-generation-settle)
+- [When does the next decision need the model?](#when-does-the-next-decision-need-the-model)
+- [Which path costs less?](#which-path-costs-less)
+- [What counts as done?](#what-counts-as-done)
+
+</details>
+
 “All links passed.” A language model sees that message alongside a request to publish revision B of a guide. Revision A is still live.
+
+**Continue** · [Problem first](../problem-first.md) · [Agent harness](harness.md) · [Tools](../wrapping-layer/tools.md)
 
 **Which revision passed?** One missing letter changes the next decision. If the report covers B, the agent can use it. If it covers A, publishing B would put an unchecked guide in front of readers.
 
@@ -133,3 +149,7 @@ The first missing fact was which revision passed. The last is whether B went liv
 - [ReAct, section 2](https://arxiv.org/html/2210.03629v3#S2) explains the connection between reasoning, actions and observations. The turn boundaries and action limits here are conventions for this example.
 - [Tool use in Transformers](https://huggingface.co/docs/transformers/en/chat_extras) shows the generated tokens, the decoded request, the function result and the next generation. [Function calling](https://developers.openai.com/api/docs/guides/function-calling/) describes the division of work between the model and the application.
 - [Status codes, version 1.75.1](https://raw.githubusercontent.com/grpc/grpc/v1.75.1/doc/statuscodes.md) explains how an operation can complete even if its caller receives a timeout.
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

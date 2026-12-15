@@ -1,6 +1,18 @@
 # Channels
 
-[Back to the chapter](../README.md#the-model)
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
+
+<details>
+<summary>On this page</summary>
+
+- [What may the receiver do with a message?](#what-may-the-receiver-do-with-a-message)
+- [Hold the bytes fixed](#hold-the-bytes-fixed)
+- [Release the request and authorize the effect](#release-the-request-and-authorize-the-effect)
+- [Which claims survive a handoff?](#which-claims-survive-a-handoff)
+- [Match returns to pending operations](#match-returns-to-pending-operations)
+- [Inspect a binding decision](#inspect-a-binding-decision)
+
+</details>
 
 A receiver needs to know which decisions each part of a delivery can support. An instruction can direct a model call, a proposal can become a candidate for execution, and an observation can supply evidence. The choice in this case is whether the harness can settle an operation on a verified executor receipt or must also verify that a reporter endorses that exact receipt. That choice determines whether a return with valid outcome evidence can settle the operation before the run closes.
 
@@ -36,7 +48,6 @@ After release, `X` issues observation `O` about `q` using the same bytes as `I`.
 
 In the reference run, `E` supplies an authenticated mapping that the ordered contract accepts for slot 2, `q`'s full key and its fixed request. `H` verifies the match, admits `R` and applies it while eligibility holds and strictly before `D`. Success is the single ledger update that applies `E`'s committed-label receipt to the original released `q` and closes its run. A timely eligible refusal closes the run as refused. At `D`, an open run closes incomplete. Cutoff wins ties at first release and terminal application. Closure withholds prepared work and retains released, unresolved work for any registered recovery.
 
-
 ![Binding transport acceptance releases q before D. After the adapter delivers X’s report and E’s receipt, H can admit the report while the receipt waits for an exact match.](../assets/entry-replays/channels/01-38f76fa04d.svg)
 
 ## Hold the bytes fixed
@@ -55,7 +66,6 @@ A dedicated typed route can bind role and revision through authenticated receivi
 
 **Role invariant.** Every admitted use binds the required claims to the actual part under effective policy. A new policy revision governs later checks, and prior records retain the revision they used. Projection, release and application each check the conditions for their own decision.
 
-
 ![With O’s bytes and X’s grant fixed, authenticated route context can supply the role binding. The shared route defers if it can recover the missing proof and rejects otherwise. Withdrawing X’s grant makes both routes reject report use.](../assets/entry-replays/channels/02-b9c6e0ec49.svg)
 
 ## Release the request and authorize the effect
@@ -73,7 +83,6 @@ Live evaluation uses current authority and resource state at the effect gate. Ve
 Lock the sample before evaluation and hold the revisions stable. The live gate refuses. The guarded path first records a deny assessment, then refuses with matching revisions and its refresh unused. With an eligible sample, change a guard after an initial allow. The first comparison records a mismatch and makes one refresh due. The same owner spends the refresh on a distinct assessment, and an eligible identical arrival joins that stage. A current refreshed allow enables the remaining comparison. A current deny or a completed refresh without current authoritative evidence produces refusal. A further mismatch also produces refusal. A current allow at the effect gate writes the label and terminal record atomically. Refusal leaves the sample unlabeled. The execution owner, assessment IDs, ordered revisions, sample state and terminal receipt distinguish these paths. Timely eligible application of the refusal closes `H`'s run as refused.
 
 **Effect invariant.** Each authenticated full key and fixed request has one execution owner and at most one terminal outcome. That owner alone can spend the refresh. Every write satisfies the current effect predicate at the atomic write-and-record event.
-
 
 ![With network send delayed past D, binding acceptance keeps q deliverable. At E, an initial revision mismatch makes one refresh due. An unfinished refresh leaves q pending. When it completes, E refuses on a current deny or missing current authoritative evidence. A current refreshed allow permits a final comparison. Matching revisions permit the atomic write and terminal record.](../assets/entry-replays/channels/03-24ed2a2ea2.svg)
 
@@ -98,7 +107,6 @@ Add verified assent covering the actual pair and both contracts can admit `R`. A
 
 Withdraw reporting eligibility before report admission and both contracts reject `O`. Independent receipt admission can still use the intact `E` proof, eligible carrier and exact match. With both parts admitted under valid assent, revoking the reporting or endorsement grant before application blocks gated application. Revoking shared receipt-use eligibility blocks either application. The pinned rule, scope of the proofs, separate attempt dispositions, ordered grants and application or cutoff record establish the outcome.
 
-
 ![A permitted delivery carries separate proofs of X’s report and E’s outcome. With an exact match for R, the endorsement-gated rule also requires X’s assent to this report and this receipt.](../assets/entry-replays/channels/04-1e9db383cf.svg)
 
 ## Match returns to pending operations
@@ -115,7 +123,6 @@ Ordered-only recovery requires a separate late admission with exact slot proof a
 
 **Return invariant.** Every terminal application settles one original released full key and fixed request at most once, using the verified executor outcome and the match and current permissions required by its pinned use. **Cutoff invariant.** An open run closes incomplete at `D` and keeps its recorded disposition after closure. Eligible late use can settle the original operation.
 
-
 ![An exact mapping can let H apply slot 2’s receipt before D while slot 1 is missing. If the mapping is delayed, registered direct late use can settle q2 while slot 2 stays held and the run stays incomplete.](../assets/entry-replays/channels/05-adbd3d9953.svg)
 
 ## Inspect a binding decision
@@ -125,7 +132,6 @@ A correlated run ledger can link `H`'s decisions to the authoritative transport 
 **Audit invariant.** Within retention and access scope, each binding decision is locatable by durable keys and identifies its basis. The release decision resolves to binding acceptance or recorded withholding. A terminal effect or refusal resolves to `E`'s record.
 
 These outcomes are derivations from the stated contracts. A proposed check, still unexecuted, would give two operations local ID `7` in different authenticated namespaces. For the first operation, record binding acceptance before `D`, delay acknowledgment and delivery until after `D`, and hold its ordinary return slot. Withdraw `X`'s reporting grant while keeping the registered direct late path eligible. The expected records are a rejected report attempt, one terminal update for the first full key, and a duplicate on replay. The second operation should remain pending, the first run incomplete and its slot held. Revoking late receipt eligibility before application should leave the first operation unresolved. Compare both registrations, acceptance and cutoff order, grant and attempt records, and receipt and ledger evidence.
-
 
 ![A durable run ID can locate H’s decisions when diagnostic export omits admission. If the executor link breaks, the operator can still reach H’s decision and identify the missing effect basis.](../assets/entry-replays/channels/06-3e92517578.svg)
 
@@ -140,3 +146,7 @@ The specifications illustrate roles, proof coverage and correlation. The labelin
 - Ordered response association on one HTTP/1.1 connection. [RFC 9112, §9.2](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.2)
 - Distinct signatures, coverage limits, verifier access to covered components and verification of a covered digest against the received content. [RFC 9421, §§4.3, 7.2.1, 7.2.8 and 8.4](https://www.rfc-editor.org/rfc/rfc9421.html)
 - Distributed trace identity and fragmented trace data under partial recording. [W3C Trace Context, §§3.2.2.3 and 3.2.2.5.1](https://www.w3.org/TR/2021/REC-trace-context-1-20211123/#trace-id)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

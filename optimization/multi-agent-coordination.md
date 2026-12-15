@@ -1,8 +1,21 @@
 # When to add another agent
 
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](README.md) · [Profile section](../README.md#optimization) · [Architecture comparison](../README.md#agent-architectures)
+
+<details>
+<summary>On this page</summary>
+
+- [Follow one task run](#follow-one-task-run)
+- [When to split an agent loop](#when-to-split-an-agent-loop)
+- [Release work from current evidence](#release-work-from-current-evidence)
+- [Recover evidence or close the run](#recover-evidence-or-close-the-run)
+- [Coordination costs by architecture](#coordination-costs-by-architecture)
+
+</details>
+
 Start with one loop that can overlap ready work. Give a second loop control of a branch when a matched comparison shows enough improvement in verified completion or earlier delivery to justify its cost. Extra local passes and faster branch responses matter only if they lead to timely acceptance at an acceptable cost.
 
-[Back to Optimization](../README.md#optimization)
+**Compare** · [Latency and critical paths](latency-and-critical-paths.md) · [Cost per successful task](cost-per-successful-task.md)
 
 ## Follow one task run
 
@@ -41,7 +54,6 @@ Each arm has six issued model dispatches, 12,000 counted tokens, and 30 seconds 
 
 Adopt the split if the lower bound at 30 seconds is at least **5 percentage points**, or if the lower bound at 8 seconds is at least **10 points** and the lower bound at 30 seconds is at least **−3 points**. Either route also requires at least one split acceptance and a reconciled split cost of **at most $0.05 per accepting receipt**. Divide all charges in an arm by its number of acceptances by 30 seconds, including charges from incomplete runs in the numerator. For this example, use the same rates in both arms, $0.00001 per counted token and $0.0001 per non-model service-second. Include startup, tool work, transfers, coordination, checks, and repairs. Report both arms' ratios and apply the ceiling to the split. These sample and threshold choices illustrate a proposed decision. The owner sets the values before collecting data for a deployment.
 
-
 ![Both findings for X pass locally on s1. The coordinator rejects the set because the scopes differ. Matching scopes can allow one accepting receipt when the other join guards hold.](../assets/entry-replays/multi-agent-coordination/01-aa4ab0f0bd.svg)
 
 ## When to split an agent loop
@@ -62,7 +74,6 @@ At nomination, the runtime checks requester authority and the artifact's origina
 
 Admit a fresh pair with exact verified A evidence required for B production. The first state difference is that B's producing instance starts blocked in both arms. Independent preparation can still overlap. A's dispatch, result, verification, delivery, and release precede B's producing issue. If all modeled B work waits and both arms pay `r` seconds for handoff and release, the same one-second split delay gives `15 + r` versus `16 + r`. The split needs another saving on the completion path or a gain in verified completion. Check initial readiness, actual overlap, A verification and release, B's producing manifest, and the terminal receipt. If timely A verification becomes impossible, the receipt must account for unresolved B.
 
-
 ![Both runs deliver exact A and B verification to their coordinator on the same dependency graph. In this worked case, delivery adds no waiting. The split issues B at admission, starts the join at 8 seconds, and accepts at 10. One loop issues B at 6 seconds, starts the join at 11, and accepts at 13.](../assets/entry-replays/multi-agent-coordination/02-31fd15afa4.svg)
 
 ## Release work from current evidence
@@ -74,7 +85,6 @@ The release gate checks the open run and deadline, admitted edge, requester and 
 In an edge-free annex case, the assigned B controller presents its exact delivery of the initial artifact. The follow-up gate checks the open run and deadline, the original initial-slot manifest under the current generation, binding and source, and the admitted trigger. Here the artifact must leave the policy question open and identify a resolvable annex for the bound item on `s1`. The first valid annex grant fixes the predecessor and locator and creates one ready successor. A matching current repeat returns that grant and instance. Each generation has at most one grant and successor for that slot. Issue and eligibility require the current grant and exact annex input.
 
 Remove the locator and the gate first denies the trigger, leaving the slot uninstantiated. If an A-backed B generation loses its binding evidence before a queued annex request, withdrawal first deactivates that generation. Restoring B for the same item under fresh A evidence leaves the old predecessor stale. If annex issue binds first, withdrawal retires the successor and its eligibility while its charge persists. Compare the exact delivery, grant or denial, generation history, producing manifest, and terminal receipt.
-
 
 ![During a coordinator delay, coordinator-only release leaves B blocked. A scoped delegate with its own exact delivery can request a release for the existing B instance. B issues with the current grant and exact A evidence in its manifest.](../assets/entry-replays/multi-agent-coordination/03-259e882364.svg)
 
@@ -105,10 +115,11 @@ At retry or rebind commit, the repair gate checks requester authority, deadline,
 
 Order a valid A1 and B1 join against withdrawal of A1 in the admission-backed edge case with replacement excluded. If the join commits first, its receipt binds and D1's outstanding hold settles separately. If withdrawal commits first, the release and affected eligibility are withdrawn, the issued instance retires, and B's binding survives with a vacant slot. The queued join then fails current lineage. If no other timely path remains, the incomplete receipt records unresolved B. A pending settlement can change token headroom, and the vacant slot still requires a permitted creation step. The ordered withdrawal and join, slot history, D1 manifest and hold, and terminal receipt distinguish the two orders.
 
-
 ![With an admission-backed binding, withdrawal before issue leaves I1 available for a fresh release. Withdrawal after D1 issues leaves a vacancy and preserves D1 accounting. Current A2 evidence, an admitted and timely repair, and a separate release can make I2 ready.](../assets/entry-replays/multi-agent-coordination/04-0d213a4097.svg)
 
 ## Coordination costs by architecture
+
+For two independent branches that can run at the same time, let `a` and `b` be their durations in seconds. Let `j` be the same final check in either design, and `h` the extra time on the critical path for handoff and coordination. Serial work takes `a + b + j`. A split takes `max(a,b) + h + j`. In this schedule the split saves time only when `h < min(a,b)`. If the second branch needs the first result, the overlap assumption fails.
 
 At every ledger commit, issued dispatches stay within six and settled usage plus outstanding holds stays within 12,000 tokens. Authoritative final usage within the enforced bound replaces its original hold once, including confirmed zero. A matching duplicate returns the recorded settlement. Failure, retirement, and closure preserve spent slots and outstanding holds. Suppose four settled issues total 11,500 tokens and a failed fifth holds 500. A sixth issue bounded at 300 projects 12,300 and fails. Settlement of the fifth at 100 lowers the projection to 11,900 on reevaluation. The fifth issue, hold, and settlement account for the change.
 
@@ -123,7 +134,6 @@ An eligible required or repair issue that crosses either floor consumes protecti
 
 **Published measurements.** Kim et al. report centralized and single-agent mean scores of 0.631 and 0.349 on Finance Agent, using a subset of 50 task instances, and 0.282 and 0.568 on PlanCraft, using a subset of 100. Table 5 reports 27.7 and 7.2 mean reasoning turns for these architectures across the trace analysis of 260 configurations on six benchmarks. Section 4.4 reports matched reasoning-token budgets and tool access for that analysis. Table 2 specifies a sequential single-agent configuration with a parallelization factor of one. The proposed comparison here lets one loop overlap ready work and measures acceptance from run receipts. The timing calculation is a derivation and the gate traces are symbolic predictions. [Kim et al., arXiv v3, §4, Table 5, and Appendix E](https://arxiv.org/html/2512.08296v3#S4) · [System definition and Table 2](https://arxiv.org/html/2512.08296v3#S3.SS1)
 
-
 ![All five spent slots persist. Replacing the failed dispatch's 500-token hold with 100 tokens of final usage moves the proposed sixth issue from 12,300 to 11,900 tokens, within the 12,000-token cap.](../assets/entry-replays/multi-agent-coordination/05-4049ec8167.svg)
 
 ## References
@@ -132,3 +142,7 @@ An eligible required or repair issue that crosses either floor consumes protecti
 - Delivering the last missing argument makes a waiting closure ready. The exact-evidence checks and recovery rules above belong to the proposed policy-task model. [Blumofe and Lisiecki, USENIX ATC 1997, *The Cilk language and work-stealing scheduler*, Figure 3 and `send_argument`](https://www.usenix.org/legacy/publications/library/proceedings/ana97/full_papers/blumofe/blumofe_html/node2.html)
 - An action policy can use the current observation and the preceding actions and observations. [Yao et al., *ReAct: Synergizing Reasoning and Acting in Language Models*, arXiv v3, §2](https://arxiv.org/html/2210.03629v3#S2)
 - Message passing and direction of work are distinct aspects of the studied architectures. [Kim et al., *Towards a Science of Scaling Agent Systems*, arXiv v3, §3.1 and Table 2](https://arxiv.org/html/2512.08296v3#S3.SS1) · [Results, Table 5, and Appendix E](https://arxiv.org/html/2512.08296v3#S4)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)

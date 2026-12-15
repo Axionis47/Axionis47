@@ -1,6 +1,16 @@
 # Bilevel optimization
 
-[Back to Optimization](../README.md#optimization)
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](README.md) · [Profile section](../README.md#optimization)
+
+<details>
+<summary>On this page</summary>
+
+- [Define the comparison before running it](#define-the-comparison-before-running-it)
+- [Compare designs under the intended search budget](#compare-designs-under-the-intended-search-budget)
+- [Turn inner outcomes into one nomination](#turn-inner-outcomes-into-one-nomination)
+- [Use independent evidence to decide whether to replace R](#use-independent-evidence-to-decide-whether-to-replace-r)
+
+</details>
 
 The decision owner must decide whether to keep incumbent R or replace it with a specific design and setting from A or B. If deployment tunes each design, compare the pairs its inner procedure produces under the intended work contract. Use a common feasible setting when the decision concerns that operating point. Development scores nominate a pair. Independent evidence determines whether it can replace R.
 
@@ -38,7 +48,6 @@ The journal checks the timely canonical admission, the exact freeze and its requ
 
 With eligible evidence, the journal accepts if all hard constraints pass and the candidate's acceptance loss is at least one point below R's. An eligible receipt that fails either test yields rejection. Both decisions can commit after D. The reference stipulates an acceptance loss of 5 for (A, y₀) and 6 for R, with all constraints passing. If an evidence gap remains, the comparison waits before D or closes as incomplete at or after D and names the gap. A journal outage leaves closure uncommitted. Rejection and incomplete closure retain R.
 
-
 ![A and B use the same two-dispatch procedure. Common development scoring nominates (A, y₀), and a separate paired test supplies the evidence the journal uses to replace R.](../assets/entry-replays/bilevel-optimization/01-bbf2f79b35.svg)
 
 ## Compare designs under the intended search budget
@@ -60,7 +69,6 @@ Each arm and run authorization binds at most one search ledger, and every ranked
 
 At three slots, the first added event is a charged y₂ dispatch in each arm after the same first two trials. A's inner loss improves from 2 to 1 while F rises from 5 to 7. Matched ledgers and development receipts establish the cap-specific reversal. Giving only B a third trial compares design and budget packages, with B at 3 and A at 5. Under a predeclared price of three loss points per dispatch, A at two scores 11 and B at three scores 12. A new nominee needs its own independent evidence. A proposed stability test would repeat both designs at each shared cap on pinned workloads with paired seeds and record differences in F, actual work, failures and reversals. [Lindauer and Hutter, JMLR 2020, §§3–4, practices 6, 7, 9 and 11–13](https://jmlr.org/papers/volume21/20-056/20-056.pdf)
 
-
 ![A wins at two dispatches per arm. At three, y₂ lowers the best observed inner loss for both designs, so both seal y₂. Common development scoring then gives B the win, 3 to 7.](../assets/entry-replays/bilevel-optimization/02-82513854c6.svg)
 
 ## Turn inner outcomes into one nomination
@@ -74,7 +82,6 @@ A diagnostic set supports conditional rankings or robustness only over its docum
 A proxy can determine ranking if current evidence establishes the required ordering and eligibility for the specified pairs and selection workload. Otherwise use common development scoring. In the reference f favors B 1 to 2, while F ranks A first. Lower only the stipulated F for (B, y₁) to 4. B's development receipt changes first and the signals agree on these pairs on this workload. If required alignment evidence is withdrawn, nomination waits unless another authorized current signal supplies the order. The pair and workload IDs, receipt or alignment evidence, and nomination record settle the comparison.
 
 When all required arms supply eligible pairs and the ranking rule yields one exact winner, the owner freezes that artifact against R with its ranking dependencies, isolation record and one evaluation authorization. A matching repeat returns the existing freeze.
-
 
 ![Canonical order nominates B. A deployable selector with allowance for both required scores nominates (A, y₁). Withdrawing A’s losing y₀ receipt makes the selector binding ineligible.](../assets/entry-replays/bilevel-optimization/03-3838f96f61.svg)
 
@@ -94,7 +101,6 @@ A clean recovery can verify the new generation only with positive evidence cover
 
 Published measurements illustrate the risk of letting selection influence evaluation. Across 1,000 synthetic kernel ridge regression realizations of 64 samples each, Cawley and Talbot found that the four-fold cross-validation estimate of mean squared error fell on average, while its numerically estimated test counterpart rose after an initial decline. In all thirteen benchmarks, selecting on the full design set before cross-validation yielded a lower mean error estimate than selecting within each fold. [Cawley and Talbot, JMLR 2010, §4 Figure 2(a) and §5.3 Table 8](https://jmlr.org/papers/volume11/cawley10a/cawley10a.pdf)
 
-
 ![At D, eligible evidence supports acceptance with the reference one-point gain and rejection with a half-point gain. Withdrawing a required ranking receipt after timely admission leaves the comparison incomplete at D if the gap persists, even with the passing gain.](../assets/entry-replays/bilevel-optimization/04-a9d6ab9a79.svg)
 
 ## References
@@ -105,3 +111,7 @@ Published measurements illustrate the risk of letting selection influence evalua
 - Common evaluation, resource curves, repeated seeds, confounder controls and end-to-end work. [Lindauer and Hutter, JMLR 21(243), 2020, §§3–4](https://jmlr.org/papers/volume21/20-056/20-056.pdf)
 - Candidate generation and search in Stages 1 and 2. [Khattab et al., DSPy, arXiv:2310.03714v1, §4](https://arxiv.org/html/2310.03714v1#S4)
 - Measurements of selection overfitting and evaluation bias. [Cawley and Talbot, JMLR 11, 2010, §4 Figure 2(a) and §5.3 Table 8](https://jmlr.org/papers/volume11/cawley10a/cawley10a.pdf)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)

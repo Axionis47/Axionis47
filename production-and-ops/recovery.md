@@ -1,6 +1,17 @@
 # Recovery after dispatch
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [Resolve the original operation before moving on](#resolve-the-original-operation-before-moving-on)
+- [Reconcile the original assignment](#reconcile-the-original-assignment)
+- [Guard fulfillment at enqueue](#guard-fulfillment-at-enqueue)
+- [Respond to remaining uncertainty](#respond-to-remaining-uncertainty)
+- [Route cancellation and account for earlier effects](#route-cancellation-and-account-for-earlier-effects)
+
+</details>
 
 A worker sends a reservation request, then loses the response. The restarted run must decide whether the reservation happened, whether another delivery is safe, and whether fulfillment can proceed. Recover the original operation's outcome first. A matching receipt can settle the reservation without sending it again. Until conclusive evidence binds, keep the operation and the work that depends on it visible.
 
@@ -38,7 +49,6 @@ Under cancel, the first ordered write combining the accepted route and bound ori
 
 At the limit of safe active progress, the run store cuts new grants and permits and records success, a supported wait, or stopped-unresolved work. An incomplete exit retains assignments, blockers, earlier grants, and spending. A receipt wait records its exact predicate with the cutoff. The scheduler must be able to rediscover current waits and recheck retained intake after missed signals or recoverable failures. Activation checks current authority and holds and preserves permanent closures. Without a supported activation path, the run stops unresolved and retains the outstanding work for authorized intervention.
 
-
 ![Inventory has committed reservation R. An accessible matching s6 receipt lets the run store bind k and make fulfillment eligible without a repeat. If the receipt is inaccessible and k remains unresolved, the fulfillment hold stays in place.](../assets/entry-replays/recovery-after-dispatch/01-c7c0f8955a.svg)
 
 ## Reconcile the original assignment
@@ -68,7 +78,6 @@ Remove stale-arrival rejection while a relevant delivery can outlive replay rete
 
 Now suppose final exclusion of `k` has bound and the reservation step is still required. Keep the expected assignment and exact replacement authority fixed and move an incomplete cutoff ahead of the replacement write. If the incomplete cutoff wins first, the inactive run fails the admission check even though the expected assignment still matches. Its checkpoint retains `k`, its exclusion, and the earlier lineage until an authorized activation permits a fresh decision. If replacement wins first, the exit carries the new assignment and its full lineage. The ordered cutoff and replacement result, the checkpoint with the retained assignment and exclusions, and any later authorized activation distinguish the two cases.
 
-
 ![The same Inventory operation k stays pending at v7. Grant a1 enters the issuance ledger, then Inventory commits R and receipt s6. The owner record survives the lost response. A crash before intake commits loses the independently delivered copy and leaves k unresolved without redelivery. A crash after intake commits leaves s6 recoverable for a current bind.](../assets/entry-replays/recovery-after-dispatch/02-43d67031ab.gif)
 
 ## Guard fulfillment at enqueue
@@ -78,7 +87,6 @@ The bound reservation receipt makes the unassigned fulfillment step eligible. In
 At first enqueue, Fulfillment checks active `R` and the effectiveness of `u1`, the version recorded on `r`, in its enqueue order. An enforceable protection covering both through first enqueue can supply the same guarantee. If Inventory's invalidation of `R` at `s7` takes effect before first enqueue in that order, Fulfillment refuses the delivery. Hold `R` active and move Fulfillment's effective revocation of `u1` before first enqueue instead. The first changed successor is again refusal, even if a newer authority version is effective by then. The refusal accounts for that delivery. The assignment stays open until conclusive evidence accounts for the whole operation. A covered duplicate can still recover an earlier guarded receipt. Compare the assignment, owner order or protection record, and attributable refusal or guarded receipt.
 
 Fulfillment commits an eligible queue entry and its guarded receipt together. Lose that response and recovery follows the admitted `r` or slot, using an authorized lookup, accessible receipt, or eligible covered replay. With no conclusive evidence and no safe replay, exit retains the open release assignment. At the close write, the run store checks the complete grant ledger through the cutoff and the lineage of each relevant assignment. For each bound identity, the owner record and replay contract must account for past deliveries and ensure that any remaining delivery can only replay the bound result or be refused. Conclusive evidence excluding an additional effect can satisfy the same check. Any predecessor must have final no-effect evidence. For example, keep the guarded enqueue receipt fixed and let an earlier release grant leave a delivery possible beyond Fulfillment's demonstrated replay protection. The close write records an incomplete exit with the grant and unresolved accounting unless other evidence excludes a second enqueue. The winning exit revision, issuance record, and applicable owner contract or exclusion record show whether success was justified.
-
 
 ![At first enqueue, Fulfillment checks that R is active and the admitted version u1 is effective. Earlier invalidation of R or revocation of u1 causes refusal of that delivery. The release assignment stays open until conclusive evidence accounts for the operation.](../assets/entry-replays/recovery-after-dispatch/03-c941bd14c6.svg)
 
@@ -93,7 +101,6 @@ For an automatic receipt wait, the scheduler reads the committed wait and rechec
 The evaluator proposes activation for that exact wait revision, disposition, route, assignment, and qualifying item. A scoped absence or failed read leaves the wait pending. The read consumes no wake. Ordered activation checks the current inactive responsible run, the matching wait and retained item for an automatic receipt proposal, interval limits, authority, and any hold. Only a winning activation consumes the current wake and opens an interval. An ordered workflow change can supersede or invalidate it. Missing authority or a live hold leaves a current wait pending. A stale proposal cannot consume a newer wait. After a lost reply, reload the winning interval or the still-current wait. Then revalidate the item before any active bind.
 
 For a proposed local check, accept cancel after the evaluator reads a fulfill wait and before activation commits. The first changed state is the invalidated fulfill wake. Its stale proposal opens no interval. If activation wins first and cancel then beats the fulfill bind, the controller must apply the current cancel rule. A current bind of retained `s6` can create one empty `q`. Inspect the intake item and provenance, exact wait and cutoff, activation and cancellation order, and winning bind or outstanding assignment. The wait remains recoverable across missed signals and failed proposals while it is current, qualifying intake remains accessible, and the scheduler revisits it once the stores are readable. These traces are deductions from the stated ordering, retention, and scheduling contracts. The proposed local check remains unrun.
-
 
 ![If s6 is captured first, the wait starts with a matching item. If the wait commits first, capture satisfies it later. A post-registration recheck can propose activation in either case once it sees both records. Winning ordered activation opens the next interval.](../assets/entry-replays/recovery-after-dispatch/04-da5165396a.svg)
 
@@ -119,7 +126,6 @@ After acceptance, a matching known key follows its recorded result. If the respo
 
 [Run state](state.md) · [Guardrail measurement](../evals-and-guardrails/guardrails.md#guardrail-measurement)
 
-
 ![With R confirmed and authority for reservation-only c fixed, an effective u1 fence and complete history showing no enqueue can clear the release blocker. If r enqueues first, the guarded receipt confirms a second effect. Reservation-only c is ineligible, and q stays open without an authorized plan for both effects.](../assets/entry-replays/recovery-after-dispatch/05-11af0d121c.svg)
 
 ## References
@@ -129,3 +135,7 @@ After acceptance, a matching known key follows its recorded result. If the respo
 - Malcolm Featonby, Amazon Builders' Library, 2020, printed pp. 3–4 and 6–8. Caller-scoped keys, atomic token and mutation recording, service-specific retention, and same-key intent validation support the replay comparison. [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Publisher PDF](https://d1.awsstatic.com/builderslibrary/pdfs/making-retries-safe-with-idempotent-apis-malcolm-featonby.pdf)
 - García-Molina and Salem, SIGMOD 1987, p. 250 and §4. A compensating transaction amends an earlier semantic effect and has its own recorded beginning and commit. [Sagas](https://sigmodrecord.org/publications/sigmodRecord/8712/pdfs/38714.38742.pdf#page=2)
 - Mike Burrows, OSDI 2006, §§2.4–2.5. Chubby describes recipient checks for delayed requests and rescanning after possible notification loss. Complete history through an effective fence, durable intake, and repeated evaluation of persisted waits are contracts of the reference design. [The Chubby lock service for loosely-coupled distributed systems](https://www.usenix.org/legacy/events/osdi06/tech/full_papers/burrows/burrows_html/#Node2.4)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

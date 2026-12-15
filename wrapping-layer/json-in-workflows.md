@@ -1,5 +1,9 @@
 # JSON in workflows
 
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](README.md) · [Profile section](../README.md#the-wrapping-layer)
+
+[One command evaluation](#one-command-evaluation) · [From bytes to a proposal](#from-bytes-to-a-proposal) · [Bind the effect and route its outcome](#bind-the-effect-and-route-its-outcome) · [Choose the proposal selector](#choose-the-proposal-selector)
+
 Which checks let a JSON command advance from received bytes to a confirmed write? A command can pass its schema while requesting the wrong action or naming an obsolete revision. A dispatched command can leave the controller without proof of its effect. Use parsing to admit a value, schema and typed binding to establish its structure, and the consumer to check task support and resolve the intended write. The resource owner enforces live conditions at the write. The controller uses evidence from each stage to decide whether to dispatch, refresh, reconcile, or close.
 
 ## One command evaluation
@@ -20,7 +24,6 @@ Code selects `billing` and produces `{"version":"v1","queue":"billing"}`. Ingres
 The run has one deadline, one initial slot, and at most one fresh slot after a supported stale disposition. Each slot gets one proposal and, with remote intake, at most one bounded validation request. Each dispatched operation gets one initial attempt and at most one recovery action. The reference uses status lookup. The controller ends new dispatch when it records a terminal run disposition or reaches the deadline. An authenticated preflight mismatch with a fenced no-release record, or a matching definitive owner `stale_revision` for the pending operation, closes the current slot. If authority, time, and the fresh slot remain, the controller enters `refresh_needed` and reserves that slot. If refresh is ineligible, either stale path closes the run as stale. Missing task evidence can close a slot as `needs_input`. Missing remote validation evidence closes it as `incomplete_intake` with no effect pending. At the deadline, the controller preserves the checkpoint and missing-evidence record for any unresolved effect.
 
 Use code when typed inputs determine the action. When a case note replaces the typed destination, compare a prespecified deterministic rule with a model-backed selector that may propose an eligible queue with its evidence reference or abstain. The same consumer checks task support in both arms, the controller retains release authority, and the same verified receipt is required for confirmation. Use model interpretation only if the paired test shows a prespecified gain in independently judged correct routes with matching receipts per admitted run.
-
 
 ![For C17, the same owner commit leads to two controller outcomes. An authenticated receipt matching k, C17, and the bound write by the deadline closes the slot and confirms the run. If receipt evidence is still missing at the deadline, the controller closes the slot and run and retains the checkpoint for unresolved k.](../assets/entry-replays/json/01-f5b35e620a.svg)
 
@@ -45,7 +48,6 @@ Add a second decoded `queue` member set to `technical`. Local ingress first reje
 The consumer checks the verified candidate against the delivered task and fixed policy, then binds a supported intent to the trusted target, principal, scope, and expected revision. If the producer, intake, or task check blocks the candidate, the controller closes and fences the slot before release. The producer disposition or stage diagnostic and no-release record justify a reason such as `invalid_payload`, `unsupported_version`, `unsupported_action`, or `needs_input`.
 
 **Faithful intent.** Every actionable candidate has one admitted interpretation under a known contract. Starting with an empty slot, the decoder checks names before occurrences disappear, the binder preserves meaning-changing presence through any translation, and intake acceptance verifies the exact slot and bytes before interpretation.
-
 
 ![The v1 partial contract carries field presence into the task check. Absent labels preserve the field. Explicit null or an empty array can pass shape validation and then block a queue-only command.](../assets/entry-replays/json/02-2c35825c8e.svg)
 
@@ -80,7 +82,6 @@ Refresh requires a prior slot that can no longer produce an effect. For `preflig
 
 **Stable operation.** Every attempt preserves the checkpointed intent, target, authority scope, and expected revision. A possible unresolved effect blocks replacement. The attempt history and qualifying no-effect evidence link any refresh to the original slot's disposition.
 
-
 ![Move the same rival write across preflight. A write before the read produces a mismatch and a fence before release. A write after a passing read leaves k eligible for dispatch, and a matching definitive owner stale result settles it after release.](../assets/entry-replays/json/03-0adc19c675.svg)
 
 ## Choose the proposal selector
@@ -93,7 +94,6 @@ Give both selectors the same note. “The payment page showed an error and I see
 
 For each arm and stratum, divide the runs with an independently judged correct action and a matching commit receipt by the deadline by all admitted runs. Count each run once, including abstentions, refreshes, retransmissions, and unresolved outcomes. Record refusals, malformed candidates, unsupported actions, wrong commits, owner rejections, elapsed time, and cost. Before the test, set a minimum worthwhile increase in the confirmed correct routing rate and limits on wrong commits, elapsed time, and cost. Adopt model interpretation for notes only if the measured gain meets that threshold within those limits.
 
-
 ![Both selectors see the same input within each stratum. Candidate bytes join before shared intake and the common task check. A technical proposal for a billing request can pass the enum and still be fenced before release. The proposed rate counts independently correct routes with matching receipts by the deadline over all admitted runs, including abstentions.](../assets/entry-replays/json/04-cc90717d88.svg)
 
 ## References
@@ -103,3 +103,7 @@ For each arm and stratum, divide the runs with an independently judged correct a
 - Coercion by input type and tracking fields supplied explicitly. [Pydantic v2.12.5 strict mode](https://raw.githubusercontent.com/pydantic/pydantic/v2.12.5/docs/concepts/strict_mode.md), [Pydantic v2.12.5 field tracking and `exclude_unset`](https://raw.githubusercontent.com/pydantic/pydantic/v2.12.5/docs/concepts/serialization.md)
 - Origin evaluation of conditional methods and acknowledgment of pending work. [RFC 9110, June 2022, §§13.1.1 and 13.2.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1), [RFC 9110, §15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
 - Historical schema-conformance conditions and limits. [Introducing Structured Outputs in the API, 6 August 2024, Safe Structured Outputs and Limitations and restrictions](https://openai.com/index/introducing-structured-outputs-in-the-api/#limitations-and-restrictions)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)

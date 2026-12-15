@@ -1,6 +1,8 @@
 # Artifacts
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+[Verify the artifact at the point of use](#verify-the-artifact-at-the-point-of-use) · [Verify origin and commit acceptance](#verify-origin-and-commit-acceptance) · [Follow a name that changed](#follow-a-name-that-changed) · [Keep inspection possible after execution](#keep-inspection-possible-after-execution)
 
 Which work products and records must remain inspectable to prove that stage B used the bytes verified for stage A? For an exact dependency, pin the verified revision and digest. Keep an authorized path to the bytes, the verdict and origin evidence that justified acceptance, and a receipt for B's actual use. A name change, interruption, or deletion can otherwise break the chain of evidence.
 
@@ -30,7 +32,6 @@ B's admitted attempt then receives the pinned handle and acceptance descriptor. 
 
 B has one initial attempt and at most one retry before the execution deadline. Retry requires authoritative predecessor no-use and a fence against its future first use. Inspection has a later deadline and its own recovery budget. Success requires authorized retrieval of the required generation or a permitted copy, an independent d₁ check, and matching verdict, origin, acceptance, and actual-use records. The controller closes execution as consumed on matching use evidence, rejected on definitive denial with no eligible path, or incomplete at the deadline with the gap recorded. Late authoritative evidence can settle an earlier event. Inspection remains due.
 
-
 ![The store finalizes A’s output, the acceptance authority pins v₁ and d₁, and B’s gateway checks and freezes the bytes. A stop before B’s first work read can leave a gateway journal. A stop immediately after the read leaves the durable use receipt.](../assets/entry-replays/artifacts/01-2dbc74a633.svg)
 
 ## Verify origin and commit acceptance
@@ -47,7 +48,6 @@ To commit, the acceptance authority checks that the handoff is open, the verdict
 
 Withdraw the shared publisher's grant after verification and that path first fails at commit. B can commit with its independent grant if staging was authorized when it occurred and the remaining guards pass. The grant revisions and authoritative commit or refusal settle the outcome. For a missing commit reply, the controller queries the acceptance authority by handoff ID.
 
-
 ![Both traces match the trusted digest d₁. Authentic provenance for a different execution fails the invocation check and blocks acceptance. The passing verdict can commit when the authority’s current guards pass.](../assets/entry-replays/artifacts/02-963abe0cee.svg)
 
 ## Follow a name that changed
@@ -61,7 +61,6 @@ If v₁ disappears after delivery, the unopened handle first fails at resolution
 Each disclosure requires current authority. At first use, the gate checks admission, current authority and policy, expiry, fencing, and the required proof path. A withdrawal ordered after delivery and before the work read first changes the outcome at the use gate, which records refusal under the effective grant or policy revision. Loss of the qualified proof mechanism before use also causes an ordered refusal. If the guards pass, the qualified executor starts the work read with the checked bytes and establishes its receipt at that boundary. The receipt must survive interruption under the strict terms. PROV-DM locates usage at the beginning of utilization. The coupling and durability conditions belong to this design. [W3C PROV-DM, Usage](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-usage)
 
 Cancellation or expiry fences later first use. The gate distinguishes prior use, definitive no-use, and an unresolved earlier outcome. The controller queries the use authority by acceptance and attempt IDs when the result is missing. A consumed disposition requires authoritative evidence of actual use matching the acceptance, B run, slot, attempt, source, and digest. A durable receipt can settle an earlier read after interruption, even if the controller receives it after the deadline. A fence alone bars future use. The controller retries only after authoritative no-use and fencing, within the deadline and budget. The controller links the execution disposition to the receipt, definitive denial, or unresolved prerequisite or attempt.
-
 
 ![After acceptance, the alias can resolve to v₂ while the pinned handle still resolves to v₁. The gateway blocks v₂ because its digest differs from d₁. When the use guards pass, B’s first read of the checked v₁ bytes establishes its receipt.](../assets/entry-replays/artifacts/03-1bbfa41f8d.svg)
 
@@ -79,7 +78,6 @@ If the direct path fails, the recovery owner can try an authorized alternative w
 
 [Context assembly](../wrapping-layer/context.md#assembly-and-dependencies) · [Memory scope](../wrapping-layer/memory.md#scope-and-lifetime)
 
-
 ![In the proposed restart check, v₁’s removal binds and the store’s response is lost. Across restart, v₁ stays excluded and c₁ stays protected. A c₁ removal waits and rechecks under serialization or is refused or deferred under a reservation.](../assets/entry-replays/artifacts/04-1e0281849a.svg)
 
 ## References
@@ -90,3 +88,7 @@ If the direct path fails, the recovery owner can try an authorized alternative w
 - Signature, subject, and expectation checks and placement of verification. [SLSA v1.2, Build: Verifying artifacts](https://slsa.dev/spec/v1.2/verifying-artifacts)
 - Completion of production and beginning of utilization, sections 5.1.3 and 5.1.4. [W3C PROV-DM, 30 April 2013](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-generation)
 - Compare, MultiOp, and TxnRequest describe guarded atomic updates to database state. [etcd v3.5.21 API schema](https://raw.githubusercontent.com/etcd-io/etcd/v3.5.21/api/etcdserverpb/rpc.proto)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

@@ -1,6 +1,6 @@
 # Single agent
 
-[Back to the architecture comparison](../README.md#agent-architectures)
+[Profile](../README.md) · [All notes](../notes.md) · [Architecture comparison](../README.md#agent-architectures)
 
 [Agent loop trace](../production-and-ops/one-loop.md)
 

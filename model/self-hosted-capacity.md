@@ -1,6 +1,18 @@
 # Self-hosted capacity
 
-[Back to the chapter](../README.md#the-model)
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
+
+<details>
+<summary>On this page</summary>
+
+- [Which serving resource binds?](#which-serving-resource-binds)
+- [Change the first binding guard](#change-the-first-binding-guard)
+- [Qualify cached work and match actual entry](#qualify-cached-work-and-match-actual-entry)
+- [Compare colocated and split service](#compare-colocated-and-split-service)
+- [Locate first-output delay](#locate-first-output-delay)
+- [Qualify the offered rate](#qualify-the-offered-rate)
+
+</details>
 
 ## Which serving resource binds?
 
@@ -48,7 +60,6 @@ At the offer level, success is authorized verification effective by 200 ms. At t
 
 Final handoff, decline, cancellation, terminal failure or deadline closes the applicable ingress and send authority in order. Processed local stop bars later selection. A returned model payload can still enter with stop pending if its entry guards hold. The reference serializes input, fit, return, entry and results with no overlapping forwards. Fit commits against one snapshot or rechecks. The scoped model path uses one unsplit, non-cascade FlashAttention forward with writes before dependent reads on each required layer and rank. Its cleanup control carries no connector or encoder-cache effects. Split setup and actual native READ entry each require certified time strictly before deadline. Unknown earlier effects fence conflicting work and reuse. Stock cuts use state immediately before the window boundary.
 
-
 ![R enters A’s queue at 5 ms and reaches the scan at 20 ms. Running room and 32 iteration tokens are available, but only one of the two needed KV slots is assignable. R stays waiting without a model invocation.](../assets/entry-replays/self-hosted-capacity/01-5fa56040c3.svg)
 
 ## Change the first binding guard
@@ -66,7 +77,6 @@ Add one assignable slot at A before R's 20 ms visit and the first difference is 
 Lower resident overlap can leave more KV room for each sequence or make the running cap the first guard. Raise the cap only if extra live sequences fit through context growth and improve tested timely capacity. Change the batch token allowance separately. In the fresh miss control with one slot, reducing allowance from 17 to 16 changes demand from two blocks to one and permits a chunk. An exhausted allowance can prevent reach entirely. More allowance helps when additional runnable positions fit. Compare extra passes, completed work and cohort outcomes before attributing the limit to workers.
 
 Wait for qualified release when slack permits or a supported victim would yield no useful capacity. In the reference, P-old dropping its reference at 30 ms leaves Q pinning X. If Q drops the last reference at 80 ms, X can supply a later visit once holds and old access close. In a sliding-window control, retire Q before R prunes their shared X and the prune can first qualify the slot. With Q still live, a running-path fit can fail and tagged FCFS can preempt an eligible tail. Preemption drops its references, resets computed progress and prepends the same attempt with its append history intact. Reassignment requires zero references, cleared holds, closed access and excluded old continuation. Unresolved access can withhold a slot after both references disappear. A zero-reference index entry can remain discoverable on the free list. Reassignment evicts the matching old binding, and a tagged whole-cache reset needs all non-null slots free. Verify prune, victim, retirement, closure and release order at the first subsequent fit.
-
 
 ![At the same reached visit, an extra protected slot leaves R short. An extra assignable slot on A lets R select positions 0–31.](../assets/entry-replays/self-hosted-capacity/02-d6d7e99773.svg)
 
@@ -90,7 +100,6 @@ At the actual model entry gate, entry first seals the exact visit grants to one 
 
 Retirement ends local eligibility and actual membership while preserving historical bind and invocation records. It opens any owed worker notice before a later payload can carry it. Workers match actual intake to the call identity, maps, sealed rights and input positions. The tagged runner applies finished-ID removal to cached and persistent state before its zero-token branch. Ordinary unscheduled removal can leave cached state. Consider a colocated payload carrying Q's finished ID and R's selected span, with no connector or encoder-cache notices. Moving R's revocation from after actual entry to between return and entry first excludes model service and leaves Q's notice owed. After proof of no earlier intake, the serial lane can deliver that same notice in a zero-position cleanup call. Close it with matched removal or fenced absence on every required worker. One unresolved worker leaves cleanup pending and the local ID fenced even after model charges and KV protection clear. Unknown earlier intake also fences standalone replay. Keep the terminal event, roster, payload, entry disposition and per-worker acknowledgments together.
 
-
 ![Both arms start after R selects using D’s named producer for Y. Actual joint entry can complete D’s generated input and R’s prompt input. Excluding D before return removes R’s span and leaves R with zero actual positions.](../assets/entry-replays/self-hosted-capacity/03-79a3d2df09.svg)
 
 ## Compare colocated and split service
@@ -109,7 +118,6 @@ Filling the last running slot first prevents reach. The ready marker stays unuse
 
 Processed input can change capacity before the serial scheduler fits work. A serviced tagged step checks unfinished membership or pending finished IDs, returns a schedule, invokes the executor and consumes results. The connector-only path can start loads and poll with zero model positions. A source worker can emit a send marker on a serviced notification or expiry poll. Elapsed expiry alone establishes no serviced poll. The executor aggregates configured send contributions, and the tagged scheduler frees the existing retained entry when it consumes finished-sending. The proposed release requires evidence excluding future launch and resolving earlier access. Keep the generation spent and the exact lifetimes protected while closure is unknown. Match the processed input, actual poll, aggregate, retained entry, fences, drain and allocator release to locate the first fit or stock cut that sees the change. [vLLM v0.11.0 NIXL connector, lines 375–414 and 957–1209](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py)
 
-
 ![At a fixed accelerator budget, split service adds a receive and can keep source capacity held. With setup committed and the other entry guards satisfied, native READ can launch at 199 ms. The deadline blocks launch at exactly 200 ms and at 201 ms.](../assets/entry-replays/self-hosted-capacity/04-70f17b8603.svg)
 
 ## Locate first-output delay
@@ -126,7 +134,6 @@ Engine stamps retain their metric definitions. As a derivation, take queue, firs
 
 With higher caller first-content latency and aggregate utilization alone, attribution stays open. In a proposed worker-limit test, keep placement, running room, KV fit, iteration allowance, required transfer, read authority and actual entry feasible. In one arm increase sustained runnable prompt demand at comparable generated-input and context work. In a second arm increase sustained runnable generated-input demand at comparable prompt and context work. Compare the joint completed prompt and generated-input rate pair over the same elapsed window in each run. A plateau in the stressed phase with occupied worker service and the other phase's completed rate comparable supports a worker limit for that mix. Equal aggregate utilization and prompt rates can coexist with different generated-input backlogs. Match generated-input completions, forward intervals and verified outcomes to distinguish those cases. In a separate scheduler test, if increasing an exhausted iteration allowance raises completed prompt work when added positions fit and generated-input and context work stay comparable, the allowance was limiting service.
 
-
 ![Moving the receive report from 40 to 60 ms moves caller parse from 58 to 78 ms when selection follows readiness. With reach held to 70 ms, both arms parse at 83 ms.](../assets/entry-replays/self-hosted-capacity/05-81edfc0332.svg)
 
 ## Qualify the offered rate
@@ -141,7 +148,6 @@ In the proposed finite sweep, compare each scored cut with the first opening cut
 
 Use the highest tested passing rate. In the reference, an extra qualified owner-local slot changes fit first. Whether memory, concurrency, batching or replication raises [deadline goodput](latency-and-usage.md) depends on later fits, actual service and the same cohort and stock tests.
 
-
 ![Both arms offer 10 requests/s and attain 95%. With zero growth tolerance, the delayed-release arm first fails just before 10 s when held-slot stock reaches one. A bound of (0, 1) at that cut leaves qualification pending absent another proved breach.](../assets/entry-replays/self-hosted-capacity/06-9ca1e4bd99.svg)
 
 ## References
@@ -153,3 +159,7 @@ Use the highest tested passing rate. In the reference, an extra qualified owner-
 - vLLM v0.11.0. [Serial engine](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/v1/engine/core.py), lines 249–266 and 656–702. [GPU model runner](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/v1/worker/gpu_model_runner.py), lines 480–516, 865–975, 1073–1099 and 2035–2049. [FlashAttention backend](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/v1/attention/backends/flash_attn.py), lines 443–505.
 - vLLM v0.11.0. [NIXL connector](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py), lines 259–414 and 957–1209. [Connector-only runner path](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/v1/worker/kv_connector_model_runner_mixin.py), lines 58–110. [Worker output aggregation](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/distributed/kv_transfer/kv_connector/utils.py), lines 109–160.
 - vLLM v0.11.0. [Metrics design](https://docs.vllm.ai/en/v0.11.0/design/metrics.html#engine-core-events), Engine Core Events and Interval Calculations vs Preemptions. [Metrics collector](https://raw.githubusercontent.com/vllm-project/vllm/v0.11.0/vllm/v1/metrics/stats.py), lines 104–161.
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

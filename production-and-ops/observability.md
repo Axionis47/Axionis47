@@ -1,8 +1,12 @@
 # Observability
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+[Instrumenting the harness](#instrumenting-the-harness) · [Evidence references](#evidence-references) · [Authorization and owner outcomes](#authorization-and-owner-outcomes) · [Tracing and causality](#tracing-and-causality) · [Metrics and alerts](#metrics-and-alerts)
 
 Which records let a reviewer reconstruct a run and identify the first failure that affected its verdict? An optional branch can report an error before the required branch reports success. For a decision that must be auditable, retain the application request at handoff and the evidence the decision consumed. Start the investigation at the terminal record and follow its required inputs back to their producers.
+
+**Related decisions** · [Retrieval and RAG](../wrapping-layer/knowledge/retrieval.md) · [Artifacts](artifacts.md) · [Recovery after dispatch](recovery.md)
 
 ## Instrumenting the harness
 
@@ -28,7 +32,6 @@ The budget permits one model call with one transport attempt, one effect attempt
 
 Gate binding, release, effect invocation, and receipt admission require an open instance strictly before `D`. An admitted definitive denial or rejection for `A` fails the decision. A pending `A` waits while progress is possible and closes incomplete at `D`, or earlier if the sole call ends without a usable proposal. A timely admission remains eligible if its evaluation callback is delayed. An invoked operation can settle at its owner after closure.
 
-
 ![Follow run r from call c to the two owner outcomes. Rule g3 accepts when the verifier admits the matching commit receipt for required slot A before D. If A is still pending at D, g3 closes incomplete.](../assets/entry-replays/observability/01-6b21381b47.svg)
 
 ## Evidence references
@@ -45,7 +48,6 @@ If the delivered copy of `e7` expires, the manifest's direct lookup first misses
 
 Disclosure requires authority valid at release. If revocation takes effect after a preliminary access check, current authority first yields denial or permitted metadata. A grant valid through release can still permit content within its scope and revocation terms. Metadata can support provenance and triage while content-level verification remains open. Retain the historical object identity where permitted, the effective grant and revocation order, the disclosure decision, and any comparison actually performed.
 
-
 ![When the delivered copy of e7 expires, authorized recovery can still supply the missing content. Verification requires a full comparison match and the actual handoff for the same attempt. A lookup miss without a recovery path leaves a gap.](../assets/entry-replays/observability/02-c7622bffe3.svg)
 
 ## Authorization and owner outcomes
@@ -59,7 +61,6 @@ An authorized invocation binds one actual attempt to the exact operation, target
 A new mutation for `kA` requires the authoritative target revision immediately before mutation to equal the expected revision bound to `kA`. The staging owner compares and conditionally mutates in one serialized boundary. With target revision `v0` and the other checks satisfied, the owner stages `D7` and makes the `kA` commit record durable with the mutation. The record gives the expected revision, checked revision, and separate resulting revision. A mismatch produces a durable operation-bound conflict without a `kA` mutation. Where the owner contract supports it, an identical repeat returns the existing disposition. Exact attribution to one invocation requires an owner-side attempt association. For examples of the underlying mechanisms, see the origin-server precondition in HTTP and the durable RPC completion record in RIFL. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) · [Lee et al., *Implementing Linearizability at Large Scale and Low Latency*, §3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3)
 
 Keep the allow and invocation fixed. Move a competing write from after `kA`'s commit to between an unguarded preliminary read and its binding comparison, where the competing write wins. The target first advances to `v1`. On `kA`'s path the first different disposition is a conflict for expected `v0` and checked `v1`. Timely admission fails `g3`. If that admission misses `D` and `A` stays pending, `g3` closes incomplete. An exclusive guard held from the initial comparison through mutation makes the competing writer wait if every writer honors it. A write that wins before the protected comparison still produces a conflict. A write after `kA` commits leaves its historical receipt eligible even if it precedes receipt admission. Inspect the bound expectation, owner write and comparison order, disposition, and admission or gap at closure.
-
 
 ![With the same allow and invocation, kA commits when the owner checks v0. If a competing write advances the target to v1 after kA's unguarded read and before its binding comparison, the owner records a conflict. A timely admission of the commit accepts. A timely admission of the conflict fails. If A remains pending at D, g3 closes incomplete.](../assets/entry-replays/observability/03-b4b20c1858.svg)
 
@@ -87,7 +88,6 @@ Keep the displayed times, statuses, and collector order fixed and assign the val
 
 [Reconstructing state](state.md)
 
-
 ![Follow the terminal record backward through A's admission and authenticated owner receipt to the invocation and call. Assigning the rejection to A flips the verdict when it is admitted before D, with reported times, statuses, and collector order held fixed. Dotted tags show example span correlation.](../assets/entry-replays/observability/04-dc55acc029.svg)
 
 ## Metrics and alerts
@@ -98,7 +98,6 @@ For cohort coverage, fix the admission window, follow-up and ingestion cutoff, a
 
 For `N > 0` eligible decisions, losing `r`'s last qualifying span first removes one matched ID from the trace numerator. With the roster and durable evidence fixed, trace coverage falls by `1/N` and decision-evidence coverage stays fixed. The change follows from the two matched sets. A rate calculated within the observed subset can stay fixed while that subset shrinks. Use counts of dispositions and evidence gaps and distributions of wait durations to detect changes, then inspect the underlying records to explain an individual verdict. [OpenTelemetry Metrics API v1.55.0, Counter](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/metrics/api.md#counter) · [Histogram](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/metrics/api.md#histogram)
 
-
 ![With a fixed roster of N eligible decisions, losing r's last qualifying span removes one trace match. Trace coverage falls by 1/N, and decision-evidence coverage stays at E/N.](../assets/entry-replays/observability/05-9e4fc829b0.svg)
 
 ## References
@@ -108,3 +107,7 @@ For `N > 0` eligible decisions, losing `r`'s last qualifying span first removes 
 - Provenance and canonical comparison. [W3C PROV-DM, 2013 Recommendation, Derivation](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) · [RFC 8785, *JSON Canonicalization Scheme (JCS)*, §3.2.3](https://datatracker.ietf.org/doc/html/rfc8785#section-3.2.3)
 - Resource preconditions and durable outcomes. [RFC 9110, *HTTP Semantics*, If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) · [Lee et al., *Implementing Linearizability at Large Scale and Low Latency*, SOSP 2015, §3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3)
 - Retrieval case. [FinRAG, T3-04 walkthrough](https://github.com/Axionis47/finsolve-abac-rag/blob/83701e0a1102c3282d7f152b316c7a3256709329/docs/walkthrough.md#a-temporal-graph-failure-t3-04)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

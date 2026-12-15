@@ -1,6 +1,12 @@
 # Guardrails
 
+[Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](README.md) · [Profile section](../README.md#evals-and-guardrails)
+
+[Dispatch and commit](#dispatch-and-commit) · [Recovery after dispatch](#recovery-after-dispatch) · [Authority and effects](#authority-and-effects) · [Guardrail opportunities](#guardrail-opportunities) · [Guardrail measurement](#guardrail-measurement)
+
 A runtime can hold a label change before sending it to the record service. The editor's grant can change while the request is in flight, and returning protected fields can expose data after the write. Decide what must hold when each effect takes place, which component can still prevent it, and what evidence will settle the outcome.
+
+**Where to intervene** · [Checks around a model call](model-call-guardrails.md) · [Runtime gates](runtime-gate.md) · [Read and write authority](state-access.md) · [Network boundaries](vm-network-boundaries.md) · [Scaling enforcement](scaling-enforcement.md)
 
 ## Dispatch and commit
 
@@ -37,7 +43,6 @@ Revoke P after dispatch, advancing v to v+1 before binding while X stays at r7. 
 
 Dispatch can still hold unsent work. Dispatch alone guarantees the write predicate only with complete mediation and proof that K stays true through mutation. The reference service checks again because the inputs can change in flight. If an unconditional owner applies A, a verifier uses attributable history and authority at binding to classify conformity, violation or insufficient evidence. A separate held disclosure remains preventable at first access. NIST distinguishes deciding, administering and enforcing connection policy. Ordering application authority with commit is a requirement derived for this design. [NIST SP 800-207, §2.1 and §3, Figure 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=18)
 
-
 ![The runtime sends the same A under the same initial allow. At mutation, the record service commits r8 with a matched outcome if K still holds. Revoking P before mutation blocks A even while the record revision still matches.](../assets/entry-replays/guardrails/01-bb86d33332.svg)
 
 ## Recovery after dispatch
@@ -49,7 +54,6 @@ A confirmed result needs conclusive evidence for its own identity and scope. Sup
 One operation ID binds one immutable intent and permits at most one new write under the owner's duplicate contract. The reference budget rules out another dispatch. With a slot and fresh dispatch eligibility, a retry starts a new held attempt under the original operation ID. This requires owner coverage of concurrent and delayed copies, including arrivals after outcome retention ends. The owner resolves covered duplicates against the same operation state and refuses ineligible arrivals. Any first write still requires current K. AWS describes stable tokens and stored outcomes. RIFL illustrates atomic completion records and rejection of stale arrivals under its own lease and retention rules. [AWS Well-Architected, REL04-BP04](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_prevent_interaction_failure_idempotent.html), [Lee et al., §3 and §§4.1 to 4.3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=5)
 
 At settlement or deadline, the controller fences further automatic sends and handoffs from the checkpoint and records the closure reason, matched outcomes and outstanding evidence. If evidence is still missing at the deadline, the run ends incomplete. An authorized successor claims the latest checkpoint and verifies the wake event. It can attach a matched historical outcome or reload current facts for still-held work. Any new dispatch or handoff requires current eligibility and budget. [Recovery after dispatch](../production-and-ops/recovery.md)
-
 
 ![A matched r8 commit settles the historical write. If the lookup misses and the owner later refuses one expired arrival, the controller still needs evidence about earlier copies.](../assets/entry-replays/guardrails/02-4f3f3b9eaa.svg)
 
@@ -69,7 +73,6 @@ Use one release when the fields must become accessible together. Staged handoffs
 
 The controller records confirmed exposure and terminal withholding only for the scopes the matched evidence covers. It retains pending scopes by release ID and tracks any missing authority evidence for exposures already confirmed. A write receipt and a sibling handoff receipt settle only their own effects.
 
-
 ![With r8 fixed, L1 exposes field 1 before R loses release authority. At the next opportunity the enforcer blocks L2 in the staged plan and both fields in the single release. Matched L1 history and plan closure settle the staged return as partial.](../assets/entry-replays/guardrails/03-4d53c67f28.svg)
 
 ## Guardrail opportunities
@@ -80,7 +83,6 @@ A virtual machine boundary can isolate processes and memory and mediate access t
 
 A disposition establishes only the identified action at the boundary that mediated it. A correlated drop record verifies handling on its route under the effective rule. A delivered request goes through owner admission and the application write check. Earlier possibly delivered copies still require owner history. Protected handoffs require first-access evidence.
 
-
 ![With K fixed, the traffic point drops a fresh flow when the record service is removed from its effective allowlist. Host isolation alone leaves delivery to the deployed network rules. The drop record covers its route, and earlier possibly delivered copies still need owner history.](../assets/entry-replays/guardrails/04-0795d6463a.svg)
 
 ## Guardrail measurement
@@ -90,7 +92,6 @@ The traces are derivations for this design. A transition argument starts with no
 For proposed trials, fix the proposal and route, set expected dispositions in advance and vary one prerequisite or evidence delivery event. Verify effects with independent owner or handoff history. For example, leave the authorized r8 commit and ledger intact and suppress receipt delivery. The controller first records an unresolved write. An authorized lookup that retrieves the matched commit settles it. This would test attribution while holding the binding event fixed.
 
 Report false denials among expected-allowed attempts, confirmed prohibited effects among expected-denied attempts, and unresolved outcomes among all tested attempts for the named effect. Count write attempts by attempt ID and handoffs by release ID. Measure write settlement over distinct tested operation IDs and whole-return settlement over distinct tested return IDs. Record authority order, actual effect and receipt scope with each outcome.
-
 
 ![In the proposed trial, suppressing the receipt leaves the same authorized r8 write in the owner ledger. The controller marks the attempt unresolved until an authorized lookup supplies the matched commit.](../assets/entry-replays/guardrails/05-2ffa46add4.svg)
 
@@ -104,3 +105,7 @@ Report false denials among expected-allowed attempts, confirmed prohibited effec
 - Virtual segmentation, firewall deployment and traffic monitoring. [NIST SP 800-125B, Secure Virtual Network Configuration for Virtual Machine (VM) Protection, March 2016, §2.3 and Figure 1, §§4.3, 4.4 and 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125B.pdf#page=25)
 - Idempotency tokens, stored state and duplicate lookup. [AWS Well-Architected Framework, 2025-02-25 edition, REL04-BP04, implementation steps 2 to 4](https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_prevent_interaction_failure_idempotent.html)
 - Stable request identity, durable completion records and stale arrivals. [Lee et al., Implementing Linearizability at Large Scale and Low Latency, SOSP 2015, §3 and §§4.1 to 4.3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=5)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](../README.md#evals-and-guardrails)

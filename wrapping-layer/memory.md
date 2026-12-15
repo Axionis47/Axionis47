@@ -1,6 +1,21 @@
 # Memory
 
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](README.md) · [Profile section](../README.md#the-wrapping-layer)
+
+<details>
+<summary>On this page</summary>
+
+- [Scope and lifetime](#scope-and-lifetime)
+- [Capture and publish independently supported claims](#capture-and-publish-independently-supported-claims)
+- [Qualify and deliver evidence for one request](#qualify-and-deliver-evidence-for-one-request)
+- [Verify the handoff and close the plan write](#verify-the-handoff-and-close-the-plan-write)
+- [Withdraw evidence, restore recall and prove purge](#withdraw-evidence-restore-recall-and-prove-purge)
+
+</details>
+
 Keep claims across runs when an authorized future use justifies retaining their scope, source revision, validity and determining evidence. Keep claims independently addressable when they can change or be used separately. The runtime must prove what a later request actually received, and the owner of a dependent write must prove what still holds when it commits. Otherwise an old search hit can put a superseded value into a live decision. [Back to the wrapping layer](../README.md#the-wrapping-layer)
+
+**Related decisions** · [Context](context.md) · [Offloading and reload](knowledge/context-offloading.md) · [State and checkpoints](../production-and-ops/state.md)
 
 ## Scope and lifetime
 
@@ -44,7 +59,6 @@ Hold verified `q₁` acceptance and its correlated response fixed. Suppose `e₁
 
 Continue while an authorized route or reconciliation can advance the goal, and name the event that can resume a wait. Freeze on timely goal verification, exhaustion or `D`. Publish after all frozen acceptance paths and bounded first-write paths are proved closed. Record accepted for timely verified success, otherwise incomplete at the terminal limit. Unproved required closure keeps the run closing. A surviving contract records outstanding write capability or uncertainty explicitly. Historical reconciliation and any open purge obligation can continue against their original records.
 
-
 ![R₂ evaluates m₁, tentatively selects east under r₁, and freezes q₁. Eligible support and a live delivery grant let the acceptance authority deliver east at 10:00:01 UTC. Withdrawal between claim and acceptance causes refusal, so the model receives no evidence from that claim.](../assets/entry-replays/memory/01-5fd1018e67.svg)
 
 ## Capture and publish independently supported claims
@@ -67,7 +81,6 @@ At each applicable current bind, native support needs its exact active generatio
 
 Hold `s₁` at its own head and make only the region source advance. A pending `s₁` proposal first fails its writer input guard. A published `s₁` loses its region and every required set containing it at the next applicable current bind. Advancing only the region input head at the same revision has the same effect. An expressly permitted window singleton can pass if its own and shared predicates hold. Conversely, withdraw `n₁` before the last ordinal for `s₁` settles. Whole-group qualification first fails, while a permitted east singleton can settle within that ordinal. A prior seal makes a known result historical. Put the withdrawal after the whole group freezes and those bytes first fail acceptance. The member map, rule, authority and phase order, and affected disposition establish which successor occurred.
 
-
 ![West at r₂ can become effective while the writer still points to east m₁. The next current bind rejects east. A guarded replacement can publish west m₂, and a metadata-only m₃ retires m₂ at the same source revision.](../assets/entry-replays/memory/02-b77d3a1bda.svg)
 
 ## Qualify and deliver evidence for one request
@@ -87,7 +100,6 @@ The qualification ledger resolves originals first and charges each fresh inspect
 **Cross-request reuse.** A verified earlier manifest can nominate evidence for fresh destination qualification. That fits when fresh work is funded or incomplete is acceptable. If stored evaluations are exhausted, an authorized singleton carry can use its own allowance for `q₂`. Its charged check needs verified membership in the actual origin payload, a permissible native singleton, current native and determining heads and revision, ordinary authority and exact carry permission. Mandatory co-delivery needs a route that qualifies the required set. If a determining head advances after the carried singleton freezes, first acceptance refuses it. The previous selection and reservation have their original order. Check the origin manifest, native rule, charge, frozen bytes and refusal.
 
 Live carry permission must cover admission, positive settlement and first acceptance. A bound authorization fits when policy honors an exact prior issuance for that destination, use and member through its exclusive endpoint. Disablement stops later live binds and closes new issuance in bound mode. Disable live carry after charge and before open-phase settlement and the original check first settles denial. Move disablement after claim and first acceptance is the first refusal. A proved prior bound issuance can pass in both placements before its endpoint if ordinary authority and evidence still pass. Expiry defeats either affected permission. For the carry check the ledger distinguishes a pre-seal selection recovered later from a result that binds after seal as history. If decisive order is unproved, withhold a positive bind and retain the original check or claim. The charge, exact grant or issuance, endpoint, and settlement, seal and disablement order identify the applicable result.
-
 
 ![With a ranked inspection available, ranking can inspect obsolete m₁ first and use R₂’s last stored evaluation without selecting evidence. Exact lookup spends zero ranked inspections and can use the last stored evaluation on current m₂ to tentatively select west if the guards pass. With zero ranked inspections left, exact lookup can still reach m₂.](../assets/entry-replays/memory/03-2a5fe6c0fd.svg)
 
@@ -113,7 +125,6 @@ For bounded effects, the plan owner separately proves closure for each frozen in
 
 Now keep the first commit at 10:00:04.990 and delay only its receipt to 10:00:05.010. With closure proved, verification still missed `D`, so the terminal result is incomplete. The matched late receipt proves the pre-deadline commitment and settles the original effect in history. The original intent, actual write order, owner grant or fence, matched disposition and terminal record distinguish delayed proof from delayed first commitment. [Context assembly and dependencies](context.md#assembly-and-dependencies) · [Guardrails at dispatch and commit](../evals-and-guardrails/guardrails.md#dispatch-and-commit)
 
-
 ![The verified q₁ manifest and correlated response support the east intent e₁. At the actual write, the plan owner checks current support and e₁’s exact effect authorization, including its write grant, exclusive first-commit endpoint, and any effective fence. A run-bounded first write must precede D. If r₂ takes effect after the owner reads r₁ and before the write, proof of r₂ and zero prior commitment yields a matched refusal. Unknown decisive order leaves e₁ pending. The accepted manifest still records what q₁ received.](../assets/entry-replays/memory/04-17e4abe182.svg)
 
 ## Withdraw evidence, restore recall and prove purge
@@ -130,7 +141,6 @@ Omit the withdrawal segment while leaving a later replay position. The cut first
 
 For cleanup the destination authority proves ordered absence after the last possible earlier covered write and durable exclusion of subsequent covered writes, including queued work, retries, restart and failover. The coordinator publishes the scoped purge acknowledgement only with that proof at every fixed destination. Move the same covered install from before cleanup to after the last absence receipt and before the fence. The marker still supports exclusion acknowledgement. The purge check first records cleanup required for a proved reinstall, or pending when exposure or order is unproved. Newer ordered absence plus the fence can settle the obligation. Move the install after the effective fence and its first materializing write is refused, so an otherwise sufficient absence receipt can stand. Resolve delayed install reports by the actual commit order. The exact marker, fixed scope, install dispositions or barrier proof, ordered absence, durable fences and scoped acknowledgement close the purge invariant.
 
-
 ![A missing withdrawal segment prevents cut certification even when replay reaches a later position. Sufficient exact live proof can exclude m₁, the covered regional member of s₁, and required sets containing it, while admitting the independently supported window where permitted. Without sufficient proof, recall remains isolated. Physical purge needs ordered absence and durable write exclusion at every fixed destination.](../assets/entry-replays/memory/05-6b1107b5f0.svg)
 
 ## References
@@ -143,3 +153,7 @@ For cleanup the destination authority proves ordered absence after the last poss
 - HTTP `If-Match` specifies strong comparison and allows success when a change appears already applied. The guarded-write analogy here adds exact original-operation identity and intent matching. [RFC 9110, §13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1)
 - PostgreSQL's continuous archiving requires uninterrupted log coverage from the base backup start and supports replay to a recovery target. The scoped authority and post-cut checks above belong to the Memory design. [PostgreSQL REL_17_0, backup.sgml lines 512–520 and 1245–1263](https://raw.githubusercontent.com/postgres/postgres/REL_17_0/doc/src/sgml/backup.sgml)
 - Cassandra documents deletion by tombstone and resurrection when a lagging replica misses a marker that other replicas later purge. The destination fences and ordered absence receipts above specify this design's purge contract. [Apache Cassandra 5.0.0, Tombstones, lines 16–43](https://raw.githubusercontent.com/apache/cassandra/cassandra-5.0.0/doc/modules/cassandra/pages/managing/operating/compaction/tombstones.adoc)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)

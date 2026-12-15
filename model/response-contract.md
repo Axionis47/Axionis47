@@ -1,6 +1,17 @@
 # Response contract
 
-[Back to the chapter](../README.md#the-model)
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
+
+<details>
+<summary>On this page</summary>
+
+- [Route by the response's final disposition](#route-by-the-responses-final-disposition)
+- [What can happen after a valid-looking prefix?](#what-can-happen-after-a-valid-looking-prefix)
+- [Recover the model response or authorize a new create](#recover-the-model-response-or-authorize-a-new-create)
+- [A complete proposal can still be rejected](#a-complete-proposal-can-still-be-rejected)
+- [Settle the operation against its current releases](#settle-the-operation-against-its-current-releases)
+
+</details>
 
 ## Route by the response's final disposition
 
@@ -21,7 +32,6 @@ In the reference Claude stream, the caller retains the complete indexed argument
 The provider owns lifecycle, content and native reasons. A trusted transport peer can establish processing facts within its scope. The adapter correlates those facts, the caller validates content, and the controller chooses routes and authorizes creates. The runtime binds, admits and releases operations. The executor owns the conditional write and its outcome, and the verifier owns goal acceptance. Keep the effective request, debit, identities, ordered content, governing evidence, errors and delivery facts under `k`. Keep the immutable binding, numbered releases and scoped outcomes that determine the current effect under `o`.
 
 The workflow allows two create sends before its deadline, one supported lookup or resume of `r`, one executor reconciliation lookup and up to two releases subject to live checks. Waiting uses time, and the provider's output limit is independent. The verifier accepts the change on authoritative commitment correlated to `o` and its binding. For an answer goal, the verifier checks the validated structured or plain-text result against the declared evidence criteria. A wait names its wake condition and deadline. Verified success, terminal policy rejection or exhaustion of legal successors closes new work. Retain unresolved identities for late evidence.
-
 
 ![The adapter joins exact arguments, block closure, the same-message tool_use reason, and message_stop. Passing caller validation permits submission. Executor handoff requires a durable permit and live checks.](../assets/entry-replays/response-contract/01-422b3ec447.svg)
 
@@ -50,7 +60,6 @@ For eligible Claude tool arguments, decode the entire retained sequence with par
 
 In a proposed caller test, remove only the final brace from the retained fragments and preserve the block stop, reason and message stop. Classification still records compatible closure and exact retained bytes. Full decode is the first changed decision and rejects the malformed input, even if partial parsing exposes every field. A complete object missing `expected_revision` instead fails the required-field check, even if an earlier preview had it. The final bytes, rejection and empty operation slot show that neither payload reached binding use. These are caller-side predictions. The SDK claims come from inspection of the pinned source.
 
-
 ![The same closed tool block feeds four branches while whole-response eligibility is pending. Compatible completion enables validation. Incompleteness at the output limit and governing refusal withhold it. EOF before the governing stop leaves closure unobserved and preserves evidence for recovery.](../assets/entry-replays/response-contract/02-aae59434e7.svg)
 
 ## Recover the model response or authorize a new create
@@ -68,7 +77,6 @@ The reference controller owns replay. An adapter can schedule replay if it retai
 Binding use in a follow-up requires compatible governing evidence and the applicable validated content and native inputs. A Claude client-tool follow-up retains the assistant content and returns `tool_result` blocks with matching call IDs. A compatible `pause_turn` carries the earlier messages, unchanged assistant content, original tools and any supplied container ID, with no added user message. An outstanding client call paired with `pause_turn` fails classification in this workflow. Losing a supplied container ID blocks same-container assembly. Every follow-up create returns to the egress gate.
 
 After EOF on a Claude text stream, documented recovery can use the text prefix as input to a separately authorized new create. The original attempt remains charged and its governing closure unobserved. The new attempt supplies its own final evidence before binding use. This recovery path uses text. A partial tool argument stays provisional.
-
 
 ![Supported recovery keeps the original attempt, response ID, and debit. A mismatched ID or lost access leaves eligibility unestablished. A potentially duplicative create requires evidence that relevant earlier sends could never apply or documented protection covering those sends. Without either, the controller denies the repeat. An authorized create records a fresh debit before handoff.](../assets/entry-replays/response-contract/03-98068e40d4.svg)
 
@@ -88,7 +96,6 @@ For an admitted, uncommitted operation, the release controller checks executor r
 
 Each branch withholds acceptance of the proposed effect unless authoritative evidence establishes commitment under `o`. A retirement or conditional rejection supplies evidence only for the releases it covers.
 
-
 ![Proposal A passes admission at revision 7 and reaches the executor. If the live revision advances to 8 after handoff, the executor rejects the write at commit. With revision 7 and authoritative commitment, the verifier accepts.](../assets/entry-replays/response-contract/04-804586d8a9.svg)
 
 ## Settle the operation against its current releases
@@ -103,7 +110,6 @@ Suppose reconciliation proves release 1 was irrevocably dropped. The runtime rec
 
 Continue only when the next step has its required evidence, permission, time and allowance. The verifier accepts on operation commitment or on a verified answer in the answer workflow. If no legal successor remains after any bounded wait, close new dispatch and retain unresolved identities.
 
-
 ![Recording release 2 expands the ledger and makes the effect unresolved. A duplicate receipt still covers release 1 alone. Release 2 commitment settles the operation. Conclusive no-send evidence for release 2 restores currently unapplied, while unproven retirement leaves the effect unresolved.](../assets/entry-replays/response-contract/05-e3bca570e6.svg)
 
 ## References
@@ -114,3 +120,7 @@ Continue only when the next step has its required evidence, permission, time and
 - Native errors, follow-up inputs and same-response recovery. [Claude stream errors](https://platform.claude.com/docs/en/api/handle-errors#handle-an-error-in-a-stream), [Claude stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), [OpenAI error codes](https://developers.openai.com/api/docs/guides/error-codes), [OpenAI background streaming](https://developers.openai.com/api/docs/guides/background#streaming-a-background-response).
 - SDK replay at lines 850–889 and 1088–1149, HTTP repeat and timing rules, and HTTP/2 non-processing evidence. [OpenAI Python request loop at `3098933`](https://raw.githubusercontent.com/openai/openai-python/3098933be4ed4bd7fb4f7261679a8fc5c4fe8f26/src/openai/_base_client.py), [RFC 9110, §§9.2.2 and 10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), [RFC 9113, §8.7](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.7).
 - Event framing and finite key retention. [W3C Server-Sent Events, §7](https://www.w3.org/TR/2015/REC-eventsource-20150203/#event-stream-interpretation), [Stripe API v1 idempotent requests](https://docs.stripe.com/api/idempotent_requests).
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

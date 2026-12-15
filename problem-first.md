@@ -1,6 +1,10 @@
 # Problem-First
 
+[Profile](README.md) · [All notes](notes.md)
+
 A request to automate can hide several different problems. The invoice case below is constructed and illustrative, not a measured run; the causal example is separately attributed.
+
+**Continue** · [One agent loop](production-and-ops/one-loop.md) · [Evals](evals-and-guardrails/evaluation.md)
 
 ## People and workflow
 
@@ -49,3 +53,7 @@ Candidate change: require reference at intake
 If missing order references dominate, improved intake is a credible baseline. If reviewers instead spend most effort locating documents, search and a checklist may solve enough of the problem. If exceptions require unpredictable investigation, a bounded model-directed workflow may earn its additional complexity. [Anthropic's distinction between prescribed workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) provides vocabulary for those choices, which can also be combined.
 
 Sustained evidence gathering might make previously impractical reviews feasible. It could equally create a larger backlog of recommendations that nobody can verify. Comparable cases, accepted outcomes, review effort, failure costs, and recovery evidence would establish whether the opportunity is real. A successful demonstration supports further consideration; broader authority needs evidence across representative and consequential exceptions.
+
+---
+
+[Profile](README.md) · [All notes](notes.md) · [One agent loop](production-and-ops/one-loop.md)

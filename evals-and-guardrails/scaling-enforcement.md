@@ -1,0 +1,7 @@
+# Scaling enforcement
+
+[Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](../README.md#evals-and-guardrails) · [Guardrails](guardrails.md)
+
+Compare a shared decision service with per-worker evaluation of a distributed policy. Hold the protected effect, eligible requests, required policy freshness, and commit check fixed. In the shared design, every check that consults the service enters its queue. In the local design, each worker evaluates using its effective policy revision. The control plane still owns distribution, and any shared fact or secret dependency still receives traffic. If the policy requires live authority, the effect owner must check it at commit or verify a grant that satisfies the required freshness contract.
+
+For a sustained workload, let `λ` be admitted runs per second, `v_g` the mean visits to gate pool `g` per admitted run, and `μ_g` its sustainable checks per second for that request mix. Include denied attempts and retries that reach the pool. Its offered check rate is `λ × v_g`. For pools with `v_g > 0`, `min_g(μ_g / v_g)` bounds the admitted run rate that the gate pools can serve in steady state without growing queues. Local enforcement can raise this bound when it removes a shared visit. Split the calculation per shard when traffic is uneven. This bound covers the gates. Track policy activation lag, queue time, and verified completions within the deadline separately. [Serving load planning](../model/demand-per-run.md) · [Latency and critical paths](../optimization/latency-and-critical-paths.md)

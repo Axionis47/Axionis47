@@ -1,6 +1,21 @@
 # The agent harness
 
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [What does the harness own?](#what-does-the-harness-own)
+- [How does a tool request become an answer?](#how-does-a-tool-request-become-an-answer)
+- [What has to survive a worker change?](#what-has-to-survive-a-worker-change)
+- [Who should choose the second tool?](#who-should-choose-the-second-tool)
+- [What counts as a successful run?](#what-counts-as-a-successful-run)
+
+</details>
+
 “Where is order 42?” A language model can understand the question. The store knows which shipment belongs to the order. The carrier knows its latest status. **The harness is the software that connects the three.**
+
+**Related decisions** · [One agent loop](one-loop.md) · [Autonomy](../wrapping-layer/autonomy.md) · [State and checkpoints](state.md) · [Recovery after dispatch](recovery.md) · [Multiple models](multiple-models.md)
 
 ## What does the harness own?
 
@@ -250,3 +265,7 @@ The first and last runs use exactly the same number of calls and reads. Only one
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow) shows the application executing a requested function and matching its result to the call. The example uses a smaller local message format.
 - [Managing conversation state](https://developers.openai.com/api/docs/guides/conversation-state/#manually-manage-conversation-state) explains how earlier messages reach a new generation. A hosted service can also manage the conversation history.
 - [Stateless processes](https://12factor.net/processes) explains why a replacement worker needs access to state outside the original process.
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

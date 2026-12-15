@@ -1,6 +1,8 @@
 # Demand per run
 
-[Back to the chapter](../README.md#the-model)
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
+
+[Count work at each pool](#count-work-at-each-pool) · [Locate the burst](#locate-the-burst) · [Count requests through retries and closure](#count-requests-through-retries-and-closure) · [Check quota at the binding event](#check-quota-at-the-binding-event)
 
 ## Count work at each pool
 
@@ -40,7 +42,6 @@ How much work will offered runs create at each serving pool? Work per minute giv
 
 A calibrated visit-weighted token factor fits a representative pool mix. Conditional path work accounts for shifts in route, length and retry mix. Raise B's modeled input and linked reservation estimate from 600 to 900 before it commits, with sufficient quota. B's commitment first fixes the revised estimate and hold. X still has two visits and now requires 1,500 input tokens per run. The old factor of 600 gives 1,200 and a recalibrated factor of 750 gives 1,500. Estimate revisions and visit work support the projection. Owner postings and hold dispositions establish the actual balance effects.
 
-
 ![P’s release and subsequent runtime acceptance make A and B ready. Both send. When the gateway routes both requests, X counts two ready visits, 1,200 modeled input tokens and 200 modeled output tokens. If the gateway rejects B before routing, both sends still count and X records only A’s visit, with 600 input and 100 output tokens. When both route and B commits with a 900-token input estimate, X still counts two visits and its modeled input rises to 1,500.](../assets/entry-replays/demand-per-run/01-5550623c16.svg)
 
 ## Locate the burst
@@ -64,7 +65,6 @@ Occupancy equals the number of active allocation IDs. It starts at zero here. Ac
 
 **Choose the window.** Follow intake IDs for cohort attribution and effective event times for calendar pressure. Stipulate two 600-token postings at 10 s and both X allocations over $[10,30)$ s. Changing the query from $[0,60)$ to $[20,21)$ s first changes the event filter. Posted tokens fall from 1,200 to zero, while peak occupancy stays at two because both allocations carry in. Cohort work stays fixed. Posting keys and effective times, opening allocations and covered scheduler events establish the result. An exact first-byte count needs evidence placing each crossing in the window. Quota replay also needs opening settled state and holds and the owner's effective changes.
 
-
 ![Both schedules use 40 X slot-seconds. Pacing B before commitment reduces peak occupancy from two to one and moves final acceptance from 30 s to 55 s. For a deadline strictly between those times, only immediate dispatch meets it.](../assets/entry-replays/demand-per-run/02-b7e00d7a6f.svg)
 
 ## Count requests through retries and closure
@@ -83,7 +83,6 @@ A pending branch with satisfied prerequisites can ready an eligible initial, ret
 
 **Proposed evidence replay.** Keep the 59.99 s legal crossing and a matched receipt delivered at 60.3 s, then withhold the request-level gate record. Reconciliation is the first changed successor. The send stays known, while authorization and placement in a first-byte window split at $D$ become unresolved. A crossing at 60.1 s fits the same receipt evidence. Add a correlated governing timestamp at exactly 60 s instead. It proves a strict deadline violation even with the permit join open, and the send and any independently evidenced visits keep their counts. Ordered matching permit consumption at 59.99 s with coverage of the binding checks would establish authorization in the legal trace.
 
-
 ![B settles before the committed retry sends. The reference retires the permit and retains the spent position. An express exception can preserve that permit under the other gates, adding one X send if it crosses and one X-ready visit if routed. Both policies can succeed at 40 s with four spent positions.](../assets/entry-replays/demand-per-run/03-35a5386aeb.svg)
 
 ## Check quota at the binding event
@@ -96,7 +95,6 @@ A pending branch with satisfied prerequisites can ready an eligible initial, ret
 
 Carry the scoped request and token rates into the quota check, and the visit work and timed pressure into the serving decision. [Provider capacity](provider-capacity.md) · [Self-hosted capacity](self-hosted-capacity.md)
 
-
 ![A’s debit leaves 600 settled tokens in either trace. Linked conversion closes A’s hold and B’s 600-token quota check passes. A separate release after the gate leaves zero spendable and B waits without spending a position. Moving effective release before the gate restores 600 spendable even if the notice arrives later.](../assets/entry-replays/demand-per-run/04-866f8e1015.svg)
 
 ## References
@@ -106,3 +104,7 @@ Carry the scoped request and token rates into the quota check, and the visit wor
 - The pinned Anthropic Python SDK documents `max_retries=0` and independently enables redirects in its default synchronous client. The pinned HTTPX redirect loop can construct a follow-up and send it through transport or expose the candidate. Automatic following of a 307 preserves the method under RFC 9110 §15.4.8. [SDK retry settings](https://github.com/anthropics/anthropic-sdk-python/blob/8b244157a7d03766bec645b0e1dc213c6d462165/README.md#L452-L470) · [SDK synchronous client](https://github.com/anthropics/anthropic-sdk-python/blob/8b244157a7d03766bec645b0e1dc213c6d462165/src/anthropic/_base_client.py#L916-L923) · [HTTPX redirect loop](https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/httpx/_client.py#L964-L1015) · [RFC 9110 §15.4.8](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.8)
 - RFC 6585 §4 makes Retry-After optional on a 429 and leaves request counting and user identification to the origin. The live OpenAI guide's Exponential backoff section states that unsuccessful requests contribute to per-minute limits. [RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) · [OpenAI API rate limits](https://developers.openai.com/api/docs/guides/rate-limits)
 - The live Claude guide documents replenishing token buckets, separate request and token limits, workspace limits and cache-aware input accounting. The hold lifecycle above is a stipulated local contract. [Claude API rate limits](https://platform.claude.com/docs/en/api/rate-limits)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

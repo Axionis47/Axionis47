@@ -1,6 +1,6 @@
 # Centralized agents
 
-[Back to the architecture comparison](../README.md#agent-architectures)
+[Profile](../README.md) · [All notes](../notes.md) · [Architecture comparison](../README.md#agent-architectures)
 
 A coordinator assigns work, reads the returned findings, and decides whether another round is needed before accepting the result.
 

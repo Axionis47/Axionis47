@@ -1,8 +1,35 @@
 # Tools
 
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](README.md) · [Profile section](../README.md#the-wrapping-layer)
+
+<details>
+<summary>On this page</summary>
+
+- [Read, compute or write?](#read-compute-or-write)
+- [What can the agent see?](#what-can-the-agent-see)
+- [Which paths lead to the goal?](#which-paths-lead-to-the-goal)
+- [How does the model find and call a tool?](#how-does-the-model-find-and-call-a-tool)
+- [Which way of showing the facts works better?](#which-way-of-showing-the-facts-works-better)
+
+</details>
+
 A parcel needs to reach Bay 7. It sits at a fork with two chutes. One leads to Bay 4, the other to Bay 7. Once the parcel drops, there is no way back. Should the agent send it left or right?
 
 **Read the route board first.** Both answers are possible until the agent knows which chute serves which bay. Reading the board leaves the parcel exactly where it was, yet it changes what the agent can do with confidence.
+
+## Read, compute or write?
+
+Consider an order with two items at $12 each. Looking up the current price **reads** a record. Multiplying two supplied numbers **computes** a total of $24. Saving that total **writes** a change. The lookup needs access to the record. The calculation needs the right units. The write needs current permission and confirmation from the store.
+
+If the price changes after the lookup, the multiplication still describes the earlier inputs. Check the price revision before saving. When the revision has changed, fetch the new price and recalculate.
+
+**Operations** · [Read and write permissions](read-and-write-tools.md) · [Read tools](read-tools.md) · [Compute tools](compute-tools.md) · [Write tools](write-tools.md)
+
+**Tool design** · [Tools and workflow contracts](agency-tools.md) · [Tool inputs](tool-input-shapes.md) · [Tool reachability](reachability.md)
+
+**Discovery** · [Tool exposure](tool-exposure.md) · [MCP tool exposure](mcp-tool-exposure.md) · [Tool ergonomics](tool-ergonomics.md)
+
+**Execution** · [Tool controls](tool-controls.md) · [JSON](json-in-workflows.md) · [Measuring tools](tool-measurement.md)
 
 ## What can the agent see?
 
@@ -148,3 +175,7 @@ In experiments with long inputs, moving a relevant passage changed accuracy on s
 - [HTTP semantics, section 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) explains when repeating a request after a lost response is safe.
 - [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) tests how the position of information affects performance on long inputs.
 - [Emergent World Representations](https://arxiv.org/abs/2210.13382) tests whether changing a network’s internal activity changes move predictions. [Amnesic Probing](https://aclanthology.org/2021.tacl-1.10/) explains why recovering information from a model and showing it uses that information are different tests.
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)

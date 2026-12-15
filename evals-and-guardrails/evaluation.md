@@ -1,5 +1,7 @@
 # Evals
 
+[Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](README.md) · [Profile section](../README.md#evals-and-guardrails)
+
 A shop charges $12 per notebook. Two notebooks should cost $24 before tax. A test can run the checkout and check whether the result equals $24. If it does, we know the total was right for that purchase.
 
 Now ask the system to explain the charge. “Two items at $12 each cost $24” and “The $24 covers two items priced at $12 apiece” can both be useful answers. A test that accepts only the first sentence rejects the second. A test that merely looks for “$24” can accept an explanation that gives the wrong reason.
@@ -11,6 +13,8 @@ Each question gives us something to check. An **evaluation**, often shortened to
 - **What to measure** · [Tests](#what-does-an-evaluation-add-to-a-standard-test) · [Evidence](#what-kind-of-evidence-would-settle-the-question) · [Text](#what-can-comparing-two-pieces-of-text-tell-us) · [Failures](#where-do-useful-tests-come-from)
 - **How to measure it** · [Reviewers](#would-two-reviewers-give-the-same-verdict) · [Repeated trials](#how-much-confidence-should-we-put-in-a-pass) · [Search](#did-search-supply-enough-evidence) · [Actions](#did-the-answer-and-the-actions-follow-from-the-evidence)
 - **How to use the results** · [Judges](#can-we-trust-a-model-that-grades-other-answers) · [Conversations](#what-changes-when-a-task-takes-several-turns) · [Production](#what-does-the-service-do-for-real-users) · [Release](#did-the-change-help-enough-to-release)
+
+**Related checks** · [Testing domain rules](ontology-evaluation.md) · [Guardrails](guardrails.md) · [Measuring tools](../wrapping-layer/tool-measurement.md)
 
 ## What does an evaluation add to a standard test?
 
@@ -751,3 +755,7 @@ Automated review can group similar failures, suggest a repair and rerun the suit
 - [A model judge implementation](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/judge.py) shows how a grading rule becomes a verdict. [Judge biases](https://arxiv.org/abs/2306.05685) examines order, length and model preferences. [Multi-agent failure analysis](https://arxiv.org/abs/2503.13657) distinguishes design, coordination and verification errors.
 - [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/traces/) explains the structure of traces. [Phoenix](https://arize.com/docs/phoenix), [Langfuse](https://langfuse.com/docs/evaluation/overview), [Braintrust](https://www.braintrust.dev/docs/evaluate) and [LangSmith](https://docs.langchain.com/langsmith/evaluation) document how to review recorded runs and apply evaluators.
 - [Continuous integration checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/scripts/run_ci_evals.py) show how to enforce separate release conditions for individual requirements.
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](../README.md#evals-and-guardrails)

@@ -1,6 +1,6 @@
 # Hybrid agents
 
-[Back to the architecture comparison](../README.md#agent-architectures)
+[Profile](../README.md) · [All notes](../notes.md) · [Architecture comparison](../README.md#agent-architectures)
 
 A coordinator owns assignment and final acceptance. Workers can also communicate directly when a specified dependency or conflict requires it.
 

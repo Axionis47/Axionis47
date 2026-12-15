@@ -1,8 +1,19 @@
 # Model routing
 
-Which eligible model should handle the next decision? A request router can choose a higher-cost model before generation. A cascade can wait for a first answer and decide whether another attempt is worth its cost. Compare either policy with fixed assignment on the same offered cases, using timely verified outcomes, full spend and elapsed time.
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](README.md) · [Profile section](../README.md#optimization)
 
-[Back to Optimization](../README.md#optimization)
+<details>
+<summary>On this page</summary>
+
+- [One offered invoice, one routing run](#one-offered-invoice-one-routing-run)
+- [Filter and release the first assignment](#filter-and-release-the-first-assignment)
+- [Use the first result to decide whether to continue](#use-the-first-result-to-decide-whether-to-continue)
+- [Bind verification against current funding and authority](#bind-verification-against-current-funding-and-authority)
+- [Close the run and compare matched outcomes](#close-the-run-and-compare-matched-outcomes)
+
+</details>
+
+Which eligible model should handle the next decision? A request router can choose a higher-cost model before generation. A cascade can wait for a first answer and decide whether another attempt is worth its cost. Compare either policy with fixed assignment on the same offered cases, using timely verified outcomes, full spend and elapsed time.
 
 ## One offered invoice, one routing run
 
@@ -42,7 +53,6 @@ Withdraw H's strict JSON Schema mode after its cascade proposal and before relea
 
 The runtime closes once on a qualifying verdict, conclusive blocker or governing cutoff. If M's payload arrives by itself at 1.00, its wait and slot stay active and there is no candidate to score at 1.20. If the wait stays unresolved through 5.00, closure records an incomplete run and preserves the outstanding hold. The attempt's authenticated completion, envelope admission and slot record distinguish that path from the legal H release. These invoice traces are derivations. Across matched offers, compare timely accepts, full spend and intake-to-terminal elapsed time to judge whether routing earns the extra work.
 
-
 ![Fixed M and request-routed H choose at intake for the same invoice. The cascade can score M after its result is admitted and the slot clears. Payload alone leaves M's wait and slot active. A late schema-mode loss vetoes H and can send retained M to verification.](../assets/entry-replays/model-routing/01-13e1afee60.svg)
 
 ## Filter and release the first assignment
@@ -60,7 +70,6 @@ The runtime records the exact routing input, producer revision and cutoff before
 The router records the exact provisional request and the input, result, proof or veto that authorizes it. The generation gateway binds a release only for a current authorized proposal in an open window, with a free slot, remaining allowance, live tool, response-mode and grant checks, and funding in every applicable scope. The runtime and ledger bind the attempt, operation hold, slot ownership, release count and result wait together. A live veto consumes the proposal with zero releases and holds. Record the failed predicate, authority revision or ledger position, and purpose to identify the authorized successor.
 
 **First assignment veto.** An original pre-release H veto can close blocked or authorize one fresh M check. The exception requires an open one-release run with zero releases and an unused reconsideration. The runtime consumes it and preserves the original input disposition. Early mode loss at the fresh M filter excludes M, and later loss vetoes it. Both close blocked. A winning deadline closes incomplete. Fixed M and missing-input M vetoes also close blocked. A one-release arm commits at most one generation. Its only additional proposal is an enabled M replacement linked to the original H veto. Check the original veto, reconsideration and fresh authority revisions against the effective release count and terminal row or receipt.
-
 
 ![An early schema-mode withdrawal excludes H at filtering. A late withdrawal leaves the H proposal on record and produces a live veto with zero H attempts and holds.](../assets/entry-replays/model-routing/02-29b0c0ea3b.svg)
 
@@ -81,7 +90,6 @@ If the timeout binds at 1.10, enabling recovery first adds the matching wait to 
 At 3.00 the runtime bars recovery opening, proof admission through recovery and effective failure-fallback H release. Proof first admissible at 3.00 loses to cutoff. Active recovery expires incomplete. Confirmed failed or stopped M with authorized H still unbound closes failed. Ordinary result waits for M or already released H survive 3.00. A later unresolved initial-M timeout closes incomplete. If released fallback H completes with definitive final payload absence, it clears its slot and closes failed. Its timeout instead closes incomplete with its slot still owned. Replay the attempt, timeout and proof IDs, recovery opening and disposition, separate H release or blocker, and terminal row with reservation and outstanding hold records.
 
 An explicit failure message without authenticated evidence that the matching M attempt stopped leaves the result wait, slot and hold intact. Replace it with an authenticated terminal failure that establishes the matching attempt stopped. If it binds while the wait is active and before 3.00, the runtime first records definitive failure, consumes the wait and clears the slot. This authorizes H consideration in the failure-fallback option. The attempt-matched failure and slot record, any separate H release, and the terminal row with reservation and settlement records distinguish the branches. Enable fallback when the runtime can enforce these boundaries and timely rescues justify the work.
-
 
 ![The 1.10 s timeout opens recovery while M owns the slot. Matched proof admitted at 1.11 s clears the slot before a separate H release, which can lead to acceptance at 3.11 s. Proof first admissible at 3.00 s loses to cutoff and the run closes incomplete.](../assets/entry-replays/model-routing/03-24e56869a9.svg)
 
@@ -104,7 +112,6 @@ For a derived funding race, use base-reserve mode, which can fund an exact bound
 
 **Verification funding.** Reserve the full enforceable bound when protected handoff justifies the headroom. Reserve a base amount and fund the difference at binding when the extra generation headroom justifies later funding failures. To compare, use correct M scoring 0.79, a ten-credit run ceiling, an M verifier bound and charge of one, and an H verifier bound of three. The first difference is the intake commitment. Reserving three projects eleven at H generation, so the veto leads to retained-M acceptance at 2.20 for three credits. Reserving one lets H release at nine committed. Its exact handoff projects eleven and closes budget-blocked with eight generation credits to settle. Raising the run ceiling to twelve still leaves funding blocked if the cohort has one credit free and conversion needs two. Check the reservation, generation release or veto, both live projections where capped, and the exact conversion or unused release at closure.
 
-
 ![At 2.02 s, each outlined decision binds a refusal using the current funding checks for the exact H request. An earlier two-credit cohort hold changes transfer refusal with a possible fresh M selection into funding refusal and budget-blocked closure.](../assets/entry-replays/model-routing/04-43d9625316.svg)
 
 ## Close the run and compare matched outcomes
@@ -125,7 +132,6 @@ For a proposed calibration test, freeze the scorer, verifier, evidence, result a
 
 Use matched prefixes to diagnose calibration near the threshold and full matched policy runs to decide adoption. Prespecify the paired uncertainty method, adoption margin, acceptance floors and latency limits. When paying for higher verified coverage, require the paired gain per added credit to clear the declared minimum while meeting the acceptance and latency limits. Keep fixed M or the existing threshold if the new policy misses the criteria after full-path work, vetoes, refusals and deadline misses are counted.
 
-
 ![For the same retained M candidate, lowering the score threshold, landing exactly on it or reaching the admission cutoff changes the first successor and the matched verdict.](../assets/entry-replays/model-routing/05-14ce6c06c9.svg)
 
 ## References
@@ -133,3 +139,7 @@ Use matched prefixes to diagnose calibration near the threshold and full matched
 - RouteLLM applies a threshold to a request-based win estimate in §2.1, Eq. 2. Section 2.2, Eqs. 3 through 7 use strong-model call share as the cost proxy and normalize performance against fixed-model endpoints. In §4.1, Tables 1 and 2, three of four Arena-only routers exceed the random baseline's observed average performance gap recovered of 0.500 on MT Bench. On 5-shot MMLU their values span 0.473 to 0.524 against random's 0.500. These measurements describe GPT-4 and Mixtral 8x7B under the paper's benchmark settings. [Ong et al., *RouteLLM: Learning to Route LLMs with Preference Data*, arXiv v3](https://arxiv.org/html/2406.18665v3#S2)
 - AutoMix puts self-verification before conditional escalation in §§4.1 and 4.2. Section 5.1, Eq. 1 relates incremental performance to added modeled cost. Section 5.2 includes initial generation, self-verification and conditional larger-model generation in inference cost. The relative incremental benefit in Table 1 varies by base model, dataset and routing variant. [Aggarwal et al., *AutoMix: Automatically Mixing Language Models*, NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/file/ecda225cb187b40ea8edc1f46b03ffda-Paper-Conference.pdf#page=4)
 - Section 2, Eq. 1 and the reliability-diagram definitions compare mean confidence with observed correctness in bins. The proposed test uses timely independent acceptance of the same M candidate under immediate handoff as its observed outcome. [Guo et al., *On Calibration of Modern Neural Networks*, ICML 2017, p. 1322](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf#page=2)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)

@@ -1,6 +1,10 @@
 # Autonomy
 
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](README.md) · [Profile section](../README.md#the-wrapping-layer)
+
 Who should choose the next operation, supply its arguments, and authorize completion? With one read left in a verification run, the choice can determine whether the run finds the receipt. Use a programmed rule when typed state identifies the route. Let the model propose a route when a scoped cue can change the choice and the runtime can validate the operation and arguments. The runtime controls release and commits the outcome against accepted evidence.
+
+**Related decisions** · [Tools](tools.md) · [Agent harness](../production-and-ops/harness.md)
 
 ## Choose who proposes the next action
 
@@ -43,7 +47,6 @@ For a source-viability check, start after a premature finish with one read left 
 
 **Charged and authorized release.** Each fresh read requires one current admission and exactly one debit. The budget starts at one with no releases and stays nonnegative because only the serialized release step can spend it. Inspect the linked proposal, live admission snapshot, dispatch ID, and debit. A release against a source known to be unable to deliver timely proof, or a debit on denial, violates this invariant.
 
-
 ![Two runs start with the same pending observation and one fresh read each. The programmed selector proposes check_status, and a model that interprets the archive cue proposes fetch_receipt. The runtime binds the arguments and debits one read on each admitted release. The status route closes incomplete at cutoff, while timely acceptance of the matching archive receipt triggers verified success. With receipt_ready, both selectors can propose fetch_receipt. The locator comparison holds fetch_receipt fixed and removes the canonical mapping before delivery. Registry-only lookup misses. A selector-suggested authorized alias yields a bound candidate after runtime validation. Binding creates zero dispatches and zero debits.](../assets/entry-replays/autonomy/01-b62c126780.svg)
 
 ## Stop against evidence and budget
@@ -77,7 +80,6 @@ Keep the alternative completion policy and callback receipt fixed, with `W = D` 
 
 These traces are derivations from the runtime rules. A proposed paired replay would run each selector once per shared starting snapshot with matched grants, limits, and source availability. Count verified exits, abstentions, unsupported proposals, charged reads, and unresolved exits per selector across those pairs. Comparable verified outcomes with more unsupported proposals or more charged reads that yield no proof would favor the programmed rule. No export outcomes were measured.
 
-
 ![With no fresh reads or fresh finish, move acceptance of the same callback receipt from just before cutoff to exactly at cutoff. Before cutoff, acceptance settles the wait and gives the runtime proof to commit verified success at cutoff. At equality, cutoff commits incomplete first, settles the wait, and retires both paths. The receipt goes to reconciliation history, and the existing debit stands.](../assets/entry-replays/autonomy/02-e5cfad7388.svg)
 
 ## References
@@ -87,3 +89,7 @@ These traces are derivations from the runtime rules. A proposed paired replay wo
 - MCP describes model-controlled tools and calls carrying a tool name and arguments. Servers validate inputs and enforce access controls. The one-read budget and serialized release are choices in the export design. [Model Context Protocol, 2025-11-25, Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
 - MCP distinguishes submission, refusal, and cancellation. The export design defines their effects on review path and wait eligibility. [Model Context Protocol, 2025-11-25, Elicitation, Response Actions](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#response-actions)
 - Lamport checks invariants at initialization and under each execution step, including interference from another process. [Lamport, Proving the Correctness of Multiprocess Programs, March 1977, §II, p. 127](https://lamport.azurewebsites.net/pubs/proving.pdf#page=3)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)

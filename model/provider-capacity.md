@@ -1,8 +1,20 @@
 # Provider capacity
 
-Find which external quota blocks useful work before buying capacity or moving a call. A quota-driven throughput gain requires relief at the effective bottleneck and timely paths through the remaining gates. At equal verified attainment, choose the cheaper eligible placement when comparable all-site costs establish a saving, even if the binding quota stays in place.
+[Profile](../README.md) · [All notes](../notes.md) · [The model](README.md) · [Profile section](../README.md#the-model)
 
-[Back to the chapter](../README.md#the-model)
+<details>
+<summary>On this page</summary>
+
+- [Compute the bound over the real quota scopes](#compute-the-bound-over-the-real-quota-scopes)
+- [Convert quota and occupancy to runs per unit time](#convert-quota-and-occupancy-to-runs-per-unit-time)
+- [Shared tokens and separate requests](#shared-tokens-and-separate-requests)
+- [Dispatch against current headroom](#dispatch-against-current-headroom)
+- [Retry only on a protected, timely path](#retry-only-on-a-protected-timely-path)
+- [Hosting decision](#hosting-decision)
+
+</details>
+
+Find which external quota blocks useful work before buying capacity or moving a call. A quota-driven throughput gain requires relief at the effective bottleneck and timely paths through the remaining gates. At equal verified attainment, choose the cheaper eligible placement when comparable all-site costs establish a saving, even if the binding quota stays in place.
 
 ## Compute the bound over the real quota scopes
 
@@ -47,7 +59,6 @@ In the waiting case, keep the first seven successes. Offer eight's owned B reque
 
 Compare verified runs per intake minute, verified share of all nine offers and attributable cost at every participating site. Use admission pairs for all-external sizing. Close intake at `t = 60`. Stop dispatch at cutoff, on decisive result evidence or on conclusive loss of useful paths. Preserve earlier or disputed starts and request authenticated cancellation for claimed owned work that can no longer help. Close verification on matching eligible acceptance or conclusive exclusion and settle allowance, effects and owned costs on their own evidence. The numerical comparisons are fixture derivations. The owned scheduler and effect guards are proposed contracts.
 
-
 ![A’s delivered admission releases B for the same nine offers. Each admission spends one request and 100 tokens. In the shared case, both calls debit one 1,000-token pool and each keeps its own request meter.](../assets/entry-replays/provider-capacity/01-ec23648e0a.svg)
 
 ## Convert quota and occupancy to runs per unit time
@@ -55,7 +66,6 @@ Compare verified runs per intake minute, verified share of all nine offers and a
 Map each ready stage to every applicable meter, including shared parents and overlapping windows. Add demand wherever stages debit the same basis. For recurring allowance `Q` over `T` minutes and matched demand `D > 0`, the consumption ceiling is `Q / (T × D)` counted units per minute. Take the smallest enforced term as the sustainable consumption ceiling. Match workload mix, population, horizon, opening stock and carry treatment. A positive lower bound on unsettled demand gives an outer rate ceiling. For a capped bucket, use sustainable refill supply with consistent stock treatment. Under Little's steady-flow conditions, divide the slot count by attributable occupied slot-minutes per counted unit, including unsuccessful work. Check gross fit separately at each effective gate time. [Little, equation (1), Theorems 1 and 2, and Discussion](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf)
 
 At `t = 7`, an occupied sole slot first withholds A despite allowance fit. Its effective release permits a new check. If A instead debits 150 tokens per admission, six admissions leave 100 tokens and two requests, so the dispatcher first withholds offer seven at `t = 42`. If the immediate arrivals repeat each minute and A also has a 12,000-unit hourly allowance at 100 per admission, projection adds a two-pair-per-minute ceiling. The hourly basis has 2,400 left before `t = 720` and first blocks a minute-eligible A at `t = 900`. Check the slot acquisition and release order or the dated debits and conditioning balance on each applicable basis.
-
 
 ![Convert allowance and occupancy to rates for the same cohort, counting unsuccessful work in occupied time under steady-flow conditions. The hourly meter adds a ceiling of two pairs per minute. At eight A admissions per minute and 100 units each, the meter has 2,400 units left just before 720 seconds and zero at 900 seconds, when it first withholds a minute-eligible A.](../assets/entry-replays/provider-capacity/02-aa2e76d245.svg)
 
@@ -71,7 +81,6 @@ Keep both request caps, the common reset at `t = 60` and the 100-token debit per
 Shift only the shared fixed window so it resets at `t = 34`, with no use before intake. The first changed event restores credit from zero to 1,000 at the reset. Offer six now passes at `t = 35`. Eight offers verify on the immediate path, and A's request cap withholds offer nine with 400 shared tokens left. Each debit belongs to the basis effective at native admission. Confirm with the scope map, reset, dated debits, offer-six balance and matched verdicts.
 
 Join qualifying native admissions by offer and bind one pair at the later of the two first admissions. Keep possible but unproved membership pending. Later effect refusal or result failure preserves a bound pair. If the eighth B result fails after admission and timely acceptance is conclusively excluded, eight pairs yield seven verified runs. With the same eight requests and 800 tokens per route in the demand numerators, the ceilings are eight and ten pairs per minute or seven and 8.75 verified runs per minute under that mix. Close with matched admissions, attributable usage and the independently bound verdict or conclusive exclusion.
-
 
 ![Separate token pools hit A’s request limit on offer nine. The aligned shared pool runs out of tokens and withholds offer six. Resetting shared tokens at 34 seconds lets offer six pass and returns the first withholding to A’s request limit on offer nine.](../assets/entry-replays/provider-capacity/03-4f538d8c86.svg)
 
@@ -97,7 +106,6 @@ At reached contact, the provider binds admission or denial and applicable native
 - **Later increments.** With generation charging and `q = 0`, admission-only pacing leaves later fit at risk. Committing `b = 600` against 500 first blocks ownership. A supported 300 leaves 200 headroom. After an included debit of 100, 400 native credit less 200 residual still leaves 200 headroom. Carry the residual on its applicable basis until posting inclusion or terminal evidence covers it. Check commitment, lineage and terminal extent.
 - **Unknown accounting.** In a proposed traffic comparison, match opening basis, pace, competing meters and probe demand. Confirm cache reads, cache writes and uncached input, and compare no-attempt, pre-admission denial and admitted-failure histories separately. Vary pace or ramp in its own arm. Observed throttling requires a correlated reached native gate. With an 80-unit probe, fresh credit of zero and delivered cache credit bounded from zero to 90 both cause local withholding. A usable 90-unit return effective before the hypothetical check predicts cache pass and fresh denial. A later return predicts two hypothetical denials. For failed work, run each early or late native probe on a separate matched history so an early admission cannot change the late probe's balance. An early 80-unit probe distinguishes exclusion at 100 credit from encumbrance at 70. After a possible return, a late 80-unit probe distinguishes temporary encumbrance from retained use. A late pass alone also fits exclusion. For a hypothetical check, reconstruct credit at the named gate time from the accounting rule, credited basis, effective posting order and snapshot inclusion, including any earlier probe debit. A measured comparison also needs the confirmed usage categories, failure stages and reached dispositions. HTTP 429 can carry `Retry-After`, and the service defines caller identification and counting. [Claude Platform Docs](https://platform.claude.com/docs/en/api/rate-limits), [Pinned Anthropic usage fields](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/prompt-caching.md#L149-L160), [RFC 6585, §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
 
-
 ![The new rule raises demand to 120 while the unused grant still records 100 exposure and 50 headroom. Passing revalidation replaces that exposure and leaves 30 headroom. The same grant binds one ID at first use when the egress guards pass.](../assets/entry-replays/provider-capacity/04-4c89d6faa6.svg)
 
 ## Retry only on a protected, timely path
@@ -113,7 +121,6 @@ At actual effect commit, authenticate the bound ID, operation and parameters, an
 **Change the predecessor's timing.** Original P and retry R have distinct IDs and qualifying native admissions for one operation. P remains pending at R's `t = 36.7` claim. R's projected commit range is `[36.75, 36.90]`, its actual decision is `t = 36.85` and its reservation expires exclusively at `t = 36.95`. If P applies at `t = 36.8`, R deduplicates on passing guards. Move only P's possible commit to `t = 37.05`, keeping P otherwise eligible. The first changed effect decision is R applying at `t = 36.85`. Even a recovered P worker with an earlier empty read must deduplicate at its own commit or encounter the enforceable fence. A reached fenced gate can bind terminal no-effect. A bypass could apply twice and would have made R ineligible at first use. Close with both IDs, operation and parameters, the ordered commit snapshots, winner and each disposition or complete path exclusion. R's winner alone leaves P's disposition pending if receipt is absent and exclusion incomplete. Both quota postings remain attributable.
 
 **Change R's timing or proof.** If actual R reaches its guard at expiry equality or later, an executed atomic expiry guard with no fallback can bind terminal no-effect. An independently enforced strict bound excludes late commit. Whole-ID closure still requires a terminal record or exclusion of earlier application. A widened forecast reaching expiry before claim first keeps the grant unused. If withdrawal wins at `t = 36.8` and reaches the dispatcher after the unchanged effect decision, a surviving reservation can still qualify while valid. Under revocable proof, withdrawal-first refuses application absent qualifying replacement. Replacement-first can permit guarded resolution, and an effective revision after application preserves the bound outcome. Order revisions and application at the operation authority. Use its proof, clock and per-ID records to settle the effect separately from quota and verification.
-
 
 ![R claims while P is pending. If P commits first, R deduplicates. Moving only P’s commit after R’s decision makes R the winner and P deduplicates at its later guarded commit. Each order applies one effect.](../assets/entry-replays/provider-capacity/05-55445956b3.svg)
 
@@ -143,7 +150,6 @@ In the separate-pool fixture, offer eight first sends at `t = 50`. Move only its
 
 For a set first sent before `t = 38`, move delivery of `t = 37.9` acceptance from `t = 37.95` to `t = 38.1`. The first local difference is a pending verdict at cutoff under the effective-time contract. The late matched receipt settles success. A delivery-time contract uses the cutoff delivery record and can establish a miss when that record is complete. In a separate case, first verifier intake at `t = 38` can register a fresh eligible set and accept it at equality when both events precede expiry in verifier order. Confirm with the first send, set and registration IDs, effective verdict order and cutoff delivery evidence when the contract requires it.
 
-
 ![With 100 tokens per admission and eight requests per route, the aligned 1,000-token pool yields five verifications. Raising it to 1,600 or preassigning B to an eligible independent route lets offer six pass and reaches eight. At 1,599 shared tokens, seven pairs and offer eight’s A spend 1,500, leaving 99 for B’s 100-token debit.](../assets/entry-replays/provider-capacity/06-5e4aa96d9e.svg)
 
 ## References
@@ -156,3 +162,7 @@ For a set first sent before `t = 38`, move delivery of `t = 37.9` acceptance fro
 - June 2022. Retry guidance as an HTTP date or seconds after receipt. [RFC 9110, §10.2.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)
 - Operations Research 9(3), 1961. Equation (1), Theorems 1 and 2, and Discussion explain the occupancy boundary. [John D. C. Little, A Proof for the Queuing Formula: L = λW](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf)
 - 6 June 2024. The Metrics paragraph compares per-GPU goodput at a specified SLO attainment. [DistServe, v3, §6.1](https://arxiv.org/html/2401.09670v3#S6.SS1)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The model](../README.md#the-model)

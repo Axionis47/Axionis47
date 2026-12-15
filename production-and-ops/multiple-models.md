@@ -1,6 +1,16 @@
 # Multiple models
 
-[Back to the chapter](../README.md#production-and-ops)
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](README.md) · [Profile section](../README.md#production-and-ops)
+
+<details>
+<summary>On this page</summary>
+
+- [Preserve the transition across a model handoff](#preserve-the-transition-across-a-model-handoff)
+- [Bind a compatible request and verify actual use](#bind-a-compatible-request-and-verify-actual-use)
+- [Decide whether the original invocation can serve](#decide-whether-the-original-invocation-can-serve)
+- [Resolve an uncertain effect before redispatch](#resolve-an-uncertain-effect-before-redispatch)
+
+</details>
 
 When can M₂ use M₁'s accepted evidence to take the next stage or replace an interrupted invocation? The controller carries the stage contract, evidence, operation identity, and permissions across assignments. A compatible route can propose the same rebuild while the controller limits disclosure and the queue prevents a second enqueue.
 
@@ -41,7 +51,6 @@ With the queue outcome still unknown to the controller, a recognized cut before 
 
 The example allows 30 seconds from binding for new charges, takes, and claim issuance. It allows two charges with at most one timely take each, plus at most one initial and one recovery claim issuance. A charge can expire earlier. Advancement or terminal closure ends new handoff work and retires current pauses and unspent scopes. Issued work can reconcile later under its own guards. Success is one durable opening from the verified enqueue winner and its actual admission while e is current in opening order.
 
-
 ![The rebuild key k survives the model handoff. In the disconnect comparison, the queue rejects p if h₁ makes a₀ stale before final commit. A legal commit before h₁ can support opening from the verified winner and its actual admission.](../assets/entry-replays/multiple-models/01-560ca0a9f8.svg)
 
 ## Bind a compatible request and verify actual use
@@ -59,7 +68,6 @@ Terminal closure before a stale sender's attempted take likewise seals the unuse
 **Disclosure and production.** Every take obeys the exact grant generation, and intake enforces its scope. If withdrawal wins at egress under revocable terms, it seals the original charge even if the grant authority issues an equivalent grant. An expressly surviving lease can support the exact take under the other guards. Check the bound terms and egress order. Intake attests to the input and settings actually delivered or proves exclusion before incompatible use. Proven incompatible use disqualifies the affected output. Missing decisive evidence holds readiness.
 
 Serving can reserve the eligible configuration through all required steps or guard each affected step and reassignment. If the default loses the required mode after take, a covering reservation preserves compatible production. A mutable guard excludes the incompatible step and can bind an eligible producer under I. Compatible actual production is required for usable output under either egress policy, even for schema-valid output. A proof gap holds readiness and the take stays counted. Check reservation reach or ordered serving enforcement and the actual producer or exclusion.
-
 
 ![Losing the last eligible path before take seals a strict charge with no covering reservation. A production-only charge may take under the other guards. Actual delivery and compatible production still need verification.](../assets/entry-replays/multiple-models/02-1238f5842e.svg)
 
@@ -81,7 +89,6 @@ Keep x ineligible at h₁ and keep p unresolved. Move only a second item y's pub
 
 **Bind need at reopen and charge.** Proposal-only reopen compares live H, current P, the exact qualified interruption and affirmative need, eligible route, open issuance, unsettled purpose, cutoff, and allowance. Bind both comparisons using a shared guard through each write or an atomic comparison of every decisive version and proof identity. If h₂ selects v₀ again during assembly at the same control revision and x can now be revalidated, the first different charge decision is denial. An ordered exit can retire the exact uncharged scope and bind a distinct successor pause without spending. Order exit with charge, settlement, and closure. If charge binds first, it stays spent and a later need change leaves the frozen take guards in force. A decisive gap holds charge or exit under the original decision ID. Any result faces current admission and a separate effect decision.
 
-
 ![A late notice leaves publication order intact. A pre-cut y can hold replacement or support an item scope. A post-cut y is historical, and complete coverage of x alone can establish need for M₂.](../assets/entry-replays/multiple-models/03-bba70d3fbc.svg)
 
 ## Resolve an uncertain effect before redispatch
@@ -102,7 +109,6 @@ These traces derive successors from the proposed binding orders, publication cov
 
 [Recovery after dispatch](recovery.md) · [Model routing](../optimization/model-routing.md)
 
-
 ![A covering no-commit cut fences p and its replays through final commit. The controller still rechecks live dependencies at issuance. If h₁ binds first, q is denied and the ledger stays at {p} and one spent issuance. If q issues first under the other guards, the ledger becomes {p, q} and two spent issuances before send.](../assets/entry-replays/multiple-models/04-a192f0a456.svg)
 
 ## References
@@ -113,3 +119,7 @@ These traces derive successors from the proposed binding orders, publication cov
 - A tool server produces structured result data and can declare an output schema. The proposed queue adds winner and fence attestations. [MCP 2025-11-25, Structured Content and Output Schema](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#structured-content)
 - Automatic HTTP retry of a non-idempotent request depends on known idempotent semantics or evidence that the original never applied. RIFL illustrates stable retry identity, atomic mutation and completion records, and retry lookup. It also shows how time-only retirement can allow double execution after a long partition. [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [Lee et al., RIFL §3, PDF pp. 3–4](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3)
 - Successive SELECT statements under Read Committed can see different committed data in one transaction. The proposed guard or atomic comparison needs a basis that reaches all decisive writers. [PostgreSQL REL_17_0, Read Committed Isolation Level](https://raw.githubusercontent.com/postgres/postgres/REL_17_0/doc/src/sgml/mvcc.sgml)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [Production and ops](../README.md#production-and-ops)

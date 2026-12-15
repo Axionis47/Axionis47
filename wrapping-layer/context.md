@@ -1,6 +1,21 @@
 # Context
 
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](README.md) · [Profile section](../README.md#the-wrapping-layer)
+
+<details>
+<summary>On this page</summary>
+
+- [Assembly and dependencies](#assembly-and-dependencies)
+- [From eligible sources to ordered evidence](#from-eligible-sources-to-ordered-evidence)
+- [Freshness and compression](#freshness-and-compression)
+- [From frozen request to verified proposal](#from-frozen-request-to-verified-proposal)
+- [Diagnose an acceptance drop](#diagnose-an-acceptance-drop)
+
+</details>
+
 Which instructions and evidence should reach the call that classifies return 42, in what form and order? Bind the required predicates before retrieval, preserve them through assembly, and freeze the checked request before release. The record of what the application sent and the evidence of what the model received let a reviewer locate a missing dependency.
+
+**Context choices** · [Skill selection](knowledge/skill-context.md) · [Offloading and reload](knowledge/context-offloading.md) · [Retrieval and RAG](knowledge/retrieval.md) · [Ontology](knowledge/knowledge-contracts.md) · [Memory](memory.md)
 
 ## Assembly and dependencies
 
@@ -24,7 +39,6 @@ Which instructions and evidence should reach the call that classifies return 42,
 
 **Success and stop.** Success at egress is a timely, authorized submission that preserves roles, covers the required predicates, and fits B. A reviewer can reconstruct it at the declared application boundary and establish the effective fields using evidence that covers the producer of the evaluated proposal. A timely verifier disposition settles whether the proposal correctly classifies return 42 for expedited review and cites A@3, E@7, and O@11 as support. The case closes on a timely terminal verdict, when legal work and waiting are exhausted, or as incomplete at D if still pending. A recoverable failure can leave the case waiting for a named event. Late receipts may settle earlier facts under their original IDs.
 
-
 ![Five aligned positions show what the application froze in P and what g1 received under S1. The producer link connects y1 to g1, whose admitted input contains the signed-receipt condition in Evidence 2 and the receipt observation in Evidence 3.](../assets/entry-replays/context/01-4c91e3525b.svg)
 
 ## From eligible sources to ordered evidence
@@ -40,7 +54,6 @@ On case admission, the controller binds the task, instruction revision, required
 
 **Coverage invariant.** Every irreversible handoff uses the exact checked payload, with active instructions, task, and verified representations of every required predicate in their assigned roles and within B. The empty draft has disclosed nothing. Assembly checks expose gaps and the egress gate withholds handoff while a gap remains.
 
-
 ![With top one fixed and no backfill or fallback, an enforceable prefilter lets E@7 reach resolution and rendering. Ranking first gives the only slot to E@8. The delivery filter then empties the eligible shortlist, so handoff is held. The replay tracks Evidence 2 in the request beside the corresponding model-input slot.](../assets/entry-replays/context/02-de39406b70.svg)
 
 ## Freshness and compression
@@ -50,7 +63,6 @@ When a draft exceeds B or history needs compaction, the assembler can remove opt
 Keep E@7 inline when intervening requests permit it and have room. The retention controller can offload E@7 when an intervening request can meet its obligations without it. It keeps a verified locator to the authorized immutable copy and records the omission and the predicate E@7 can supply.
 
 Suppose compaction leaves only the expedited conclusion and the pinned locator. Pre-dispatch coverage finds the missing signed-receipt condition and triggers reload. While the case is eligible, the resolver uses the attempt ID, read permission, locator, and expected E@7 identity. If the locator returns E@7, the first successor is verified content for rendering. The assembler restores the condition and rechecks coverage and full fit before freezing. If it returns E@8, the first successor is a revision mismatch and E@7 remains unresolved. An authorized inline E@7 copy could still advance under the same checks. The expected and returned identities, rebuilt predicate map, and handoff, hold, or expiry establish the outcome. A handoff with the obligation still open would violate the coverage invariant.
-
 
 ![At a 3,500-token budget, both 3,400-token forms fit and only the checked form covers E@7. A matching reload restores the signed-receipt condition in Evidence 2 and triggers a fresh coverage and full-fit check. An E@8 return leaves the obligation open and handoff held.](../assets/entry-replays/context/03-72bca6d0c2.svg)
 
@@ -70,8 +82,7 @@ New handoffs, application retries, and terminal verifier commits bind only while
 
 The verifier can evaluate a usable proposal with unknown input attribution. It commits an acceptance for the supported expedited classification or a verified rejection under the admitted rule while the attempt is active and the case pending before D. The verifier receipt records the proposal, submission and attempt, rule revision, citation and predicate checks, and commit ordering. A proposal evaluated after closure contributes historical evidence.
 
-**Reconstruct.** An authorized reviewer recovers and compares the frozen representation and independently checks the linked handoff disposition. The durable prepare record and retained material must let a reviewer reproduce a confirmed submission at the declared boundary throughout the review window. If the only retained copy of a fragment disappears, fragment resolution fails first. A readable exact snapshot can still match the digest. Report a missing fragment or digest mismatch separately from a withheld handoff, unknown dispatch, or unknown effective field. The prepare record establishes what was frozen. The handoff receipt establishes submission, and producer-scoped evidence establishes the effective fields. [Artifacts](../production-and-ops/artifacts.md#verify-the-artifact-at-the-point-of-use) · [Request contract](../model/request-contract.md#what-can-the-caller-reconstruct)
-
+**Reconstruct.** An authorized reviewer recovers and compares the frozen representation and independently checks the linked handoff disposition. The durable prepare record and retained material must let a reviewer reproduce a confirmed submission at the declared boundary throughout the review window. If the only retained copy of a fragment disappears, fragment resolution fails first. A readable exact snapshot can still match the digest. Report a missing fragment or digest mismatch separately from a withheld handoff, unknown dispatch, or unknown effective field. The prepare record establishes what was frozen. The handoff receipt establishes submission, and producer-scoped evidence establishes the effective fields. [Artifacts](../production-and-ops/artifacts.md#verify-the-artifact-at-the-point-of-use) · [Request contract](../model/request-contract.md#reconstruct-what-the-endpoint-bound)
 
 ![In the permissive fallback trace, both generations complete under S1 and their admission receipts disagree about E@7. Inclusion for y2 stays unknown until a trusted producer link identifies g2 and its admission receipt establishes the omission.](../assets/entry-replays/context/04-defe17fb49.svg)
 
@@ -88,7 +99,6 @@ If retrieval and assembly both change, a two-by-two comparison can isolate their
 
 Compare accepted cases over all matched admitted cases in each arm. Report attempts per admitted case, holds and transport failures per application attempt, retries and expiries per admitted case, and observed endpoint generations per submission with generation visibility. With required inclusion established for the evaluated proposal, a separate controlled test can vary evidence position or representation to study downstream use. The return-42 traces and token counts are symbolic. The paired ordering and two-by-two comparisons are proposed tests.
 
-
 ![Follow one required predicate through the joined records to find the first supported gap. An endpoint omission requires a confirmed handoff carrying the predicate and evidence of the evaluated proposal's producer. In the proposed comparison, each arm divides accepted cases by all matched admitted cases.](../assets/entry-replays/context/05-4cb3de1d72.svg)
 
 ## References
@@ -97,3 +107,7 @@ Compare accepted cases over all matched admitted cases in each arm. Report attem
 - Wu et al. report Recall@k and NDCG@k separately from answer evaluation and distinguish indexing, retrieval, and reading. [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory, v2, §§3.3 and 4.1 and Figure 4](https://arxiv.org/html/2410.10813v2)
 - Packer et al. describe main and external context, recursive summaries after eviction, and function-mediated reinsertion. [MemGPT: Towards LLMs as Operating Systems, v2, Figure 3 and §§2.1–2.4](https://arxiv.org/html/2310.08560v2)
 - RFC 8785 specifies canonical UTF-8 serialization for compatible JSON, including preservation of array element order. [JSON Canonicalization Scheme (JCS), §§3.1–3.2, especially §§3.2.3–3.2.4](https://www.rfc-editor.org/rfc/rfc8785.html#section-3)
+
+---
+
+[Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)
