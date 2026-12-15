@@ -2,9 +2,13 @@
 
 [Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer)
 
-A purchase order identifies a vendor, but the clearance record names a supplier. Before a model can recommend release, the application needs evidence that the two identifiers refer to the same company. It also needs permission to act on that purchase.
+Purchase order `PO-42` is waiting for release. Finance names vendor `V-17`. The registry shows that supplier `S-58` is cleared. The caller authorizes release once the supplier is verified. Can the agent use this clearance?
 
-If the mapping is missing, offer a lookup or a request for review. If the mapping exists, check the supplier’s clearance again when the service applies the change. The choices below separate what reaches the model, what the model can propose and what the service may do.
+A verified mapping from `V-17` to `S-58` connects the clearance to this purchase. Without it, the model has two identifiers and no proof they refer to the same company. A narrow tool list offers **Look up supplier** and **Request review**. A broader list can allow the model to propose release, but the harness must reject that proposal while the mapping is missing.
+
+Even after a valid proposal, the purchase service checks the order, mapping, clearance and permission when it applies the change. If clearance was revoked, the order remains pending. A review-only request never authorizes release.
+
+Follow the [worked example](../README.md#how-ontology-shapes-tool-choices) or choose the decision you need below.
 
 ## Decisions
 

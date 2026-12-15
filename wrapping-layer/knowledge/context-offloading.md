@@ -6,11 +6,11 @@
 
 [Skill discovery](skill-context.md#how-agents-discover-skills)
 
-Decide what the next model request needs from material the runtime already has. The runtime can keep a large artifact in a versioned store and send its entire contents, a reference, a selected range, or a derived result. The operator or model can request a read or offload. The harness decides what actually reaches the next request under the active state, policy, and budget. [Just-in-time context and external notes](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+Decide what the next model request needs from material the runtime already has. The runtime can keep a large artifact in a versioned store and send its entire contents, a reference, a selected range, or a derived result. The operator or model can request a read or offload. The harness decides what actually reaches the next request under the active state, policy, and budget.
 
 ## Offloading after a read
 
-An artifact can already be in the history used for request `t`. Offloading takes effect when the runtime removes or replaces that block in the input assembled for `t + 1`. A file write by itself leaves the old message in place if the runtime still includes it in later requests. The prior request stays in the usage record. In a stateful API, identify whether the application or provider rewrites inherited history. An application dispatch snapshot and a provider's post-edit context can have different counts. [Server-side context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-occurs-server-side)
+An artifact can already be in the history used for request `t`. Offloading takes effect when the runtime removes or replaces that block in the input assembled for `t + 1`. A file write by itself leaves the old message in place if the runtime still includes it in later requests. The prior request stays in the usage record. In a stateful API, identify whether the application or provider rewrites inherited history. An application dispatch snapshot and a provider's post-edit context can have different counts.
 
 ```mermaid
 ---
@@ -45,7 +45,7 @@ Let `B` be all other input on the deciding request. All lowercase sizes below ar
 | Compute outside the main request | Intermediate tool outputs in a worker, tool process, or artifact store. | `B + a + h` for returned answer or result `a` and evidence handles `h`. Model-authored code and tool call inputs occupy context if retained. | Tool work, worker model tokens if any, verification, and retries. |
 | Resume in a fresh context | Prior trajectory and retained artifacts. | Fresh base `B` plus a checkpoint of `c` tokens and references `h`. Re-add exact active instructions and evidence when needed. | Setup, records that need reloading, repeated exploration, and checkpoint verification. |
 
-Keep stable requirements, unresolved actions, and needed evidence visible at their deciding turns. A summary can carry the status of a requirement and a source reference for an exact reread. A placeholder can contain an opaque ID, a concise description, or both. The runtime must be able to resolve it under the right authority, version, and scope. [Context editing and placeholders](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) · [Compaction variants](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Programmatic tool calling](https://www.anthropic.com/research/advanced-tool-use#programmatic-tool-calling) · [Durable run state](../../production-and-ops/artifacts.md)
+Keep stable requirements, unresolved actions, and needed evidence visible at their deciding turns. A summary can carry the status of a requirement and a source reference for an exact reread. A placeholder can contain an opaque ID, a concise description, or both. The runtime must be able to resolve it under the right authority, version, and scope. [Durable run state](../../production-and-ops/artifacts.md)
 
 ## Net token savings and reload cost
 
@@ -63,7 +63,7 @@ The token target for the next request is `I_next ≤ C - O`, where `C` is the ap
 
 ## Measured token inventory
 
-This inventory used a local research procedure and its supporting reference. The original files are private. The recorded counts below let readers check the differences between variants. It measures only the skill material in a defined serialization, with `o200k_base` in `tiktoken` 0.12.0. Message framing, search and read tools, and other request content are outside this boundary.
+This inventory used a local research procedure and its supporting reference. The original files are private. The recorded counts below let readers check the differences between variants. The count covers only the skill material in a defined serialization, with `o200k_base` in `tiktoken` 0.12.0. Message framing, search and read tools, and other request content are outside this boundary.
 
 | What the input carries | Total tokens | Change from retaining the full reference |
 | --- | ---: | ---: |
@@ -73,14 +73,24 @@ This inventory used a local research procedure and its supporting reference. The
 | Catalog and body, with a versioned handle replacing the reference | 598 | −241 |
 | Catalog, body, versioned handle, and the selected range from the reference | 617 | −222 |
 
-The body is **482 tokens**, the reference **291**, the handle **50**, and the selected range **19** when tokenized individually. To reproduce the totals, serialize the catalog as compact JSON with `name`, `description`, and the repository-relative `location`. Strip leading and trailing whitespace from the body and reference. Serialize the handle as compact JSON with `path` relative to the skill's directory and the SHA-256 digest under `sha256`. The selected range is the reference's heading and opening paragraph. Join delivered blocks with two newlines and tokenize the joined string. The measured revisions have SHA-256 prefixes `0e006b5bf7a7` for the skill and `6b1a36f3214d` for the reference. Use the actual assembled request and provider telemetry to measure a live run.
+The body is **482 tokens**, the reference **291**, the handle **50**, and the selected range **19** when tokenized individually. To repeat this comparison on another procedure, serialize the catalog as compact JSON with `name`, `description`, and the repository-relative `location`. Strip leading and trailing whitespace from the body and reference. Serialize the handle as compact JSON with `path` relative to the skill's directory and the SHA-256 digest under `sha256`. The selected range is the reference's heading and opening paragraph. Join delivered blocks with two newlines and tokenize the joined string. The measured revisions have SHA-256 prefixes `0e006b5bf7a7` for the skill and `6b1a36f3214d` for the reference. Use the actual assembled request and provider telemetry to measure a live run.
 
 ## What to measure
 
-Capture the request before and after assembly changes or use the provider's reported pre-edit and post-edit counts when editing happens there. Keep the source revision, original range, delivered form, replacement reason, reload result, and tokenizer or usage counter. Compare peak and total input tokens, maintenance input and output tokens, reload rounds, elapsed time, and accepted tasks over all assigned tasks. Include a required detail that is referenced again, a detail that is never needed again, and a failed reload in the proposed evaluation. [Context editing telemetry](https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-response)
+Capture the request before and after assembly changes or use the provider's reported pre-edit and post-edit counts when editing happens there. Keep the source revision, original range, delivered form, replacement reason, reload result, and tokenizer or usage counter. Compare peak and total input tokens, maintenance input and output tokens, reload rounds, elapsed time, and accepted tasks over all assigned tasks. Include a required detail that is referenced again, a detail that is never needed again, and a failed reload in the proposed evaluation.
 
-Published evidence gives a reason to measure totals as well as request size. In *The Complexity Trap*, revision 2, Table 1, observation masking cost **52.7% less per benchmark instance** than raw history for the Qwen3-Coder 480B configuration. Summarization cost **50.4% less** under that configuration. Those are benchmark cost changes under SWE-agent on SWE-bench Verified. The comparison uses a specific model and workload, and the study also reports conditions where cost and solve rate move differently. [Primary study, revision 2, Table 1](https://arxiv.org/html/2508.21433v2#S4.T1)
+Published evidence gives a reason to measure totals as well as request size. In one comparison, observation masking cost **52.7% less per benchmark instance** than retaining raw history. Summarization cost **50.4% less** under that configuration. The comparison uses a specific model and workload, and the study also reports conditions where cost and solve rate move differently.
 
 ---
 
 [Profile](../../README.md) · [All notes](../../notes.md) · [The wrapping layer](../../README.md#the-wrapping-layer) · [Context](../context.md)
+
+## References
+
+- [Just-in-time context and external notes](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) explains when external notes can replace retained history.
+- [Server-side context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-occurs-server-side) describes which context edits can occur after dispatch.
+- [Context editing and placeholders](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) shows how an earlier result can be replaced by a placeholder.
+- [Compaction variants](https://platform.claude.com/docs/en/build-with-claude/compaction) documents the scope of compaction.
+- [Programmatic tool calling](https://www.anthropic.com/research/advanced-tool-use#programmatic-tool-calling) describes which intermediate results can stay outside the model request.
+- [Context editing telemetry](https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-response) identifies the measurements available after an edit.
+- [Primary study, revision 2, Table 1](https://arxiv.org/html/2508.21433v2#S4.T1) reports the two cost reductions in *The Complexity Trap* for Qwen3-Coder 480B with SWE-agent on SWE-bench Verified.

@@ -16,7 +16,7 @@
 
 </details>
 
-Choose who selects the procedure, what information that actor can see, and when the runtime delivers each part of the skill. A skill is a versioned package with a catalog entry, a body in `SKILL.md`, and optional resources. The runtime resolves the package and assembles the request. The operator or model can select the skill. The runtime checks access before delivering content and checks authority again at any subsequent action boundary. [Agent Skills specification](https://agentskills.io/specification#progressive-disclosure) · [Execution boundaries](../agency-tools.md#execution-boundaries)
+Choose who selects the procedure, what information that actor can see, and when the runtime delivers each part of the skill. A skill is a versioned package with a catalog entry, a body in `SKILL.md`, and optional resources. The runtime resolves the package and assembles the request. The operator or model can select the skill. The runtime checks access before delivering content and checks authority again at any subsequent action boundary. [Execution boundaries](../agency-tools.md#execution-boundaries)
 
 ## What fills the context
 
@@ -30,9 +30,9 @@ Choose who selects the procedure, what information that actor can see, and when 
 
 ## How agents discover skills
 
-The runtime first builds or queries a registry. It scans configured project and operator scopes, reads a provisioned registry, or enumerates built-in packages. It extracts the skill name, applicability description, and resolver, then applies scope, trust, eligibility, and name precedence. Registry reads are storage operations. A discovered skill can remain entirely outside the model request until a route discloses or activates it. Record the installed set, the eligible set, the disclosed set, and the resolved revision separately. [Agent Skills discovery and parsing](https://agentskills.io/client-implementation/adding-skills-support#step-1-discover-skills)
+The runtime first builds or queries a registry. It scans configured project and operator scopes, reads a provisioned registry, or enumerates built-in packages. It extracts the skill name, applicability description, and resolver, then applies scope, trust, eligibility, and name precedence. Registry reads are storage operations. A discovered skill can remain entirely outside the model request until a route discloses or activates it. Record the installed set, the eligible set, the disclosed set, and the resolved revision separately.
 
-Let `N` be the number of registered skills, `E` the number eligible for a request, `k` the number of returned candidates, and `e_i` the token count of delivered entry `i`. For a catalog over a set `D`, its contribution is `C(D) = wrapper + sum(e_i for i in D)`, where `k ≤ E ≤ N`. The implementation guide estimates **50–100 tokens per entry** for its suggested representation, so `k` exposed entries contribute approximately `50 × k` to `100 × k` tokens before shared wrapper text. Count the actual request to replace the estimate. [Catalog format and size guidance](https://agentskills.io/client-implementation/adding-skills-support#building-the-skill-catalog)
+Let `N` be the number of registered skills, `E` the number eligible for a request, `k` the number of returned candidates, and `e_i` the token count of delivered entry `i`. For a catalog over a set `D`, its contribution is `C(D) = wrapper + sum(e_i for i in D)`, where `k ≤ E ≤ N`. The implementation guide estimates **50–100 tokens per entry** for its suggested representation, so `k` exposed entries contribute approximately `50 × k` to `100 × k` tokens before shared wrapper text. Count the actual request to replace the estimate.
 
 | Discovery route | What fills the selection request | What happens next |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ Let `N` be the number of registered skills, `E` the number eligible for a reques
 | Model-initiated search | The search tool schema and routing instruction. The catalog matches enter a later request. | One separate search-result round adds one request to the fresh model-selection path when the model must choose from results and then activate. A resolver that returns the selected body in the same round avoids that separate round. |
 | Explicit identifier or an instruction pointer | An operator choice can be resolved before dispatch with zero catalog tokens attributable to that route. A pointer delivered in an instruction consumes its own tokens. | The runtime resolves an explicit identifier. For a pointer the model must follow, account for a read round if resolution happens through a tool. |
 
-Measure **discovery recall** over tasks that require a skill. Count a hit when an acceptable skill reaches the actor's selection surface. Then measure correct activation conditional on that exposure. A failed lookup, an omitted candidate, a wrong activation, and a body read failure each require a different correction. Once activated, a skill can expose resource names, paths, and branch conditions without delivering resource bodies. Count a resource listing wherever it appears and count the resource content only on requests that carry it. [Retrieval and coverage](retrieval.md#result-and-coverage) · [Agent Skills activation and resource listings](https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills)
+Measure **discovery recall** over tasks that require a skill. Count a hit when an acceptable skill reaches the actor's selection surface. Then measure correct activation conditional on that exposure. A failed lookup, an omitted candidate, a wrong activation, and a body read failure each require a different correction. Once activated, a skill can expose resource names, paths, and branch conditions without delivering resource bodies. Count a resource listing wherever it appears and count the resource content only on requests that carry it. [Retrieval and coverage](retrieval.md#result-and-coverage)
 
 ## Who triggers the read
 
-The **operator** is the person choosing or overseeing the procedure. Explicit invocation requires the operator to know or discover that a procedure exists, recognize when it applies, and select its identifier. That information can live in memory or on an operator-facing surface such as a menu. It enters model context only when the runtime includes it in a request. A model trigger requires the runtime to expose enough information for the model to choose. Either path can encounter ambiguous selection, failed resolution, or denied access. [Guidelines for Human-AI Interaction, CHI 2019](https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/)
+The **operator** is the person choosing or overseeing the procedure. Explicit invocation requires the operator to know or discover that a procedure exists, recognize when it applies, and select its identifier. That information can live in memory or on an operator-facing surface such as a menu. It enters model context only when the runtime includes it in a request. A model trigger requires the runtime to expose enough information for the model to choose. Either path can encounter ambiguous selection, failed resolution, or denied access.
 
 | Information | Decision it supports | How it becomes observable |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ sequenceDiagram
     end
 ```
 
-The sequence shows one optional dependency round. A denied or missing read returns an observable failure to the caller. The runtime can ask for clarification, choose a permitted recovery, or stop the branch when required material is unavailable. Treat a warning or missing dependency as evidence in the next decision. [Client activation and resource loading](https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills)
+The sequence shows one optional dependency round. A denied or missing read returns an observable failure to the caller. The runtime can ask for clarification, choose a permitted recovery, or stop the branch when required material is unavailable. Treat a warning or missing dependency as evidence in the next decision.
 
 ## Counting reads and model requests
 
@@ -177,7 +177,8 @@ The token counts above follow from the stated inputs. Use request traces or cont
 | Trigger ownership | Record who chose, what they saw, and whether the body reached the deciding request. Catalog cost depends on which requests carry it. |
 | Conditional references | Identify the branch predicate, which step needs each reference, and how missing material changes eligibility. |
 | Phase boundaries | Grade the resulting work. Use an executable exit predicate to establish phase completion. |
-| Removing an instruction | Identify the canonical instruction. Compare deletion on matched cases that would reveal loss of the clause's intended behavior. |
+| Consolidating duplicate instructions | Identify the rule that remains. Run matched cases that require it and verify that the deciding step still receives it after the duplicate is removed. |
+| Retiring outdated guidance | Identify the changed requirement. Run a case where the old and replacement rules give different answers. Verify the new outcome and check an unaffected case as a control. |
 
 ### Phase exit and steering
 
@@ -197,3 +198,12 @@ For terminology, compare a compact established term and an explicit instruction 
 ---
 
 [Profile](../../README.md) · [All notes](../../notes.md) · [The wrapping layer](../../README.md#the-wrapping-layer) · [Context](../context.md)
+
+## References
+
+- [Agent Skills specification](https://agentskills.io/specification#progressive-disclosure) defines which parts of a procedure can be loaded separately.
+- [Agent Skills discovery and parsing](https://agentskills.io/client-implementation/adding-skills-support#step-1-discover-skills) describes how a client locates eligible procedures.
+- [Catalog format and size guidance](https://agentskills.io/client-implementation/adding-skills-support#building-the-skill-catalog) gives the per-entry estimate used for the catalog calculation.
+- [Agent Skills activation and resource listings](https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills) distinguishes loading the procedure from listing its resources.
+- [Guidelines for Human-AI Interaction, CHI 2019](https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/) discusses the user’s ability to direct or correct a system.
+- [Client activation and resource loading](https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills) describes which resource reads can follow activation.

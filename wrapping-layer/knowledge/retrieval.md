@@ -8,9 +8,11 @@
 
 **Related decisions** · [Multimodal retrieval](multimodal-rag.md) · [Context](../context.md) · [Observability](../../production-and-ops/observability.md)
 
-[FinRAG comparison](../../experiments.md#retrieval-models-and-serving) · [See the ranking failure](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04)
+In one FinRAG search, the correct Q3 source ranked second. Expanding to nearby quarters displaced it from the first ten. Inspect the candidates before and after expansion to tell whether the ranking lost evidence that the first search had already found.
 
-Specify what the decision needs to find before designing a query. The target can be an exact record, evidence passages, linked facts, or a set of dependencies that must arrive together. Identify the evidence unit, relevant time, and acceptance criterion. In retrieval-augmented generation, retrieved evidence becomes an explicit input to the generation step. Retain the evidence IDs that actually reached that step. [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+[FinRAG comparison](../../experiments.md#retrieval-models-and-serving) · [Failure trace](#references)
+
+Specify what the decision needs to find before designing a query. The target can be an exact record, evidence passages, linked facts, or a set of dependencies that must arrive together. Identify the evidence unit, relevant time, and acceptance criterion. In retrieval-augmented generation, retrieved evidence becomes an explicit input to the generation step. Retain the evidence IDs that actually reached that step.
 
 ## Query origin
 
@@ -32,11 +34,11 @@ Determine which records this caller can receive and which versions apply. Resolv
 | Relationship lookup | An eligible relationship is part of the target or is necessary to reach it. |
 | Hybrid search | Candidate methods offer complementary coverage and can be combined under a declared policy. |
 
-Measure each method on the same judged targets and eligibility. Keep candidate identities stable across generation and reranking. [Dense Passage Retrieval](https://aclanthology.org/2020.emnlp-main.550/) · [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+Measure each method on the same judged targets and eligibility. Keep candidate identities stable across generation and reranking.
 
 ## Ranking
 
-Order the eligible candidates for the decision. A reranker can rescore a first-pass shortlist using more information per candidate. Measure candidate coverage before reranking, rank quality after reranking, and actual evidence delivery after context assembly. A required item missing from the shortlist needs investigation at query, eligibility, or candidate generation. [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)
+Order the eligible candidates for the decision. A reranker can rescore a first-pass shortlist using more information per candidate. Measure candidate coverage before reranking, rank quality after reranking, and actual evidence delivery after context assembly. A required item missing from the shortlist needs investigation at query, eligibility, or candidate generation.
 
 ## Evidence expansion
 
@@ -56,8 +58,17 @@ Use versioned references or graph relationships to include dependencies necessar
 | Answer | Verified, grounded outcomes divided by eligible attempted cases. Track unsupported claims and explicit uncertainty separately. |
 | Performance | Query, retrieval, rerank, context assembly, and generation times. Track delivered text or media budget and cost over all attempts. |
 
-Return usable evidence references and distinguish incomplete bundles from complete ones. Track query, candidate, selected, and delivered IDs to locate the first boundary that lost the needed evidence. [RAGChecker](https://arxiv.org/abs/2408.08067) · [Retrieval observability](../../production-and-ops/observability.md#locating-a-retrieval-failure)
+Return usable evidence references and distinguish incomplete bundles from complete ones. Track query, candidate, selected, and delivered IDs to locate the first boundary that lost the needed evidence. [Retrieval observability](../../production-and-ops/observability.md#locating-a-retrieval-failure)
 
 ---
 
 [Profile](../../README.md) · [All notes](../../notes.md) · [The wrapping layer](../../README.md#the-wrapping-layer)
+
+## References
+
+- [FinRAG failure trace](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04) shows how expansion displaced the correct quarter in a recorded run.
+- [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401) describes how retrieved evidence conditions generation.
+- [Dense Passage Retrieval](https://aclanthology.org/2020.emnlp-main.550/) explains how a dense index finds candidate passages.
+- [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths) defines how to follow relationships across a graph.
+- [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) explains how additional context changes a searchable passage.
+- [RAGChecker](https://arxiv.org/abs/2408.08067) separates evidence retrieval errors from errors in using the evidence.
