@@ -6,7 +6,7 @@ Separate three questions. Can the semantics answer what the task needs? Does the
 
 ### Cases and expected behavior
 
-Start with competency questions. These are the distinctions the system must be able to resolve for its intended decisions. For each one, record the needed facts or entailments, the permitted interpretations or actions, and how the run should handle missing evidence. Freeze the graph revision, ontology version, shapes, action policy, and expected outcome. Review expected outcomes independently of the checker under evaluation. [Grüninger and Fox, *Methodology for the Design and Evaluation of Ontologies*](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf)
+Start with competency questions. These are the distinctions the system must be able to resolve for its intended decisions. For each one, record the needed facts or entailments, the permitted interpretations or actions, and how the run should handle missing evidence. Freeze the graph revision, ontology version, shapes, action policy, and expected outcome. Review expected outcomes independently of the checker under evaluation.
 
 Include cases with valid facts and proposals, wrong relationships or direction, a wrong entity of the correct type, unsupported claims, legitimate exceptions, and evidence that is absent or contradictory. For long runs, include facts that change between turns, context reloads, and a resume with a pending operation. Use resettable fixtures or replay. Keep live effects outside an evaluation that varies the semantic gate.
 
@@ -25,7 +25,7 @@ For [actions and permissions](../wrapping-layer/knowledge/actions-and-permission
 | **Resume and task outcome** | Recovery correctness and verified completion | Resumes with correct state, effective facts, and continuing action ÷ tested resumes. Verified acceptable outcomes ÷ assigned eligible runs, including failures and timeouts. |
 | **Cost of the change** | Incremental work and tail latency | Record input tokens, lookups, reasoner and validator time, repair attempts, p95 completion time, and total cost per verified run. |
 
-Track which facts were available, selected, delivered, and cited or reflected in the proposal. A matched intervention on a fact tests whether the decision responds to that fact. A citation alone establishes a reference. A failure to deliver required evidence calls for a different change from a wrong proposal when the evidence was delivered. Count guardrail decisions separately from executed effects and check the latter with receipts or final state. [RAGChecker on separating retrieval and generation](https://arxiv.org/html/2408.08067v2#S3) · [Guardrail measurement](guardrails.md#guardrail-measurement)
+Track which facts were available, selected, delivered, and cited or reflected in the proposal. A matched intervention on a fact tests whether the decision responds to that fact. A citation alone establishes a reference. A failure to deliver required evidence calls for a different change from a wrong proposal when the evidence was delivered. Count guardrail decisions separately from executed effects and check the latter with receipts or final state. [Guardrail measurement](guardrails.md#guardrail-measurement)
 
 ### Controlled comparison
 
@@ -39,8 +39,14 @@ Keep a trace linking the case and turn, ontology and graph revisions, shapes and
 
 ### Research evidence
 
-Orzechowski and colleagues tested ontologies as prompt context, a checker, or both for agents querying knowledge graphs. In their exploratory UniProt results on outputs from seven models, the curated check caught **18.9%** of wrong answers and flagged **16.8%** of correct answers. The data-derived check caught **8.2%** and flagged **3.5%**, respectively. The result describes those queries and checker implementations. It motivates reporting both denominators and including wrong answers that still satisfy structural checks. [*What Does an Ontology Catch?*, v1, Table 2](https://arxiv.org/html/2610.37809v1#S5.T2)
+One study tested ontologies as prompt context, a checker, or both for agents querying knowledge graphs. In an exploratory comparison of outputs from seven models, the curated check caught **18.9%** of wrong answers and flagged **16.8%** of correct answers. The data-derived check caught **8.2%** and flagged **3.5%**, respectively. The result describes those queries and checker implementations. It motivates reporting both denominators and including wrong answers that still satisfy structural checks.
 
 ---
 
 [Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](../README.md#evals-and-guardrails) · [Evals](evaluation.md)
+
+## References
+
+- [Grüninger and Fox, *Methodology for the Design and Evaluation of Ontologies*](https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf) describes how questions guide the evaluation of an ontology.
+- [RAGChecker on separating retrieval and generation](https://arxiv.org/html/2408.08067v2#S3) illustrates how to evaluate retrieval separately from answer quality.
+- [*What Does an Ontology Catch?*, v1, Table 2](https://arxiv.org/html/2610.37809v1#S5.T2) reports the UniProt results and denominators in the exploratory study by Orzechowski and colleagues.

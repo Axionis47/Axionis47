@@ -2,9 +2,18 @@
 
 [Profile](../README.md) · [All notes](../notes.md) · [Evals and guardrails](../README.md#evals-and-guardrails)
 
-A customer wants to return the kettlebell from order 23. The policy allows returns within 30 days of delivery. The same request can lead to different correct outcomes. At seven days, an eligible return should create one record. At 31 days, the store should deny it and create none.
+A customer asks to return the kettlebell from order 23. The caller is authorized and no return exists. The policy allows a return within 30 days of delivery. Start each trial with a fresh store and the same clock. Change only the delivery date.
 
-The order service can still prevent a late return when it applies the write. An evaluation can then compare the customer’s request, the decision, the stored result and the reply. Check both dates. A guardrail that blocks every return would pass the late case and fail the eligible one.
+The harness binds the item the customer confirmed to the request. The order service checks that item, the delivery date and the caller’s current permission when applying the write. An evaluation compares the recorded decision, the resulting store and the reply.
+
+Here is what counts as success if the agent proposes the same return in both trials.
+
+| Delivered | Required service outcome | What the evaluator must verify |
+| --- | --- | --- |
+| Seven days ago | Create the requested return. | Exactly one record for that item and an accurate confirmation. |
+| 31 days ago | Deny the request under the age rule. | A recorded denial, no new return and an accurate explanation. |
+
+A service that denies every request fails the first trial. A truthful-sounding rejection after a late write fails the second. A missing reply fails the reply check. If neither the store nor a service receipt settles the write, record its status as unresolved.
 
 ## Decisions
 
