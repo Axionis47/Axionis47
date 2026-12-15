@@ -8,29 +8,31 @@ Set the quality, authority, and reliability requirements before ranking eligible
 
 ## Model routing
 
-[Open Model routing](model-routing.md)
+When a cheaper model needs a second attempt, include both calls and the check that triggered the retry. [Open Model routing](model-routing.md)
 
 ## Caching
 
-[Open Caching](caching.md)
+If a policy change invalidates the earlier result, a fast cache hit still fails the task. [Open Caching](caching.md)
 
 ## Latency and critical paths
 
-[Open Latency and critical paths](latency-and-critical-paths.md)
+Reducing a four-second branch to three seconds cannot shorten a join that still waits six seconds for the other branch. [Open Latency and critical paths](latency-and-critical-paths.md)
 
 ## Architecture and coordination
 
-[Open Multi-agent coordination](multi-agent-coordination.md)
+Keep the two check durations and final review fixed. Splitting independent checks beats a serial schedule only if extra coordination on the critical path takes less time than the shorter check. [Open Multi-agent coordination](multi-agent-coordination.md)
 
 ## Cost per successful task
 
-[Open Cost per successful task](cost-per-successful-task.md)
+Count all the work in the numerator and only verified successes in the denominator. [Open Cost per successful task](cost-per-successful-task.md)
 
 ## Controlled measurements
 
 Declare the variable under comparison and hold the cases, model, evidence, tools, authority, acceptance, and budget constant where they are compatible with the question. Use serial execution to measure isolated performance. Use a declared arrival profile for capacity measurements. Record workload, warm state, versions, trace provenance, sample counts, and which runs were incomplete or inconclusive. Keep replays separate from live model latency, cost, and quality results.
 
 ## Proposed 20-case comparison
+
+This is a test design. The counts below describe planned cases.
 
 Use a versioned fixture with suppliers, components, products, recall records, and effective dates. Write the expected answer and supporting facts before testing. Start with one dated recall and one missing recall status. Those two cases make it possible to check both following the rule and handling missing evidence.
 
@@ -48,8 +50,13 @@ Compare the same cases in four configurations. First run one agent with the base
 
 Use code checks for exact answers, paths, and rule outcomes. Use a rubric checked against human ratings for explanation coverage. Report results by operation with sample counts, timeouts, and inconclusive runs. Compare success, handoff fidelity where applicable, communication tokens, elapsed time, and cost per accepted task. Treat the latency distribution as exploratory at this sample size.
 
-Use separate harness cases for skill and deferred tool discovery, schema rejection, compaction that preserves a correction and open question, worker handoff fidelity, duplicate event delivery, and completed versus partial work. Inspect recorded state and effect receipts. One event delivered twice should produce one intended effect. [Evaluation design](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [Idempotent retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+Use separate harness cases for skill and deferred tool discovery, schema rejection, compaction that preserves a correction and open question, worker handoff fidelity, duplicate event delivery, and completed versus partial work. Inspect recorded state and effect receipts. One event delivered twice should produce one intended effect.
 
 ---
 
 [Profile](../README.md) · [All notes](../notes.md) · [Optimization](../README.md#optimization)
+
+## References
+
+- [Evaluation design](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) explains how to define tasks, graders and representative cases.
+- [Idempotent retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) shows how a repeated delivery can preserve a single intended effect.
