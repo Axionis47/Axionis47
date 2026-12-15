@@ -11,4 +11,8 @@
 | What does batching change? | Compare caller round trips, internal steps, partial outcomes, affected resources, and work repeated on retry under the same acceptance, state, and authority. |
 | What does placement change? | Separate queue wait, startup, execution, and result delivery. Report cold and warm conditions, contention, and verified completions per unit time. |
 
-Compare tools with the same tasks, model, initial state, authority, and acceptance checks. Measure progress at both the call level and the final outcome. More calls, fewer calls, and a shorter trace each need observed evidence before they stand in for quality or cost. [Tool evaluation design](https://www.anthropic.com/research/writing-tools-for-agents) · [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+Compare tools with the same tasks, model, initial state, authority, and acceptance checks. Measure progress at both the call level and the final outcome. More calls, fewer calls, and a shorter trace each need observed evidence before they stand in for quality or cost. [Evaluation units](../evals-and-guardrails/evaluation.md#evaluation-units)
+
+## References
+
+- [Tool evaluation design](https://www.anthropic.com/research/writing-tools-for-agents) describes how to test tool choices on representative tasks and inspect failure traces.

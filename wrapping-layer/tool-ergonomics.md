@@ -24,8 +24,12 @@ For a bundled tool, return the last verified transition and enough evidence abou
 
 ## What the agent sees
 
-The model consumes the exposed tool definitions and the structured or textual observation the harness inserts into the next request. It can reason only from the state identifiers, timestamps, effect status, and evidence that are sent or can be looked up. A stateless operation computes from supplied inputs. A session-bound or live-state operation depends on external state even if its call has no explicit state fields. Surface the applicable revision or session identity where it changes the next step. [MCP tool results and errors](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [State and representations](../production-and-ops/artifacts.md)
+The model consumes the exposed tool definitions and the structured or textual observation the harness inserts into the next request. It can reason only from the state identifiers, timestamps, effect status, and evidence that are sent or can be looked up. A stateless operation computes from supplied inputs. A session-bound or live-state operation depends on external state even if its call has no explicit state fields. Surface the applicable revision or session identity where it changes the next step. [State and representations](../production-and-ops/artifacts.md)
 
 ---
 
 [Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer) · [Tools](tools.md)
+
+## References
+
+- [MCP tool results and errors](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) distinguishes a tool execution error from a protocol failure.

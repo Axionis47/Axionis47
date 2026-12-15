@@ -28,7 +28,7 @@
 | General execution | An executable program within a provisioned environment. | The caller supplies instructions and the executor enforces its capabilities. |
 | Hybrid | Typed operations plus broader execution in selected scopes. | The harness decides which surfaces to expose and where to isolate them. |
 
-Bundling can remove model turns and intermediate argument handoffs. It also moves branching, approval placement, instrumentation, and recovery into the bundled operation. Specify the transaction boundary and what a caller can inspect or resume after partial completion. If a separate control needs to observe each effect, preserve those decisions inside the workflow or retain separate calls. [Writing tools for agents](https://www.anthropic.com/research/writing-tools-for-agents)
+Bundling can remove model turns and intermediate argument handoffs. It also moves branching, approval placement, instrumentation, and recovery into the bundled operation. Specify the transaction boundary and what a caller can inspect or resume after partial completion. If a separate control needs to observe each effect, preserve those decisions inside the workflow or retain separate calls.
 
 ## Combined action space
 
@@ -73,3 +73,7 @@ Distinguish invalid input, a proven absence of effect, a partial effect, and an 
 ---
 
 [Profile](../README.md) · [All notes](../notes.md) · [The wrapping layer](../README.md#the-wrapping-layer) · [Tools](tools.md)
+
+## References
+
+- [Writing tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) discusses how choosing the scope of a tool changes the work left to the agent.
