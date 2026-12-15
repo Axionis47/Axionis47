@@ -2,20 +2,24 @@
 
 [Profile](README.md) · [All notes](notes.md) · [Projects](README.md#selected-projects)
 
-Use the question to find the report. Check the tested cases and exclusions before applying a result elsewhere. The final two agent studies are proposals. Several earlier studies distinguish software checks from live model runs.
+Use the question to find the report. Check the tested cases and exclusions before applying a result elsewhere. The final two agent studies, E14 and E15, are proposals. Several earlier studies distinguish software checks from live model runs.
 
-[Causal analysis](#causal-analysis-workspace) · [Agent studies](#agent-engineering) · [Ontology and memory](#ontology-context-and-memory) · [Retrieval and models](#retrieval-models-and-serving) · [Other systems](#other-systems-with-inspectable-design-choices)
+[Causal analysis](#causal-workspace) · [Agent studies](#agent-engineering) · [Ontology and memory](#ontology-context-and-memory) · [Retrieval and models](#retrieval-models-and-serving) · [Other systems](#other-systems-with-inspectable-design-choices)
 
-## Causal Analysis Workspace
+<a name="causal-analysis-workspace"></a>
 
-An estimate depends on how the data was collected, when variables were measured, and how treatment was assigned. The workspace asks the analyst to review those facts before using them in an analysis. The app keeps the decision, its inputs, and the resulting computation available for review. [Problem and workflow](https://github.com/Axionis47/causal-inference-agent#why-i-am-building-this)
+## Causal Workspace
+
+An estimate depends on how the data was collected, when variables were measured, and how treatment was assigned. The workspace asks the analyst to review those facts before using them in an analysis. The app keeps the decision, its inputs, and the resulting computation available for review. [Problem and workflow](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md#why-i-am-building-this)
+
+The table follows the four-agent version shown in the [profile](README.md#3-causal-workspace). Each link opens the same revision. The [current workspace](https://github.com/Axionis47/causal-inference-agent) documents the later design.
 
 | Decision | Why it matters | Evidence |
 | --- | --- | --- |
-| Review context before launch | A model can propose a better study description in chat. Applying it creates an explicit input revision. The analysis reads the frozen revision and can report a blocker if required evidence is missing. | [Applied context and launch contracts](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/component-contracts.md#h06-applied-context-to-analysis-launch) |
-| Give exploration a small tool surface | The model can inspect an input, submit Python, inspect an output, or finish. The local runner has a time budget and no network, and receives a scoped input bundle. The workflow checks output type, size, and numerical claims before publication. | [Exploration actions and limits](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/chat-slice.md#exploration-boundary) · [Runner controls](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/security.md#generated-code-boundary) |
-| Bind approval to exact inputs and code | A reviewer approves the study snapshot and program. If either changes, the prior approval still describes what was reviewed, and the changed analysis goes through review again. | [Approval and execution contracts](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/component-contracts.md#h10-frozen-plan-to-approval) |
-| Check distinct outcomes | A computation can produce a valid artifact even if the explanation fails validation. Numerical fixtures, model trajectories, and browser journeys check different boundaries. | [Verification layers](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/verification.md) |
+| Review context before launch | A model can propose a better study description in chat. Applying it creates an explicit input revision. The analysis reads the frozen revision and can report a blocker if required evidence is missing. | [Applied context and launch contracts](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/component-contracts.md#h06-applied-context-to-analysis-launch) |
+| Give exploration a small tool surface | The model can inspect an input, submit Python, inspect an output, or finish. The local runner has a time budget and no network, and receives a scoped input bundle. The workflow checks output type, size, and numerical claims before publication. | [Exploration actions and limits](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/chat-slice.md#exploration-boundary) · [Runner controls](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/security.md#generated-code-boundary) |
+| Bind approval to exact inputs and code | A reviewer approves the study snapshot and program. If either changes, the prior approval still describes what was reviewed, and the changed analysis goes through review again. | [Approval and execution contracts](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/component-contracts.md#h10-frozen-plan-to-approval) |
+| Check distinct outcomes | A computation can produce a valid artifact even if the explanation fails validation. Numerical fixtures, model trajectories, and browser journeys check different boundaries. | [Verification layers](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/verification.md) |
 
 ## Agent engineering
 

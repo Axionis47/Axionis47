@@ -191,17 +191,17 @@ The transformer uses attention over neighbors and Laplacian positional encodings
 
 ### 3. Causal Workspace
 
-[Why this problem](https://github.com/Axionis47/causal-inference-agent#why-i-am-building-this) · [Walkthrough](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/screenshots.md)
+[Why this problem](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md#why-i-am-building-this) · [Walkthrough](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/screenshots.md)
 
 A causal analysis needs more than a table of values. Variable meanings, assignment, sampling, and timing determine what an estimate can support.
 
-The workspace lets analysts upload and reopen versioned datasets, review study context alongside its sources and explore data through saved conversations and charts. Four bounded agents handle study understanding, analysis design, computation, and results explanation.
+In the four-agent version shown here, analysts can upload and reopen versioned datasets, review study context alongside its sources and explore data through saved conversations and charts. Separate agents handle study understanding, analysis design, computation and results explanation.
 
 Each analysis binds exact dataset and context revisions. The user reviews and approves the program before target-effect execution. Saved code, numerical evidence, assumptions, and reports remain available for inspection and follow-up discussion.
 
 *Python · FastAPI · React/TypeScript · PostgreSQL · LangGraph · Causal inference*
 
-[Code and walkthrough](https://github.com/Axionis47/causal-inference-agent) · [Architecture](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/architecture.md) · [Setup](https://github.com/Axionis47/causal-inference-agent/blob/main/docs/operations.md)
+[Current workspace](https://github.com/Axionis47/causal-inference-agent) · [Four-agent version](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md) · [Architecture](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/architecture.md) · [Setup](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/operations.md)
 
 <details>
 <summary>View the saved chart</summary>

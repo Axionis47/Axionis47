@@ -163,18 +163,6 @@ State the data assumptions that would change the design, including access, fresh
 [The model](model/README.md) · [The wrapping layer](wrapping-layer/README.md) · [Evals and guardrails](evals-and-guardrails/README.md) · [Production and ops](production-and-ops/README.md) · [Optimization](optimization/README.md)
 
 <details>
-<summary>Reading by question</summary>
-
-| Question | What to look for |
-| --- | --- |
-| What does this domain mean? | Define terms and relationships from the questions the system must answer. Use the graph to serve facts, apply explicit rules, retain memory, or supply state to an event-driven workflow. For each use, track where facts came from and when they applied. [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf) · [Cypher](https://neo4j.com/docs/getting-started/cypher/intro-tutorial/) · [Jena inference](https://jena.apache.org/documentation/inference/) · [OWL primer](https://www.w3.org/TR/owl2-primer/) · [Graphiti](https://help.getzep.com/graphiti/getting-started/quick-start) |
-| What should the model see at each step? | Check exposed JSON schemas, available operations, loaded skill instructions, and retained evidence. Load procedures, scripts, and tool definitions when the task calls for them. [Skill triggers, reads, and context cost](wrapping-layer/knowledge/skill-context.md) · [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step) · [Tool design](https://www.anthropic.com/research/writing-tools-for-agents) · [Skill scripts](https://agentskills.io/skill-creation/using-scripts) · [Context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) |
-| What starts the work, and what owns its state? | An interactive request, a delegation, a schedule, or an event can start the loop. Define who owns the state, permissions, retries, and stopping. A delegated worker needs an outcome and evidence references. A handoff changes which workflow or agent owns the next step. [Agent harnesses](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) · [Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents) · [Handoffs](https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs) · [A2A concepts](https://a2a-protocol.org/latest/topics/key-concepts/) |
-| What happened, and did it work? | Trace observable steps and judge the outcome against the expected result. Start with exact checks where the answer is known. [Designing agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [LangSmith](https://docs.langchain.com/langsmith/evaluation-quickstart) · [Langfuse](https://langfuse.com/docs/evaluation/overview) · [Phoenix](https://arize.com/docs/phoenix) |
-
-</details>
-
-<details>
 <summary>Sources, examples, and evidence policy</summary>
 
 The original notes were checked on **2026-10-15**. Constructed cases, amounts, and event sequences are labelled illustrative, not measured runs. Project reports are attributed separately. Official links explain specific mechanisms, not proof of my results. The linked reports identify the separate experiments behind measured results.
@@ -184,5 +172,19 @@ Supporting evidence needs task, dataset/case, model, prompt, context, tool, poli
 A controlled comparison declares one independent variable, preserves conclusive failures, and reports missing, excluded, and inconclusive cells. Infrastructure failures remain inconclusive. Record model provenance as `live`, `cached-live`, `replayed-live`, or `not-a-model`; only live supports model-quality, model-latency, and model-cost conclusions. Cache benefits are separate system evidence.
 
 Consequential authority needs stronger evidence than reversible assistance. One confirmed access violation can outweigh a favorable average; a small latency difference may need repeated observations. Choices remain revisable as conditions and evidence change.
+
+</details>
+
+## References
+
+<details>
+<summary>Reading by question</summary>
+
+| Question | What to look for |
+| --- | --- |
+| What does this domain mean? | Define terms and relationships from the questions the system must answer. Use the graph to serve facts, apply explicit rules, retain memory, or supply state to an event-driven workflow. For each use, track where facts came from and when they applied. [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101.pdf) · [Cypher](https://neo4j.com/docs/getting-started/cypher/intro-tutorial/) · [Jena inference](https://jena.apache.org/documentation/inference/) · [OWL primer](https://www.w3.org/TR/owl2-primer/) · [Graphiti](https://help.getzep.com/graphiti/getting-started/quick-start) |
+| What should the model see at each step? | Check exposed JSON schemas, available operations, loaded skill instructions, and retained evidence. Load procedures, scripts, and tool definitions when the task calls for them. [Skill triggers, reads, and context cost](wrapping-layer/knowledge/skill-context.md) · [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step) · [Tool design](https://www.anthropic.com/research/writing-tools-for-agents) · [Skill scripts](https://agentskills.io/skill-creation/using-scripts) · [Context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) |
+| What starts the work, and what owns its state? | An interactive request, a delegation, a schedule, or an event can start the loop. Define who owns the state, permissions, retries, and stopping. A delegated worker needs an outcome and evidence references. A handoff changes which workflow or agent owns the next step. [Agent harnesses](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) · [Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents) · [Handoffs](https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs) · [A2A concepts](https://a2a-protocol.org/latest/topics/key-concepts/) |
+| What happened, and did it work? | Trace observable steps and judge the outcome against the expected result. Start with exact checks where the answer is known. [Designing agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [LangSmith](https://docs.langchain.com/langsmith/evaluation-quickstart) · [Langfuse](https://langfuse.com/docs/evaluation/overview) · [Phoenix](https://arize.com/docs/phoenix) |
 
 </details>
