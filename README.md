@@ -169,7 +169,7 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [ReAct Meta-Harness](#6-react-meta-harness) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [ReAct Meta-Harness](#5-react-meta-harness) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
 <a name="3-causal-workspace"></a>
 <a name="2-causal-workspace"></a>
@@ -221,13 +221,9 @@ The original SegFormer-B0 encoder weights stay frozen. Training 32 low-rank adap
 
 [Code](https://github.com/Axionis47/laneguard-conformal) · [Technical guide](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/methodology.md) · [Example prediction](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/figures/road-example.png)
 
-<a name="6-ontology-research-lab"></a>
+<a name="6-react-meta-harness"></a>
 
-### 5. Ontology Research Lab
-
-Domain rules define what makes an approval valid. Graph facts say whether a grant is current. In a synthetic case, a runtime check rejected a previously valid proposal after the grant was revoked. [Recorded cases](https://github.com/Axionis47/ontology-research-lab/blob/main/experiments/04-model-consumption/README.md) · [How the rules work](wrapping-layer/knowledge/knowledge-contracts.md)
-
-### 6. ReAct Meta-Harness
+### 5. ReAct Meta-Harness
 
 In a warehouse simulation, an agent needs to restock two of eight items. A controller uses traces from earlier runs to test changes to the agent’s ReAct loop. It kept a filter that shows only the items still needed for the order.
 
