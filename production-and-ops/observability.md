@@ -6,7 +6,7 @@
 
 Which records let a reviewer reconstruct a run and identify the first failure that affected its verdict? An optional branch can report an error before the required branch reports success. For a decision that must be auditable, retain the application request at handoff and the evidence the decision consumed. Start the investigation at the terminal record and follow its required inputs back to their producers.
 
-**Related decisions** · [Retrieval and RAG](../wrapping-layer/knowledge/retrieval.md) · [Artifacts](artifacts.md) · [Recovery after dispatch](recovery.md)
+**Related decisions** · [Agent trajectories and invariants](trajectories.md) · [Retrieval and RAG](../wrapping-layer/knowledge/retrieval.md) · [Artifacts](artifacts.md) · [Recovery after dispatch](recovery.md)
 
 ## Instrumenting the harness
 

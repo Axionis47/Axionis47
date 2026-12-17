@@ -125,6 +125,7 @@ Start with the decision you need to make. For a guided path, follow [Problem fir
 | [Recovery after dispatch](production-and-ops/recovery.md) | Did a timed-out operation take effect? |
 | [Artifacts](production-and-ops/artifacts.md) | Which exact version did the reviewer see? |
 | [Observability](production-and-ops/observability.md) | Where did the run first go wrong? |
+| [Agent trajectories and invariants](production-and-ops/trajectories.md) | Can every step preserve the rules while the task still fails? |
 | [Serving and scaling](production-and-ops/serving.md) | What waits for a worker and what saturates first? |
 
 **Also in this chapter** · [One agent loop](production-and-ops/one-loop.md) · [Scaling under load](production-and-ops/scaling.md)

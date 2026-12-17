@@ -28,6 +28,7 @@ Changing workers cannot renew a spent attempt or grant. If the outcome is still 
 | [Recovery after dispatch](recovery.md) | Did a timed-out operation take effect? |
 | [Artifacts](artifacts.md) | Which exact version did the reviewer see? |
 | [Observability](observability.md) | Where did the run first go wrong? |
+| [Agent trajectories and invariants](trajectories.md) | Can every step preserve the rules while the task still fails? |
 | [Serving and scaling](serving.md) | What waits for a worker and what saturates first? |
 
 ## Further reading
