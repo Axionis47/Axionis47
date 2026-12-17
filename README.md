@@ -169,7 +169,7 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Causal Workspace](#1-causal-workspace) · [FinRAG](#2-finrag) · [ReAct Meta-Harness](#3-react-meta-harness) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Recommendations](#5-graph-learning-for-session-based-recommendations) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Causal Workspace](#1-causal-workspace) · [FinRAG](#2-finrag) · [ReAct Meta-Harness](#3-react-meta-harness) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [GAT Recommendation System](#5-gat-recommendation-system) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
 <a name="3-causal-workspace"></a>
 <a name="2-causal-workspace"></a>
@@ -225,8 +225,9 @@ The original SegFormer-B0 encoder weights stay frozen. Training 32 low-rank adap
 
 <a name="1-graph-learning-for-session-based-recommendations"></a>
 <a name="2-graph-learning-for-session-based-recommendations"></a>
+<a name="5-graph-learning-for-session-based-recommendations"></a>
 
-### 5. Graph learning for session-based recommendations
+### 5. GAT Recommendation System
 
 An anonymous shopper has a short click session and no established user history. The project models item co-occurrence as a graph and compares GraphSAGE, graph attention, and a graph transformer for next-item prediction.
 
