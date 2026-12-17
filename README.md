@@ -2,6 +2,8 @@
 
 [Portfolio](https://axionis47.github.io/portfolio/) · [LinkedIn](https://www.linkedin.com/in/siddharth-yalamanchili/) · [Email](mailto:siddharth.yalamanchili47@gmail.com)
 
+**Flagship project** · [Causal Workspace](https://github.com/Axionis47/causal-inference-agent) lets analysts trace a causal estimate back to the study design, code and source evidence. [See an example](#1-causal-workspace)
+
 **Index** · [Agent architectures](#agent-architectures) · [Engineering notes](notes.md) · [Projects](#selected-projects) · [Experiments](experiments.md) · [Experience](#work-experience) · [Education and award](#education-and-award) · [Tech stack](#tech-stack)
 
 <a name="notes-from-building-reading-and-failing"></a>
@@ -167,11 +169,26 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Recommendations](#1-graph-learning-for-session-based-recommendations) · [Causal analysis](#2-causal-workspace) · [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
-<a name="2-graph-learning-for-session-based-recommendations"></a>
+<a name="3-causal-workspace"></a>
+<a name="2-causal-workspace"></a>
 
-### 1. Graph learning for session-based recommendations
+### 1. Causal Workspace
+
+**Did moving a game’s progress gate from level 30 to level 40 change how many players came back a week later?** The analysis kept all 90,189 randomly assigned players, including 3,994 who played zero rounds. The game counted rounds for 14 days after assignment. Dropping players who never played could bias the comparison because the gate itself could affect how much they played.
+
+Day-seven retention was **0.82 percentage points lower** with the gate at level 40 (18.20% versus 19.02% at level 30). The 95% confidence interval ranged from 0.31 to 1.33 points lower.
+
+In this local prototype, an analyst reviews the source evidence and chooses a question. The Design agent proposes a study. The Coding agent can flag missing decisions before the app freezes the population, method and reporting rules. The app then tests the generated Python against a separate calculation on synthetic cases before running it on the selected data.
+
+*Python · FastAPI · React · TypeScript · PostgreSQL · LangGraph · Docker · Vertex AI*
+
+[Repository](https://github.com/Axionis47/causal-inference-agent) · [Saved result](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/images/gate-result.png) · [Engineering case study](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/engineering-case-study.md) · [Run locally](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/tech-stack.md) · [Evaluation](experiments.md#causal-workspace)
+
+<a name="1-graph-learning-for-session-based-recommendations"></a>
+
+### 2. Graph learning for session-based recommendations
 
 An anonymous shopper has a short click session and no established user history. The project models item co-occurrence as a graph and compares GraphSAGE, graph attention, and a graph transformer for next-item prediction.
 
@@ -180,29 +197,6 @@ The transformer uses attention over neighbors and Laplacian positional encodings
 *PyTorch Geometric · Graph neural networks · Graph transformers · Temporal evaluation*
 
 [Code](https://github.com/Axionis47/GAT-Recommendation) · [Walkthrough notebook](https://github.com/Axionis47/GAT-Recommendation/blob/main/notebooks/session_recsys_walkthrough.ipynb) · [Results and design discussion](https://axionis47.github.io/portfolio/projects/gat-recommendation.html)
-
-<a name="3-causal-workspace"></a>
-
-### 2. Causal Workspace
-
-[Why this problem](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md#why-i-am-building-this) · [Walkthrough](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/screenshots.md)
-
-A causal analysis needs more than a table of values. Variable meanings, assignment, sampling, and timing determine what an estimate can support.
-
-In the four-agent version shown here, analysts can upload and reopen versioned datasets, review study context alongside its sources and explore data through saved conversations and charts. Separate agents handle study understanding, analysis design, computation and results explanation.
-
-Each analysis binds exact dataset and context revisions. The user reviews and approves the program before target-effect execution. Saved code, numerical evidence, assumptions, and reports remain available for inspection and follow-up discussion.
-
-*Python · FastAPI · React/TypeScript · PostgreSQL · LangGraph · Causal inference*
-
-[Current workspace](https://github.com/Axionis47/causal-inference-agent) · [Four-agent version](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md) · [Architecture](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/architecture.md) · [Setup](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/operations.md)
-
-<details>
-<summary>View the saved chart</summary>
-
-[![Causal Workspace showing a saved descriptive chart for a synthetic program-offer study.](assets/projects/causal-workspace.png)](assets/projects/causal-workspace.png)
-
-</details>
 
 <a name="4-finrag-retrieval-strategies-and-evidence-access"></a>
 
@@ -293,7 +287,7 @@ Comparisons of input validation, tool surfaces, checkpoint recovery, and other r
 
 ## Tech stack
 
-I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#2-causal-workspace), and Neo4j for [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
+I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#1-causal-workspace), and Neo4j for [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
 
 | Area | Tools |
 | --- | --- |
