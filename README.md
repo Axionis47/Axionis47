@@ -10,7 +10,7 @@
 
 ## Note from Building reading and failing
 
-What would prove that an AI system did the right thing? In FinRAG, following links to nearby quarters pushed the right source out of the top ten. In a workflow, permission can expire between a proposal and the actual change. These notes follow decisions like those from a single model call to production.
+What would prove that an AI system did the right thing? In [FinRAG](#3-finrag), search found both numbers needed for a comparison, but only one reached the model. In a workflow, permission can expire between a proposal and the actual change. These notes follow decisions like those from a single model call to production.
 
 **Start here** · [Problem first](problem-first.md) · [One agent loop](production-and-ops/one-loop.md) · [Model](#the-model) · [Wrapping layer](#the-wrapping-layer) · [Evals and guardrails](#evals-and-guardrails) · [Production and ops](#production-and-ops) · [Optimization](#optimization)
 
@@ -169,7 +169,7 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [ReAct Meta-Harness](#6-react-meta-harness) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [ReAct Meta-Harness](#6-react-meta-harness) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
 <a name="3-causal-workspace"></a>
 <a name="2-causal-workspace"></a>
@@ -199,18 +199,15 @@ The transformer uses attention over neighbors and Laplacian positional encodings
 [Code](https://github.com/Axionis47/GAT-Recommendation) · [Walkthrough notebook](https://github.com/Axionis47/GAT-Recommendation/blob/main/notebooks/session_recsys_walkthrough.ipynb) · [Results and design discussion](https://axionis47.github.io/portfolio/projects/gat-recommendation.html)
 
 <a name="4-finrag-retrieval-strategies-and-evidence-access"></a>
+<a name="3-finrag-retrieval-strategies-and-evidence-access"></a>
 
-### 3. FinRAG: retrieval strategies and evidence access
+### 3. FinRAG
 
-If retrieval selects the wrong reporting period or misses one side of a conflict, generation starts with incomplete evidence. The pipeline separates query planning, retrieval and reranking to test those choices independently, with access checks around source selection. The pipeline keeps versioned evidence for review.
+FinRAG is a **modular lab for agentic search**. You can vary how documents are split, how an agent plans follow-up queries and how results are ranked, then trace which passages reach the model and which sources it cites. In one run, the agent’s second search found the Q2 marketing ROI and its target, yet neither passage made the top five.
 
-In the controlled graph comparison, entity links found both sources for **3/4 conflict questions**, versus **2/4 with dense retrieval**. Temporal links reduced correct-section retrieval from **9/10 to 7/10 time questions**. The saved traces show broad quarter links displacing a correct Q3 source on this small constructed corpus.
+*Python · FastAPI · Neo4j · BM25 · ReAct · Ollama*
 
-*Python · FastAPI · Vertex AI · Neo4j · BM25 · GraphRAG · Evaluation*
-
-[Code](https://github.com/Axionis47/finsolve-abac-rag) · [Experiments and results](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/experiments.md) · [Success and failure traces](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md)
-
-[How retrieval works](wrapping-layer/knowledge/retrieval.md) · [Why the correct quarter disappeared](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04)
+[Repository](https://github.com/Axionis47/finsolve-abac-rag) · [Search experiments and lessons](experiments.md#finrag)
 
 <a name="5-lora-adaptation-of-a-vision-transformer"></a>
 
@@ -297,7 +294,7 @@ Comparisons of input validation, tool surfaces, checkpoint recovery, and other r
 
 ## Tech stack
 
-I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#1-causal-workspace), and Neo4j for [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
+I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#1-causal-workspace), and Neo4j for [FinRAG](#3-finrag). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
 
 | Area | Tools |
 | --- | --- |

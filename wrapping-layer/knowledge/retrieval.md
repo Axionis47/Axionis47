@@ -8,9 +8,9 @@
 
 **Related decisions** · [Multimodal retrieval](multimodal-rag.md) · [Context](../context.md) · [Observability](../../production-and-ops/observability.md)
 
-In one FinRAG search, the correct Q3 source ranked second. Expanding to nearby quarters displaced it from the first ten. Inspect the candidates before and after expansion to tell whether the ranking lost evidence that the first search had already found.
+To compare Q2 marketing ROI with its target, the answer needs both figures. In FinRAG, keyword search ranked the preliminary result first and the target second. The first passage was relevant, yet it supplied only one of the two facts. Check whether every required fact reaches the model.
 
-[FinRAG comparison](../../experiments.md#retrieval-models-and-serving) · [Failure trace](#references)
+[FinRAG experiments](../../experiments.md#finrag) · [Locating a retrieval failure](../../production-and-ops/observability.md#locating-a-retrieval-failure)
 
 Specify what the decision needs to find before designing a query. The target can be an exact record, evidence passages, linked facts, or a set of dependencies that must arrive together. Identify the evidence unit, relevant time, and acceptance criterion. In retrieval-augmented generation, retrieved evidence becomes an explicit input to the generation step. Retain the evidence IDs that actually reached that step.
 
@@ -66,7 +66,7 @@ Return usable evidence references and distinguish incomplete bundles from comple
 
 ## References
 
-- [FinRAG failure trace](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04) shows how expansion displaced the correct quarter in a recorded run.
+- [FinRAG evidence comparison](../../experiments.md#finrag) shows how changing the number of passages sent to the model affected the answer with the ranking held fixed.
 - [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401) describes how retrieved evidence conditions generation.
 - [Dense Passage Retrieval](https://aclanthology.org/2020.emnlp-main.550/) explains how a dense index finds candidate passages.
 - [SPARQL property paths](https://www.w3.org/TR/sparql11-query/#propertypaths) defines how to follow relationships across a graph.

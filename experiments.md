@@ -4,7 +4,7 @@
 
 Use the question to find the report. Check the tested cases and exclusions before applying a result elsewhere. The final two agent studies, E14 and E15, are proposals. Several earlier studies distinguish software checks from live model runs.
 
-[Causal analysis](#causal-workspace) · [Agent studies](#agent-engineering) · [Ontology and memory](#ontology-context-and-memory) · [Retrieval and models](#retrieval-models-and-serving) · [Other systems](#other-systems-with-inspectable-design-choices)
+[Causal analysis](#causal-workspace) · [FinRAG](#finrag) · [Agent studies](#agent-engineering) · [Ontology and memory](#ontology-context-and-memory) · [Retrieval and models](#retrieval-models-and-serving) · [Other systems](#other-systems-with-inspectable-design-choices)
 
 <a name="causal-analysis-workspace"></a>
 
@@ -23,6 +23,22 @@ Use the question to find the report. Check the tested cases and exclusions befor
 **What the evaluation showed**
 
 In a second trial on ten familiar study questions, a separate calculation reproduced all nine published results. The app withheld one estimate because a required model failed to fit. A model reviewer found that eight of the ten designs met all five scientific criteria. The same studies helped shape the system, so performance on unseen studies remains open.
+
+## FinRAG
+
+**How did Q2 marketing ROI compare with the target?** The report gave a preliminary return of 2.3× in one section and a target of 2.4× in another. FinRAG lets you follow both facts from the first search to the cited answer.
+
+**What I learned**
+
+- **Check what the model received.** A direct keyword search ranked the result first and the target second. With only the first passage, the model declined to answer. With the first two passages from the same ranking, it reported that preliminary ROI fell below target and cited both sources.
+- **Inspect the agent’s queries.** In a separate run, the agent copied the example in its instructions and searched for `one focused query`. That search found neither fact. Its follow-up found both. Each search returned six passages. The final list kept them in discovery order, so the target ranked seventh and the result eighth. A five-passage cutoff would exclude both.
+- **Locate the gap before searching again.** If the target is already in the results, try reranking or passing more passages to the model. If the target is missing from every result, check whether the user has access and whether another query can find it. A reranker can only reorder the passages it receives.
+
+Both runs used the Marketing role, the same 318 passages, BM25 keyword search and a local Qwen3 1.7B model. The agent had a budget of two searches.
+
+**What the evaluation showed**
+
+In a separate test with 40 questions, hybrid search combined keyword and vector results without an agent. The top ten passages contained at least one required section for 36 questions and every required section for 29. Counting any relevant hit as success would hide seven incomplete results. To test whether follow-up searches help, compare complete coverage at the same cutoff and count the extra calls.
 
 ## Agent engineering
 
@@ -65,11 +81,11 @@ Two additional studies isolate evaluation and visibility. In the evidence-review
 
 ## Retrieval, models, and serving
 
-[Retrieval](wrapping-layer/knowledge/retrieval.md) · [FinRAG failure trace](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04) · [Capacity](model/self-hosted-capacity.md)
+[Retrieval](wrapping-layer/knowledge/retrieval.md) · [Capacity](model/self-hosted-capacity.md)
 
 | Work | Detail worth carrying forward |
 | --- | --- |
-| [FinRAG](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/experiments.md) | Entity links helped by finding both sides of conflicts on 3/4 questions versus 2/4 with dense search. Broad temporal links hurt on time questions. The saved query-planning, reranking, and temporal experiments expose different causal comparisons and limits. |
+| [FinRAG](#finrag) | When a question needs several facts, check which ones reached the model. The Q2 example traces two passages, and the 40-question evaluation measures how often hybrid search found all required sections. |
 | [Text-to-SQL pipeline](https://github.com/Axionis47/text2sql-pipeline#results) | Plain prompting and retrieval both scored 78.5% in the recorded run. The guardrail condition scored 53.2% and rejected valid SQL. The repair loop recovered some performance. |
 | **ETL debugger** (local study) | Distinguish diagnosing an error from producing a fix that passes. The strongest model in the local four-model comparison still fixed 0/3 join-key cases. The local study also recorded a case breakdown and temperature sweep. |
 | [Graph recommendations](https://github.com/Axionis47/GAT-Recommendation) | The reduced graph transformer reached 38.28% validation Recall@10. The case study reports 33.10% on the later test split. The gap matters when evaluating a next-item model on later traffic. |

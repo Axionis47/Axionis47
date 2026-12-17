@@ -84,7 +84,7 @@ Keep the displayed times, statuses, and collector order fixed and assign the val
 
 <a id="locating-a-retrieval-failure"></a>
 
-**Locating a retrieval failure.** Follow the issued query, ranked candidates, selected references, and delivered request for the same call attempt. FinRAG's `T3-04` has one gold section. For the same direct query with reranking disabled, the reports measured section recall at ten of `1.0` for dense retrieval and `0.0` for temporal graph retrieval. The walkthrough attributes the loss to temporal graph ranking, which moved the rank-two dense seed outside the top ten. The measurements cover retrieved sections. A delivery claim also needs the selected reference and matching call handoff.
+**Locating a retrieval failure.** Follow the query, ranked passages and model input for the same attempt. In FinRAG, a direct search ranked the Q2 marketing result first and its target second. A one-passage cutoff left the target out of the model input. Sending the first two passages from that same ranking produced an answer citing both. The ranked list alone cannot tell you which passages the model received.
 
 [Reconstructing state](state.md)
 
@@ -102,15 +102,11 @@ For `N > 0` eligible decisions, losing `r`'s last qualifying span first removes 
 
 ## References
 
-- [Gold set](https://github.com/Axionis47/finsolve-abac-rag/blob/83701e0a1102c3282d7f152b316c7a3256709329/evals/gold/gold_set.json#L574-L595) identifies the expected reporting period and source for the failing retrieval.
-- [Dense report](https://github.com/Axionis47/finsolve-abac-rag/blob/83701e0a1102c3282d7f152b316c7a3256709329/evals/results/graph_compare_direct__dense__none_20260901T2221.json#L1006-L1049) records the original ranking for that query.
-- [Temporal graph report](https://github.com/Axionis47/finsolve-abac-rag/blob/83701e0a1102c3282d7f152b316c7a3256709329/evals/results/graph_compare_direct__graph_temporal__none_20260901T2221.json#L995-L1036) records the ranking after adding temporal links.
-
+- [FinRAG search experiments](../experiments.md#finrag) trace the Q2 result and target from retrieval through selection to the cited answer.
 - OpenTelemetry Specification v1.55.0. [Specifying links](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/trace/api.md#specifying-links) · [Add Events](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/trace/api.md#add-events) · [Sampling](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/trace/sdk.md#sampling) · [Counter](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/metrics/api.md#counter) · [Histogram](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/specification/metrics/api.md#histogram)
 - Correlation and event order. [W3C Trace Context, 2021 Recommendation, `traceparent`](https://www.w3.org/TR/2021/REC-trace-context-1-20211123/#traceparent-header) · [Lamport, *Time, Clocks, and the Ordering of Events in a Distributed System*, §II](https://lamport.azurewebsites.net/pubs/time-clocks.pdf#page=2)
 - Provenance and canonical comparison. [W3C PROV-DM, 2013 Recommendation, Derivation](https://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-derivation) · [RFC 8785, *JSON Canonicalization Scheme (JCS)*, §3.2.3](https://datatracker.ietf.org/doc/html/rfc8785#section-3.2.3)
 - Resource preconditions and durable outcomes. [RFC 9110, *HTTP Semantics*, If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) · [Lee et al., *Implementing Linearizability at Large Scale and Low Latency*, SOSP 2015, §3](https://web.stanford.edu/~ouster/cgi-bin/papers/rifl.pdf#page=3)
-- Retrieval case. [FinRAG, T3-04 walkthrough](https://github.com/Axionis47/finsolve-abac-rag/blob/83701e0a1102c3282d7f152b316c7a3256709329/docs/walkthrough.md#a-temporal-graph-failure-t3-04)
 
 ---
 
