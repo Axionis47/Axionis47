@@ -60,5 +60,5 @@ Sustained evidence gathering might make previously impractical reviews feasible.
 
 ## References
 
-- [Causal Workspace study context](https://github.com/Axionis47/causal-inference-agent#how-i-kept-the-user-in-control) describes how a user reviews evidence and binds inputs to an analysis. The attendance case above illustrates the reasoning separately.
+- [Causal Workspace lessons](experiments.md#causal-workspace) explain how measurement timing affects the study population and which inputs an analyst authorizes. The attendance case above illustrates the reasoning separately.
 - [Workflows and agents](https://www.anthropic.com/engineering/building-effective-agents) explains which steps can follow a fixed sequence and which need an adaptive decision.

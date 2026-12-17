@@ -10,25 +10,19 @@ Use the question to find the report. Check the tested cases and exclusions befor
 
 ## Causal Workspace
 
-Can a second calculation reproduce the numbers even when the study design is flawed? In an election study, two programs agreed on the estimate but disagreed on a diagnostic. The plan left open how close to a tie the diagnostic should look. The Coding agent now has a chance to flag missing decisions before the Design agent finalizes the plan.
+**Two programs used the same 451 Senate races and agreed on the estimated effect of narrowly winning an election.** Only one flagged an unusual concentration of races on one side of a tie. The study plan never specified how close to a tie to look for that check. The programs chose different windows and grouped the margins differently. The trace explained the disagreement. Choosing a defensible check still required statistical judgment.
 
-The second trial reused ten familiar study questions. **Nine results were published, and a separate calculation reproduced all nine.** One estimate was withheld because a required model failed to fit. A separate model review found that **eight of the ten designs** met all five scientific criteria. These studies helped shape the system, so the scores describe performance on familiar cases.
+**What I learned**
 
-[Flagship project](README.md#1-causal-workspace) · [Election trace](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/engineering-case-study.md#the-election-trace) · [Design and execution](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/engineering-case-study.md#what-freezes-and-why) · [Both trials and their limits](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/engineering-case-study.md#what-the-ten-studies-showed)
+- **Check how each variable was measured.** In the [retention study](README.md#1-causal-workspace), the source explained that the game counted rounds after assignment. That timing explained why players with zero rounds belonged in the comparison. Keep the source passage with the reviewed definition.
+- **Give the agent a smaller job when the application already knows the answer.** One response repeated a citation 723 times. I simplified the tool so the agent supplied a reference and a note. The application looked up the source and checked for duplicates. Replaying that prompt took 689 output tokens, down from 64,601. That comparison covers one interaction.
+- **Make the plan specific enough to implement.** Ask the Coding agent to explain each check while the Design agent can still revise it. If a choice like the election window remains unresolved, stop before estimating the effect.
+- **Limit what an approval covers.** Tie authorization to the selected data and reviewed context. Let the agent explore only the inputs it needs. A follow-up question can use a saved result for discussion. Running a new study requires fresh authorization.
+- **Test the calculation and the conclusion separately.** The election calculation was reproducible, but it treated repeated races in the same state as independent. That assumption matters when estimating uncertainty.
 
-<details>
-<summary>Earlier four-agent version</summary>
+**What the evaluation showed**
 
-The following comparisons describe the [earlier workflow](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md#why-i-am-building-this) and its separate program approval step. [Saved chart from that version](assets/projects/causal-workspace.png)
-
-| Decision | Why it matters | Evidence |
-| --- | --- | --- |
-| Review context before launch | A model can propose a better study description in chat. Applying it creates an explicit input revision. The analysis reads the frozen revision and can report a blocker if required evidence is missing. | [Applied context and launch contracts](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/component-contracts.md#h06-applied-context-to-analysis-launch) |
-| Give exploration a small tool surface | The model can inspect an input, submit Python, inspect an output, or finish. The local runner has a time budget and no network, and receives a scoped input bundle. The workflow checks output type, size, and numerical claims before publication. | [Exploration actions and limits](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/chat-slice.md#exploration-boundary) · [Runner controls](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/security.md#generated-code-boundary) |
-| Bind approval to exact inputs and code | A reviewer approves the study snapshot and program. If either changes, the prior approval still describes what was reviewed, and the changed analysis goes through review again. | [Approval and execution contracts](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/component-contracts.md#h10-frozen-plan-to-approval) |
-| Check distinct outcomes | A computation can produce a valid artifact even if the explanation fails validation. Numerical fixtures, model trajectories, and browser journeys check different boundaries. | [Verification layers](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/verification.md) |
-
-</details>
+In a second trial on ten familiar study questions, a separate calculation reproduced all nine published results. The app withheld one estimate because a required model failed to fit. A model reviewer found that eight of the ten designs met all five scientific criteria. The same studies helped shape the system, so performance on unseen studies remains open.
 
 ## Agent engineering
 

@@ -176,15 +176,15 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ### 1. Causal Workspace
 
-**Did moving a game’s progress gate from level 30 to level 40 change how many players came back a week later?** The analysis kept all 90,189 randomly assigned players, including 3,994 who played zero rounds. The game counted rounds for 14 days after assignment. Dropping players who never played could bias the comparison because the gate itself could affect how much they played.
+**Did moving a game’s progress gate from level 30 to level 40 change how many players came back a week later?** Day-seven retention was **0.82 percentage points lower** at level 40 (18.20% versus 19.02% at level 30). The 95% confidence interval ranged from 0.31 to 1.33 points lower.
 
-Day-seven retention was **0.82 percentage points lower** with the gate at level 40 (18.20% versus 19.02% at level 30). The 95% confidence interval ranged from 0.31 to 1.33 points lower.
+**A data cleaning choice can change the question.** Of the 90,189 randomly assigned players, 3,994 played zero rounds. The game counted rounds for 14 days after assignment, so the gate itself could influence who played. Keeping everyone in the analysis preserved the original randomized comparison.
 
-In this local prototype, an analyst reviews the source evidence and chooses a question. The Design agent proposes a study. The Coding agent can flag missing decisions before the app freezes the population, method and reporting rules. The app then tests the generated Python against a separate calculation on synthetic cases before running it on the selected data.
+In this local prototype, the analyst reviews the source evidence and chooses a question. The Design agent proposes a study, and the Coding agent can flag decisions the plan leaves open. The app freezes the population, method and reporting rules before testing the generated Python on synthetic cases and running it on the selected data.
 
 *Python · FastAPI · React · TypeScript · PostgreSQL · LangGraph · Docker · Vertex AI*
 
-[Repository](https://github.com/Axionis47/causal-inference-agent) · [Saved result](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/images/gate-result.png) · [Engineering case study](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/engineering-case-study.md) · [Run locally](https://github.com/Axionis47/causal-inference-agent/blob/a5b5c99b4e828aca62a9226e168fe7e877f9dc5b/docs/tech-stack.md) · [Evaluation](experiments.md#causal-workspace)
+[Repository](https://github.com/Axionis47/causal-inference-agent) · [Engineering lessons and evaluation](experiments.md#causal-workspace)
 
 <a name="1-graph-learning-for-session-based-recommendations"></a>
 
