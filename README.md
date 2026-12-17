@@ -167,19 +167,11 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Semantic search](#1-knowledge-distillation-for-semantic-search) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [Causal analysis](#3-causal-workspace) · [FinRAG](#4-finrag-retrieval-strategies-and-evidence-access) · [Vision](#5-lora-adaptation-of-a-vision-transformer) · [Ontology](#6-ontology-research-lab) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Recommendations](#1-graph-learning-for-session-based-recommendations) · [Causal analysis](#2-causal-workspace) · [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Ontology](#5-ontology-research-lab) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
-### 1. Knowledge distillation for semantic search
+<a name="2-graph-learning-for-session-based-recommendations"></a>
 
-A cross-encoder reads each query and passage together, making it expensive to score a large corpus. The project distills its relevance judgments into a smaller bi-encoder whose document embeddings can be computed ahead of time.
-
-The training code combines pairwise margins, ranking distributions and contrastive learning. Serving uses FAISS and FastAPI. A saved evaluation on **200 held-out queries** measured **nDCG@10 of 0.3796 for the vanilla student and 0.5432 after distillation**, on a 9,992-chunk corpus.
-
-*PyTorch · Sentence-Transformers · Knowledge distillation · FAISS · FastAPI*
-
-[Code](https://github.com/Axionis47/semantic-search-kd) · [Loss implementation](https://github.com/Axionis47/semantic-search-kd/blob/main/src/kd/losses.py) · [Recorded evaluation](https://github.com/Axionis47/semantic-search-kd/blob/main/evidence/production/EVALUATION_SUMMARY.md)
-
-### 2. Graph learning for session-based recommendations
+### 1. Graph learning for session-based recommendations
 
 An anonymous shopper has a short click session and no established user history. The project models item co-occurrence as a graph and compares GraphSAGE, graph attention, and a graph transformer for next-item prediction.
 
@@ -189,7 +181,9 @@ The transformer uses attention over neighbors and Laplacian positional encodings
 
 [Code](https://github.com/Axionis47/GAT-Recommendation) · [Walkthrough notebook](https://github.com/Axionis47/GAT-Recommendation/blob/main/notebooks/session_recsys_walkthrough.ipynb) · [Results and design discussion](https://axionis47.github.io/portfolio/projects/gat-recommendation.html)
 
-### 3. Causal Workspace
+<a name="3-causal-workspace"></a>
+
+### 2. Causal Workspace
 
 [Why this problem](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/README.md#why-i-am-building-this) · [Walkthrough](https://github.com/Axionis47/causal-inference-agent/blob/fefaecfd10d5a614f45cf4cbe6b0048f00e3fa7f/docs/screenshots.md)
 
@@ -210,7 +204,9 @@ Each analysis binds exact dataset and context revisions. The user reviews and ap
 
 </details>
 
-### 4. FinRAG: retrieval strategies and evidence access
+<a name="4-finrag-retrieval-strategies-and-evidence-access"></a>
+
+### 3. FinRAG: retrieval strategies and evidence access
 
 If retrieval selects the wrong reporting period or misses one side of a conflict, generation starts with incomplete evidence. The pipeline separates query planning, retrieval and reranking to test those choices independently, with access checks around source selection. The pipeline keeps versioned evidence for review.
 
@@ -222,17 +218,21 @@ In the controlled graph comparison, entity links found both sources for **3/4 co
 
 [How retrieval works](wrapping-layer/knowledge/retrieval.md) · [Why the correct quarter disappeared](https://github.com/Axionis47/finsolve-abac-rag/blob/main/docs/walkthrough.md#a-temporal-graph-failure-t3-04)
 
-### 5. LoRA adaptation of a vision transformer
+<a name="5-lora-adaptation-of-a-vision-transformer"></a>
 
-This project adapts a pretrained **SegFormer-B0** encoder to binary drivable-area segmentation with custom low-rank attention adapters and a trainable decode head, while keeping the original encoder weights frozen.
+### 4. Road segmentation with SegFormer and LoRA
 
-The recorded experiment used **200 training images, 100 validation images, and three epochs**, reaching **0.806 mean IoU**. The case study covers the adapter injection, trainable parameter accounting, segmentation outputs, and the limits of that small-subset evaluation.
+LaneGuard marks the visible road in a single camera image and projects the predicted mask onto a 200 × 200 grid for a top-down view. The projection assumes a flat road and estimated camera settings.
 
-*PyTorch · SegFormer · Custom LoRA · Computer vision · Semantic segmentation*
+The original SegFormer-B0 encoder weights stay frozen. Training 32 low-rank adapters and the decoder updates **526,338 parameters**, compared with **3,714,658** for full fine-tuning of the same two-class model. That reduces the trainable parameter count by **85.8%**.
 
-[Implementation and evaluation case study](https://axionis47.github.io/portfolio/projects/laneguard-adas.html)
+*PyTorch · SegFormer · LoRA · Semantic segmentation · Inverse perspective mapping*
 
-### 6. Ontology Research Lab
+[Code](https://github.com/Axionis47/laneguard-conformal) · [Technical guide](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/methodology.md) · [Example prediction](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/figures/road-example.png)
+
+<a name="6-ontology-research-lab"></a>
+
+### 5. Ontology Research Lab
 
 Domain rules define what makes an approval valid. Graph facts say whether a grant is current. In a synthetic case, a runtime check rejected a previously valid proposal after the grant was revoked. [Recorded cases](https://github.com/Axionis47/ontology-research-lab/blob/main/experiments/04-model-consumption/README.md) · [How the rules work](wrapping-layer/knowledge/knowledge-contracts.md)
 
@@ -293,7 +293,7 @@ Comparisons of input validation, tool surfaces, checkpoint recovery, and other r
 
 ## Tech stack
 
-I used Python and PyTorch for [semantic search](#1-knowledge-distillation-for-semantic-search), LangGraph, FastAPI and PostgreSQL for [causal analysis](#3-causal-workspace), and Neo4j for [FinRAG](#4-finrag-retrieval-strategies-and-evidence-access). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
+I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#2-causal-workspace), and Neo4j for [FinRAG](#3-finrag-retrieval-strategies-and-evidence-access). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
 
 | Area | Tools |
 | --- | --- |
@@ -309,7 +309,7 @@ I used Python and PyTorch for [semantic search](#1-knowledge-distillation-for-se
 
 **Agent systems:** AI agents, context engineering, RAG, retrieval, LLM evaluations, and guardrails.
 
-**Model work:** training, knowledge distillation, graph learning, and LoRA adaptation, demonstrated in the projects above.
+**Model work** · Graph learning, semantic segmentation and low-rank adaptation (LoRA).
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langgraph&logoColor=white)
@@ -370,5 +370,5 @@ I used Python and PyTorch for [semantic search](#1-knowledge-distillation-for-se
 - [OWL property chains](https://www.w3.org/TR/owl2-primer/#Property_Chains) describes how two linked records can establish a third relationship. [SHACL validation](https://www.w3.org/TR/shacl/#validation) explains the checks on the supplied graph.
 - [Return tool](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/store.py#L69-L89) · [Tool checks](https://github.com/MarinaWyss/evaluating-ai-systems/blob/6fb332e5d6205f48414bf25bb905054be780b4c5/beefcake/checks.py). The example adds an age check to the return operation.
 - [Architecture comparison, Table 2](https://arxiv.org/html/2512.08296v3#S3.T2) gives the five coordination patterns. The counting assumptions for this example appear above.
-- [Semantic search evaluation](https://github.com/Axionis47/semantic-search-kd/blob/main/evidence/production/EVALUATION_SUMMARY.md) records the held-out metrics for the Princeton University Advanced Probabilistic Methods course project. [LaneGuard study](https://axionis47.github.io/portfolio/projects/laneguard-adas.html) describes the BDD100K subset.
+- [LaneGuard training details](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/methodology.md#what-i-trained) give the parameter counts and explain how BDD100K labels map to road and background. The [training tests](https://github.com/Axionis47/laneguard-conformal/blob/main/tests/test_training.py) check that only the adapters and decoder receive gradients.
 - Badge licenses and attribution · [Devicon](assets/tech-stack/LICENSE-Devicon) · [LobeHub](assets/tech-stack/LICENSE-LobeHub) · [Simple Icons](assets/tech-stack/LICENSE-Simple-Icons)
