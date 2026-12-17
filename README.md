@@ -10,7 +10,7 @@
 
 ## Note from Building reading and failing
 
-What would prove that an AI system did the right thing? In [FinRAG](#3-finrag), search found both numbers needed for a comparison, but only one reached the model. In a workflow, permission can expire between a proposal and the actual change. These notes follow decisions like those from a single model call to production.
+What would prove that an AI system did the right thing? In [FinRAG](#2-finrag), search found both numbers needed for a comparison, but only one reached the model. In a workflow, permission can expire between a proposal and the actual change. These notes follow decisions like those from a single model call to production.
 
 **Start here** · [Problem first](problem-first.md) · [One agent loop](production-and-ops/one-loop.md) · [Model](#the-model) · [Wrapping layer](#the-wrapping-layer) · [Evals and guardrails](#evals-and-guardrails) · [Production and ops](#production-and-ops) · [Optimization](#optimization)
 
@@ -169,7 +169,7 @@ Hold the task and acceptance criteria fixed. Compare the time users wait and the
 
 ## Selected projects
 
-[Causal Workspace](#1-causal-workspace) · [Recommendations](#2-graph-learning-for-session-based-recommendations) · [FinRAG](#3-finrag) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [ReAct Meta-Harness](#5-react-meta-harness) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
+[Causal Workspace](#1-causal-workspace) · [FinRAG](#2-finrag) · [ReAct Meta-Harness](#3-react-meta-harness) · [Road segmentation](#4-road-segmentation-with-segformer-and-lora) · [Recommendations](#5-graph-learning-for-session-based-recommendations) · [Engineering experiments](#engineering-experiments) · [Agent studies](experiments.md#agent-engineering)
 
 <a name="3-causal-workspace"></a>
 <a name="2-causal-workspace"></a>
@@ -186,28 +186,30 @@ In this local prototype, the analyst reviews the source evidence and chooses a q
 
 [Repository](https://github.com/Axionis47/causal-inference-agent) · [Engineering lessons and evaluation](experiments.md#causal-workspace)
 
-<a name="1-graph-learning-for-session-based-recommendations"></a>
-
-### 2. Graph learning for session-based recommendations
-
-An anonymous shopper has a short click session and no established user history. The project models item co-occurrence as a graph and compares GraphSAGE, graph attention, and a graph transformer for next-item prediction.
-
-The transformer uses attention over neighbors and Laplacian positional encodings. The reduced model reached **38.28% validation Recall@10**. The case study reports **33.10% on the later held-out test split**. The walkthrough explains the temporal split, baselines, model changes, and generalization gap.
-
-*PyTorch Geometric · Graph neural networks · Graph transformers · Temporal evaluation*
-
-[Code](https://github.com/Axionis47/GAT-Recommendation) · [Walkthrough notebook](https://github.com/Axionis47/GAT-Recommendation/blob/main/notebooks/session_recsys_walkthrough.ipynb) · [Results and design discussion](https://axionis47.github.io/portfolio/projects/gat-recommendation.html)
-
 <a name="4-finrag-retrieval-strategies-and-evidence-access"></a>
 <a name="3-finrag-retrieval-strategies-and-evidence-access"></a>
+<a name="3-finrag"></a>
 
-### 3. FinRAG
+### 2. FinRAG
 
 FinRAG is a **modular lab for agentic search**. You can vary how documents are split, how an agent plans follow-up queries and how results are ranked, then trace which passages reach the model and which sources it cites. In one run, the agent’s second search found the Q2 marketing ROI and its target, yet neither passage made the top five.
 
 *Python · FastAPI · Neo4j · BM25 · ReAct · Ollama*
 
 [Repository](https://github.com/Axionis47/finsolve-abac-rag) · [Search experiments and lessons](experiments.md#finrag)
+
+<a name="6-react-meta-harness"></a>
+<a name="5-react-meta-harness"></a>
+
+### 3. ReAct Meta-Harness
+
+In a warehouse simulation, an agent needs to restock two of eight items. A controller uses traces from earlier runs to test changes to the agent’s ReAct loop. It kept a filter that shows only the items still needed for the order.
+
+Across two held-out orders, the filter reduced Qwen’s total input from **1,556 to 836 tokens** compared with checking stock limits alone. Qwen completed both orders in each configuration.
+
+*Python · Qwen3 8B · Ollama · Gemini*
+
+[Repository](https://github.com/Axionis47/react-meta-harness) · [Recorded token counts](https://github.com/Axionis47/react-meta-harness/blob/main/token-counts.json)
 
 <a name="5-lora-adaptation-of-a-vision-transformer"></a>
 
@@ -221,17 +223,18 @@ The original SegFormer-B0 encoder weights stay frozen. Training 32 low-rank adap
 
 [Code](https://github.com/Axionis47/laneguard-conformal) · [Technical guide](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/methodology.md) · [Example prediction](https://github.com/Axionis47/laneguard-conformal/blob/main/docs/figures/road-example.png)
 
-<a name="6-react-meta-harness"></a>
+<a name="1-graph-learning-for-session-based-recommendations"></a>
+<a name="2-graph-learning-for-session-based-recommendations"></a>
 
-### 5. ReAct Meta-Harness
+### 5. Graph learning for session-based recommendations
 
-In a warehouse simulation, an agent needs to restock two of eight items. A controller uses traces from earlier runs to test changes to the agent’s ReAct loop. It kept a filter that shows only the items still needed for the order.
+An anonymous shopper has a short click session and no established user history. The project models item co-occurrence as a graph and compares GraphSAGE, graph attention, and a graph transformer for next-item prediction.
 
-Across two held-out orders, the filter reduced Qwen’s total input from **1,556 to 836 tokens** compared with checking stock limits alone. Qwen completed both orders in each configuration.
+The transformer uses attention over neighbors and Laplacian positional encodings. The reduced model reached **38.28% validation Recall@10**. The case study reports **33.10% on the later held-out test split**. The walkthrough explains the temporal split, baselines, model changes, and generalization gap.
 
-*Python · Qwen3 8B · Ollama · Gemini*
+*PyTorch Geometric · Graph neural networks · Graph transformers · Temporal evaluation*
 
-[Repository](https://github.com/Axionis47/react-meta-harness) · [Recorded token counts](https://github.com/Axionis47/react-meta-harness/blob/main/token-counts.json)
+[Code](https://github.com/Axionis47/GAT-Recommendation) · [Walkthrough notebook](https://github.com/Axionis47/GAT-Recommendation/blob/main/notebooks/session_recsys_walkthrough.ipynb) · [Results and design discussion](https://axionis47.github.io/portfolio/projects/gat-recommendation.html)
 
 ## Engineering experiments
 
@@ -242,7 +245,6 @@ Comparisons of input validation, tool surfaces, checkpoint recovery, and other r
 | Study | What changed | Inspect the work |
 | --- | --- | --- |
 | **Agent memory** | Integrated five released memory mechanisms with an AppWorld agent and no-memory controls and followed learning into stored knowledge, supplied context, actions, and outcomes. | [Repository](https://github.com/Axionis47/agent-memory-comparison) · [Code study](https://github.com/Axionis47/agent-memory-comparison/blob/main/docs/CODE-STUDY.md) · [Findings](https://github.com/Axionis47/agent-memory-comparison/blob/main/docs/FINDINGS.md) |
-| **Ontology and domain relationships** | Made domain relationships explicit through schemas and generated functions and inspected verification gates, committed actions, and failures across versions. | [Repository](https://github.com/Axionis47/ontology-agent-lab) · [First experiment and its limits](https://github.com/Axionis47/ontology-agent-lab/blob/main/docs/ontology-victory.md) |
 | **Tool surfaces, Basis engineering** | Compared small, grouped, and whole-task tools for the same shipping workflow across model sizes and examined completion, argument errors, and recovery. | [Shipping study conclusions](https://github.com/Axionis47/trajectory-observability-evals/blob/main/experiments/e04-tool-abstraction-model-capability/results/final-population-20261013-v2/CONCLUSIONS.md) · [E04 study and results](https://github.com/Axionis47/trajectory-observability-evals/tree/main/experiments/e04-tool-abstraction-model-capability) |
 | **Evaluation and observability** | Compared final-output checks with component and trajectory evidence and used OpenTelemetry and SQLite to inspect the first observed failure. | [Studies and experiment index](https://github.com/Axionis47/trajectory-observability-evals) |
 
@@ -290,7 +292,7 @@ Comparisons of input validation, tool surfaces, checkpoint recovery, and other r
 
 ## Tech stack
 
-I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#1-causal-workspace), and Neo4j for [FinRAG](#3-finrag). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
+I used Python and PyTorch for [road segmentation](#4-road-segmentation-with-segformer-and-lora), LangGraph, FastAPI and PostgreSQL for [causal analysis](#1-causal-workspace), and Neo4j for [FinRAG](#2-finrag). My [engineering roles](#work-experience) cover SQL, TypeScript, Node.js, Terraform and Google Cloud.
 
 | Area | Tools |
 | --- | --- |
